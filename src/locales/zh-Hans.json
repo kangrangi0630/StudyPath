@@ -1,0 +1,28 @@
+{
+  "tabs": {
+    "home": "首页",
+    "practice": "练习",
+    "review": "复习",
+    "tutor": "导师",
+    "profile": "我的"
+  },
+  "screens": {
+    "home": "今日任务将显示在这里。",
+    "practice": "题库与练习。",
+    "review": "待复习的错题和单词。",
+    "tutor": "最近的导师对话。",
+    "profile": "目标、语言和订阅。"
+  },
+  "layout": {
+    "split": "分栏布局（平板）",
+    "single": "单栏布局（手机）",
+    "passage": "文章",
+    "question": "题目"
+  },
+  "profile": {
+    "language": "语言"
+  },
+  "legal": {
+    "notAffiliated": "SAT® 是 College Board 的注册商标，College Board 与本应用无关联，也不为其背书。"
+  }
+}

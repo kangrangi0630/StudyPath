@@ -1,0 +1,28 @@
+{
+  "tabs": {
+    "home": "Trang chủ",
+    "practice": "Luyện tập",
+    "review": "Ôn tập",
+    "tutor": "Gia sư",
+    "profile": "Hồ sơ"
+  },
+  "screens": {
+    "home": "Bộ bài hôm nay sẽ hiển thị ở đây.",
+    "practice": "Ngân hàng câu hỏi và luyện tập.",
+    "review": "Câu sai và từ vựng cần ôn.",
+    "tutor": "Các cuộc trò chuyện gần đây với gia sư.",
+    "profile": "Mục tiêu, ngôn ngữ và gói đăng ký."
+  },
+  "layout": {
+    "split": "Bố cục chia đôi (máy tính bảng)",
+    "single": "Một cột (điện thoại)",
+    "passage": "Đoạn văn",
+    "question": "Câu hỏi"
+  },
+  "profile": {
+    "language": "Ngôn ngữ"
+  },
+  "legal": {
+    "notAffiliated": "SAT® là nhãn hiệu đã đăng ký của College Board. College Board không liên kết và không xác nhận ứng dụng này."
+  }
+}

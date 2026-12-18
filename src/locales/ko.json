@@ -1,0 +1,28 @@
+{
+  "tabs": {
+    "home": "홈",
+    "practice": "문제 풀이",
+    "review": "복습",
+    "tutor": "튜터",
+    "profile": "프로필"
+  },
+  "screens": {
+    "home": "여기에 오늘의 세트가 표시됩니다.",
+    "practice": "문제 은행과 연습 세션.",
+    "review": "복습할 오답과 단어.",
+    "tutor": "최근 튜터 대화.",
+    "profile": "목표, 언어, 구독."
+  },
+  "layout": {
+    "split": "분할 레이아웃 (태블릿)",
+    "single": "한 줄 레이아웃 (휴대폰)",
+    "passage": "지문",
+    "question": "문항"
+  },
+  "profile": {
+    "language": "언어"
+  },
+  "legal": {
+    "notAffiliated": "SAT®는 College Board의 등록상표이며, College Board는 이 앱과 제휴하거나 이 앱을 보증하지 않습니다."
+  }
+}

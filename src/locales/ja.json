@@ -1,0 +1,28 @@
+{
+  "tabs": {
+    "home": "ホーム",
+    "practice": "演習",
+    "review": "復習",
+    "tutor": "チューター",
+    "profile": "プロフィール"
+  },
+  "screens": {
+    "home": "ここに今日のセットが表示されます。",
+    "practice": "問題バンクと演習。",
+    "review": "復習する間違いと単語。",
+    "tutor": "最近のチューターとの会話。",
+    "profile": "目標・言語・サブスクリプション。"
+  },
+  "layout": {
+    "split": "分割レイアウト（タブレット）",
+    "single": "1カラム（スマートフォン）",
+    "passage": "本文",
+    "question": "設問"
+  },
+  "profile": {
+    "language": "言語"
+  },
+  "legal": {
+    "notAffiliated": "SAT® は College Board の登録商標です。College Board は本アプリと提携しておらず、本アプリを推奨するものではありません。"
+  }
+}
