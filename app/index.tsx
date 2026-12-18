@@ -1,6 +1,39 @@
 import { Redirect } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { ActivityIndicator, Text, View } from 'react-native';
 
-// 2단계에서 로그인·온보딩 여부에 따라 (auth) / (onboarding) / (tabs)로 분기한다.
+import { Button } from '@/components/Button';
+import { resolveEntryRoute } from '@/features/auth/entry';
+import { useAuthStore } from '@/features/auth/store';
+import { useProfile } from '@/features/profile/api';
+
+/** 진입점: 로그인·연령 확인 상태에 맞는 화면으로 보낸다 */
 export default function Index() {
-  return <Redirect href="/home" />;
+  const { t } = useTranslation();
+  const initialized = useAuthStore((s) => s.initialized);
+  const signedIn = useAuthStore((s) => s.session !== null);
+  const profile = useProfile();
+
+  const route = resolveEntryRoute({
+    initialized,
+    signedIn,
+    consent: profile.data?.guardian_consent ?? null,
+  });
+
+  if (route !== 'loading') return <Redirect href={route} />;
+
+  return (
+    <View className="flex-1 items-center justify-center gap-4 bg-white p-6 dark:bg-neutral-950">
+      {profile.isError ? (
+        <>
+          <Text className="text-center text-base text-neutral-700 dark:text-neutral-300">
+            {t('auth.genericError')}
+          </Text>
+          <Button label={t('guardian.refresh')} onPress={() => void profile.refetch()} />
+        </>
+      ) : (
+        <ActivityIndicator accessibilityLabel={t('common.loading')} />
+      )}
+    </View>
+  );
 }

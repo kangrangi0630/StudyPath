@@ -24,5 +24,58 @@
   },
   "legal": {
     "notAffiliated": "SAT® 是 College Board 的注册商标，College Board 与本应用无关联，也不为其背书。"
+  },
+  "common": {
+    "signOut": "退出登录",
+    "loading": "加载中…",
+    "continue": "继续",
+    "or": "或"
+  },
+  "auth": {
+    "title": "欢迎使用 StudyPath",
+    "subtitle": "登录后，学习记录会在所有设备上同步。",
+    "emailLabel": "邮箱",
+    "emailPlaceholder": "you@example.com",
+    "sendCode": "获取验证码",
+    "codeSentTo": "请输入发送到 {{email}} 的 6 位验证码。",
+    "codeLabel": "6 位验证码",
+    "verify": "验证",
+    "resend": "重新发送验证码",
+    "changeEmail": "使用其他邮箱",
+    "google": "使用 Google 继续",
+    "apple": "使用 Apple 继续",
+    "invalidEmail": "请输入有效的邮箱地址。",
+    "invalidCode": "请输入 6 位验证码。",
+    "wrongCode": "验证码错误或已过期。",
+    "genericError": "出现问题，请重试。",
+    "notConfigured": "服务器连接尚未设置。请在 .env 中填写 Supabase 配置并重启应用。"
+  },
+  "age": {
+    "title": "基本信息",
+    "subtitle": "为保护未成年学生的隐私，我们需要确认你的年龄。此信息只能填写一次。",
+    "birthDate": "出生日期",
+    "year": "年",
+    "month": "月",
+    "day": "日",
+    "country": "国家或地区",
+    "invalidDate": "请输入有效的出生日期。"
+  },
+  "countries": {
+    "KR": "韩国",
+    "CN": "中国",
+    "JP": "日本",
+    "VN": "越南",
+    "TW": "台湾",
+    "HK": "香港",
+    "SG": "新加坡",
+    "US": "美国",
+    "ZZ": "其他"
+  },
+  "guardian": {
+    "pendingTitle": "需要家长或监护人同意",
+    "pendingBody": "根据你的年龄，需要家长或监护人批准账户后才能开始学习。发送请求的功能即将推出。",
+    "deniedTitle": "未获得同意",
+    "deniedBody": "家长或监护人拒绝了请求。如有误，请联系客服。",
+    "refresh": "重新检查"
   }
 }

@@ -24,5 +24,58 @@
   },
   "legal": {
     "notAffiliated": "SAT® は College Board の登録商標です。College Board は本アプリと提携しておらず、本アプリを推奨するものではありません。"
+  },
+  "common": {
+    "signOut": "ログアウト",
+    "loading": "読み込み中…",
+    "continue": "続ける",
+    "or": "または"
+  },
+  "auth": {
+    "title": "StudyPath へようこそ",
+    "subtitle": "ログインすると、学習記録がすべての端末に保存されます。",
+    "emailLabel": "メールアドレス",
+    "emailPlaceholder": "you@example.com",
+    "sendCode": "認証コードを送信",
+    "codeSentTo": "{{email}} に送信した6桁のコードを入力してください。",
+    "codeLabel": "6桁のコード",
+    "verify": "確認",
+    "resend": "コードを再送信",
+    "changeEmail": "別のメールアドレスを使う",
+    "google": "Google で続ける",
+    "apple": "Apple で続ける",
+    "invalidEmail": "正しいメールアドレスを入力してください。",
+    "invalidCode": "6桁のコードを入力してください。",
+    "wrongCode": "コードが正しくないか、有効期限が切れています。",
+    "genericError": "問題が発生しました。もう一度お試しください。",
+    "notConfigured": "サーバー接続がまだ設定されていません。.env に Supabase の値を入れてアプリを再起動してください。"
+  },
+  "age": {
+    "title": "基本情報",
+    "subtitle": "年少の生徒のプライバシーを守るため、年齢を確認します。入力は一度だけです。",
+    "birthDate": "生年月日",
+    "year": "年",
+    "month": "月",
+    "day": "日",
+    "country": "国または地域",
+    "invalidDate": "正しい生年月日を入力してください。"
+  },
+  "countries": {
+    "KR": "韓国",
+    "CN": "中国",
+    "JP": "日本",
+    "VN": "ベトナム",
+    "TW": "台湾",
+    "HK": "香港",
+    "SG": "シンガポール",
+    "US": "アメリカ",
+    "ZZ": "その他"
+  },
+  "guardian": {
+    "pendingTitle": "保護者の同意が必要です",
+    "pendingBody": "年齢の基準により、学習を始めるには保護者がアカウントを承認する必要があります。保護者へ依頼を送る機能はまもなく追加されます。",
+    "deniedTitle": "同意が得られませんでした",
+    "deniedBody": "保護者が依頼を拒否しました。誤りの場合はサポートにお問い合わせください。",
+    "refresh": "再確認"
   }
 }

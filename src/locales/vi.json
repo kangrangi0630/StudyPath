@@ -24,5 +24,58 @@
   },
   "legal": {
     "notAffiliated": "SAT® là nhãn hiệu đã đăng ký của College Board. College Board không liên kết và không xác nhận ứng dụng này."
+  },
+  "common": {
+    "signOut": "Đăng xuất",
+    "loading": "Đang tải…",
+    "continue": "Tiếp tục",
+    "or": "hoặc"
+  },
+  "auth": {
+    "title": "Chào mừng đến với StudyPath",
+    "subtitle": "Đăng nhập để lưu tiến độ học trên mọi thiết bị.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "sendCode": "Gửi mã",
+    "codeSentTo": "Nhập mã 6 chữ số đã gửi đến {{email}}.",
+    "codeLabel": "Mã 6 chữ số",
+    "verify": "Xác nhận",
+    "resend": "Gửi lại mã",
+    "changeEmail": "Dùng email khác",
+    "google": "Tiếp tục với Google",
+    "apple": "Tiếp tục với Apple",
+    "invalidEmail": "Hãy nhập địa chỉ email hợp lệ.",
+    "invalidCode": "Hãy nhập mã 6 chữ số.",
+    "wrongCode": "Mã không đúng hoặc đã hết hạn.",
+    "genericError": "Đã xảy ra lỗi. Vui lòng thử lại.",
+    "notConfigured": "Chưa thiết lập kết nối máy chủ. Hãy thêm giá trị Supabase vào .env và khởi động lại ứng dụng."
+  },
+  "age": {
+    "title": "Thông tin cơ bản",
+    "subtitle": "Chúng tôi hỏi tuổi để bảo vệ quyền riêng tư của học sinh nhỏ tuổi. Bạn chỉ có thể nhập một lần.",
+    "birthDate": "Ngày sinh",
+    "year": "Năm",
+    "month": "Tháng",
+    "day": "Ngày",
+    "country": "Quốc gia hoặc khu vực",
+    "invalidDate": "Hãy nhập ngày sinh hợp lệ."
+  },
+  "countries": {
+    "KR": "Hàn Quốc",
+    "CN": "Trung Quốc",
+    "JP": "Nhật Bản",
+    "VN": "Việt Nam",
+    "TW": "Đài Loan",
+    "HK": "Hồng Kông",
+    "SG": "Singapore",
+    "US": "Hoa Kỳ",
+    "ZZ": "Khác"
+  },
+  "guardian": {
+    "pendingTitle": "Cần sự đồng ý của cha mẹ hoặc người giám hộ",
+    "pendingBody": "Theo độ tuổi của bạn, cha mẹ hoặc người giám hộ cần phê duyệt tài khoản trước khi bạn bắt đầu học. Tính năng gửi yêu cầu sẽ sớm có.",
+    "deniedTitle": "Chưa nhận được sự đồng ý",
+    "deniedBody": "Cha mẹ hoặc người giám hộ đã từ chối yêu cầu. Nếu có nhầm lẫn, vui lòng liên hệ bộ phận hỗ trợ.",
+    "refresh": "Kiểm tra lại"
   }
 }

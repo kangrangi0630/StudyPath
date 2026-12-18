@@ -24,5 +24,58 @@
   },
   "legal": {
     "notAffiliated": "SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this app."
+  },
+  "common": {
+    "signOut": "Sign out",
+    "loading": "Loading…",
+    "continue": "Continue",
+    "or": "or"
+  },
+  "auth": {
+    "title": "Welcome to StudyPath",
+    "subtitle": "Sign in to save your progress across devices.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "sendCode": "Send code",
+    "codeSentTo": "Enter the 6-digit code we sent to {{email}}.",
+    "codeLabel": "6-digit code",
+    "verify": "Verify",
+    "resend": "Resend code",
+    "changeEmail": "Use a different email",
+    "google": "Continue with Google",
+    "apple": "Continue with Apple",
+    "invalidEmail": "Enter a valid email address.",
+    "invalidCode": "Enter the 6-digit code.",
+    "wrongCode": "That code is incorrect or has expired.",
+    "genericError": "Something went wrong. Please try again.",
+    "notConfigured": "The server connection is not set up yet. Add the Supabase values to .env and restart the app."
+  },
+  "age": {
+    "title": "A few details",
+    "subtitle": "We ask for your age to protect younger students’ privacy. You can enter it only once.",
+    "birthDate": "Date of birth",
+    "year": "Year",
+    "month": "Month",
+    "day": "Day",
+    "country": "Country or region",
+    "invalidDate": "Enter a valid date of birth."
+  },
+  "countries": {
+    "KR": "South Korea",
+    "CN": "China",
+    "JP": "Japan",
+    "VN": "Vietnam",
+    "TW": "Taiwan",
+    "HK": "Hong Kong",
+    "SG": "Singapore",
+    "US": "United States",
+    "ZZ": "Other"
+  },
+  "guardian": {
+    "pendingTitle": "Parent or guardian consent needed",
+    "pendingBody": "Because of your age, a parent or guardian must approve your account before you can start studying. A way to send the request is coming soon.",
+    "deniedTitle": "Consent was not given",
+    "deniedBody": "A parent or guardian declined the request. If this is a mistake, please contact support.",
+    "refresh": "Check again"
   }
 }
