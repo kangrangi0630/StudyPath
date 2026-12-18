@@ -76,6 +76,26 @@ supabase/                 migrations, functions, seed (2단계부터)
 packages/exam-content/    시험별 스킬 트리·오개념 태그 (2단계부터)
 ```
 
+## 데이터베이스 (Supabase)
+
+```
+supabase/migrations/   스키마·RLS·서버 함수 (reference_data는 자동 생성)
+supabase/seed/         개발용 샘플 문제 (자동 생성)
+supabase/tests/        PGlite로 돌리는 DB·RLS 테스트 (Docker 불필요)
+scripts/build-sql.mjs  TS 원본 → SQL 생성
+```
+
+| 명령               | 내용                                                            |
+| ------------------ | --------------------------------------------------------------- |
+| `npm run db:build` | 스킬 트리·오개념 태그·동의 연령·시드 문제(TS)를 SQL로 다시 생성 |
+| `npm run db:check` | 생성된 SQL이 TS 원본과 같은지 확인                              |
+| `npm run test:db`  | 마이그레이션 적용 + RLS·서버 함수 테스트                        |
+
+원본 데이터는 `packages/exam-content/`(스킬 트리, 시드 문제)와 `src/domain/consent.ts`(동의 연령)입니다.
+SQL 파일을 직접 고치지 말고 원본을 고친 뒤 `npm run db:build`를 실행하세요.
+
+정답·해설(`question_keys`)은 앱에서 읽을 수 없고, 채점은 `submit_attempt()` 서버 함수가 DB 값으로 합니다.
+
 ## 환경 변수
 
 앱에서 읽는 값은 `EXPO_PUBLIC_` 접두사가 붙고 앱 번들에 포함되므로 공개 키만 넣습니다.

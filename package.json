@@ -34,6 +34,8 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@electric-sql/pglite-pgvector": "^0.1.3",
     "@testing-library/react-native": "^14.1.1",
     "@types/jest": "30.0.0",
     "@types/react": "~19.3.0",
@@ -56,7 +58,10 @@
     "typecheck": "tsc --noEmit",
     "test": "jest",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:db": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test supabase/tests/",
+    "db:build": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-sql.mjs",
+    "db:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-sql.mjs --check"
   },
   "private": true,
   "jest": {
