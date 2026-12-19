@@ -1,4 +1,5 @@
 import * as AppleAuthentication from 'expo-apple-authentication';
+import Constants from 'expo-constants';
 import { makeRedirectUri } from 'expo-auth-session';
 import * as WebBrowser from 'expo-web-browser';
 import { Platform } from 'react-native';
@@ -51,6 +52,8 @@ export async function signInWithBrowser(provider: 'google' | 'apple'): Promise<b
 }
 
 export async function isNativeAppleSignInAvailable(): Promise<boolean> {
+  // 무료 개발 빌드는 Apple 로그인 권한 없이 서명되므로 기본 창을 쓰지 않음
+  if (Constants.expoConfig?.extra?.appleSignIn === false) return false;
   return Platform.OS === 'ios' && (await AppleAuthentication.isAvailableAsync());
 }
 
