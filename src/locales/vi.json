@@ -20,7 +20,19 @@
     "question": "Câu hỏi"
   },
   "profile": {
-    "language": "Ngôn ngữ"
+    "language": "Ngôn ngữ",
+    "planTitle": "Gói",
+    "free": "Gói miễn phí",
+    "premium": "Premium · gia hạn/hết hạn {{date}}",
+    "manage": "Quản lý gói",
+    "goalsTitle": "Mục tiêu",
+    "goalsSummary": "Mục tiêu {{score}} · ngày thi {{date}} · {{minutes}} phút/ngày",
+    "edit": "Sửa",
+    "about": "Thông tin",
+    "privacy": "Chính sách quyền riêng tư",
+    "terms": "Điều khoản sử dụng",
+    "support": "Liên hệ hỗ trợ",
+    "comingSoon": "sắp có"
   },
   "legal": {
     "notAffiliated": "SAT® là nhãn hiệu đã đăng ký của College Board. College Board không liên kết và không xác nhận ứng dụng này."
@@ -31,7 +43,11 @@
     "continue": "Tiếp tục",
     "or": "hoặc",
     "next": "Tiếp",
-    "back": "Quay lại"
+    "back": "Quay lại",
+    "cancel": "Hủy",
+    "close": "Đóng",
+    "delete": "Xóa",
+    "save": "Lưu"
   },
   "auth": {
     "title": "Chào mừng đến với StudyPath",
@@ -146,6 +162,207 @@
   },
   "plan": {
     "title": "Kế hoạch học",
-    "comingSoon": "Kế hoạch học cá nhân hóa sắp ra mắt."
+    "comingSoon": "Kế hoạch học cá nhân hóa sắp ra mắt.",
+    "today": "Hôm nay",
+    "week": "Tuần này",
+    "newCount": "{{count}} câu mới",
+    "daysLeft": "Còn {{count}} ngày · mục tiêu {{score}}",
+    "noTestDate": "Chưa có ngày thi. Thêm ngày thi để có kế hoạch đếm ngược.",
+    "editGoals": "Sửa mục tiêu",
+    "howItWorks": "Kế hoạch ưu tiên kỹ năng yếu, xen kẽ các phần và chia thời gian học mỗi ngày cho ôn tập và câu mới. Kế hoạch cập nhật khi bạn luyện tập.",
+    "phase": {
+      "foundation": "Xây nền tảng",
+      "practice": "Luyện tập trọng tâm",
+      "final": "Ôn tập cuối"
+    },
+    "phaseBody": {
+      "foundation": "Luyện mọi kỹ năng, bắt đầu từ kỹ năng yếu nhất. Lúc này điều quan trọng nhất là học đều đặn mỗi ngày.",
+      "practice": "Tập trung vào những kỹ năng kéo điểm xuống và ôn tập đúng hạn.",
+      "final": "Ít câu mới hơn, ôn tập nhiều hơn. Hoàn thiện những kỹ năng gần đạt."
+    }
+  },
+  "account": {
+    "delete": "Xóa tài khoản",
+    "deleteTitle": "Xóa tài khoản của bạn?",
+    "deleteBody": "Hồ sơ, lịch sử học, sổ từ vựng và lịch sử gia sư sẽ bị xóa vĩnh viễn và không thể khôi phục. Nếu đang đăng ký gói, bạn cần hủy riêng trong App Store hoặc Google Play.",
+    "deleteConfirm": "Xóa vĩnh viễn"
+  },
+  "home": {
+    "subtitle": "Kế hoạch hôm nay",
+    "todayTitle": "Bài hôm nay",
+    "todaySummary": "{{newCount}} câu mới · {{review}} ôn tập · {{vocab}} từ · khoảng {{minutes}} phút",
+    "focus": "Trọng tâm: {{skills}}",
+    "daysLeft": "Còn {{count}} ngày đến kỳ thi",
+    "seePlan": "Kế hoạch",
+    "startReview": "Ôn {{count}} câu",
+    "startNew": "Luyện {{count}} câu mới",
+    "startVocab": "Ôn {{count}} từ",
+    "allDone": "Bạn đã xong bài hôm nay. Tuyệt vời!",
+    "streak": "Chuỗi {{count}} ngày",
+    "streakDone": "Đã học hôm nay",
+    "streakKeep": "Học hôm nay để giữ chuỗi",
+    "streakStart": "Làm một câu để bắt đầu chuỗi",
+    "longest": "cao nhất {{count}}",
+    "scoreTitle": "Điểm dự kiến",
+    "scoreBasis": "Dựa trên {{count}} câu trả lời",
+    "trendLabel": "Điểm dự kiến theo tuần: {{summary}}",
+    "usage": "Gói miễn phí hôm nay: {{questions}}/{{questionLimit}} câu mới · {{tutor}}/{{tutorLimit}} tin nhắn gia sư"
+  },
+  "limits": {
+    "questionsTitle": "Bạn đã dùng hết câu miễn phí hôm nay",
+    "questionsBody": "Tài khoản miễn phí được 20 câu mới mỗi ngày. Ôn tập luôn miễn phí và không giới hạn; nâng cấp Premium để dùng toàn bộ ngân hàng câu hỏi.",
+    "tutorTitle": "Bạn đã dùng hết lượt hỏi gia sư hôm nay",
+    "tutorBody": "Gói miễn phí có {{limit}} tin nhắn gia sư mỗi ngày. Nâng cấp Premium để hỏi không giới hạn."
+  },
+  "paywall": {
+    "title": "StudyPath Premium",
+    "upgrade": "Nâng cấp Premium",
+    "benefits": {
+      "tutor": "Gợi ý và giải thích của gia sư AI không giới hạn",
+      "questions": "Toàn bộ ngân hàng câu hỏi, không giới hạn mỗi ngày",
+      "mock": "Bài thi thử thích ứng đầy đủ (sắp có)",
+      "report": "Báo cáo tiến độ cho phụ huynh (sắp có)"
+    },
+    "freeIncludes": "Gói miễn phí: bài kiểm tra chẩn đoán, 20 câu mới và 10 tin nhắn gia sư mỗi ngày, ôn tập không giới hạn.",
+    "plans": {
+      "monthly": "Theo tháng",
+      "three_month": "3 tháng",
+      "annual": "Theo năm",
+      "other": "Khác"
+    },
+    "subscribe": "Đăng ký",
+    "restore": "Khôi phục giao dịch",
+    "restored": "Đã khôi phục gói Premium.",
+    "nothingToRestore": "Không tìm thấy gói đăng ký nào.",
+    "failed": "Không thể hoàn tất giao dịch. Bạn chưa bị tính phí.",
+    "notReady": "Gói đăng ký đang được chuẩn bị và sẽ sớm có.",
+    "noPackages": "Hiện chưa có gói nào. Vui lòng thử lại sau.",
+    "legalIos": "Thanh toán được tính vào Apple ID khi xác nhận. Gói tự động gia hạn trừ khi hủy ít nhất 24 giờ trước khi hết kỳ. Quản lý hoặc hủy trong cài đặt tài khoản App Store.",
+    "legalAndroid": "Thanh toán qua tài khoản Google Play và tự động gia hạn cho đến khi hủy trong Google Play."
+  },
+  "practice": {
+    "subtitle": "Ngân hàng câu hỏi theo kỹ năng",
+    "remaining": "Còn {{count}}/{{limit}} câu mới miễn phí hôm nay",
+    "quickTitle": "Bắt đầu nhanh",
+    "quickMixed": "10 câu cho điểm yếu",
+    "unseen": "{{count}}/{{total}} câu mới",
+    "notMeasured": "Chưa đánh giá",
+    "exit": "Thoát",
+    "submit": "Nộp",
+    "hint": "Gợi ý {{level}}",
+    "askTutor": "Hỏi gia sư",
+    "similar": "Câu tương tự",
+    "finish": "Hoàn thành",
+    "done": "Xong",
+    "strike": "Loại đáp án",
+    "flag": "Đánh dấu",
+    "flagged": "Đã đánh dấu",
+    "hideTimer": "Ẩn đồng hồ",
+    "showTimer": "Hiện đồng hồ",
+    "eliminateChoice": "Loại đáp án {{id}}",
+    "restoreChoice": "Khôi phục đáp án {{id}}",
+    "eliminatedHint": "Đã loại",
+    "tryAgain": "Chưa đúng. Thử lại một lần nữa.",
+    "tryAgainBody": "Lựa chọn đầu tiên đã được loại. Dùng gợi ý nếu bạn bí.",
+    "correct": "Chính xác!",
+    "incorrect": "Chưa đúng",
+    "correctAnswerIs": "Đáp án đúng: {{answer}}",
+    "addedToReview": "Đã thêm vào danh sách ôn tập. Câu này sẽ quay lại vào ngày mai.",
+    "explanation": "Giải thích",
+    "unreviewedTranslation": "Bản dịch máy, chưa được kiểm duyệt",
+    "noQuestions": "Hiện không có câu mới ở đây. Hãy thử kỹ năng khác hoặc ôn tập.",
+    "summaryTitle": "Hoàn thành phiên",
+    "summary": "Đúng {{correct}}/{{total}} câu",
+    "reviewFlagged": "Xem lại {{count}} câu đã đánh dấu"
+  },
+  "report": {
+    "action": "Báo cáo",
+    "title": "Báo cáo sự cố",
+    "body": "Hãy cho chúng tôi biết nội dung sai ở đâu. Câu trả lời của AI có thể có lỗi; báo cáo giúp chúng tôi sửa.",
+    "reason": "Lý do",
+    "reasons": {
+      "incorrect": "Sai nội dung",
+      "confusing": "Khó hiểu",
+      "inappropriate": "Không phù hợp",
+      "other": "Khác"
+    },
+    "details": "Chi tiết (không bắt buộc)",
+    "send": "Gửi báo cáo",
+    "thanks": "Cảm ơn bạn. Chúng tôi sẽ xem xét."
+  },
+  "review": {
+    "subtitle": "Ôn tập ngắt quãng câu sai và từ vựng",
+    "view": "Xem",
+    "tabToday": "Hôm nay",
+    "tabMisconceptions": "Theo lỗi sai",
+    "tabVocab": "Từ vựng",
+    "dueTitle": "{{count}} câu cần ôn",
+    "howItWorks": "Câu sai sẽ quay lại sau 1, 3, 7, 14 và 30 ngày. Sai lại thì bắt đầu lại từ đầu.",
+    "startToday": "Bắt đầu ôn hôm nay",
+    "nothingDue": "Hiện không có gì cần ôn.",
+    "upcoming": "{{count}} câu đã lên lịch · lần tới {{date}}",
+    "misconceptionsBody": "Lỗi sai được nhóm theo hiểu lầm có thể gây ra chúng.",
+    "noMisconceptions": "Chưa có mẫu lỗi nào. Hãy tiếp tục luyện tập.",
+    "times": "{{count}} lần",
+    "practiceGroup": "Làm lại {{count}} câu",
+    "askConcept": "Hỏi gia sư về khái niệm này"
+  },
+  "tutor": {
+    "subtitle": "Gợi ý, giải thích và hỏi khái niệm",
+    "remaining": "Còn {{count}}/{{limit}} tin nhắn miễn phí hôm nay",
+    "conceptCardTitle": "Hỏi về khái niệm",
+    "conceptCardBody": "Chọn một kỹ năng và hỏi bất cứ điều gì. Khi cần trợ giúp một câu hỏi, hãy bấm “Hỏi gia sư” trong lúc luyện tập.",
+    "pickSkill": "Chọn kỹ năng",
+    "recent": "Cuộc trò chuyện gần đây",
+    "noSessions": "Chưa có cuộc trò chuyện nào.",
+    "longPressDelete": "Nhấn giữ để xóa",
+    "deleteTitle": "Xóa cuộc trò chuyện này?",
+    "privacyNote": "Chỉ lưu bản tóm tắt ngắn của mỗi cuộc trò chuyện, không lưu toàn bộ nội dung.",
+    "mode": {
+      "hint": "Gợi ý",
+      "explain": "Giải thích",
+      "concept": "Khái niệm"
+    },
+    "hintTitle": "Gợi ý {{level}}/3",
+    "explainTitle": "Giải thích",
+    "conceptTitle": "Khái niệm: {{skill}}",
+    "hintRequest": "Cho mình gợi ý mức {{level}} nhé.",
+    "explainRequest": "Hãy giải thích câu này giúp mình.",
+    "nextHint": "Gợi ý tiếp ({{level}}/3)",
+    "aboutQuestion": "Về câu hỏi này",
+    "conceptIntro": "Hãy hỏi bất cứ điều gì về kỹ năng này. Gia sư sẽ giải thích bằng ví dụ ngắn và kiểm tra bạn đã hiểu chưa.",
+    "thinking": "Đang suy nghĩ…",
+    "misconception": "Lỗi có thể mắc: {{label}}",
+    "disclaimer": "Câu trả lời của gia sư AI có thể sai. Chấm điểm luôn dựa trên đáp án chuẩn.",
+    "inputLabel": "Tin nhắn cho gia sư",
+    "inputPlaceholder": "Nhập câu hỏi…",
+    "send": "Gửi",
+    "switchLanguage": "Chuyển giữa tiếng Anh và tiếng mẹ đẻ",
+    "nativeShort": "Tiếng mẹ đẻ",
+    "explainLocked": "Giải thích đầy đủ sẽ mở sau khi bạn nộp đáp án.",
+    "refusal": "Gia sư không thể giúp yêu cầu đó. Hãy quay lại bài nhé.",
+    "unavailable": "Gia sư hiện không khả dụng. Vui lòng thử lại sau."
+  },
+  "vocab": {
+    "title": "Sổ từ ({{count}})",
+    "howToAdd": "Nhấn giữ một từ trong bài đọc để xem nghĩa và lưu vào đây. Thẻ dùng được khi ngoại tuyến.",
+    "startCards": "Thẻ ghi nhớ ({{count}} đến hạn)",
+    "dueNow": "đến hạn",
+    "longPressDelete": "Nhấn giữ để xóa",
+    "deleteTitle": "Xóa \"{{word}}\"?",
+    "save": "Lưu vào sổ từ",
+    "saved": "Đã lưu",
+    "aiGenerated": "Định nghĩa do AI tạo",
+    "noDefinition": "Hiện chưa tải được nghĩa. Bạn vẫn có thể lưu từ.",
+    "tapToFlip": "Chạm để xem nghĩa",
+    "flip": "Xem nghĩa",
+    "grade": {
+      "again": "Chưa biết",
+      "hard": "Chưa chắc",
+      "good": "Đã biết"
+    },
+    "doneTitle": "Đã ôn xong",
+    "doneBody": "Bạn đã biết {{known}}/{{total}} từ.",
+    "noneDue": "Hiện không có từ cần ôn"
   }
 }

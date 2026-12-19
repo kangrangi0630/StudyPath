@@ -1,0 +1,239 @@
+import { SAT } from '@exam-content/sat';
+import type { ExamDef } from '@exam-content/types';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+
+import { localDate } from '@/domain/dates';
+import { currentEstimate, type DatedResponse, scoreTrend } from '@/domain/progress';
+import { computeStreak } from '@/domain/streak';
+import { useAuthStore } from '@/features/auth/store';
+import { useProfile } from '@/features/profile/api';
+import { useSettingsStore } from '@/features/settings/store';
+import { type DiagnosticQuestion, fetchQuestionPool } from '@/features/diagnostic/api';
+import { supabase } from '@/lib/supabase';
+
+/** 지금은 SAT 하나. 프로필의 target_exam_id로 고르는 자리 */
+export const CURRENT_EXAM: ExamDef = SAT;
+
+export type Question = DiagnosticQuestion;
+export type AttemptContext = 'practice' | 'review';
+
+export function useQuestionPool(exam: ExamDef = CURRENT_EXAM) {
+  const userId = useAuthStore((s) => s.session?.user.id);
+  return useQuery({
+    queryKey: ['questions', exam.id, userId],
+    enabled: Boolean(userId),
+    staleTime: 30 * 60_000,
+    queryFn: () => fetchQuestionPool(exam),
+  });
+}
+
+export type AttemptRow = {
+  question_id: string;
+  is_correct: boolean;
+  attempt_number: number;
+  context: 'diagnostic' | 'practice' | 'review' | 'mock';
+  created_at: string;
+};
+
+/** 최근 학습 기록 (오래된 순) */
+export function useAttempts() {
+  const userId = useAuthStore((s) => s.session?.user.id);
+  return useQuery({
+    queryKey: ['attempts', userId],
+    enabled: Boolean(userId),
+    queryFn: async (): Promise<AttemptRow[]> => {
+      const { data, error } = await supabase
+        .from('attempts')
+        .select('question_id, is_correct, attempt_number, context, created_at')
+        .order('id', { ascending: false })
+        .limit(3000);
+      if (error) throw error;
+      return (data as AttemptRow[]).reverse();
+    },
+  });
+}
+
+/** 실력 추정에 쓰는 응답: 진단·연습의 첫 시도만 (복습·재시도는 이미 본 문제라 제외) */
+export function toDatedResponses(
+  attempts: readonly AttemptRow[],
+  pool: readonly Question[],
+): DatedResponse[] {
+  const byId = new Map(pool.map((q) => [q.id, q]));
+  const seen = new Set<string>();
+  const result: DatedResponse[] = [];
+  for (const a of attempts) {
+    if (a.context !== 'diagnostic' && a.context !== 'practice') continue;
+    if (a.attempt_number !== 1 || seen.has(a.question_id)) continue;
+    const item = byId.get(a.question_id);
+    if (!item) continue;
+    seen.add(a.question_id);
+    result.push({ item, correct: a.is_correct, date: localDate(new Date(a.created_at)) });
+  }
+  return result;
+}
+
+/** 진도: 현재 예상 점수·스킬 숙련도·점수 추이·푼 문제 */
+export function useProgress(exam: ExamDef = CURRENT_EXAM) {
+  const pool = useQuestionPool(exam);
+  const attempts = useAttempts();
+  const data =
+    pool.data && attempts.data
+      ? (() => {
+          const responses = toDatedResponses(attempts.data, pool.data);
+          const estimate = currentEstimate(responses, exam.sections);
+          return {
+            responses,
+            estimate,
+            trend: scoreTrend(responses, exam.sections),
+            mastery: new Map(estimate?.skills.map((s) => [s.skillId, s.mastery]) ?? []),
+            seen: new Set(attempts.data.map((a) => a.question_id)),
+          };
+        })()
+      : undefined;
+  return {
+    data,
+    pool: pool.data,
+    isLoading: pool.isLoading || attempts.isLoading,
+    isError: pool.isError || attempts.isError,
+    refetch: () => Promise.all([pool.refetch(), attempts.refetch()]),
+  };
+}
+
+export type Usage = {
+  tier: 'free' | 'premium';
+  expires_at: string | null;
+  date: string;
+  new_questions: number;
+  tutor_messages: number;
+  new_questions_limit: number | null;
+  tutor_messages_limit: number | null;
+};
+
+export function useUsage() {
+  const userId = useAuthStore((s) => s.session?.user.id);
+  return useQuery({
+    queryKey: ['usage', userId],
+    enabled: Boolean(userId),
+    queryFn: async (): Promise<Usage> => {
+      const { data, error } = await supabase.rpc('get_usage_today');
+      if (error) throw error;
+      return data as Usage;
+    },
+  });
+}
+
+export function remainingNewQuestions(usage: Usage | undefined): number | null {
+  if (!usage || usage.new_questions_limit === null) return null;
+  return Math.max(0, usage.new_questions_limit - usage.new_questions);
+}
+
+export function useStreak() {
+  const userId = useAuthStore((s) => s.session?.user.id);
+  return useQuery({
+    queryKey: ['streak', userId],
+    enabled: Boolean(userId),
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('activity_days', { p_days: 400 });
+      if (error) throw error;
+      return computeStreak(data as string[], localDate());
+    },
+  });
+}
+
+// ── 제출 ──────────────────────────────────────────────────────────
+
+export type SubmitResult = {
+  attempt_id: number;
+  is_correct: boolean;
+  attempt_number: number;
+  can_retry: boolean;
+  correct_answer: string | null;
+  explanation: string | null;
+};
+
+export class DailyLimitError extends Error {}
+
+export async function submitAnswer(
+  questionId: string,
+  answer: string,
+  context: AttemptContext,
+  timeSpentMs: number,
+  hintLevel: number,
+): Promise<SubmitResult> {
+  const { data, error } = await supabase.rpc('submit_attempt', {
+    p_question_id: questionId,
+    p_answer: answer,
+    p_context: context,
+    p_time_spent_ms: Math.round(timeSpentMs),
+    p_hint_level: Math.min(3, Math.max(0, hintLevel)),
+  });
+  if (error) {
+    if (error.code === 'P0001' && error.hint === 'daily_limit') throw new DailyLimitError();
+    throw error;
+  }
+  return data as SubmitResult;
+}
+
+export type Explanation = {
+  correct_answer: string;
+  explanation: string;
+  translated: { text: string; reviewed: boolean } | null;
+};
+
+export function useExplanation(questionId: string | undefined, language: string, enabled: boolean) {
+  return useQuery({
+    queryKey: ['explanation', questionId, language],
+    enabled: Boolean(questionId) && enabled,
+    staleTime: Infinity,
+    retry: false,
+    queryFn: async (): Promise<Explanation> => {
+      const { data, error } = await supabase.rpc('get_explanation', {
+        p_question_id: questionId!,
+        p_language: language,
+      });
+      if (error) throw error;
+      return data as Explanation;
+    },
+  });
+}
+
+/** 풀이 뒤 갱신할 쿼리들 */
+export function useInvalidateStudy() {
+  const queryClient = useQueryClient();
+  return () =>
+    Promise.all(
+      ['attempts', 'usage', 'streak', 'review', 'misconceptions', 'plan'].map((key) =>
+        queryClient.invalidateQueries({ queryKey: [key] }),
+      ),
+    );
+}
+
+// ── 신고 ──────────────────────────────────────────────────────────
+
+export type ReportReason = 'incorrect' | 'confusing' | 'inappropriate' | 'other';
+
+export async function reportContent(input: {
+  kind: 'explanation' | 'tutor' | 'definition' | 'question';
+  reason: ReportReason;
+  questionId?: string | null;
+  tutorSessionId?: string | null;
+  excerpt?: string;
+  details?: string;
+}) {
+  const { error } = await supabase.from('content_reports').insert({
+    kind: input.kind,
+    reason: input.reason,
+    question_id: input.questionId ?? null,
+    tutor_session_id: input.tutorSessionId ?? null,
+    excerpt: input.excerpt?.slice(0, 4000) ?? null,
+    details: input.details?.slice(0, 1000) ?? null,
+  });
+  if (error) throw error;
+}
+
+/** 해설·뜻을 보여줄 언어: 프로필의 모국어, 없으면 UI 언어 */
+export function useStudyLanguage(): string {
+  const profile = useProfile();
+  const ui = useSettingsStore((s) => s.language);
+  return profile.data?.native_language ?? ui;
+}

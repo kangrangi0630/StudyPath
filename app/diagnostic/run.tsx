@@ -24,6 +24,7 @@ import {
   startDiagnostic,
   submitDiagnosticAnswer,
 } from '@/features/diagnostic/api';
+import { track } from '@/lib/analytics';
 
 const EXAM = SAT;
 const SECTION_IDS = EXAM.sections.map((s) => s.id);
@@ -105,7 +106,9 @@ export default function DiagnosticRunScreen() {
     setFinishing(true);
     setError(null);
     try {
-      await completeDiagnostic(sessionId, buildDiagnosticResult(answered, EXAM.sections));
+      const result = buildDiagnosticResult(answered, EXAM.sections);
+      await completeDiagnostic(sessionId, result);
+      track('diagnostic_completed', { estimate: result.total.estimate, answered: answered.length });
       // 'run' 쿼리는 다시 부르면 새 세션을 열므로 제외한다
       await queryClient.invalidateQueries({
         queryKey: ['diagnostic'],

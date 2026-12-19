@@ -20,7 +20,19 @@
     "question": "Question"
   },
   "profile": {
-    "language": "Language"
+    "language": "Language",
+    "planTitle": "Plan",
+    "free": "Free plan",
+    "premium": "Premium · renews or ends {{date}}",
+    "manage": "Manage subscription",
+    "goalsTitle": "Goals",
+    "goalsSummary": "Target {{score}} · test {{date}} · {{minutes}} min a day",
+    "edit": "Edit",
+    "about": "About",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
+    "support": "Contact support",
+    "comingSoon": "coming soon"
   },
   "legal": {
     "notAffiliated": "SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this app."
@@ -31,7 +43,11 @@
     "continue": "Continue",
     "or": "or",
     "next": "Next",
-    "back": "Back"
+    "back": "Back",
+    "cancel": "Cancel",
+    "close": "Close",
+    "delete": "Delete",
+    "save": "Save"
   },
   "auth": {
     "title": "Welcome to StudyPath",
@@ -146,6 +162,207 @@
   },
   "plan": {
     "title": "Study plan",
-    "comingSoon": "Personalized study plans are coming soon."
+    "comingSoon": "Personalized study plans are coming soon.",
+    "today": "Today",
+    "week": "This week",
+    "newCount": "{{count}} new",
+    "daysLeft": "{{count}} days left · target {{score}}",
+    "noTestDate": "No test date yet. Add one to get a countdown plan.",
+    "editGoals": "Edit goals",
+    "howItWorks": "The plan puts your weakest skills first, alternates sections, and fits reviews and new questions into your daily study time. It updates as you practice.",
+    "phase": {
+      "foundation": "Build the foundation",
+      "practice": "Targeted practice",
+      "final": "Final review"
+    },
+    "phaseBody": {
+      "foundation": "Work through every skill, starting with your weakest. Steady daily practice matters most now.",
+      "practice": "Focus on the skills that hold your score back and keep reviews up to date.",
+      "final": "Fewer new questions, more review. Sharpen skills that are almost there."
+    }
+  },
+  "account": {
+    "delete": "Delete account",
+    "deleteTitle": "Delete your account?",
+    "deleteBody": "Your profile, study history, vocabulary and tutor history will be permanently deleted. This cannot be undone. An active subscription must be cancelled separately in the App Store or Google Play.",
+    "deleteConfirm": "Delete permanently"
+  },
+  "home": {
+    "subtitle": "Your plan for today",
+    "todayTitle": "Today's set",
+    "todaySummary": "{{newCount}} new · {{review}} review · {{vocab}} words · about {{minutes}} min",
+    "focus": "Focus: {{skills}}",
+    "daysLeft": "{{count}} days until your test",
+    "seePlan": "Plan",
+    "startReview": "Review {{count}} questions",
+    "startNew": "Practice {{count}} new questions",
+    "startVocab": "Review {{count}} words",
+    "allDone": "You're done for today. Great work!",
+    "streak": "{{count}}-day streak",
+    "streakDone": "Done for today",
+    "streakKeep": "Study today to keep it going",
+    "streakStart": "Solve one question to start a streak",
+    "longest": "best {{count}}",
+    "scoreTitle": "Estimated score",
+    "scoreBasis": "Based on {{count}} answers",
+    "trendLabel": "Weekly estimated score: {{summary}}",
+    "usage": "Free plan today: {{questions}}/{{questionLimit}} new questions · {{tutor}}/{{tutorLimit}} tutor messages"
+  },
+  "limits": {
+    "questionsTitle": "You've used today's free questions",
+    "questionsBody": "Free accounts get 20 new questions a day. Reviews are always free and unlimited, or upgrade to Premium for the full question bank.",
+    "tutorTitle": "You've reached today's tutor limit",
+    "tutorBody": "The free plan includes {{limit}} tutor messages a day. Upgrade to Premium for unlimited tutoring."
+  },
+  "paywall": {
+    "title": "StudyPath Premium",
+    "upgrade": "Upgrade to Premium",
+    "benefits": {
+      "tutor": "Unlimited AI tutor hints and explanations",
+      "questions": "The full question bank, no daily limit",
+      "mock": "Full-length adaptive practice tests (coming soon)",
+      "report": "Progress reports for parents (coming soon)"
+    },
+    "freeIncludes": "Free plan: diagnostic test, 20 new questions and 10 tutor messages a day, unlimited reviews.",
+    "plans": {
+      "monthly": "Monthly",
+      "three_month": "3 months",
+      "annual": "Yearly",
+      "other": "Other"
+    },
+    "subscribe": "Subscribe",
+    "restore": "Restore purchases",
+    "restored": "Your Premium subscription was restored.",
+    "nothingToRestore": "No active subscription was found.",
+    "failed": "The purchase could not be completed. You were not charged.",
+    "notReady": "Subscriptions are being prepared and will be available soon.",
+    "noPackages": "No plans are available right now. Please try again later.",
+    "legalIos": "Payment is charged to your Apple ID at confirmation. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Manage or cancel in your App Store account settings.",
+    "legalAndroid": "Payment is charged to your Google Play account. Subscriptions renew automatically until cancelled in Google Play."
+  },
+  "practice": {
+    "subtitle": "Question bank by skill",
+    "remaining": "{{count}} of {{limit}} free new questions left today",
+    "quickTitle": "Quick start",
+    "quickMixed": "10 questions for my weak spots",
+    "unseen": "{{count}}/{{total}} new",
+    "notMeasured": "Not measured yet",
+    "exit": "Exit",
+    "submit": "Submit",
+    "hint": "Hint {{level}}",
+    "askTutor": "Ask the tutor",
+    "similar": "Similar question",
+    "finish": "Finish",
+    "done": "Done",
+    "strike": "Strike",
+    "flag": "Mark",
+    "flagged": "Marked",
+    "hideTimer": "Hide timer",
+    "showTimer": "Show timer",
+    "eliminateChoice": "Cross out choice {{id}}",
+    "restoreChoice": "Restore choice {{id}}",
+    "eliminatedHint": "Crossed out",
+    "tryAgain": "Not quite. Try once more.",
+    "tryAgainBody": "Your first choice is crossed out. Use a hint if you are stuck.",
+    "correct": "Correct!",
+    "incorrect": "Incorrect",
+    "correctAnswerIs": "Correct answer: {{answer}}",
+    "addedToReview": "Added to your review list. It will come back tomorrow.",
+    "explanation": "Explanation",
+    "unreviewedTranslation": "Machine translation, not yet reviewed",
+    "noQuestions": "No new questions here right now. Try another skill or review.",
+    "summaryTitle": "Session complete",
+    "summary": "{{correct}} of {{total}} correct",
+    "reviewFlagged": "Revisit {{count}} marked"
+  },
+  "report": {
+    "action": "Report",
+    "title": "Report a problem",
+    "body": "Tell us what is wrong with this content. AI answers can contain mistakes; reports help us fix them.",
+    "reason": "Reason",
+    "reasons": {
+      "incorrect": "Incorrect",
+      "confusing": "Confusing",
+      "inappropriate": "Inappropriate",
+      "other": "Other"
+    },
+    "details": "Details (optional)",
+    "send": "Send report",
+    "thanks": "Thanks. We will review it."
+  },
+  "review": {
+    "subtitle": "Spaced review of mistakes and words",
+    "view": "View",
+    "tabToday": "Due today",
+    "tabMisconceptions": "By mistake type",
+    "tabVocab": "Words",
+    "dueTitle": "{{count}} questions to review",
+    "howItWorks": "Questions you missed come back after 1, 3, 7, 14 and 30 days. Get one wrong and it starts over.",
+    "startToday": "Start today's review",
+    "nothingDue": "Nothing to review right now.",
+    "upcoming": "{{count}} scheduled · next on {{date}}",
+    "misconceptionsBody": "Your mistakes grouped by the likely misunderstanding behind them.",
+    "noMisconceptions": "No patterns yet. Keep practicing and they will show up here.",
+    "times": "{{count}} times",
+    "practiceGroup": "Retry {{count}} questions",
+    "askConcept": "Ask the tutor about this concept"
+  },
+  "tutor": {
+    "subtitle": "Hints, explanations and concept help",
+    "remaining": "{{count}} of {{limit}} free messages left today",
+    "conceptCardTitle": "Ask about a concept",
+    "conceptCardBody": "Pick a skill and ask anything about it. To get help with a question, use the Ask the tutor button while practicing.",
+    "pickSkill": "Choose a skill",
+    "recent": "Recent conversations",
+    "noSessions": "No conversations yet.",
+    "longPressDelete": "Long press to delete",
+    "deleteTitle": "Delete this conversation?",
+    "privacyNote": "Only a short summary of each conversation is stored, never the full text.",
+    "mode": {
+      "hint": "Hint",
+      "explain": "Explanation",
+      "concept": "Concept"
+    },
+    "hintTitle": "Hint {{level}} of 3",
+    "explainTitle": "Explanation",
+    "conceptTitle": "Concept: {{skill}}",
+    "hintRequest": "Can I have a level {{level}} hint?",
+    "explainRequest": "Please explain this question.",
+    "nextHint": "Next hint ({{level}}/3)",
+    "aboutQuestion": "About this question",
+    "conceptIntro": "Ask anything about this skill. The tutor explains with a short example and checks your understanding.",
+    "thinking": "Thinking…",
+    "misconception": "Likely mistake: {{label}}",
+    "disclaimer": "AI tutor answers can be wrong. Grading always uses the answer key.",
+    "inputLabel": "Message to the tutor",
+    "inputPlaceholder": "Ask a question…",
+    "send": "Send",
+    "switchLanguage": "Switch between English and your language",
+    "nativeShort": "Native",
+    "explainLocked": "Full explanations open after you submit your answer.",
+    "refusal": "The tutor can't help with that. Let's get back to the problem.",
+    "unavailable": "The tutor is unavailable right now. Please try again in a moment."
+  },
+  "vocab": {
+    "title": "Word list ({{count}})",
+    "howToAdd": "Long-press any word in a reading passage to see its meaning and save it here. Cards work offline.",
+    "startCards": "Flashcards ({{count}} due)",
+    "dueNow": "due",
+    "longPressDelete": "Long press to delete",
+    "deleteTitle": "Delete \"{{word}}\"?",
+    "save": "Save to word list",
+    "saved": "Saved",
+    "aiGenerated": "Definition generated by AI",
+    "noDefinition": "The meaning isn't available right now. You can still save the word.",
+    "tapToFlip": "Tap to see the meaning",
+    "flip": "Show meaning",
+    "grade": {
+      "again": "Didn't know",
+      "hard": "Unsure",
+      "good": "Knew it"
+    },
+    "doneTitle": "All caught up",
+    "doneBody": "You knew {{known}} of {{total}} words.",
+    "noneDue": "No words to review now"
   }
 }

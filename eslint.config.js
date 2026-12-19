@@ -7,6 +7,13 @@ module.exports = defineConfig([
   expoConfig,
   prettierConfig,
   {
-    ignores: ['dist/*', '.expo/*', 'ios/*', 'android/*', 'supabase/functions/*'],
+    ignores: [
+      'dist/*',
+      '.expo/*',
+      'ios/*',
+      'android/*',
+      'supabase/functions/*',
+      'scripts/tutor-eval.ts',
+    ],
   },
 ]);

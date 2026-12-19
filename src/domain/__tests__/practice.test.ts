@@ -1,0 +1,69 @@
+import type { Difficulty } from '@exam-content/types';
+
+import { pickPracticeItems, practiceDifficulty, similarItems } from '../practice';
+
+const item = (id: string, skillId: string, difficulty: number, sectionId = 'rw') => ({
+  id,
+  skillId,
+  sectionId,
+  domainId: `${sectionId}.d`,
+  difficulty: difficulty as Difficulty,
+});
+
+const pool = [
+  item('a1', 'a', 1),
+  item('a3', 'a', 3),
+  item('a5', 'a', 5),
+  item('b2', 'b', 2),
+  item('b4', 'b', 4),
+  item('m3', 'm', 3, 'math'),
+];
+
+describe('practiceDifficulty', () => {
+  it('숙련도에 비례', () => {
+    expect(practiceDifficulty(0)).toBe(1);
+    expect(practiceDifficulty(0.5)).toBe(3);
+    expect(practiceDifficulty(1)).toBe(5);
+    expect(practiceDifficulty(2)).toBe(5);
+  });
+});
+
+describe('pickPracticeItems', () => {
+  it('집중 스킬을 돌아가며, 숙련도에 맞는 난이도로', () => {
+    const picked = pickPracticeItems(pool, {
+      seen: new Set(),
+      focusSkillIds: ['a', 'b'],
+      mastery: new Map([
+        ['a', 0.95],
+        ['b', 0.3],
+      ]),
+      count: 3,
+    });
+    expect(picked.map((q) => q.id)).toEqual(['a5', 'b2', 'a3']);
+  });
+
+  it('푼 문제는 빼고, 남는 자리는 약한 스킬부터', () => {
+    const picked = pickPracticeItems(pool, {
+      seen: new Set(['a3']),
+      mastery: new Map([
+        ['m', 0.2],
+        ['a', 0.9],
+      ]),
+      count: 2,
+    });
+    expect(picked[0].id).toBe('m3');
+    expect(picked.some((q) => q.id === 'a3')).toBe(false);
+  });
+
+  it('영역을 고를 수 있고, 모자라면 있는 만큼만', () => {
+    const picked = pickPracticeItems(pool, { seen: new Set(), count: 10, sectionId: 'math' });
+    expect(picked.map((q) => q.id)).toEqual(['m3']);
+  });
+});
+
+describe('similarItems', () => {
+  it('같은 스킬, 안 푼 문제·가까운 난이도 먼저', () => {
+    const similar = similarItems(pool, pool[1], new Set(['a1']));
+    expect(similar.map((q) => q.id)).toEqual(['a5', 'a1']);
+  });
+});

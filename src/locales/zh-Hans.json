@@ -20,7 +20,19 @@
     "question": "题目"
   },
   "profile": {
-    "language": "语言"
+    "language": "语言",
+    "planTitle": "套餐",
+    "free": "免费版",
+    "premium": "高级版 · {{date}} 续订/到期",
+    "manage": "管理订阅",
+    "goalsTitle": "目标",
+    "goalsSummary": "目标 {{score}} 分 · 考试 {{date}} · 每天 {{minutes}} 分钟",
+    "edit": "编辑",
+    "about": "关于",
+    "privacy": "隐私政策",
+    "terms": "使用条款",
+    "support": "联系客服",
+    "comingSoon": "即将推出"
   },
   "legal": {
     "notAffiliated": "SAT® 是 College Board 的注册商标，College Board 与本应用无关联，也不为其背书。"
@@ -31,7 +43,11 @@
     "continue": "继续",
     "or": "或",
     "next": "下一步",
-    "back": "上一步"
+    "back": "上一步",
+    "cancel": "取消",
+    "close": "关闭",
+    "delete": "删除",
+    "save": "保存"
   },
   "auth": {
     "title": "欢迎使用 StudyPath",
@@ -146,6 +162,207 @@
   },
   "plan": {
     "title": "学习计划",
-    "comingSoon": "个性化学习计划即将推出。"
+    "comingSoon": "个性化学习计划即将推出。",
+    "today": "今天",
+    "week": "本周",
+    "newCount": "新题 {{count}}",
+    "daysLeft": "距考试 {{count}} 天 · 目标 {{score}} 分",
+    "noTestDate": "还没有考试日期。添加后会生成倒计时计划。",
+    "editGoals": "修改目标",
+    "howItWorks": "计划会优先安排薄弱技能，交替安排不同部分，并在每日学习时间内分配复习和新题。随着练习不断更新。",
+    "phase": {
+      "foundation": "打好基础",
+      "practice": "针对性练习",
+      "final": "考前冲刺"
+    },
+    "phaseBody": {
+      "foundation": "从最薄弱的技能开始，覆盖所有技能。现在最重要的是每天坚持。",
+      "practice": "专注于拉低分数的技能，并及时完成复习。",
+      "final": "减少新题，增加复习，巩固接近掌握的技能。"
+    }
+  },
+  "account": {
+    "delete": "删除账号",
+    "deleteTitle": "要删除账号吗？",
+    "deleteBody": "你的个人资料、学习记录、单词本和辅导记录都将被永久删除，且无法恢复。如有订阅，需要在 App Store 或 Google Play 中另行取消。",
+    "deleteConfirm": "永久删除"
+  },
+  "home": {
+    "subtitle": "今天的学习",
+    "todayTitle": "今日任务",
+    "todaySummary": "新题 {{newCount}} · 复习 {{review}} · 单词 {{vocab}} · 约 {{minutes}} 分钟",
+    "focus": "重点：{{skills}}",
+    "daysLeft": "距离考试还有 {{count}} 天",
+    "seePlan": "查看计划",
+    "startReview": "复习 {{count}} 道题",
+    "startNew": "练习 {{count}} 道新题",
+    "startVocab": "复习 {{count}} 个单词",
+    "allDone": "今天的任务都完成了，做得好！",
+    "streak": "连续 {{count}} 天",
+    "streakDone": "今天已完成",
+    "streakKeep": "今天学习即可保持",
+    "streakStart": "做一道题就能开始",
+    "longest": "最长 {{count}} 天",
+    "scoreTitle": "预估分数",
+    "scoreBasis": "基于 {{count}} 次作答",
+    "trendLabel": "每周预估分数：{{summary}}",
+    "usage": "免费版今日：新题 {{questions}}/{{questionLimit}} · 辅导 {{tutor}}/{{tutorLimit}}"
+  },
+  "limits": {
+    "questionsTitle": "今天的免费题目已用完",
+    "questionsBody": "免费账号每天可做 20 道新题。复习始终免费且不限次数；升级高级版可使用全部题库。",
+    "tutorTitle": "今天的辅导次数已用完",
+    "tutorBody": "免费版每天可向辅导老师提问 {{limit}} 次。升级高级版即可无限使用。"
+  },
+  "paywall": {
+    "title": "StudyPath 高级版",
+    "upgrade": "升级到高级版",
+    "benefits": {
+      "tutor": "无限次 AI 辅导提示与讲解",
+      "questions": "全部题库，无每日限制",
+      "mock": "完整自适应模拟考试（即将推出）",
+      "report": "家长学习报告（即将推出）"
+    },
+    "freeIncludes": "免费版：诊断测试，每天 20 道新题和 10 次辅导，复习不限次数。",
+    "plans": {
+      "monthly": "月度",
+      "three_month": "3 个月",
+      "annual": "年度",
+      "other": "其他"
+    },
+    "subscribe": "订阅",
+    "restore": "恢复购买",
+    "restored": "已恢复高级版订阅。",
+    "nothingToRestore": "没有找到有效订阅。",
+    "failed": "购买未完成，未扣费。",
+    "notReady": "订阅功能正在准备中，即将上线。",
+    "noPackages": "目前没有可用的套餐，请稍后再试。",
+    "legalIos": "确认购买后将通过 Apple ID 扣款。除非在当前周期结束前至少 24 小时取消，否则订阅将自动续订。可在 App Store 账户设置中管理或取消。",
+    "legalAndroid": "将通过 Google Play 账户扣款，在 Google Play 中取消前会自动续订。"
+  },
+  "practice": {
+    "subtitle": "按技能分类的题库",
+    "remaining": "今天还剩 {{count}}/{{limit}} 道免费新题",
+    "quickTitle": "快速开始",
+    "quickMixed": "针对薄弱点 10 题",
+    "unseen": "新题 {{count}}/{{total}}",
+    "notMeasured": "尚未评估",
+    "exit": "退出",
+    "submit": "提交",
+    "hint": "提示 {{level}}",
+    "askTutor": "问辅导老师",
+    "similar": "相似题目",
+    "finish": "完成",
+    "done": "完成",
+    "strike": "排除选项",
+    "flag": "标记",
+    "flagged": "已标记",
+    "hideTimer": "隐藏计时",
+    "showTimer": "显示计时",
+    "eliminateChoice": "排除选项 {{id}}",
+    "restoreChoice": "恢复选项 {{id}}",
+    "eliminatedHint": "已排除",
+    "tryAgain": "不太对，再试一次。",
+    "tryAgainBody": "你的第一个选择已被排除。卡住时可以使用提示。",
+    "correct": "回答正确！",
+    "incorrect": "回答错误",
+    "correctAnswerIs": "正确答案：{{answer}}",
+    "addedToReview": "已加入复习列表，明天会再出现。",
+    "explanation": "解析",
+    "unreviewedTranslation": "机器翻译（未审核）",
+    "noQuestions": "这里暂时没有新题。试试其他技能或复习。",
+    "summaryTitle": "本轮完成",
+    "summary": "{{total}} 题中答对 {{correct}} 题",
+    "reviewFlagged": "回看 {{count}} 道标记题"
+  },
+  "report": {
+    "action": "举报",
+    "title": "报告问题",
+    "body": "请告诉我们哪里有问题。AI 回答可能出错，你的报告能帮助我们改进。",
+    "reason": "原因",
+    "reasons": {
+      "incorrect": "内容错误",
+      "confusing": "难以理解",
+      "inappropriate": "不当内容",
+      "other": "其他"
+    },
+    "details": "详细说明（可选）",
+    "send": "提交举报",
+    "thanks": "谢谢，我们会进行审核。"
+  },
+  "review": {
+    "subtitle": "错题与单词的间隔复习",
+    "view": "查看",
+    "tabToday": "今日复习",
+    "tabMisconceptions": "按错误类型",
+    "tabVocab": "单词本",
+    "dueTitle": "待复习 {{count}} 题",
+    "howItWorks": "答错的题会在 1、3、7、14、30 天后再次出现。再次答错则重新开始。",
+    "startToday": "开始今日复习",
+    "nothingDue": "现在没有需要复习的题目。",
+    "upcoming": "已安排 {{count}} 题 · 下次 {{date}}",
+    "misconceptionsBody": "按可能的误解类型归类你的错误。",
+    "noMisconceptions": "还没有规律。继续练习后会显示在这里。",
+    "times": "{{count}} 次",
+    "practiceGroup": "重做 {{count}} 道题",
+    "askConcept": "向辅导老师询问这个概念"
+  },
+  "tutor": {
+    "subtitle": "提示、讲解与概念答疑",
+    "remaining": "今天还剩 {{count}}/{{limit}} 次免费提问",
+    "conceptCardTitle": "概念提问",
+    "conceptCardBody": "选择一个技能并提问。做题时需要帮助，请点击“问辅导老师”。",
+    "pickSkill": "选择技能",
+    "recent": "最近的对话",
+    "noSessions": "还没有对话。",
+    "longPressDelete": "长按删除",
+    "deleteTitle": "删除这段对话？",
+    "privacyNote": "每段对话只保存简短摘要，不保存全文。",
+    "mode": {
+      "hint": "提示",
+      "explain": "讲解",
+      "concept": "概念"
+    },
+    "hintTitle": "提示 {{level}}/3",
+    "explainTitle": "讲解",
+    "conceptTitle": "概念：{{skill}}",
+    "hintRequest": "请给我第 {{level}} 级提示。",
+    "explainRequest": "请讲解这道题。",
+    "nextHint": "下一个提示（{{level}}/3）",
+    "aboutQuestion": "关于这道题",
+    "conceptIntro": "关于这个技能，尽管提问。辅导老师会用简短例子讲解，并检查你是否理解。",
+    "thinking": "思考中…",
+    "misconception": "可能的误解：{{label}}",
+    "disclaimer": "AI 辅导的回答可能有误。评分始终依据标准答案。",
+    "inputLabel": "发给辅导老师的消息",
+    "inputPlaceholder": "输入问题…",
+    "send": "发送",
+    "switchLanguage": "切换英语/母语",
+    "nativeShort": "母语",
+    "explainLocked": "提交答案后才能查看完整讲解。",
+    "refusal": "这个请求无法协助。我们回到题目吧。",
+    "unavailable": "辅导老师暂时不可用，请稍后再试。"
+  },
+  "vocab": {
+    "title": "单词本（{{count}}）",
+    "howToAdd": "长按阅读文章中的任意单词即可查看释义并保存到这里。卡片可离线使用。",
+    "startCards": "闪卡（{{count}} 个待复习）",
+    "dueNow": "待复习",
+    "longPressDelete": "长按删除",
+    "deleteTitle": "删除“{{word}}”？",
+    "save": "保存到单词本",
+    "saved": "已保存",
+    "aiGenerated": "释义由 AI 生成",
+    "noDefinition": "暂时无法获取释义，但仍可保存单词。",
+    "tapToFlip": "点击查看释义",
+    "flip": "显示释义",
+    "grade": {
+      "again": "不认识",
+      "hard": "不确定",
+      "good": "认识"
+    },
+    "doneTitle": "今天的单词复习完成",
+    "doneBody": "{{total}} 个单词中认识 {{known}} 个。",
+    "noneDue": "现在没有要复习的单词"
   }
 }

@@ -20,7 +20,19 @@
     "question": "設問"
   },
   "profile": {
-    "language": "言語"
+    "language": "言語",
+    "planTitle": "プラン",
+    "free": "無料プラン",
+    "premium": "プレミアム · {{date}} 更新/終了",
+    "manage": "サブスクリプションを管理",
+    "goalsTitle": "目標",
+    "goalsSummary": "目標{{score}}点 · 試験日 {{date}} · 1日{{minutes}}分",
+    "edit": "編集",
+    "about": "情報",
+    "privacy": "プライバシーポリシー",
+    "terms": "利用規約",
+    "support": "サポートに問い合わせ",
+    "comingSoon": "準備中"
   },
   "legal": {
     "notAffiliated": "SAT® は College Board の登録商標です。College Board は本アプリと提携しておらず、本アプリを推奨するものではありません。"
@@ -31,7 +43,11 @@
     "continue": "続ける",
     "or": "または",
     "next": "次へ",
-    "back": "戻る"
+    "back": "戻る",
+    "cancel": "キャンセル",
+    "close": "閉じる",
+    "delete": "削除",
+    "save": "保存"
   },
   "auth": {
     "title": "StudyPath へようこそ",
@@ -146,6 +162,207 @@
   },
   "plan": {
     "title": "学習プラン",
-    "comingSoon": "あなた専用の学習プランは近日公開予定です。"
+    "comingSoon": "あなた専用の学習プランは近日公開予定です。",
+    "today": "今日",
+    "week": "今週",
+    "newCount": "新しい問題 {{count}}",
+    "daysLeft": "試験まで{{count}}日 · 目標{{score}}点",
+    "noTestDate": "試験日が未設定です。設定すると逆算した計画を作ります。",
+    "editGoals": "目標を編集",
+    "howItWorks": "計画は弱いスキルを優先し、分野を交互に、1日の学習時間内で復習と新しい問題を配分します。練習するほど更新されます。",
+    "phase": {
+      "foundation": "基礎固め",
+      "practice": "集中練習",
+      "final": "直前対策"
+    },
+    "phaseBody": {
+      "foundation": "弱いスキルから順に全スキルを練習します。今は毎日続けることが一番大切です。",
+      "practice": "スコアを下げているスキルに集中し、復習をためないようにします。",
+      "final": "新しい問題は減らし、復習を増やします。あと少しのスキルを仕上げます。"
+    }
+  },
+  "account": {
+    "delete": "アカウントを削除",
+    "deleteTitle": "アカウントを削除しますか？",
+    "deleteBody": "プロフィール、学習記録、単語帳、チューター履歴がすべて完全に削除され、元に戻せません。サブスクリプションは App Store または Google Play で別途解約してください。",
+    "deleteConfirm": "完全に削除"
+  },
+  "home": {
+    "subtitle": "今日の学習",
+    "todayTitle": "今日のセット",
+    "todaySummary": "新しい問題 {{newCount}} · 復習 {{review}} · 単語 {{vocab}} · 約{{minutes}}分",
+    "focus": "重点：{{skills}}",
+    "daysLeft": "試験まであと{{count}}日",
+    "seePlan": "計画を見る",
+    "startReview": "{{count}}問を復習",
+    "startNew": "新しい問題を{{count}}問解く",
+    "startVocab": "単語を{{count}}個復習",
+    "allDone": "今日の分は完了です。よく頑張りました！",
+    "streak": "{{count}}日連続",
+    "streakDone": "今日は達成",
+    "streakKeep": "今日学習すれば続きます",
+    "streakStart": "1問解けばスタート",
+    "longest": "最長{{count}}日",
+    "scoreTitle": "予想スコア",
+    "scoreBasis": "{{count}}件の解答に基づく",
+    "trendLabel": "週ごとの予想スコア：{{summary}}",
+    "usage": "無料プラン今日：新しい問題 {{questions}}/{{questionLimit}} · チューター {{tutor}}/{{tutorLimit}}"
+  },
+  "limits": {
+    "questionsTitle": "今日の無料問題を使い切りました",
+    "questionsBody": "無料アカウントは1日20問まで新しい問題を解けます。復習はいつでも無料・無制限です。プレミアムなら全問題を利用できます。",
+    "tutorTitle": "今日のチューター上限に達しました",
+    "tutorBody": "無料プランは1日{{limit}}件までチューターに質問できます。プレミアムなら無制限です。"
+  },
+  "paywall": {
+    "title": "StudyPath プレミアム",
+    "upgrade": "プレミアムにアップグレード",
+    "benefits": {
+      "tutor": "AIチューターのヒント・解説が無制限",
+      "questions": "全問題を1日の上限なしで",
+      "mock": "本番形式の適応型模試（準備中）",
+      "report": "保護者向けレポート（準備中）"
+    },
+    "freeIncludes": "無料プラン：診断テスト、1日に新しい問題20問・チューター10回、復習は無制限。",
+    "plans": {
+      "monthly": "月額",
+      "three_month": "3か月",
+      "annual": "年額",
+      "other": "その他"
+    },
+    "subscribe": "購読する",
+    "restore": "購入を復元",
+    "restored": "プレミアムを復元しました。",
+    "nothingToRestore": "有効なサブスクリプションが見つかりません。",
+    "failed": "購入を完了できませんでした。請求はされていません。",
+    "notReady": "サブスクリプションは準備中です。まもなく利用できます。",
+    "noPackages": "現在利用できるプランがありません。後でもう一度お試しください。",
+    "legalIos": "購入確定時に Apple ID に請求されます。期間終了の24時間前までに解約しない限り自動更新されます。App Store のアカウント設定で管理・解約できます。",
+    "legalAndroid": "Google Play アカウントに請求され、Google Play で解約するまで自動更新されます。"
+  },
+  "practice": {
+    "subtitle": "スキル別の問題",
+    "remaining": "今日の無料の新しい問題：残り{{count}}/{{limit}}",
+    "quickTitle": "すぐに始める",
+    "quickMixed": "弱点対策10問",
+    "unseen": "新しい問題 {{count}}/{{total}}",
+    "notMeasured": "未測定",
+    "exit": "終了",
+    "submit": "解答する",
+    "hint": "ヒント{{level}}",
+    "askTutor": "チューターに聞く",
+    "similar": "類題",
+    "finish": "終える",
+    "done": "完了",
+    "strike": "選択肢を消す",
+    "flag": "あとで見る",
+    "flagged": "マーク済み",
+    "hideTimer": "タイマーを隠す",
+    "showTimer": "タイマーを表示",
+    "eliminateChoice": "選択肢{{id}}を消す",
+    "restoreChoice": "選択肢{{id}}を戻す",
+    "eliminatedHint": "消した選択肢",
+    "tryAgain": "惜しい！もう一度解いてみましょう。",
+    "tryAgainBody": "最初の選択肢は消しておきました。詰まったらヒントを使いましょう。",
+    "correct": "正解！",
+    "incorrect": "不正解",
+    "correctAnswerIs": "正解：{{answer}}",
+    "addedToReview": "復習リストに追加しました。明日また出題されます。",
+    "explanation": "解説",
+    "unreviewedTranslation": "機械翻訳（未確認）",
+    "noQuestions": "今は新しい問題がありません。他のスキルや復習をどうぞ。",
+    "summaryTitle": "セッション完了",
+    "summary": "{{total}}問中{{correct}}問正解",
+    "reviewFlagged": "マークした{{count}}問を見直す"
+  },
+  "report": {
+    "action": "報告",
+    "title": "問題を報告",
+    "body": "どこに問題があるか教えてください。AIの回答は間違うことがあります。報告は修正に役立ちます。",
+    "reason": "理由",
+    "reasons": {
+      "incorrect": "内容が間違い",
+      "confusing": "わかりにくい",
+      "inappropriate": "不適切",
+      "other": "その他"
+    },
+    "details": "詳細（任意）",
+    "send": "報告を送信",
+    "thanks": "ありがとうございます。確認します。"
+  },
+  "review": {
+    "subtitle": "間違えた問題と単語を間隔反復で",
+    "view": "表示",
+    "tabToday": "今日の復習",
+    "tabMisconceptions": "誤解タイプ別",
+    "tabVocab": "単語帳",
+    "dueTitle": "復習する問題 {{count}}問",
+    "howItWorks": "間違えた問題は1・3・7・14・30日後に再出題されます。また間違えると最初からやり直しです。",
+    "startToday": "今日の復習を始める",
+    "nothingDue": "今復習する問題はありません。",
+    "upcoming": "予定 {{count}}問 · 次回 {{date}}",
+    "misconceptionsBody": "間違いを原因となる誤解ごとにまとめました。",
+    "noMisconceptions": "まだパターンはありません。練習するとここにまとまります。",
+    "times": "{{count}}回",
+    "practiceGroup": "{{count}}問を解き直す",
+    "askConcept": "この概念をチューターに聞く"
+  },
+  "tutor": {
+    "subtitle": "ヒント・解説・概念の質問",
+    "remaining": "今日の無料メッセージ：残り{{count}}/{{limit}}",
+    "conceptCardTitle": "概念を質問する",
+    "conceptCardBody": "スキルを選んで質問してください。問題の手助けは、練習中に「チューターに聞く」を押してください。",
+    "pickSkill": "スキルを選ぶ",
+    "recent": "最近の会話",
+    "noSessions": "まだ会話はありません。",
+    "longPressDelete": "長押しで削除",
+    "deleteTitle": "この会話を削除しますか？",
+    "privacyNote": "会話は短い要約のみ保存され、全文は保存されません。",
+    "mode": {
+      "hint": "ヒント",
+      "explain": "解説",
+      "concept": "概念"
+    },
+    "hintTitle": "ヒント {{level}}/3",
+    "explainTitle": "解説",
+    "conceptTitle": "概念：{{skill}}",
+    "hintRequest": "レベル{{level}}のヒントをください。",
+    "explainRequest": "この問題を解説してください。",
+    "nextHint": "次のヒント（{{level}}/3）",
+    "aboutQuestion": "この問題について",
+    "conceptIntro": "このスキルについて何でも質問してください。短い例で説明し、理解を確認します。",
+    "thinking": "考え中…",
+    "misconception": "考えられる誤解：{{label}}",
+    "disclaimer": "AIチューターの回答は間違うことがあります。採点は常に正解データで行います。",
+    "inputLabel": "チューターへのメッセージ",
+    "inputPlaceholder": "質問を入力…",
+    "send": "送信",
+    "switchLanguage": "英語と母語を切り替え",
+    "nativeShort": "母語",
+    "explainLocked": "完全な解説は解答を提出した後に見られます。",
+    "refusal": "その依頼には対応できません。問題に戻りましょう。",
+    "unavailable": "現在チューターを利用できません。しばらくしてからお試しください。"
+  },
+  "vocab": {
+    "title": "単語帳（{{count}}）",
+    "howToAdd": "本文の単語を長押しすると意味を見て、ここに保存できます。カードはオフラインでも使えます。",
+    "startCards": "フラッシュカード（{{count}}枚）",
+    "dueNow": "復習",
+    "longPressDelete": "長押しで削除",
+    "deleteTitle": "「{{word}}」を削除しますか？",
+    "save": "単語帳に保存",
+    "saved": "保存済み",
+    "aiGenerated": "AIによる意味",
+    "noDefinition": "今は意味を表示できません。単語は保存できます。",
+    "tapToFlip": "タップして意味を見る",
+    "flip": "意味を見る",
+    "grade": {
+      "again": "わからない",
+      "hard": "あいまい",
+      "good": "わかった"
+    },
+    "doneTitle": "今日の単語は完了",
+    "doneBody": "{{total}}語中{{known}}語を覚えていました。",
+    "noneDue": "今復習する単語はありません"
   }
 }

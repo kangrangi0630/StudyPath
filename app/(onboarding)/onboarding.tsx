@@ -18,6 +18,7 @@ import {
 } from '@/features/onboarding/validation';
 import { useApplyProfile, useCompleteOnboarding, useProfile } from '@/features/profile/api';
 import { useSettingsStore } from '@/features/settings/store';
+import { track } from '@/lib/analytics';
 import {
   type AppLanguage,
   isAppLanguage,
@@ -84,6 +85,7 @@ export default function OnboardingScreen() {
       {
         // 진단 안내로 먼저 이동한 뒤 프로필 캐시를 바꿔 화면 묶음을 전환한다
         onSuccess: (saved) => {
+          track('onboarding_completed', { minutes });
           router.replace('/diagnostic');
           applyProfile(saved);
         },

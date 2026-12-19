@@ -105,3 +105,28 @@ export function useApplyProfile() {
   const queryClient = useQueryClient();
   return (profile: Profile) => queryClient.setQueryData(profileKey(profile.id), profile);
 }
+
+type GoalsInput = { targetScore: number; testDate: string | null; dailyMinutes: number };
+
+/** 목표 점수·시험일·하루 공부 시간 수정 */
+export function useUpdateGoals() {
+  const queryClient = useQueryClient();
+  const userId = useAuthStore((s) => s.session?.user.id);
+  return useMutation({
+    mutationFn: async (input: GoalsInput) => {
+      const { data, error } = await supabase
+        .from('profiles')
+        .update({
+          target_score: input.targetScore,
+          test_date: input.testDate,
+          daily_minutes: input.dailyMinutes,
+        })
+        .eq('id', userId!)
+        .select(PROFILE_COLUMNS)
+        .single();
+      if (error) throw error;
+      return data as Profile;
+    },
+    onSuccess: (profile) => queryClient.setQueryData(profileKey(profile.id), profile),
+  });
+}

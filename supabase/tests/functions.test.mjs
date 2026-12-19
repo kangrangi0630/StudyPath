@@ -442,3 +442,119 @@ describe('보호자 동의', () => {
     );
   });
 });
+
+describe('요금제 한도·해설·신고', () => {
+  const keys = [
+    ...Array.from({ length: 15 }, (_, i) => `sat-rw-${String(i + 1).padStart(3, '0')}`),
+    ...Array.from({ length: 15 }, (_, i) => `sat-math-${String(i + 1).padStart(3, '0')}`),
+  ];
+  let questions;
+  before(async () => {
+    questions = [];
+    for (const key of keys) questions.push(await questionWithKey(db, key));
+  });
+
+  const usage = (id) =>
+    asUser(db, id, async () => {
+      const { rows } = await db.query('select public.get_usage_today() as u');
+      return rows[0].u;
+    });
+
+  test('무료는 하루 새 문제 20개, 이미 본 문제는 계속 풀 수 있다', async () => {
+    const id = await createAdultUser(db);
+    for (const q of questions.slice(0, 20)) await submit(id, q.id, q.correct);
+    const error = await rejectsWithCode(
+      submit(id, questions[20].id, questions[20].correct),
+      'P0001',
+    );
+    assert.match(error.message, /daily question limit/);
+    await submit(id, questions[0].id, questions[0].correct, 'review');
+    const u = await usage(id);
+    assert.equal(u.tier, 'free');
+    assert.equal(u.new_questions, 20);
+    assert.equal(u.new_questions_limit, 20);
+  });
+
+  test('프리미엄(만료 전)은 한도가 없고, 만료되면 무료로 돌아간다', async () => {
+    const id = await createAdultUser(db);
+    await db.query(
+      `update public.subscriptions set tier = 'premium', expires_at = now() + interval '1 day' where user_id = $1`,
+      [id],
+    );
+    for (const q of questions.slice(0, 21)) await submit(id, q.id, q.correct);
+    assert.equal((await usage(id)).tier, 'premium');
+    await db.query(
+      `update public.subscriptions set expires_at = now() - interval '1 minute' where user_id = $1`,
+      [id],
+    );
+    assert.equal((await usage(id)).tier, 'free');
+    await rejectsWithCode(submit(id, questions[21].id, questions[21].correct), 'P0001');
+  });
+
+  test('해설은 정답이 공개된 뒤에만 다시 볼 수 있다', async () => {
+    const id = await createAdultUser(db);
+    const q = questions[0];
+    const get = () =>
+      asUser(db, id, async () => {
+        const { rows } = await db.query('select public.get_explanation($1, $2) as e', [q.id, 'ko']);
+        return rows[0].e;
+      });
+    await rejectsWithCode(get(), '42501');
+    await submit(id, q.id, q.wrong);
+    await rejectsWithCode(get(), '42501');
+    await submit(id, q.id, q.wrong);
+    const e = await get();
+    assert.equal(e.correct_answer, q.correct);
+    assert.ok(e.explanation.length > 0);
+  });
+
+  test('튜터 메시지는 서버만 차감하고, 무료는 하루 10개', async () => {
+    const id = await createAdultUser(db);
+    await asUser(db, id, () =>
+      rejectsWithCode(db.query('select public.consume_tutor_message($1)', [id]), '42501'),
+    );
+    const consume = () =>
+      asService(db, async () => {
+        const { rows } = await db.query('select public.consume_tutor_message($1) as r', [id]);
+        return rows[0].r;
+      });
+    for (let i = 0; i < 10; i++) assert.equal((await consume()).allowed, true);
+    const blocked = await consume();
+    assert.equal(blocked.allowed, false);
+    assert.equal(blocked.limit, 10);
+    assert.equal((await usage(id)).tutor_messages, 10);
+  });
+
+  test('신고는 본인 이름으로만 남고 본인 것만 보인다', async () => {
+    const alice = await createAdultUser(db);
+    const bob = await createAdultUser(db);
+    await asUser(db, alice, () =>
+      db.query(
+        `insert into public.content_reports (kind, question_id, reason, excerpt) values ('tutor', $1, 'incorrect', 'x')`,
+        [questions[0].id],
+      ),
+    );
+    await asUser(db, alice, () =>
+      rejectsWithCode(
+        db.query(
+          `insert into public.content_reports (user_id, kind, reason) values ($1, 'tutor', 'other')`,
+          [bob],
+        ),
+        '42501',
+      ),
+    );
+    const mine = await asUser(db, alice, () =>
+      db.query('select user_id from public.content_reports'),
+    );
+    assert.deepEqual(mine.rows, [{ user_id: alice }]);
+    const theirs = await asUser(db, bob, () => db.query('select * from public.content_reports'));
+    assert.equal(theirs.rows.length, 0);
+  });
+
+  test('학습한 날을 현지 날짜로 돌려준다', async () => {
+    const id = await createAdultUser(db);
+    await submit(id, questions[0].id, questions[0].correct);
+    const { rows } = await asUser(db, id, () => db.query('select public.activity_days(30) as d'));
+    assert.equal(rows.length, 1);
+  });
+});

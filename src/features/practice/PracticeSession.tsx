@@ -1,0 +1,301 @@
+import { useRouter } from 'expo-router';
+import { type ReactNode, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ActivityIndicator, Pressable, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { Button } from '@/components/Button';
+import { localDate } from '@/domain/dates';
+import { pickPracticeItems, similarItems } from '@/domain/practice';
+import { type QuestionOutcome, PracticeQuestion } from '@/features/practice/PracticeQuestion';
+import { dueRows, type ReviewRow, useReviewQueue } from '@/features/review/api';
+import {
+  type AttemptContext,
+  type Question,
+  remainingNewQuestions,
+  useInvalidateStudy,
+  useProgress,
+  useUsage,
+} from '@/features/study/api';
+import { track } from '@/lib/analytics';
+
+export type SessionKind = 'today' | 'section' | 'skill' | 'review' | 'ids';
+
+export type SessionParams = {
+  kind: SessionKind;
+  sectionId?: string;
+  skillId?: string;
+  skillIds?: string[];
+  ids?: string[];
+  count?: number;
+};
+
+const DEFAULT_COUNT = 10;
+
+type Item = { question: Question; context: AttemptContext; reviewRow?: ReviewRow };
+
+/** 세션 문항 목록 (시작할 때 한 번 정한다) */
+function buildQueue(
+  params: SessionParams,
+  pool: readonly Question[],
+  seen: ReadonlySet<string>,
+  mastery: ReadonlyMap<string, number>,
+  reviewRows: readonly ReviewRow[],
+  remaining: number | null,
+): Item[] {
+  const byId = new Map(pool.map((q) => [q.id, q]));
+  const reviewById = new Map(reviewRows.map((r) => [r.question_id, r]));
+  const fromIds = (ids: readonly string[]) =>
+    ids.flatMap((id) => {
+      const question = byId.get(id);
+      if (!question) return [];
+      const context: AttemptContext = seen.has(id) ? 'review' : 'practice';
+      return [{ question, context, reviewRow: reviewById.get(id) }];
+    });
+
+  if (params.kind === 'review') {
+    return fromIds(dueRows(reviewRows, localDate()).map((r) => r.question_id)).slice(
+      0,
+      params.count ?? 20,
+    );
+  }
+  if (params.kind === 'ids') return fromIds(params.ids ?? []);
+
+  const wanted = params.count ?? DEFAULT_COUNT;
+  const count = remaining === null ? wanted : Math.min(wanted, remaining);
+  const focus =
+    params.kind === 'skill' && params.skillId ? [params.skillId] : (params.skillIds ?? []);
+  const picked = pickPracticeItems(pool, {
+    seen,
+    focusSkillIds: focus,
+    mastery,
+    count,
+    sectionId: params.kind === 'section' ? params.sectionId : undefined,
+  });
+  // 스킬 연습은 그 스킬만
+  const filtered =
+    params.kind === 'skill' ? picked.filter((q) => q.skillId === params.skillId) : picked;
+  return filtered.map((question) => ({ question, context: 'practice' as const }));
+}
+
+export function PracticeSession({ params }: { params: SessionParams }) {
+  const { t } = useTranslation();
+  const progress = useProgress();
+  const review = useReviewQueue();
+  const usage = useUsage();
+
+  if (progress.isLoading || review.isLoading || usage.isLoading) {
+    return (
+      <Centered>
+        <ActivityIndicator accessibilityLabel={t('common.loading')} />
+      </Centered>
+    );
+  }
+  if (!progress.data || !progress.pool || !review.data) {
+    return (
+      <Centered>
+        <Text className="text-base text-neutral-700 dark:text-neutral-300">
+          {t('auth.genericError')}
+        </Text>
+        <Button label={t('guardian.refresh')} onPress={() => void progress.refetch()} />
+      </Centered>
+    );
+  }
+  return (
+    <SessionRunner
+      params={params}
+      pool={progress.pool}
+      initialQueue={buildQueue(
+        params,
+        progress.pool,
+        progress.data.seen,
+        progress.data.mastery,
+        review.data,
+        remainingNewQuestions(usage.data),
+      )}
+      seen={progress.data.seen}
+      limitReachedAtStart={
+        params.kind !== 'review' && params.kind !== 'ids' && remainingNewQuestions(usage.data) === 0
+      }
+    />
+  );
+}
+
+function SessionRunner({
+  params,
+  pool,
+  initialQueue,
+  seen,
+  limitReachedAtStart,
+}: {
+  params: SessionParams;
+  pool: readonly Question[];
+  initialQueue: Item[];
+  seen: ReadonlySet<string>;
+  limitReachedAtStart: boolean;
+}) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const invalidate = useInvalidateStudy();
+  const [queue, setQueue] = useState(initialQueue);
+  const [index, setIndex] = useState(0);
+  const [outcomes, setOutcomes] = useState<QuestionOutcome[]>([]);
+  const [flagged, setFlagged] = useState<Set<string>>(() => new Set());
+  const [limitReached, setLimitReached] = useState(limitReachedAtStart);
+  const [done, setDone] = useState(false);
+
+  const exit = () => {
+    void invalidate();
+    router.back();
+  };
+
+  if (limitReached) {
+    return (
+      <Centered>
+        <Text
+          accessibilityRole="header"
+          className="text-center text-xl font-bold text-neutral-900 dark:text-white"
+        >
+          {t('limits.questionsTitle')}
+        </Text>
+        <Text className="text-center text-base text-neutral-600 dark:text-neutral-400">
+          {t('limits.questionsBody')}
+        </Text>
+        <Button label={t('paywall.upgrade')} onPress={() => router.push('/paywall')} />
+        <Button
+          variant="secondary"
+          label={t('review.startToday')}
+          onPress={() =>
+            router.replace({ pathname: '/practice/session', params: { kind: 'review' } })
+          }
+        />
+        <Button variant="link" label={t('practice.exit')} onPress={exit} />
+      </Centered>
+    );
+  }
+
+  if (queue.length === 0) {
+    return (
+      <Centered>
+        <Text className="text-center text-base text-neutral-700 dark:text-neutral-300">
+          {params.kind === 'review' ? t('review.nothingDue') : t('practice.noQuestions')}
+        </Text>
+        <Button label={t('practice.exit')} onPress={exit} />
+      </Centered>
+    );
+  }
+
+  if (done) {
+    const correct = outcomes.filter((o) => o.correct).length;
+    return (
+      <Centered>
+        <Text
+          accessibilityRole="header"
+          className="text-2xl font-bold text-neutral-900 dark:text-white"
+        >
+          {t('practice.summaryTitle')}
+        </Text>
+        <Text className="text-lg text-neutral-700 dark:text-neutral-300">
+          {t('practice.summary', { correct, total: outcomes.length })}
+        </Text>
+        {flagged.size > 0 ? (
+          <Button
+            variant="secondary"
+            label={t('practice.reviewFlagged', { count: flagged.size })}
+            onPress={() =>
+              router.replace({
+                pathname: '/practice/session',
+                params: { kind: 'ids', ids: [...flagged].join(',') },
+              })
+            }
+          />
+        ) : null}
+        <Button label={t('practice.done')} onPress={exit} />
+      </Centered>
+    );
+  }
+
+  const current = queue[index];
+  const isLast = index === queue.length - 1;
+
+  const next = () => {
+    if (isLast) {
+      if (params.kind === 'review') track('review_completed', { count: outcomes.length });
+      setDone(true);
+      void invalidate();
+    } else setIndex(index + 1);
+  };
+
+  const similar = () => {
+    const taken = new Set([...seen, ...queue.map((q) => q.question.id)]);
+    const extra = similarItems(pool, current.question, taken, 2).filter((q) => !taken.has(q.id));
+    if (extra.length === 0) {
+      next();
+      return;
+    }
+    setQueue([
+      ...queue.slice(0, index + 1),
+      ...extra.map((question) => ({ question, context: 'practice' as const })),
+      ...queue.slice(index + 1),
+    ]);
+    setIndex(index + 1);
+  };
+
+  const unseenSimilarExists = similarItems(
+    pool,
+    current.question,
+    new Set([...seen, ...queue.map((q) => q.question.id)]),
+    1,
+  ).some((q) => !seen.has(q.id) && !queue.some((i) => i.question.id === q.id));
+
+  return (
+    <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-white dark:bg-neutral-950">
+      <View className="flex-row items-center gap-3 px-4 pb-2">
+        <Pressable accessibilityRole="button" onPress={exit} className="min-h-touch justify-center">
+          <Text className="text-base text-brand">{t('practice.exit')}</Text>
+        </Pressable>
+        <View
+          accessibilityRole="progressbar"
+          accessibilityValue={{ min: 0, max: queue.length, now: index + 1 }}
+          className="h-1.5 flex-1 overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800"
+        >
+          <View
+            className="h-full rounded-full bg-brand"
+            style={{ width: `${((index + 1) / queue.length) * 100}%` }}
+          />
+        </View>
+        <Text className="text-sm text-neutral-600 dark:text-neutral-400">
+          {index + 1}/{queue.length}
+        </Text>
+      </View>
+      <PracticeQuestion
+        key={`${current.question.id}-${index}`}
+        question={current.question}
+        context={current.context}
+        reviewRow={current.reviewRow}
+        flagged={flagged.has(current.question.id)}
+        onToggleFlag={() =>
+          setFlagged((prev) => {
+            const nextSet = new Set(prev);
+            if (nextSet.has(current.question.id)) nextSet.delete(current.question.id);
+            else nextSet.add(current.question.id);
+            return nextSet;
+          })
+        }
+        onFinished={(o) => setOutcomes((prev) => [...prev, o])}
+        onNext={next}
+        onSimilar={unseenSimilarExists ? similar : undefined}
+        onLimitReached={() => setLimitReached(true)}
+        isLast={isLast}
+      />
+    </SafeAreaView>
+  );
+}
+
+function Centered({ children }: { children: ReactNode }) {
+  return (
+    <SafeAreaView className="flex-1 items-center justify-center gap-4 bg-white p-6 dark:bg-neutral-950">
+      {children}
+    </SafeAreaView>
+  );
+}
