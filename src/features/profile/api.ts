@@ -11,11 +11,15 @@ export type Profile = {
   native_language: string | null;
   guardian_consent: GuardianConsentStatus;
   country_code: string | null;
+  target_exam_id: string | null;
+  target_score: number | null;
+  test_date: string | null;
+  daily_minutes: number | null;
   onboarding_completed_at: string | null;
 };
 
 const PROFILE_COLUMNS =
-  'id, display_name, ui_language, native_language, guardian_consent, country_code, onboarding_completed_at';
+  'id, display_name, ui_language, native_language, guardian_consent, country_code, target_exam_id, target_score, test_date, daily_minutes, onboarding_completed_at';
 
 export const profileKey = (userId: string | undefined) => ['profile', userId] as const;
 
@@ -59,4 +63,45 @@ export function useSetAgeInfo() {
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: profileKey(userId) }),
   });
+}
+
+export type OnboardingInput = {
+  examId: string;
+  targetScore: number;
+  testDate: string | null;
+  nativeLanguage: string;
+  dailyMinutes: number;
+};
+
+/**
+ * 온보딩 저장. 캐시 반영(useApplyProfile)은 호출한 쪽이 다음 화면으로 이동한 뒤에 한다.
+ * 캐시가 먼저 바뀌면 온보딩 화면 묶음이 닫히면서 엉뚱한 화면으로 튈 수 있다.
+ */
+export function useCompleteOnboarding() {
+  const userId = useAuthStore((s) => s.session?.user.id);
+  return useMutation({
+    mutationFn: async (input: OnboardingInput) => {
+      const { data, error } = await supabase
+        .from('profiles')
+        .update({
+          target_exam_id: input.examId,
+          target_score: input.targetScore,
+          test_date: input.testDate,
+          native_language: input.nativeLanguage,
+          daily_minutes: input.dailyMinutes,
+          onboarding_completed_at: new Date().toISOString(),
+        })
+        .eq('id', userId!)
+        .select(PROFILE_COLUMNS)
+        .single();
+      if (error) throw error;
+      return data as Profile;
+    },
+  });
+}
+
+/** 서버가 돌려준 프로필로 캐시를 바꾼다 */
+export function useApplyProfile() {
+  const queryClient = useQueryClient();
+  return (profile: Profile) => queryClient.setQueryData(profileKey(profile.id), profile);
 }

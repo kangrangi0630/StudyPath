@@ -29,7 +29,9 @@
     "signOut": "Sign out",
     "loading": "Loading…",
     "continue": "Continue",
-    "or": "or"
+    "or": "or",
+    "next": "Next",
+    "back": "Back"
   },
   "auth": {
     "title": "Welcome to StudyPath",
@@ -77,5 +79,73 @@
     "deniedTitle": "Consent was not given",
     "deniedBody": "A parent or guardian declined the request. If this is a mistake, please contact support.",
     "refresh": "Check again"
+  },
+  "onboarding": {
+    "stepOf": "Step {{current}} of {{total}}",
+    "examTitle": "Which test are you preparing for?",
+    "examSubtitle": "We’ll build your practice and study plan around it.",
+    "comingSoon": "Coming soon",
+    "goalTitle": "Your goal",
+    "goalSubtitle": "Set a target score and, if you know it, your test date.",
+    "targetScore": "Target score",
+    "targetScoreHint": "Between {{min}} and {{max}}, in steps of 10.",
+    "invalidScore": "Enter a score between {{min}} and {{max}}, in steps of 10.",
+    "testDate": "Test date",
+    "testDateKnown": "I know the date",
+    "testDateUnknown": "Not decided yet",
+    "invalidTestDate": "Enter a date between today and two years from now.",
+    "languageTitle": "Your first language",
+    "languageSubtitle": "Explanations and word meanings will be shown in this language. Questions stay in English.",
+    "minutesTitle": "Daily study time",
+    "minutesSubtitle": "How long can you study on a typical day? You can change this later.",
+    "minutes": "{{count}} min",
+    "finish": "Finish"
+  },
+  "question": {
+    "numericLabel": "Your answer",
+    "numericHint": "Enter a number, fraction (3/4) or decimal (.75).",
+    "numericPlaceholder": "e.g. 12"
+  },
+  "diagnostic": {
+    "introTitle": "Diagnostic test",
+    "introBody": "A short adaptive test to find your starting level. It takes about 25 minutes.",
+    "introPointCount": "{{count}} questions in each of {{sections}} sections",
+    "introPointAdaptive": "Questions get harder or easier depending on your answers",
+    "introPointNoAnswers": "Answers aren’t shown during the test. You’ll see your results at the end.",
+    "introPointResume": "You can stop anytime and continue later",
+    "start": "Start diagnostic",
+    "resume": "Continue diagnostic",
+    "later": "Do it later",
+    "exit": "Save and exit",
+    "noQuestions": "No questions are available yet.",
+    "finishing": "Calculating your results…",
+    "sectionProgress": "{{section}} · Section {{index}} of {{sections}}",
+    "questionProgress": "Question {{current}} of {{total}}",
+    "resultTitle": "Your results",
+    "totalLabel": "Estimated total score",
+    "rangeA11y": "From {{low}} to {{high}}",
+    "midpoint": "Midpoint {{score}}",
+    "approximate": "This is an approximate range from a short diagnostic, not an official score. It will get more accurate as you practice.",
+    "sectionScores": "By section",
+    "correctOf": "{{correct}} of {{attempts}} correct",
+    "domains": "Strengths and weaknesses",
+    "level": {
+      "strong": "Strong",
+      "developing": "Developing",
+      "weak": "Needs work",
+      "untested": "Not measured"
+    },
+    "makePlan": "Create study plan",
+    "backHome": "Go to Home",
+    "noResult": "No diagnostic results yet.",
+    "homeTitle": "Diagnostic test",
+    "homeBody": "Take a 25-minute diagnostic to see your estimated score and where to focus.",
+    "homeEstimate": "Estimated score: {{low}}–{{high}}",
+    "homeViewResult": "View results",
+    "seeResults": "See results"
+  },
+  "plan": {
+    "title": "Study plan",
+    "comingSoon": "Personalized study plans are coming soon."
   }
 }

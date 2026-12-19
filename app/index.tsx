@@ -18,6 +18,7 @@ export default function Index() {
     initialized,
     signedIn,
     consent: profile.data?.guardian_consent ?? null,
+    onboarded: profile.data ? profile.data.onboarding_completed_at !== null : null,
   });
 
   if (route !== 'loading') return <Redirect href={route} />;

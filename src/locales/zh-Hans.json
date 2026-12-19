@@ -29,7 +29,9 @@
     "signOut": "退出登录",
     "loading": "加载中…",
     "continue": "继续",
-    "or": "或"
+    "or": "或",
+    "next": "下一步",
+    "back": "上一步"
   },
   "auth": {
     "title": "欢迎使用 StudyPath",
@@ -77,5 +79,73 @@
     "deniedTitle": "未获得同意",
     "deniedBody": "家长或监护人拒绝了请求。如有误，请联系客服。",
     "refresh": "重新检查"
+  },
+  "onboarding": {
+    "stepOf": "第 {{current}} 步，共 {{total}} 步",
+    "examTitle": "你在准备哪项考试？",
+    "examSubtitle": "我们会围绕这项考试安排练习和学习计划。",
+    "comingSoon": "即将推出",
+    "goalTitle": "你的目标",
+    "goalSubtitle": "设定目标分数；如果已确定考试日期，也请填写。",
+    "targetScore": "目标分数",
+    "targetScoreHint": "{{min}}–{{max}} 分，以 10 分为单位",
+    "invalidScore": "请输入 {{min}}–{{max}} 之间、以 10 分为单位的分数。",
+    "testDate": "考试日期",
+    "testDateKnown": "我知道日期",
+    "testDateUnknown": "还没确定",
+    "invalidTestDate": "请输入从今天起两年内的日期。",
+    "languageTitle": "你的母语",
+    "languageSubtitle": "讲解和单词释义将以这种语言显示，题目保持英文。",
+    "minutesTitle": "每天学习时间",
+    "minutesSubtitle": "平时每天能学习多久？之后可以修改。",
+    "minutes": "{{count}} 分钟",
+    "finish": "完成"
+  },
+  "question": {
+    "numericLabel": "你的答案",
+    "numericHint": "请输入整数、分数（3/4）或小数（.75）。",
+    "numericPlaceholder": "例如 12"
+  },
+  "diagnostic": {
+    "introTitle": "诊断测试",
+    "introBody": "一个简短的自适应测试，用来了解你目前的水平，约需 25 分钟。",
+    "introPointCount": "共 {{sections}} 个部分，每部分 {{count}} 题",
+    "introPointAdaptive": "题目会根据你的作答变难或变易",
+    "introPointNoAnswers": "测试过程中不显示答案，结束后可查看结果。",
+    "introPointResume": "可以随时暂停，稍后继续",
+    "start": "开始诊断",
+    "resume": "继续诊断",
+    "later": "稍后再做",
+    "exit": "保存并退出",
+    "noQuestions": "暂时没有可做的题目。",
+    "finishing": "正在计算结果…",
+    "sectionProgress": "{{section}} · 第 {{index}} 部分，共 {{sections}} 部分",
+    "questionProgress": "第 {{current}} 题，共 {{total}} 题",
+    "resultTitle": "诊断结果",
+    "totalLabel": "预估总分",
+    "rangeA11y": "{{low}} 到 {{high}} 分",
+    "midpoint": "中间值 {{score}}",
+    "approximate": "这是根据简短诊断得出的大致区间，并非官方分数。练习越多，预估越准确。",
+    "sectionScores": "各部分分数",
+    "correctOf": "{{attempts}} 题中答对 {{correct}} 题",
+    "domains": "强项与弱项",
+    "level": {
+      "strong": "强项",
+      "developing": "一般",
+      "weak": "需加强",
+      "untested": "未测到"
+    },
+    "makePlan": "制定学习计划",
+    "backHome": "返回首页",
+    "noResult": "还没有诊断结果。",
+    "homeTitle": "诊断测试",
+    "homeBody": "用 25 分钟的诊断了解预估分数和需要重点练习的部分。",
+    "homeEstimate": "预估分数：{{low}}–{{high}}",
+    "homeViewResult": "查看结果",
+    "seeResults": "查看结果"
+  },
+  "plan": {
+    "title": "学习计划",
+    "comingSoon": "个性化学习计划即将推出。"
   }
 }

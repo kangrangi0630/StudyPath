@@ -20,6 +20,7 @@ function RootStack() {
     initialized,
     signedIn,
     consent: profile.data?.guardian_consent ?? null,
+    onboarded: profile.data ? profile.data.onboarding_completed_at !== null : null,
   });
 
   return (
@@ -31,8 +32,15 @@ function RootStack() {
       <Stack.Protected guard={access.gate}>
         <Stack.Screen name="(gate)" />
       </Stack.Protected>
+      <Stack.Protected guard={access.onboarding}>
+        <Stack.Screen name="(onboarding)" />
+      </Stack.Protected>
       <Stack.Protected guard={access.app}>
         <Stack.Screen name="(tabs)" />
+      </Stack.Protected>
+      <Stack.Protected guard={access.study}>
+        <Stack.Screen name="diagnostic" />
+        <Stack.Screen name="plan" options={{ headerShown: true }} />
       </Stack.Protected>
     </Stack>
   );

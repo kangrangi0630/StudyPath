@@ -29,7 +29,9 @@
     "signOut": "ログアウト",
     "loading": "読み込み中…",
     "continue": "続ける",
-    "or": "または"
+    "or": "または",
+    "next": "次へ",
+    "back": "戻る"
   },
   "auth": {
     "title": "StudyPath へようこそ",
@@ -77,5 +79,73 @@
     "deniedTitle": "同意が得られませんでした",
     "deniedBody": "保護者が依頼を拒否しました。誤りの場合はサポートにお問い合わせください。",
     "refresh": "再確認"
+  },
+  "onboarding": {
+    "stepOf": "ステップ {{current}}/{{total}}",
+    "examTitle": "どの試験の準備をしていますか？",
+    "examSubtitle": "この試験に合わせて練習問題と学習プランを用意します。",
+    "comingSoon": "近日対応",
+    "goalTitle": "目標",
+    "goalSubtitle": "目標スコアと、決まっていれば試験日を教えてください。",
+    "targetScore": "目標スコア",
+    "targetScoreHint": "{{min}}〜{{max}}、10点単位",
+    "invalidScore": "{{min}}〜{{max}}のスコアを10点単位で入力してください。",
+    "testDate": "試験日",
+    "testDateKnown": "日付が決まっている",
+    "testDateUnknown": "まだ決めていない",
+    "invalidTestDate": "今日から2年以内の日付を入力してください。",
+    "languageTitle": "母語",
+    "languageSubtitle": "解説や単語の意味をこの言語で表示します。問題は英語のままです。",
+    "minutesTitle": "1日の学習時間",
+    "minutesSubtitle": "ふだん1日にどれくらい勉強できますか？あとで変更できます。",
+    "minutes": "{{count}}分",
+    "finish": "完了"
+  },
+  "question": {
+    "numericLabel": "解答",
+    "numericHint": "整数、分数（3/4）、小数（.75）で入力してください。",
+    "numericPlaceholder": "例：12"
+  },
+  "diagnostic": {
+    "introTitle": "診断テスト",
+    "introBody": "今の実力を測る短いアダプティブテストです。約25分かかります。",
+    "introPointCount": "{{sections}}セクション、各{{count}}問",
+    "introPointAdaptive": "解答に応じて問題が難しく、または易しくなります",
+    "introPointNoAnswers": "テスト中は正解を表示しません。結果は最後に確認できます。",
+    "introPointResume": "いつでも中断して、あとで続きから解けます",
+    "start": "診断を始める",
+    "resume": "診断を続ける",
+    "later": "あとで受ける",
+    "exit": "保存して終了",
+    "noQuestions": "まだ解ける問題がありません。",
+    "finishing": "結果を計算しています…",
+    "sectionProgress": "{{section}} · セクション {{index}}/{{sections}}",
+    "questionProgress": "問題 {{current}}/{{total}}",
+    "resultTitle": "診断結果",
+    "totalLabel": "予想合計スコア",
+    "rangeA11y": "{{low}}点から{{high}}点",
+    "midpoint": "中央値 {{score}}",
+    "approximate": "短い診断による目安の範囲で、公式スコアではありません。練習を重ねるほど正確になります。",
+    "sectionScores": "セクション別",
+    "correctOf": "{{attempts}}問中{{correct}}問正解",
+    "domains": "得意・苦手",
+    "level": {
+      "strong": "得意",
+      "developing": "標準",
+      "weak": "要強化",
+      "untested": "未測定"
+    },
+    "makePlan": "学習プランを作る",
+    "backHome": "ホームへ",
+    "noResult": "まだ診断結果がありません。",
+    "homeTitle": "診断テスト",
+    "homeBody": "25分の診断で予想スコアと重点分野を確認しましょう。",
+    "homeEstimate": "予想スコア：{{low}}–{{high}}",
+    "homeViewResult": "結果を見る",
+    "seeResults": "結果を見る"
+  },
+  "plan": {
+    "title": "学習プラン",
+    "comingSoon": "あなた専用の学習プランは近日公開予定です。"
   }
 }

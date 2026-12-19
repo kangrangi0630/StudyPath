@@ -1,0 +1,301 @@
+import { SAT } from '@exam-content/sat';
+import { useRouter } from 'expo-router';
+import { type ReactNode, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { Button } from '@/components/Button';
+import { ChoiceChips } from '@/components/ChoiceChips';
+import { TextField } from '@/components/TextField';
+import { signOut } from '@/features/auth/api';
+import { localToday } from '@/features/auth/validation';
+import {
+  DAILY_MINUTE_OPTIONS,
+  parseTargetScore,
+  parseTestDate,
+  totalScale,
+} from '@/features/onboarding/validation';
+import { useApplyProfile, useCompleteOnboarding, useProfile } from '@/features/profile/api';
+import { useSettingsStore } from '@/features/settings/store';
+import {
+  type AppLanguage,
+  isAppLanguage,
+  LANGUAGE_LABELS,
+  SUPPORTED_LANGUAGES,
+} from '@/lib/languages';
+
+/** 이후 지원할 시험 (선택 불가, "준비 중" 표시) */
+const UPCOMING_EXAMS = ['TOEFL', 'ACT', 'AP', 'IELTS'] as const;
+const SCORE_PRESETS = [1200, 1300, 1400, 1500, 1550] as const;
+const STEPS = 4;
+
+export default function OnboardingScreen() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const profile = useProfile();
+  const uiLanguage = useSettingsStore((s) => s.language);
+  const complete = useCompleteOnboarding();
+  const applyProfile = useApplyProfile();
+  const scale = totalScale(SAT.sections);
+
+  const [step, setStep] = useState(0);
+  const [examId, setExamId] = useState<string>(SAT.id);
+  const [score, setScore] = useState('');
+  const [knowsDate, setKnowsDate] = useState(true);
+  const [year, setYear] = useState('');
+  const [month, setMonth] = useState('');
+  const [day, setDay] = useState('');
+  const [language, setLanguage] = useState<AppLanguage>(() => {
+    const saved = profile.data?.native_language;
+    return saved && isAppLanguage(saved) ? saved : uiLanguage;
+  });
+  const [minutes, setMinutes] = useState<number>(30);
+  const [error, setError] = useState<string | null>(null);
+
+  const validateGoal = () => {
+    const target = parseTargetScore(score, scale);
+    if (target === null) {
+      setError(t('onboarding.invalidScore', scale));
+      return false;
+    }
+    if (knowsDate && parseTestDate(year, month, day, localToday()) === null) {
+      setError(t('onboarding.invalidTestDate'));
+      return false;
+    }
+    return true;
+  };
+
+  const next = () => {
+    setError(null);
+    if (step === 1 && !validateGoal()) return;
+    if (step < STEPS - 1) {
+      setStep(step + 1);
+      return;
+    }
+    complete.mutate(
+      {
+        examId,
+        targetScore: parseTargetScore(score, scale)!,
+        testDate: knowsDate ? parseTestDate(year, month, day, localToday()) : null,
+        nativeLanguage: language,
+        dailyMinutes: minutes,
+      },
+      {
+        // 진단 안내로 먼저 이동한 뒤 프로필 캐시를 바꿔 화면 묶음을 전환한다
+        onSuccess: (saved) => {
+          router.replace('/diagnostic');
+          applyProfile(saved);
+        },
+        onError: () => setError(t('auth.genericError')),
+      },
+    );
+  };
+
+  let content: ReactNode;
+  switch (step) {
+    case 0:
+      content = (
+        <Section title={t('onboarding.examTitle')} subtitle={t('onboarding.examSubtitle')}>
+          <ChoiceChips
+            label={t('onboarding.examTitle')}
+            value={examId}
+            onChange={setExamId}
+            options={[
+              { value: SAT.id, label: SAT.name },
+              ...UPCOMING_EXAMS.map((name) => ({
+                value: name,
+                label: name,
+                disabled: true,
+                note: t('onboarding.comingSoon'),
+              })),
+            ]}
+          />
+        </Section>
+      );
+      break;
+    case 1:
+      content = (
+        <Section title={t('onboarding.goalTitle')} subtitle={t('onboarding.goalSubtitle')}>
+          <TextField
+            label={t('onboarding.targetScore')}
+            value={score}
+            onChangeText={setScore}
+            placeholder="1400"
+            keyboardType="number-pad"
+            maxLength={4}
+          />
+          <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+            {t('onboarding.targetScoreHint', scale)}
+          </Text>
+          <ChoiceChips
+            label={t('onboarding.targetScore')}
+            value={parseTargetScore(score, scale)}
+            onChange={(value) => setScore(String(value))}
+            options={SCORE_PRESETS.map((value) => ({ value, label: String(value) }))}
+          />
+          <View className="gap-2 pt-2">
+            <Text className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+              {t('onboarding.testDate')}
+            </Text>
+            <ChoiceChips
+              label={t('onboarding.testDate')}
+              value={knowsDate ? 'known' : 'unknown'}
+              onChange={(value) => setKnowsDate(value === 'known')}
+              options={[
+                { value: 'known', label: t('onboarding.testDateKnown') },
+                { value: 'unknown', label: t('onboarding.testDateUnknown') },
+              ]}
+            />
+            {knowsDate ? (
+              <View className="flex-row gap-2">
+                <View className="flex-[2]">
+                  <TextField
+                    label={t('age.year')}
+                    value={year}
+                    onChangeText={setYear}
+                    placeholder={localToday().slice(0, 4)}
+                    keyboardType="number-pad"
+                    maxLength={4}
+                  />
+                </View>
+                <View className="flex-1">
+                  <TextField
+                    label={t('age.month')}
+                    value={month}
+                    onChangeText={setMonth}
+                    placeholder="3"
+                    keyboardType="number-pad"
+                    maxLength={2}
+                  />
+                </View>
+                <View className="flex-1">
+                  <TextField
+                    label={t('age.day')}
+                    value={day}
+                    onChangeText={setDay}
+                    placeholder="14"
+                    keyboardType="number-pad"
+                    maxLength={2}
+                  />
+                </View>
+              </View>
+            ) : null}
+          </View>
+        </Section>
+      );
+      break;
+    case 2:
+      content = (
+        <Section title={t('onboarding.languageTitle')} subtitle={t('onboarding.languageSubtitle')}>
+          <ChoiceChips
+            label={t('onboarding.languageTitle')}
+            value={language}
+            onChange={setLanguage}
+            options={SUPPORTED_LANGUAGES.map((code) => ({
+              value: code,
+              label: LANGUAGE_LABELS[code],
+            }))}
+          />
+        </Section>
+      );
+      break;
+    default:
+      content = (
+        <Section title={t('onboarding.minutesTitle')} subtitle={t('onboarding.minutesSubtitle')}>
+          <ChoiceChips
+            label={t('onboarding.minutesTitle')}
+            value={minutes}
+            onChange={setMinutes}
+            options={DAILY_MINUTE_OPTIONS.map((value) => ({
+              value,
+              label: t('onboarding.minutes', { count: value }),
+            }))}
+          />
+        </Section>
+      );
+  }
+
+  return (
+    <SafeAreaView className="flex-1 bg-white dark:bg-neutral-950">
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        className="flex-1"
+      >
+        <ScrollView
+          keyboardShouldPersistTaps="handled"
+          contentContainerClassName="mx-auto w-full max-w-md grow gap-6 p-6"
+        >
+          <View className="gap-3">
+            <Text className="text-sm font-medium text-brand">
+              {t('onboarding.stepOf', { current: step + 1, total: STEPS })}
+            </Text>
+            <View
+              accessibilityRole="progressbar"
+              accessibilityValue={{ min: 0, max: STEPS, now: step + 1 }}
+              className="h-1.5 overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800"
+            >
+              <View
+                className="h-full rounded-full bg-brand"
+                style={{ width: `${((step + 1) / STEPS) * 100}%` }}
+              />
+            </View>
+          </View>
+
+          <View className="grow gap-4">{content}</View>
+
+          {error ? (
+            <Text accessibilityLiveRegion="polite" className="text-sm text-red-600">
+              {error}
+            </Text>
+          ) : null}
+
+          <View className="gap-2">
+            <Button
+              label={step === STEPS - 1 ? t('onboarding.finish') : t('common.next')}
+              onPress={next}
+              loading={complete.isPending}
+            />
+            {step > 0 ? (
+              <Button
+                variant="secondary"
+                label={t('common.back')}
+                onPress={() => {
+                  setError(null);
+                  setStep(step - 1);
+                }}
+              />
+            ) : (
+              <Button variant="link" label={t('common.signOut')} onPress={() => void signOut()} />
+            )}
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
+  );
+}
+
+function Section({
+  title,
+  subtitle,
+  children,
+}: {
+  title: string;
+  subtitle: string;
+  children: ReactNode;
+}) {
+  return (
+    <View className="gap-4">
+      <View className="gap-2">
+        <Text
+          accessibilityRole="header"
+          className="text-3xl font-bold text-neutral-900 dark:text-white"
+        >
+          {title}
+        </Text>
+        <Text className="text-base text-neutral-500 dark:text-neutral-400">{subtitle}</Text>
+      </View>
+      {children}
+    </View>
+  );
+}

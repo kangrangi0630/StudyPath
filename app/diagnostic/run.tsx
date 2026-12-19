@@ -1,0 +1,255 @@
+import { SAT } from '@exam-content/sat';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useRouter } from 'expo-router';
+import { type ReactNode, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ActivityIndicator, Pressable, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { Button } from '@/components/Button';
+import { QuestionView } from '@/components/QuestionView';
+import {
+  DIAGNOSTIC_ITEMS_PER_SECTION,
+  type DiagnosticResponse,
+  pickNextItem,
+} from '@/domain/adaptive';
+import { buildDiagnosticResult } from '@/domain/scoring';
+import { useAuthStore } from '@/features/auth/store';
+import {
+  AlreadyAnsweredError,
+  completeDiagnostic,
+  type DiagnosticQuestion,
+  fetchQuestionPool,
+  fetchSessionResponses,
+  startDiagnostic,
+  submitDiagnosticAnswer,
+} from '@/features/diagnostic/api';
+
+const EXAM = SAT;
+const SECTION_IDS = EXAM.sections.map((s) => s.id);
+
+/** 다음에 낼 문항 (영역 순서대로). 모두 끝났으면 null */
+function nextQuestion(
+  pool: readonly DiagnosticQuestion[],
+  responses: readonly DiagnosticResponse[],
+): DiagnosticQuestion | null {
+  for (const sectionId of SECTION_IDS) {
+    const next = pickNextItem(pool, sectionId, responses);
+    if (next) return next as DiagnosticQuestion;
+  }
+  return null;
+}
+
+export default function DiagnosticRunScreen() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const queryClient = useQueryClient();
+  const userId = useAuthStore((s) => s.session?.user.id);
+
+  // 세션 시작(또는 이어 풀기)과 문항·기존 응답 불러오기
+  const setup = useQuery({
+    queryKey: ['diagnostic', 'run', userId, EXAM.id],
+    enabled: Boolean(userId),
+    staleTime: Infinity,
+    gcTime: 0,
+    retry: 1,
+    queryFn: async () => {
+      const [pool, sessionId] = await Promise.all([
+        fetchQuestionPool(EXAM),
+        startDiagnostic(EXAM.id),
+      ]);
+      const responses = await fetchSessionResponses(sessionId, pool);
+      return { pool, sessionId, responses };
+    },
+  });
+
+  // 이 화면에서 새로 푼 응답 (서버 기록과 다시 맞추면 바뀜)
+  const [responses, setResponses] = useState<DiagnosticResponse[] | null>(null);
+  const [finishing, setFinishing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  if (setup.isLoading || finishing) {
+    return (
+      <Centered>
+        <ActivityIndicator accessibilityLabel={t('common.loading')} />
+        {finishing ? (
+          <Text className="text-base text-neutral-600 dark:text-neutral-400">
+            {t('diagnostic.finishing')}
+          </Text>
+        ) : null}
+      </Centered>
+    );
+  }
+
+  if (setup.isError || !setup.data || setup.data.pool.length === 0) {
+    return (
+      <Centered>
+        <Text className="text-center text-base text-neutral-700 dark:text-neutral-300">
+          {setup.data?.pool.length === 0 ? t('diagnostic.noQuestions') : t('auth.genericError')}
+        </Text>
+        <Button label={t('guardian.refresh')} onPress={() => void setup.refetch()} />
+        <Button
+          variant="secondary"
+          label={t('diagnostic.exit')}
+          onPress={() => router.replace('/home')}
+        />
+      </Centered>
+    );
+  }
+
+  const { pool, sessionId } = setup.data;
+  const answered = responses ?? setup.data.responses;
+  const current = nextQuestion(pool, answered);
+
+  const finish = async () => {
+    setFinishing(true);
+    setError(null);
+    try {
+      await completeDiagnostic(sessionId, buildDiagnosticResult(answered, EXAM.sections));
+      // 'run' 쿼리는 다시 부르면 새 세션을 열므로 제외한다
+      await queryClient.invalidateQueries({
+        queryKey: ['diagnostic'],
+        predicate: (query) => query.queryKey[1] !== 'run',
+      });
+      router.replace({ pathname: '/diagnostic/result', params: { id: sessionId } });
+    } catch {
+      setFinishing(false);
+      setError(t('auth.genericError'));
+    }
+  };
+
+  const submit = async (question: DiagnosticQuestion, answer: string, elapsedMs: number) => {
+    setError(null);
+    let all: DiagnosticResponse[];
+    try {
+      const correct = await submitDiagnosticAnswer(sessionId, question.id, answer, elapsedMs);
+      all = [...answered, { item: question, correct }];
+    } catch (e) {
+      if (!(e instanceof AlreadyAnsweredError)) {
+        setError(t('auth.genericError'));
+        return;
+      }
+      // 두 번 눌렀거나 다른 기기에서 이미 푼 경우: 서버 기록으로 다시 맞춘다
+      all = await fetchSessionResponses(sessionId, pool);
+    }
+    setResponses(all);
+    if (!nextQuestion(pool, all)) await finish();
+  };
+
+  // 모든 문항을 풀었지만 완료 처리 전에 앱이 닫힌 경우
+  if (!current) {
+    return (
+      <Centered>
+        {error ? <Text className="text-center text-base text-red-600">{error}</Text> : null}
+        <Button label={t('diagnostic.seeResults')} onPress={() => void finish()} />
+      </Centered>
+    );
+  }
+
+  const sectionIndex = SECTION_IDS.indexOf(current.sectionId);
+  const section = EXAM.sections[sectionIndex];
+  const answeredInSection = answered.filter((r) => r.item.sectionId === section.id).length;
+  const sectionTotal = Math.min(
+    DIAGNOSTIC_ITEMS_PER_SECTION,
+    pool.filter((q) => q.sectionId === section.id).length,
+  );
+
+  return (
+    <SafeAreaView className="flex-1 bg-white dark:bg-neutral-950">
+      <View className="gap-2 border-b border-neutral-200 px-5 pb-3 pt-1 dark:border-neutral-800">
+        <View className="flex-row items-center justify-between">
+          <Text className="flex-1 text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+            {t('diagnostic.sectionProgress', {
+              section: section.name,
+              index: sectionIndex + 1,
+              sections: SECTION_IDS.length,
+            })}
+          </Text>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.replace('/home')}
+            className="min-h-touch justify-center px-2"
+          >
+            <Text className="text-base text-brand">{t('diagnostic.exit')}</Text>
+          </Pressable>
+        </View>
+        <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+          {t('diagnostic.questionProgress', {
+            current: answeredInSection + 1,
+            total: sectionTotal,
+          })}
+        </Text>
+        <View
+          accessibilityRole="progressbar"
+          accessibilityValue={{ min: 0, max: sectionTotal, now: answeredInSection }}
+          className="h-1.5 overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800"
+        >
+          <View
+            className="h-full rounded-full bg-brand"
+            style={{ width: `${(answeredInSection / Math.max(sectionTotal, 1)) * 100}%` }}
+          />
+        </View>
+      </View>
+
+      <QuestionStep key={current.id} question={current} error={error} onSubmit={submit} />
+    </SafeAreaView>
+  );
+}
+
+/** 문항 하나: 답 입력과 풀이 시간 (문항이 바뀌면 key로 새로 만든다) */
+function QuestionStep({
+  question,
+  error,
+  onSubmit,
+}: {
+  question: DiagnosticQuestion;
+  error: string | null;
+  onSubmit: (question: DiagnosticQuestion, answer: string, elapsedMs: number) => Promise<void>;
+}) {
+  const { t } = useTranslation();
+  const [answer, setAnswer] = useState('');
+  const [shownAt] = useState(() => Date.now());
+  const [submitting, setSubmitting] = useState(false);
+
+  const submit = async () => {
+    if (!answer.trim() || submitting) return;
+    setSubmitting(true);
+    try {
+      await onSubmit(question, answer, Date.now() - shownAt);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <>
+      <QuestionView
+        question={question}
+        answer={answer}
+        onAnswerChange={setAnswer}
+        disabled={submitting}
+      />
+      <View className="gap-2 border-t border-neutral-200 p-4 dark:border-neutral-800">
+        {error ? (
+          <Text accessibilityLiveRegion="polite" className="text-sm text-red-600">
+            {error}
+          </Text>
+        ) : null}
+        <Button
+          label={t('common.next')}
+          onPress={() => void submit()}
+          disabled={!answer.trim()}
+          loading={submitting}
+        />
+      </View>
+    </>
+  );
+}
+
+function Centered({ children }: { children: ReactNode }) {
+  return (
+    <SafeAreaView className="flex-1 items-center justify-center gap-4 bg-white p-6 dark:bg-neutral-950">
+      {children}
+    </SafeAreaView>
+  );
+}

@@ -29,7 +29,9 @@
     "signOut": "Đăng xuất",
     "loading": "Đang tải…",
     "continue": "Tiếp tục",
-    "or": "hoặc"
+    "or": "hoặc",
+    "next": "Tiếp",
+    "back": "Quay lại"
   },
   "auth": {
     "title": "Chào mừng đến với StudyPath",
@@ -77,5 +79,73 @@
     "deniedTitle": "Chưa nhận được sự đồng ý",
     "deniedBody": "Cha mẹ hoặc người giám hộ đã từ chối yêu cầu. Nếu có nhầm lẫn, vui lòng liên hệ bộ phận hỗ trợ.",
     "refresh": "Kiểm tra lại"
+  },
+  "onboarding": {
+    "stepOf": "Bước {{current}}/{{total}}",
+    "examTitle": "Bạn đang ôn thi kỳ thi nào?",
+    "examSubtitle": "Chúng tôi sẽ xây dựng bài luyện tập và kế hoạch học theo kỳ thi này.",
+    "comingSoon": "Sắp ra mắt",
+    "goalTitle": "Mục tiêu của bạn",
+    "goalSubtitle": "Đặt điểm mục tiêu và ngày thi nếu bạn đã biết.",
+    "targetScore": "Điểm mục tiêu",
+    "targetScoreHint": "Từ {{min}} đến {{max}}, bước 10 điểm.",
+    "invalidScore": "Nhập điểm từ {{min}} đến {{max}}, bước 10 điểm.",
+    "testDate": "Ngày thi",
+    "testDateKnown": "Tôi đã biết ngày",
+    "testDateUnknown": "Chưa quyết định",
+    "invalidTestDate": "Nhập một ngày từ hôm nay đến hai năm tới.",
+    "languageTitle": "Ngôn ngữ mẹ đẻ",
+    "languageSubtitle": "Lời giải và nghĩa từ sẽ hiển thị bằng ngôn ngữ này. Câu hỏi vẫn bằng tiếng Anh.",
+    "minutesTitle": "Thời gian học mỗi ngày",
+    "minutesSubtitle": "Thông thường bạn có thể học bao lâu mỗi ngày? Bạn có thể đổi sau.",
+    "minutes": "{{count}} phút",
+    "finish": "Hoàn tất"
+  },
+  "question": {
+    "numericLabel": "Câu trả lời",
+    "numericHint": "Nhập số nguyên, phân số (3/4) hoặc số thập phân (.75).",
+    "numericPlaceholder": "Ví dụ: 12"
+  },
+  "diagnostic": {
+    "introTitle": "Bài kiểm tra chẩn đoán",
+    "introBody": "Một bài kiểm tra thích ứng ngắn để biết trình độ hiện tại của bạn, mất khoảng 25 phút.",
+    "introPointCount": "{{sections}} phần, mỗi phần {{count}} câu",
+    "introPointAdaptive": "Câu hỏi khó hơn hoặc dễ hơn tùy theo câu trả lời của bạn",
+    "introPointNoAnswers": "Đáp án không hiển thị trong lúc làm bài. Bạn sẽ xem kết quả ở cuối.",
+    "introPointResume": "Bạn có thể dừng bất cứ lúc nào và làm tiếp sau",
+    "start": "Bắt đầu chẩn đoán",
+    "resume": "Làm tiếp bài chẩn đoán",
+    "later": "Để sau",
+    "exit": "Lưu và thoát",
+    "noQuestions": "Chưa có câu hỏi nào.",
+    "finishing": "Đang tính kết quả…",
+    "sectionProgress": "{{section}} · Phần {{index}}/{{sections}}",
+    "questionProgress": "Câu {{current}}/{{total}}",
+    "resultTitle": "Kết quả của bạn",
+    "totalLabel": "Tổng điểm dự kiến",
+    "rangeA11y": "Từ {{low}} đến {{high}}",
+    "midpoint": "Điểm giữa {{score}}",
+    "approximate": "Đây là khoảng điểm ước tính từ một bài chẩn đoán ngắn, không phải điểm chính thức. Càng luyện tập, ước tính càng chính xác.",
+    "sectionScores": "Theo từng phần",
+    "correctOf": "Đúng {{correct}}/{{attempts}} câu",
+    "domains": "Điểm mạnh và điểm yếu",
+    "level": {
+      "strong": "Mạnh",
+      "developing": "Khá",
+      "weak": "Cần cải thiện",
+      "untested": "Chưa đo"
+    },
+    "makePlan": "Tạo kế hoạch học",
+    "backHome": "Về trang chủ",
+    "noResult": "Chưa có kết quả chẩn đoán.",
+    "homeTitle": "Bài kiểm tra chẩn đoán",
+    "homeBody": "Làm bài chẩn đoán 25 phút để biết điểm dự kiến và phần cần tập trung.",
+    "homeEstimate": "Điểm dự kiến: {{low}}–{{high}}",
+    "homeViewResult": "Xem kết quả",
+    "seeResults": "Xem kết quả"
+  },
+  "plan": {
+    "title": "Kế hoạch học",
+    "comingSoon": "Kế hoạch học cá nhân hóa sắp ra mắt."
   }
 }
