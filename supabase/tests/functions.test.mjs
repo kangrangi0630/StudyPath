@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { before, describe, test } from 'node:test';
 
 import {
+  asAnon,
   asService,
   asUser,
   createAdultUser,
@@ -15,6 +16,26 @@ let db;
 before(async () => {
   db = await createDb();
 });
+
+const startDiagnostic = (userId, examId = 'sat') =>
+  asUser(db, userId, async () => {
+    const { rows } = await db.query('select public.start_diagnostic($1) as id', [examId]);
+    return rows[0].id;
+  });
+
+const submitDiagnostic = (userId, sessionId, questionId, answer) =>
+  asUser(db, userId, async () => {
+    const { rows } = await db.query(
+      `select public.submit_attempt($1, $2, 'diagnostic', 15000, 0::smallint, $3) as r`,
+      [questionId, answer, sessionId],
+    );
+    return rows[0].r;
+  });
+
+const completeDiagnostic = (userId, sessionId, result = { version: 1 }) =>
+  asUser(db, userId, () =>
+    db.query('select public.complete_diagnostic($1, $2)', [sessionId, JSON.stringify(result)]),
+  );
 
 const submit = (userId, questionId, answer, context = 'practice') =>
   asUser(db, userId, async () => {
@@ -164,7 +185,8 @@ describe('submit_attempt', () => {
 
   test('진단 테스트는 맞혀도 정답·해설을 돌려주지 않는다', async () => {
     const id = await createAdultUser(db);
-    const r = await submit(id, rw.id, rw.correct, 'diagnostic');
+    const session = await startDiagnostic(id);
+    const r = await submitDiagnostic(id, session, rw.id, rw.correct);
     assert.equal(r.is_correct, true);
     assert.equal(r.can_retry, false);
     assert.equal(r.correct_answer, null);
@@ -214,6 +236,118 @@ describe('submit_attempt', () => {
       [id],
     );
     assert.deepEqual(rows, [{ new_questions: 2 }]);
+  });
+});
+
+describe('진단 세션', () => {
+  let rw;
+  let rw2;
+  let math;
+  before(async () => {
+    rw = await questionWithKey(db, 'sat-rw-001');
+    rw2 = await questionWithKey(db, 'sat-rw-002');
+    math = await questionWithKey(db, 'sat-math-002');
+  });
+
+  test('연령 확인 전에는 시작할 수 없고, 없는 시험은 거부한다', async () => {
+    const id = await createUser(db);
+    await rejectsWithCode(startDiagnostic(id), '42501');
+    const adult = await createAdultUser(db);
+    await rejectsWithCode(startDiagnostic(adult, 'toefl'), 'P0002');
+  });
+
+  test('열린 세션이 있으면 같은 세션을 돌려준다 (이어 풀기)', async () => {
+    const id = await createAdultUser(db);
+    const first = await startDiagnostic(id);
+    assert.equal(await startDiagnostic(id), first);
+  });
+
+  test('진단 제출에는 본인의 열린 세션이 필요하다', async () => {
+    const alice = await createAdultUser(db);
+    const bob = await createAdultUser(db);
+    const bobSession = await startDiagnostic(bob);
+    await rejectsWithCode(submit(alice, rw.id, rw.correct, 'diagnostic'), 'P0002');
+    await rejectsWithCode(submitDiagnostic(alice, bobSession, rw.id, rw.correct), 'P0002');
+    const aliceSession = await startDiagnostic(alice);
+    await asUser(db, alice, () =>
+      rejectsWithCode(
+        db.query(`select public.submit_attempt($1, 'A', 'practice', 0, 0::smallint, $2)`, [
+          rw.id,
+          aliceSession,
+        ]),
+        '22023',
+      ),
+    );
+  });
+
+  test('같은 세션에서 같은 문항은 한 번만, 진단은 무료 한도에 세지 않는다', async () => {
+    const id = await createAdultUser(db);
+    const session = await startDiagnostic(id);
+    await submitDiagnostic(id, session, rw.id, rw.wrong);
+    await rejectsWithCode(submitDiagnostic(id, session, rw.id, rw.correct), '23505');
+    await submitDiagnostic(id, session, math.id, '25');
+    const usage = await db.query('select * from public.daily_usage where user_id = $1', [id]);
+    assert.equal(usage.rows.length, 0);
+    const attempts = await asUser(db, id, () =>
+      db.query(
+        'select question_id, is_correct from public.attempts where diagnostic_session_id = $1 order by id',
+        [session],
+      ),
+    );
+    assert.deepEqual(
+      attempts.rows.map((r) => r.is_correct),
+      [false, true],
+    );
+  });
+
+  test('완료하면 결과가 저장되고, 이후 제출·재완료는 막히며 새 세션을 시작할 수 있다', async () => {
+    const id = await createAdultUser(db);
+    const session = await startDiagnostic(id);
+    await rejectsWithCode(completeDiagnostic(id, session), '22023'); // 응답 없음
+    await submitDiagnostic(id, session, rw.id, rw.correct);
+    await rejectsWithCode(completeDiagnostic(id, session, { total: 1 }), '22023'); // version 없음
+    await completeDiagnostic(id, session, { version: 1, total: { estimate: 1100 } });
+
+    const { rows } = await asUser(db, id, () =>
+      db.query('select completed_at, result from public.diagnostic_sessions where id = $1', [
+        session,
+      ]),
+    );
+    assert.ok(rows[0].completed_at);
+    assert.equal(rows[0].result.total.estimate, 1100);
+
+    await rejectsWithCode(submitDiagnostic(id, session, rw2.id, rw2.correct), '22023');
+    await rejectsWithCode(completeDiagnostic(id, session), '22023');
+    assert.notEqual(await startDiagnostic(id), session);
+  });
+
+  test('다른 사용자의 세션은 보이지도, 완료할 수도 없고 직접 쓰기는 막힌다', async () => {
+    const alice = await createAdultUser(db);
+    const bob = await createAdultUser(db);
+    const session = await startDiagnostic(bob);
+    await submitDiagnostic(bob, session, rw.id, rw.correct);
+    await rejectsWithCode(completeDiagnostic(alice, session), 'P0002');
+    await asUser(db, alice, async () => {
+      const { rows } = await db.query('select * from public.diagnostic_sessions where id = $1', [
+        session,
+      ]);
+      assert.equal(rows.length, 0);
+      await rejectsWithCode(
+        db.query(`insert into public.diagnostic_sessions (user_id, exam_id) values ($1, 'sat')`, [
+          alice,
+        ]),
+        '42501',
+      );
+    });
+    await asUser(db, bob, () =>
+      rejectsWithCode(
+        db.query(`update public.diagnostic_sessions set result = '{"version":1}'`),
+        '42501',
+      ),
+    );
+    await asAnon(db, () =>
+      rejectsWithCode(db.query(`select public.start_diagnostic('sat')`), '42501'),
+    );
   });
 });
 

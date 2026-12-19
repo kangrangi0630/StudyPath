@@ -3,3 +3,10 @@ node_modules
 ios
 android
 dist
+
+# Supabase CLI가 만들거나 관리하는 파일, 메일 템플릿
+supabase/.temp/
+supabase/config.jsonc
+supabase/templates/
+# 로컬 도구 설정
+.claude/launch.json

@@ -209,11 +209,13 @@ export const SAT: ExamDef = {
     {
       id: 'sat.rw',
       name: 'Reading and Writing',
+      scoreScale: { min: 200, max: 800 },
       domains: [informationAndIdeas, craftAndStructure, expressionOfIdeas, conventions],
     },
     {
       id: 'sat.math',
       name: 'Math',
+      scoreScale: { min: 200, max: 800 },
       domains: [algebra, advancedMath, problemSolving, geometry],
     },
   ],

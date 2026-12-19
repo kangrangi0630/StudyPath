@@ -22,9 +22,16 @@ export type DomainDef = {
   skills: SkillDef[];
 };
 
+/** 영역 환산 점수 범위 (예: SAT 영역 200–800) */
+export type ScoreScale = {
+  min: number;
+  max: number;
+};
+
 export type SectionDef = {
   id: string;
   name: string;
+  scoreScale: ScoreScale;
   domains: DomainDef[];
 };
 
