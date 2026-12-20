@@ -85,3 +85,27 @@ packages/exam-content/  # 시험별 스킬 트리·태그 정의 (sat.ts, toefl.
 - 비밀값은 `.env`와 Supabase secrets에만. `.env`는 커밋 금지, `.env.example` 유지.
 - 접근성: 모든 터치 영역 44pt 이상, 다이내믹 타입, 스크린리더 라벨.
 - 화면은 iPhone SE 크기, iPhone Pro Max, iPad 가로/세로, Android 중간 크기에서 확인.
+
+## 로컬 LLM / Claude 작업 분담 (토큰 절약)
+
+맥 스튜디오의 로컬 LLM(`local-llm` MCP: `local_llm_files`, `local_llm_ask`, 모델 qwen3:14b, 컨텍스트 32k)을 보조로 쓴다. Claude는 판단·설계·검증, 로컬 LLM은 읽기·요약·초안.
+
+### 로컬 LLM에 맡길 것
+- **긴 출력 요약**: `npx tsc --noEmit`, `npx expo lint`, `jest`, `expo-doctor`, Maestro, `xcodebuild`/Metro 로그처럼 길게 나오는 명령은 `> /tmp/studypath-llm/<이름>.log 2>&1`로 저장한 뒤 `local_llm_files`로 "에러/실패만 파일:줄과 함께 목록으로" 요약받는다. 출력이 짧거나 통과면 그냥 직접 본다.
+- **큰 파일 파악**: `supabase/seed/sat_questions.sql`, `src/locales/*.json`, 긴 마이그레이션처럼 큰 파일은 통째로 Read하지 말고 `local_llm_files`로 필요한 정보(키 목록, 누락 항목, 구조 요약)만 뽑는다. 수정할 부분을 찾은 뒤에만 그 줄 범위를 직접 읽는다.
+- **번역 초안**: `en.json`에 새로 추가한 키만 ko, zh-Hans, ja, vi 초안을 `local_llm_ask`/`local_llm_files`로 만들고 `output_path`로 `/tmp/studypath-llm/`에 저장한다. Claude는 JSON 형식·플레이스홀더(`{{name}}` 등)·용어 일관성만 확인해 병합한다.
+- **반복 초안**: 시드 샘플 문제의 지문·선택지 초안, 스킬별 오개념 태그 후보, 테스트 케이스 뼈대, 목업 데이터, 주석·README 초안. 길면 반드시 `output_path`로 파일에 저장하고 필요한 부분만 읽는다.
+
+### Claude가 직접 할 것 (로컬 LLM 금지)
+- `src/domain/` (채점, 적응형, SRS, planner) 로직과 그 테스트의 최종 코드
+- Supabase 마이그레이션, RLS 정책, Edge Function, AI 튜터 시스템 프롬프트, 프롬프트 인젝션 방어
+- 인증, 보호자 동의, 개인정보, 결제(RevenueCat), 비밀값 처리
+- Expo/React Native API 사용 (AGENTS.md대로 문서 확인), 디버깅, 여러 파일 리팩터링, 계획 수립, 최종 리뷰
+- 시드 문제의 **정답·난이도·해설 정확성 검증** (로컬 초안을 그대로 쓰지 않는다. 수학 정답은 직접 풀어 확인)
+
+### 운용 규칙
+- 로컬 결과는 초안이다. 반영 전 Claude가 확인하고, 타입체크·린트·테스트로 검증한다.
+- 로컬 결과가 두 번 연속 틀리거나 품질이 낮으면 그 작업은 바로 직접 한다 (재시도에 토큰을 더 쓰지 않는다).
+- 한 번에 넘기는 입력은 약 6만 자 이하. 넘으면 파일을 나눠 여러 번 호출한다. `ios/Pods`, `node_modules`, `.expo`는 절대 넘기지 않는다.
+- `.env` 등 비밀값 파일은 넘기지 않는다. `output_path`는 저장소 밖(`/tmp/studypath-llm/`)으로 해서 커밋에 섞이지 않게 한다.
+- 로컬 LLM이 응답하지 않으면(`local_llm_status`로 확인) 작업을 멈추지 말고 직접 진행한다.
