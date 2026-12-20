@@ -27,6 +27,17 @@ export { Anthropic };
  */
 export const MIN_OUTPUT_TOKENS = 16_000;
 
+/** 실패 원인 한 줄 (상태·유형·메시지, 비밀값 없음). 디버그용으로 응답에 실어 보낸다 */
+export function describeAiFailure(e: unknown): string {
+  if (e instanceof Anthropic.APIError) {
+    const body = e.error as { error?: { type?: string; message?: string } } | undefined;
+    return `${e.status ?? '?'} ${body?.error?.type ?? ''} ${body?.error?.message ?? e.message}`
+      .trim()
+      .slice(0, 300);
+  }
+  return (e instanceof Error ? e.message : String(e)).slice(0, 300);
+}
+
 /** 구조화 출력(JSON 스키마) 한 번 호출. 실패하면 null */
 export async function askJson<T>(
   client: Anthropic,

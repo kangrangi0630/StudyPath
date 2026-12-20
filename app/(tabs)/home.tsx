@@ -202,6 +202,11 @@ function CoachCard() {
   if (brief.isError) {
     return (
       <Card tone="ai" icon="sparkles" eyebrow={t('ai.coach')} title={t('ai.coachUnavailable')}>
+        {__DEV__ && brief.error instanceof AiError ? (
+          <Text selectable className="mb-2 text-xs text-muted">
+            {brief.error.code} {String(brief.error.detail.reason ?? '')}
+          </Text>
+        ) : null}
         <Button
           variant="ghost"
           icon="refresh"

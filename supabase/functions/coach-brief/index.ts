@@ -1,7 +1,7 @@
 // AI 코치 브리핑. POST { language, refresh? } → { brief | null }
 // 숫자(정답률·오개념 횟수·복습 수)는 서버가 DB에서 계산하고, 모델은 그 숫자를 읽기 쉬운 말로 바꿀 뿐이다.
 // 사용자·날짜·언어마다 하루 1개를 캐시한다.
-import { anthropic, askJson, MODELS } from '../_shared/anthropic.ts';
+import { anthropic, askJson, describeAiFailure, MODELS } from '../_shared/anthropic.ts';
 import {
   corsHeaders,
   error,
@@ -145,7 +145,7 @@ Target score: ${profile.data?.target_score ?? 'not set'}; days until test: ${day
       },
       maxTokens: 800,
     });
-    if (!brief) return error('model_failed', 502);
+    if (!brief) return error('model_failed', 502, { reason: 'no_json_or_cut_off' });
     const stored = {
       ...brief,
       insights: brief.insights.slice(0, 3),
@@ -162,6 +162,6 @@ Target score: ${profile.data?.target_score ?? 'not set'}; days until test: ${day
     return json({ brief: stored });
   } catch (e) {
     console.error('coach brief failed', e);
-    return error('model_failed', 502);
+    return error('model_failed', 502, { reason: describeAiFailure(e) });
   }
 });
