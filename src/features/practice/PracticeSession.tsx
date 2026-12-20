@@ -1,15 +1,18 @@
 import { useRouter } from 'expo-router';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
 import { localDate } from '@/domain/dates';
+import { AiError, useGenerateQuestion } from '@/features/ai/api';
+import { fetchQuestionPool } from '@/features/diagnostic/api';
 import { pickPracticeItems, similarItems } from '@/domain/practice';
 import { type QuestionOutcome, PracticeQuestion } from '@/features/practice/PracticeQuestion';
 import { dueRows, type ReviewRow, useReviewQueue } from '@/features/review/api';
 import {
+  CURRENT_EXAM,
   type AttemptContext,
   type Question,
   remainingNewQuestions,
@@ -143,6 +146,7 @@ function SessionRunner({
   const [flagged, setFlagged] = useState<Set<string>>(() => new Set());
   const [limitReached, setLimitReached] = useState(limitReachedAtStart);
   const [done, setDone] = useState(false);
+  const generate = useGenerateQuestion();
 
   const exit = () => {
     void invalidate();
@@ -241,6 +245,37 @@ function SessionRunner({
     setIndex(index + 1);
   };
 
+  const aiSimilar = () => {
+    const at = index;
+    generate.mutate(
+      { questionId: current.question.id },
+      {
+        onSuccess: async (id) => {
+          const fresh = await fetchQuestionPool(CURRENT_EXAM, { includeGenerated: true });
+          const question = fresh.find((q) => q.id === id);
+          if (!question) return;
+          setQueue((prev) => [
+            ...prev.slice(0, at + 1),
+            { question, context: 'practice' },
+            ...prev.slice(at + 1),
+          ]);
+          setIndex(at + 1);
+        },
+        onError: (e) => {
+          const code = e instanceof AiError ? e.code : 'network';
+          if (code === 'tutor_limit') {
+            Alert.alert(t('limits.tutorTitle'), t('ai.limitBody'), [
+              { text: t('common.cancel'), style: 'cancel' },
+              { text: t('paywall.upgrade'), onPress: () => router.push('/paywall') },
+            ]);
+          } else {
+            Alert.alert(t('ai.failedTitle'), t('ai.failedBody'));
+          }
+        },
+      },
+    );
+  };
+
   const unseenSimilarExists = similarItems(
     pool,
     current.question,
@@ -285,6 +320,8 @@ function SessionRunner({
         onFinished={(o) => setOutcomes((prev) => [...prev, o])}
         onNext={next}
         onSimilar={unseenSimilarExists ? similar : undefined}
+        onAiSimilar={current.question.answerFormat === 'choice' ? aiSimilar : undefined}
+        aiBusy={generate.isPending}
         onLimitReached={() => setLimitReached(true)}
         isLast={isLast}
       />

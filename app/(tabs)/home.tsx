@@ -1,20 +1,30 @@
 import { listSkills } from '@exam-content/index';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, RefreshControl, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, RefreshControl, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
-import { Card } from '@/components/Card';
+import { Card, Pill, Stat } from '@/components/Card';
+import { Icon, type IconName } from '@/components/Icon';
 import { Screen } from '@/components/Screen';
+import { colors, shadow } from '@/components/theme';
 import { TrendChart } from '@/components/TrendChart';
-import { totalScale } from '@/features/onboarding/validation';
+import {
+  AiError,
+  useCoachBrief,
+  useGenerateQuestion,
+  useRefreshCoachBrief,
+} from '@/features/ai/api';
 import { useLatestDiagnostic, useOpenDiagnostic } from '@/features/diagnostic/api';
+import { totalScale } from '@/features/onboarding/validation';
 import { useStudyPlan } from '@/features/plan/api';
+import { useProfile } from '@/features/profile/api';
 import {
   CURRENT_EXAM,
   useInvalidateStudy,
   useProgress,
   useStreak,
+  useStudyLanguage,
   useUsage,
 } from '@/features/study/api';
 
@@ -25,11 +35,23 @@ export default function HomeScreen() {
   const latest = useLatestDiagnostic(CURRENT_EXAM.id);
   const invalidate = useInvalidateStudy();
   const progress = useProgress();
+  const profile = useProfile();
+  const streak = useStreak();
+  const name = profile.data?.display_name;
 
   return (
     <Screen
-      title={t('tabs.home')}
-      subtitle={t('home.subtitle')}
+      subtitle={name ? t('home.greetingName', { name }) : t('home.greeting')}
+      title={t('home.title')}
+      right={
+        streak.data ? (
+          <Pill
+            tone="streak"
+            icon="flame"
+            label={t('home.streakShort', { count: streak.data.current })}
+          />
+        ) : null
+      }
       refreshControl={
         <RefreshControl
           refreshing={false}
@@ -41,16 +63,17 @@ export default function HomeScreen() {
         />
       }
     >
-      {latest.data === null ? <DiagnosticCard /> : null}
-      <TodayCard />
-      <StreakCard />
+      {latest.data === null ? <DiagnosticCard /> : <TodayHero />}
+      <CoachCard />
+      <QuickActions />
       <ScoreCard />
+      <StreakCard />
       <UsageLine />
     </Screen>
   );
 }
 
-function TodayCard() {
+function TodayHero() {
   const { t } = useTranslation();
   const router = useRouter();
   const { plan, isLoading } = useStudyPlan();
@@ -58,79 +81,317 @@ function TodayCard() {
   if (!plan) return null;
   const today = plan.today;
   const nothing = today.newQuestions + today.reviewQuestions + today.vocabCards === 0;
+
+  const startReview = () =>
+    router.push({
+      pathname: '/practice/session',
+      params: { kind: 'review', count: String(today.reviewQuestions) },
+    });
+  const startNew = () =>
+    router.push({
+      pathname: '/practice/session',
+      params: {
+        kind: 'today',
+        skillIds: today.focusSkillIds.join(','),
+        count: String(today.newQuestions),
+      },
+    });
+
   return (
     <Card
-      title={t('home.todayTitle')}
+      tone="brand"
+      icon="target"
+      eyebrow={t('home.todayTitle')}
+      title={
+        nothing
+          ? t('home.allDoneShort')
+          : t('home.todayMinutes', { minutes: today.estimatedMinutes })
+      }
       right={
         <Pressable
           accessibilityRole="link"
+          accessibilityLabel={t('home.seePlan')}
           onPress={() => router.push('/plan')}
-          className="min-h-touch justify-center"
+          className="min-h-touch min-w-touch items-center justify-center"
         >
-          <Text className="text-sm font-semibold text-brand">{t('home.seePlan')}</Text>
+          <Icon name="calendar" size={20} color={colors.white} />
         </Pressable>
       }
     >
-      <Text className="text-base text-neutral-700 dark:text-neutral-300">
-        {t('home.todaySummary', {
-          newCount: today.newQuestions,
-          review: today.reviewQuestions,
-          vocab: today.vocabCards,
-          minutes: today.estimatedMinutes,
-        })}
-      </Text>
+      <View className="flex-row gap-2">
+        <Stat onBrand value={today.newQuestions} label={t('home.statNew')} />
+        <Stat onBrand value={today.reviewQuestions} label={t('home.statReview')} />
+        <Stat onBrand value={today.vocabCards} label={t('home.statWords')} />
+      </View>
       {today.focusSkillIds.length ? (
-        <Text className="text-sm text-neutral-500 dark:text-neutral-400">
-          {t('home.focus', {
-            skills: today.focusSkillIds.map((id) => SKILL_NAMES.get(id) ?? id).join(' · '),
-          })}
-        </Text>
+        <View className="flex-row flex-wrap gap-2">
+          {today.focusSkillIds.map((id) => (
+            <Pill key={id} tone="onBrand" icon="bolt" label={SKILL_NAMES.get(id) ?? id} />
+          ))}
+        </View>
       ) : null}
       {plan.daysLeft !== null ? (
-        <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+        <Text className="text-sm font-medium text-indigo-100">
           {t('home.daysLeft', { count: plan.daysLeft })}
         </Text>
       ) : null}
-      {today.reviewQuestions > 0 ? (
-        <Button
-          label={t('home.startReview', { count: today.reviewQuestions })}
-          onPress={() =>
-            router.push({
-              pathname: '/practice/session',
-              params: { kind: 'review', count: String(today.reviewQuestions) },
-            })
-          }
-        />
-      ) : null}
-      {today.newQuestions > 0 ? (
-        <Button
-          variant={today.reviewQuestions > 0 ? 'secondary' : 'primary'}
-          label={t('home.startNew', { count: today.newQuestions })}
-          onPress={() =>
-            router.push({
-              pathname: '/practice/session',
-              params: {
-                kind: 'today',
-                skillIds: today.focusSkillIds.join(','),
-                count: String(today.newQuestions),
-              },
-            })
-          }
-        />
-      ) : null}
-      {today.vocabCards > 0 ? (
-        <Button
-          variant="secondary"
-          label={t('home.startVocab', { count: today.vocabCards })}
-          onPress={() => router.push('/vocab/cards')}
-        />
-      ) : null}
       {nothing ? (
-        <Text className="text-base text-neutral-600 dark:text-neutral-400">
-          {t('home.allDone')}
-        </Text>
+        <Text className="text-base text-indigo-50">{t('home.allDone')}</Text>
+      ) : (
+        <Button
+          variant="inverse"
+          size="lg"
+          icon="play"
+          label={
+            today.reviewQuestions > 0
+              ? t('home.startReview', { count: today.reviewQuestions })
+              : today.newQuestions > 0
+                ? t('home.startNew', { count: today.newQuestions })
+                : t('home.startVocab', { count: today.vocabCards })
+          }
+          onPress={() =>
+            today.reviewQuestions > 0
+              ? startReview()
+              : today.newQuestions > 0
+                ? startNew()
+                : router.push('/vocab/cards')
+          }
+        />
+      )}
+      {today.reviewQuestions > 0 && today.newQuestions > 0 ? (
+        <Pressable
+          accessibilityRole="button"
+          onPress={startNew}
+          className="min-h-touch items-center justify-center"
+        >
+          <Text className="text-sm font-bold text-white">
+            {t('home.startNew', { count: today.newQuestions })} →
+          </Text>
+        </Pressable>
       ) : null}
     </Card>
+  );
+}
+
+/** AI 코치: 최근 기록(서버가 계산한 숫자)을 읽기 쉬운 말로 */
+function CoachCard() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const language = useStudyLanguage();
+  const brief = useCoachBrief(language);
+  const refresh = useRefreshCoachBrief(language);
+
+  if (brief.isLoading) {
+    return (
+      <Card tone="ai" icon="sparkles" eyebrow={t('ai.coach')} title={t('ai.coachLoading')}>
+        <ActivityIndicator color={colors.ai} />
+      </Card>
+    );
+  }
+  if (brief.isError) {
+    return (
+      <Card tone="ai" icon="sparkles" eyebrow={t('ai.coach')} title={t('ai.coachUnavailable')}>
+        <Button
+          variant="ghost"
+          icon="refresh"
+          label={t('common.retry')}
+          onPress={() => void brief.refetch()}
+        />
+      </Card>
+    );
+  }
+  const data = brief.data;
+  if (!data) {
+    return (
+      <Card tone="ai" icon="sparkles" eyebrow={t('ai.coach')} title={t('ai.coachEmptyTitle')}>
+        <Text className="text-sm text-neutral-600 dark:text-neutral-300">
+          {t('ai.coachEmptyBody')}
+        </Text>
+      </Card>
+    );
+  }
+  return (
+    <Card
+      tone="ai"
+      icon="sparkles"
+      eyebrow={t('ai.coach')}
+      title={data.headline}
+      right={
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('ai.refresh')}
+          disabled={refresh.isPending}
+          onPress={() => refresh.mutate()}
+          className="min-h-touch min-w-touch items-center justify-center"
+        >
+          {refresh.isPending ? (
+            <ActivityIndicator color={colors.ai} />
+          ) : (
+            <Icon name="refresh" size={18} color={colors.ai} />
+          )}
+        </Pressable>
+      }
+    >
+      <View className="gap-2">
+        {data.insights.map((line, i) => (
+          <View key={i} className="flex-row gap-2">
+            <Text className="text-base text-ai">•</Text>
+            <Text className="flex-1 text-[15px] leading-6 text-ink dark:text-neutral-100">
+              {line}
+            </Text>
+          </View>
+        ))}
+      </View>
+      <View className="gap-1 rounded-2xl bg-white p-4 dark:bg-violet-900/40">
+        <View className="flex-row items-center gap-2">
+          <Icon name="lightbulb" size={16} color={colors.warning} />
+          <Text className="text-sm font-bold text-ink dark:text-white">{t('ai.tip')}</Text>
+        </View>
+        <Text className="text-sm leading-5 text-neutral-700 dark:text-neutral-200">{data.tip}</Text>
+      </View>
+      <Text className="text-sm text-neutral-600 dark:text-neutral-300">
+        <Text className="font-bold">{data.focus_skill_name}</Text> · {data.focus_reason}
+      </Text>
+      <Button
+        variant="ai"
+        icon="bolt"
+        label={t('ai.practiceFocus', { skill: data.focus_skill_name })}
+        onPress={() =>
+          router.push({
+            pathname: '/practice/session',
+            params: { kind: 'skill', skillId: data.focus_skill_id },
+          })
+        }
+      />
+      <Text className="text-xs text-neutral-500">{t('ai.coachDisclaimer')}</Text>
+    </Card>
+  );
+}
+
+function QuickActions() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { plan } = useStudyPlan();
+  const progress = useProgress();
+  const generate = useGenerateQuestion();
+
+  // 가장 약한 스킬 (계획의 첫 집중 스킬 → 없으면 숙련도가 가장 낮은 스킬)
+  const weakest =
+    plan?.today.focusSkillIds[0] ??
+    [...(progress.data?.mastery ?? new Map<string, number>())].sort((a, b) => a[1] - b[1])[0]?.[0];
+
+  const aiQuestion = () => {
+    if (!weakest) return;
+    generate.mutate(
+      { skillId: weakest },
+      {
+        onSuccess: (id) =>
+          router.push({ pathname: '/practice/session', params: { kind: 'ids', ids: id } }),
+        onError: (e) => {
+          if (e instanceof AiError && e.code === 'tutor_limit') {
+            Alert.alert(t('limits.tutorTitle'), t('ai.limitBody'), [
+              { text: t('common.cancel'), style: 'cancel' },
+              { text: t('paywall.upgrade'), onPress: () => router.push('/paywall') },
+            ]);
+          } else Alert.alert(t('ai.failedTitle'), t('ai.failedBody'));
+        },
+      },
+    );
+  };
+
+  return (
+    <View className="gap-3">
+      <Text accessibilityRole="header" className="px-1 text-lg font-bold text-ink dark:text-white">
+        {t('home.quickTitle')}
+      </Text>
+      <View className="flex-row gap-3">
+        <ActionTile
+          icon="bolt"
+          title={t('practice.quickMixed')}
+          onPress={() => router.push({ pathname: '/practice/session', params: { kind: 'today' } })}
+        />
+        <ActionTile
+          ai
+          icon="sparkles"
+          title={generate.isPending ? t('ai.generating') : t('ai.makeQuestion')}
+          subtitle={weakest ? SKILL_NAMES.get(weakest) : t('ai.needData')}
+          busy={generate.isPending}
+          disabled={!weakest}
+          onPress={aiQuestion}
+        />
+      </View>
+      <View className="flex-row gap-3">
+        <ActionTile
+          icon="bubble"
+          title={t('tutor.conceptCardTitle')}
+          onPress={() => router.push('/(tabs)/tutor')}
+        />
+        <ActionTile
+          icon="cards"
+          title={t('review.tabVocab')}
+          onPress={() => router.push('/vocab/cards')}
+        />
+      </View>
+    </View>
+  );
+}
+
+function ActionTile({
+  icon,
+  title,
+  subtitle,
+  onPress,
+  ai,
+  busy,
+  disabled,
+}: {
+  icon: IconName;
+  title: string;
+  subtitle?: string;
+  onPress: () => void;
+  ai?: boolean;
+  busy?: boolean;
+  disabled?: boolean;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={subtitle ? `${title}. ${subtitle}` : title}
+      accessibilityState={{ disabled: disabled || busy, busy }}
+      disabled={disabled || busy}
+      onPress={onPress}
+      style={shadow}
+      className={`min-h-[104px] flex-1 justify-between gap-3 rounded-3xl p-4 ${
+        ai ? 'bg-ai' : 'bg-white dark:bg-neutral-900'
+      } ${disabled ? 'opacity-50' : 'active:scale-[0.98]'}`}
+    >
+      <View
+        className={`h-10 w-10 items-center justify-center rounded-2xl ${
+          ai ? 'bg-white/20' : 'bg-brand-soft dark:bg-indigo-950'
+        }`}
+      >
+        {busy ? (
+          <ActivityIndicator color={colors.white} />
+        ) : (
+          <Icon name={icon} size={20} color={ai ? colors.white : colors.brand} />
+        )}
+      </View>
+      <View className="gap-0.5">
+        <Text
+          className={`text-[15px] font-bold leading-5 ${ai ? 'text-white' : 'text-ink dark:text-white'}`}
+        >
+          {title}
+        </Text>
+        {subtitle ? (
+          <Text
+            numberOfLines={1}
+            className={`text-xs ${ai ? 'text-violet-100' : 'text-neutral-500'}`}
+          >
+            {subtitle}
+          </Text>
+        ) : null}
+      </View>
+    </Pressable>
   );
 }
 
@@ -142,11 +403,11 @@ function StreakCard() {
   return (
     <Card>
       <View className="flex-row items-center gap-4">
-        <Text accessibilityElementsHidden className="text-4xl">
-          🔥
-        </Text>
+        <View className="h-14 w-14 items-center justify-center rounded-2xl bg-orange-50 dark:bg-orange-950">
+          <Icon name="flame" size={28} color={colors.streak} />
+        </View>
         <View className="flex-1 gap-1">
-          <Text className="text-xl font-bold text-neutral-900 dark:text-white">
+          <Text className="text-xl font-extrabold text-ink dark:text-white">
             {t('home.streak', { count: s.current })}
           </Text>
           <Text className="text-sm text-neutral-500 dark:text-neutral-400">
@@ -168,14 +429,19 @@ function ScoreCard() {
   const { t } = useTranslation();
   const router = useRouter();
   const progress = useProgress();
+  const profile = useProfile();
   const latest = useLatestDiagnostic(CURRENT_EXAM.id);
   const estimate = progress.data?.estimate;
   if (!estimate) return null;
+  const target = profile.data?.target_score;
   return (
-    <Card title={t('home.scoreTitle')}>
-      <Text className="text-3xl font-bold text-neutral-900 dark:text-white">
-        {estimate.total.low}–{estimate.total.high}
-      </Text>
+    <Card icon="chart" title={t('home.scoreTitle')}>
+      <View className="flex-row items-end justify-between gap-3">
+        <Text className="text-4xl font-extrabold tracking-tight text-ink dark:text-white">
+          {estimate.total.low}–{estimate.total.high}
+        </Text>
+        {target ? <Pill icon="target" label={t('home.targetScore', { score: target })} /> : null}
+      </View>
       <Text className="text-sm text-neutral-500 dark:text-neutral-400">
         {t('home.scoreBasis', { count: progress.data!.responses.length })}
       </Text>
@@ -203,17 +469,24 @@ function UsageLine() {
     <Pressable
       accessibilityRole="button"
       onPress={() => router.push('/paywall')}
-      className="min-h-touch justify-center rounded-xl bg-neutral-100 px-4 py-3 dark:bg-neutral-900"
+      className="min-h-touch flex-row items-center gap-3 rounded-3xl bg-white px-4 py-4 dark:bg-neutral-900"
+      style={shadow}
     >
-      <Text className="text-sm text-neutral-700 dark:text-neutral-300">
-        {t('home.usage', {
-          questions: usage.data.new_questions,
-          questionLimit: usage.data.new_questions_limit,
-          tutor: usage.data.tutor_messages,
-          tutorLimit: usage.data.tutor_messages_limit,
-        })}
-      </Text>
-      <Text className="text-sm font-semibold text-brand">{t('paywall.upgrade')} →</Text>
+      <View className="h-10 w-10 items-center justify-center rounded-2xl bg-amber-50 dark:bg-amber-950">
+        <Icon name="crown" size={19} color={colors.warning} />
+      </View>
+      <View className="flex-1 gap-0.5">
+        <Text className="text-sm font-bold text-ink dark:text-white">{t('paywall.upgrade')}</Text>
+        <Text className="text-xs text-neutral-500 dark:text-neutral-400">
+          {t('home.usage', {
+            questions: usage.data.new_questions,
+            questionLimit: usage.data.new_questions_limit,
+            tutor: usage.data.tutor_messages,
+            tutorLimit: usage.data.tutor_messages_limit,
+          })}
+        </Text>
+      </View>
+      <Icon name="chevron" size={14} color="#94A3B8" />
     </Pressable>
   );
 }
@@ -224,11 +497,17 @@ function DiagnosticCard() {
   const router = useRouter();
   const open = useOpenDiagnostic(CURRENT_EXAM.id);
   return (
-    <Card title={t('diagnostic.homeTitle')}>
-      <Text className="text-base text-neutral-700 dark:text-neutral-300">
-        {t('diagnostic.homeBody')}
-      </Text>
+    <Card
+      tone="brand"
+      icon="target"
+      eyebrow={t('home.firstStep')}
+      title={t('diagnostic.homeTitle')}
+    >
+      <Text className="text-base leading-6 text-indigo-50">{t('diagnostic.homeBody')}</Text>
       <Button
+        variant="inverse"
+        size="lg"
+        icon="play"
         label={open.data ? t('diagnostic.resume') : t('diagnostic.start')}
         onPress={() => router.push(open.data ? '/diagnostic/run' : '/diagnostic')}
       />

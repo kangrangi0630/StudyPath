@@ -23,7 +23,7 @@ export function useQuestionPool(exam: ExamDef = CURRENT_EXAM) {
     queryKey: ['questions', exam.id, userId],
     enabled: Boolean(userId),
     staleTime: 30 * 60_000,
-    queryFn: () => fetchQuestionPool(exam),
+    queryFn: () => fetchQuestionPool(exam, { includeGenerated: true }),
   });
 }
 

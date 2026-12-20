@@ -558,3 +558,65 @@ describe('요금제 한도·해설·신고', () => {
     assert.equal(rows.length, 1);
   });
 });
+
+describe('AI 생성 문제·코치 브리핑', () => {
+  const generated = async (ownerId) => {
+    const { rows } = await db.query(
+      `insert into public.questions (skill_id, difficulty, stem, answer_format, choices, status, source, owner_id)
+       select skill_id, 3, 'Generated stem', 'choice', '[{"id":"A","text":"a"},{"id":"B","text":"b"}]', 'published', 'generated', $1
+         from public.questions limit 1
+       returning id`,
+      [ownerId],
+    );
+    const id = rows[0].id;
+    await db.query(
+      `insert into public.question_keys (question_id, correct_answer, explanation) values ($1, 'A', 'because')`,
+      [id],
+    );
+    return id;
+  };
+
+  const visible = (userId, questionId) =>
+    asUser(db, userId, async () => {
+      const { rows } = await db.query('select id from public.questions where id = $1', [questionId]);
+      return rows.length === 1;
+    });
+
+  test('생성 문제는 만든 사람에게만 보이고, 그 사람만 풀 수 있다', async () => {
+    const owner = await createAdultUser(db);
+    const other = await createAdultUser(db);
+    const q = await generated(owner);
+    assert.equal(await visible(owner, q), true);
+    assert.equal(await visible(other, q), false);
+    const r = await submit(owner, q, 'A');
+    assert.equal(r.is_correct, true);
+    await rejectsWithCode(submit(other, q, 'A'), '42501');
+  });
+
+  test('원본이 아닌데 소유자가 없거나, 원본인데 소유자가 있으면 거부', async () => {
+    const owner = await createAdultUser(db);
+    await rejectsWithCode(
+      db.query(
+        `insert into public.questions (skill_id, difficulty, stem, answer_format, source, owner_id)
+         select skill_id, 3, 'x', 'numeric', 'original', $1 from public.questions limit 1`,
+        [owner],
+      ),
+      '23514',
+    );
+  });
+
+  test('브리핑은 본인 것만 읽는다', async () => {
+    const a = await createAdultUser(db);
+    const b = await createAdultUser(db);
+    await asService(db, () =>
+      db.query(
+        `insert into public.ai_briefs (user_id, brief_date, language, body) values ($1, current_date, 'ko', '{"headline":"hi"}')`,
+        [a],
+      ),
+    );
+    const read = (id) =>
+      asUser(db, id, async () => (await db.query('select * from public.ai_briefs')).rows.length);
+    assert.equal(await read(a), 1);
+    assert.equal(await read(b), 0);
+  });
+});

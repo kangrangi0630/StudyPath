@@ -3,8 +3,10 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
-import { Card, MasteryBar } from '@/components/Card';
+import { Card, MasteryBar, Pill } from '@/components/Card';
+import { Icon } from '@/components/Icon';
 import { Screen } from '@/components/Screen';
+import { colors } from '@/components/theme';
 import { masteryLevel } from '@/domain/scoring';
 import { CURRENT_EXAM, remainingNewQuestions, useProgress, useUsage } from '@/features/study/api';
 
@@ -21,68 +23,90 @@ export default function PracticeScreen() {
     router.push({ pathname: '/practice/session', params });
 
   return (
-    <Screen title={t('tabs.practice')} subtitle={t('practice.subtitle')}>
-      {usage.data && remaining !== null ? (
-        <Text className="text-sm text-neutral-600 dark:text-neutral-400">
-          {t('practice.remaining', { count: remaining, limit: usage.data.new_questions_limit })}
-        </Text>
-      ) : null}
+    <Screen
+      title={t('tabs.practice')}
+      subtitle={t('practice.subtitle')}
+      right={
+        usage.data && remaining !== null ? (
+          <Pill
+            icon="bolt"
+            label={t('practice.remainingShort', {
+              count: remaining,
+              limit: usage.data.new_questions_limit,
+            })}
+          />
+        ) : null
+      }
+    >
       {progress.isLoading ? <ActivityIndicator accessibilityLabel={t('common.loading')} /> : null}
 
-      <Card title={t('practice.quickTitle')}>
-        <Button label={t('practice.quickMixed')} onPress={() => start({ kind: 'today' })} />
+      <Card
+        tone="brand"
+        icon="bolt"
+        eyebrow={t('practice.quickTitle')}
+        title={t('practice.quickMixed')}
+      >
+        <Text className="text-sm leading-5 text-indigo-100">{t('practice.quickBody')}</Text>
+        <Button
+          variant="inverse"
+          size="lg"
+          icon="play"
+          label={t('practice.start')}
+          onPress={() => start({ kind: 'today' })}
+        />
         <View className="flex-row gap-2">
-          {CURRENT_EXAM.sections.map((section) => (
-            <View key={section.id} className="flex-1">
-              <Button
-                variant="secondary"
-                label={section.name}
-                onPress={() => start({ kind: 'section', sectionId: section.id })}
-              />
-            </View>
+          {CURRENT_EXAM.sections.map((section, i) => (
+            <Pressable
+              key={section.id}
+              accessibilityRole="button"
+              onPress={() => start({ kind: 'section', sectionId: section.id })}
+              className="min-h-[48px] flex-1 flex-row items-center justify-center gap-2 rounded-2xl bg-white/15 px-3 active:bg-white/25"
+            >
+              <Icon name={i === 0 ? 'text' : 'math'} size={16} color={colors.white} />
+              <Text numberOfLines={1} className="text-sm font-bold text-white">
+                {section.name}
+              </Text>
+            </Pressable>
           ))}
         </View>
       </Card>
 
-      {CURRENT_EXAM.sections.map((section) => (
-        <Card key={section.id} title={section.name}>
+      {CURRENT_EXAM.sections.map((section, i) => (
+        <Card key={section.id} icon={i === 0 ? 'text' : 'math'} title={section.name}>
           {section.domains.map((domain) => (
-            <View key={domain.id} className="gap-2">
-              <Text className="text-sm font-semibold uppercase text-neutral-500">
+            <View key={domain.id} className="gap-1">
+              <Text className="pt-2 text-xs font-bold uppercase tracking-wider text-neutral-400">
                 {domain.name}
               </Text>
               {domain.skills.map((skill) => {
                 const mastery = progress.data?.mastery.get(skill.id);
                 const total = pool.filter((q) => q.skillId === skill.id).length;
                 const unseen = pool.filter((q) => q.skillId === skill.id && !seen.has(q.id)).length;
+                const level =
+                  mastery === undefined
+                    ? t('practice.notMeasured')
+                    : t(`diagnostic.level.${masteryLevel(mastery)}`);
                 return (
                   <Pressable
                     key={skill.id}
                     accessibilityRole="button"
-                    accessibilityLabel={`${skill.name}. ${
-                      mastery === undefined
-                        ? t('practice.notMeasured')
-                        : t(`diagnostic.level.${masteryLevel(mastery)}`)
-                    }. ${t('practice.unseen', { count: unseen, total })}`}
+                    accessibilityLabel={`${skill.name}. ${level}. ${t('practice.unseen', { count: unseen, total })}`}
                     disabled={unseen === 0}
                     onPress={() => start({ kind: 'skill', skillId: skill.id })}
-                    className={`min-h-touch gap-1 rounded-xl border border-neutral-200 p-3 dark:border-neutral-800 ${
+                    className={`min-h-[60px] gap-2 rounded-2xl bg-neutral-50 px-4 py-3 dark:bg-neutral-800/60 ${
                       unseen === 0 ? 'opacity-50' : 'active:opacity-70'
                     }`}
                   >
                     <View className="flex-row items-center justify-between gap-2">
-                      <Text className="flex-1 text-base font-medium text-neutral-900 dark:text-white">
+                      <Text className="flex-1 text-[15px] font-semibold text-ink dark:text-white">
                         {skill.name}
                       </Text>
-                      <Text className="text-xs text-neutral-500">
-                        {t('practice.unseen', { count: unseen, total })}
-                      </Text>
+                      <Text className="text-xs font-medium text-neutral-500">{level}</Text>
+                      <Icon name="chevron" size={12} color="#94A3B8" />
                     </View>
                     <MasteryBar value={mastery} label={skill.name} />
                     <Text className="text-xs text-neutral-500">
-                      {mastery === undefined
-                        ? t('practice.notMeasured')
-                        : t(`diagnostic.level.${masteryLevel(mastery)}`)}
+                      {t('practice.unseen', { count: unseen, total })}
                     </Text>
                   </Pressable>
                 );

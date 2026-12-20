@@ -47,7 +47,8 @@
     "cancel": "取消",
     "close": "关闭",
     "delete": "删除",
-    "save": "保存"
+    "save": "保存",
+    "retry": "重试"
   },
   "auth": {
     "title": "欢迎使用 StudyPath",
@@ -206,7 +207,19 @@
     "scoreTitle": "预估分数",
     "scoreBasis": "基于 {{count}} 次作答",
     "trendLabel": "每周预估分数：{{summary}}",
-    "usage": "免费版今日：新题 {{questions}}/{{questionLimit}} · 辅导 {{tutor}}/{{tutorLimit}}"
+    "usage": "免费版今日：新题 {{questions}}/{{questionLimit}} · 辅导 {{tutor}}/{{tutorLimit}}",
+    "title": "今日学习",
+    "greeting": "欢迎回来",
+    "greetingName": "{{name}}，你好",
+    "streakShort": "{{count}} 天",
+    "allDoneShort": "今日任务已完成",
+    "todayMinutes": "约 {{minutes}} 分钟",
+    "statNew": "新题",
+    "statReview": "复习",
+    "statWords": "单词",
+    "quickTitle": "快速开始",
+    "targetScore": "目标 {{score}}",
+    "firstStep": "第一步"
   },
   "limits": {
     "questionsTitle": "今天的免费题目已用完",
@@ -273,7 +286,10 @@
     "noQuestions": "这里暂时没有新题。试试其他技能或复习。",
     "summaryTitle": "本轮完成",
     "summary": "{{total}} 题中答对 {{correct}} 题",
-    "reviewFlagged": "回看 {{count}} 道标记题"
+    "reviewFlagged": "回看 {{count}} 道标记题",
+    "remainingShort": "剩 {{count}}/{{limit}}",
+    "quickBody": "优先选择你的薄弱技能，并混合两个部分。",
+    "start": "开始"
   },
   "report": {
     "action": "举报",
@@ -341,7 +357,8 @@
     "nativeShort": "母语",
     "explainLocked": "提交答案后才能查看完整讲解。",
     "refusal": "这个请求无法协助。我们回到题目吧。",
-    "unavailable": "辅导老师暂时不可用，请稍后再试。"
+    "unavailable": "辅导老师暂时不可用，请稍后再试。",
+    "remainingShort": "剩 {{count}}/{{limit}}"
   },
   "vocab": {
     "title": "单词本（{{count}}）",
@@ -364,5 +381,25 @@
     "doneTitle": "今天的单词复习完成",
     "doneBody": "{{total}} 个单词中认识 {{known}} 个。",
     "noneDue": "现在没有要复习的单词"
+  },
+  "ai": {
+    "tutorName": "AI 辅导",
+    "coach": "AI 教练",
+    "coachLoading": "正在分析你最近的学习…",
+    "coachUnavailable": "AI 教练暂时不可用",
+    "coachEmptyTitle": "先做几道题吧",
+    "coachEmptyBody": "做几道题后，AI 教练会找出你的规律并建议今天练什么。",
+    "refresh": "刷新分析",
+    "tip": "教练建议",
+    "practiceFocus": "练习 {{skill}}",
+    "coachDisclaimer": "数据来自你的作答记录，AI 只负责解读。",
+    "makeQuestion": "AI 专属题目",
+    "needData": "请先完成诊断",
+    "generating": "正在出题…",
+    "generateSimilar": "用 AI 生成相似新题",
+    "generatedBadge": "AI 生成",
+    "limitBody": "生成 AI 题目会消耗 1 次辅导次数。升级高级版可获得更多次数。",
+    "failedTitle": "未能生成题目",
+    "failedBody": "AI 未能生成有把握的题目，请稍后再试。"
   }
 }

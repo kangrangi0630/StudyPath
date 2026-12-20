@@ -14,3 +14,42 @@ export function anthropic(): Anthropic {
 }
 
 export { Anthropic };
+
+/** 구조화 출력(JSON 스키마) 한 번 호출. 실패하면 null */
+export async function askJson<T>(
+  client: Anthropic,
+  input: {
+    model: string;
+    system: string;
+    user: string;
+    schema: Record<string, unknown>;
+    maxTokens: number;
+    effort?: 'low' | 'medium' | 'high';
+  },
+): Promise<T | null> {
+  const params = {
+    model: input.model,
+    max_tokens: input.maxTokens,
+    system: input.system,
+    messages: [{ role: 'user' as const, content: input.user }],
+    output_config: {
+      effort: input.effort ?? 'low',
+      format: { type: 'json_schema', schema: input.schema },
+    },
+  };
+  const response = input.model.startsWith('claude-sonnet-5-5')
+    ? await client.beta.messages.create({
+        ...params,
+        betas: ['server-side-fallback-2026-07-01'],
+        fallbacks: 'default',
+      } as unknown as Anthropic.Beta.MessageCreateParamsNonStreaming)
+    : await client.messages.create(params as Anthropic.MessageCreateParamsNonStreaming);
+  if (response.stop_reason !== 'end_turn') return null;
+  const block = response.content.find((b) => b.type === 'text');
+  if (!block || block.type !== 'text') return null;
+  try {
+    return JSON.parse(block.text) as T;
+  } catch {
+    return null;
+  }
+}

@@ -47,7 +47,8 @@
     "cancel": "キャンセル",
     "close": "閉じる",
     "delete": "削除",
-    "save": "保存"
+    "save": "保存",
+    "retry": "もう一度"
   },
   "auth": {
     "title": "StudyPath へようこそ",
@@ -206,7 +207,19 @@
     "scoreTitle": "予想スコア",
     "scoreBasis": "{{count}}件の解答に基づく",
     "trendLabel": "週ごとの予想スコア：{{summary}}",
-    "usage": "無料プラン今日：新しい問題 {{questions}}/{{questionLimit}} · チューター {{tutor}}/{{tutorLimit}}"
+    "usage": "無料プラン今日：新しい問題 {{questions}}/{{questionLimit}} · チューター {{tutor}}/{{tutorLimit}}",
+    "title": "今日の学習",
+    "greeting": "おかえりなさい",
+    "greetingName": "{{name}}さん、こんにちは",
+    "streakShort": "{{count}}日",
+    "allDoneShort": "今日はすべて完了",
+    "todayMinutes": "約{{minutes}}分",
+    "statNew": "新しい問題",
+    "statReview": "復習",
+    "statWords": "単語",
+    "quickTitle": "すぐに始める",
+    "targetScore": "目標 {{score}}",
+    "firstStep": "最初のステップ"
   },
   "limits": {
     "questionsTitle": "今日の無料問題を使い切りました",
@@ -273,7 +286,10 @@
     "noQuestions": "今は新しい問題がありません。他のスキルや復習をどうぞ。",
     "summaryTitle": "セッション完了",
     "summary": "{{total}}問中{{correct}}問正解",
-    "reviewFlagged": "マークした{{count}}問を見直す"
+    "reviewFlagged": "マークした{{count}}問を見直す",
+    "remainingShort": "残り {{count}}/{{limit}}",
+    "quickBody": "弱いスキルを中心に、両方の分野から選びます。",
+    "start": "始める"
   },
   "report": {
     "action": "報告",
@@ -341,7 +357,8 @@
     "nativeShort": "母語",
     "explainLocked": "完全な解説は解答を提出した後に見られます。",
     "refusal": "その依頼には対応できません。問題に戻りましょう。",
-    "unavailable": "現在チューターを利用できません。しばらくしてからお試しください。"
+    "unavailable": "現在チューターを利用できません。しばらくしてからお試しください。",
+    "remainingShort": "残り {{count}}/{{limit}}"
   },
   "vocab": {
     "title": "単語帳（{{count}}）",
@@ -364,5 +381,25 @@
     "doneTitle": "今日の単語は完了",
     "doneBody": "{{total}}語中{{known}}語を覚えていました。",
     "noneDue": "今復習する単語はありません"
+  },
+  "ai": {
+    "tutorName": "AIチューター",
+    "coach": "AIコーチ",
+    "coachLoading": "最近の学習を分析中…",
+    "coachUnavailable": "今はAIコーチを利用できません",
+    "coachEmptyTitle": "まず何問か解いてみましょう",
+    "coachEmptyBody": "数問解くと、AIコーチが傾向を見つけて今日の練習を提案します。",
+    "refresh": "分析を更新",
+    "tip": "コーチのヒント",
+    "practiceFocus": "{{skill}}を練習",
+    "coachDisclaimer": "数字は実際の解答記録から計算し、AIは説明だけを行います。",
+    "makeQuestion": "AIおすすめ問題",
+    "needData": "先に診断を受けてください",
+    "generating": "問題を作成中…",
+    "generateSimilar": "AIで似た新しい問題を作る",
+    "generatedBadge": "AI作成",
+    "limitBody": "AI問題の作成はチューター1回分として数えます。プレミアムならもっと使えます。",
+    "failedTitle": "問題を作成できませんでした",
+    "failedBody": "AIが正解に確信を持てる問題を作れませんでした。しばらくしてからお試しください。"
   }
 }

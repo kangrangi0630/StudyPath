@@ -5,7 +5,9 @@ import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
-import { Card } from '@/components/Card';
+import { Card, ListRow, Pill } from '@/components/Card';
+import { Icon } from '@/components/Icon';
+import { colors, shadow } from '@/components/theme';
 import { Screen } from '@/components/Screen';
 import { CURRENT_EXAM, useUsage } from '@/features/study/api';
 import { deleteTutorSession, useTutorSessions } from '@/features/tutor/api';
@@ -31,51 +33,64 @@ export default function TutorScreen() {
     ]);
 
   return (
-    <Screen title={t('tabs.tutor')} subtitle={t('tutor.subtitle')}>
-      {usage.data && usage.data.tutor_messages_limit !== null && usage.data.tier === 'free' ? (
-        <Text className="text-sm text-neutral-600 dark:text-neutral-400">
-          {t('tutor.remaining', {
-            count: Math.max(0, usage.data.tutor_messages_limit - usage.data.tutor_messages),
-            limit: usage.data.tutor_messages_limit,
-          })}
-        </Text>
-      ) : null}
-
-      <Card title={t('tutor.conceptCardTitle')}>
-        <Text className="text-sm text-neutral-600 dark:text-neutral-400">
+    <Screen
+      title={t('tabs.tutor')}
+      subtitle={t('tutor.subtitle')}
+      right={
+        usage.data && usage.data.tutor_messages_limit !== null && usage.data.tier === 'free' ? (
+          <Pill
+            tone="ai"
+            icon="sparkles"
+            label={t('tutor.remainingShort', {
+              count: Math.max(0, usage.data.tutor_messages_limit - usage.data.tutor_messages),
+              limit: usage.data.tutor_messages_limit,
+            })}
+          />
+        ) : null
+      }
+    >
+      <Card
+        tone="ai"
+        icon="sparkles"
+        eyebrow={t('ai.tutorName')}
+        title={t('tutor.conceptCardTitle')}
+      >
+        <Text className="text-sm leading-5 text-neutral-600 dark:text-neutral-300">
           {t('tutor.conceptCardBody')}
         </Text>
         {picking ? (
           CURRENT_EXAM.sections.map((section) => (
-            <View key={section.id} className="gap-2">
-              <Text className="text-sm font-semibold uppercase text-neutral-500">
+            <View key={section.id} className="gap-1 rounded-2xl bg-white p-3 dark:bg-neutral-900">
+              <Text className="px-1 text-xs font-bold uppercase tracking-wider text-neutral-400">
                 {section.name}
               </Text>
               {SKILLS.filter((p) => p.sectionId === section.id).map((p) => (
-                <Pressable
+                <ListRow
                   key={p.skill.id}
-                  accessibilityRole="button"
+                  title={p.skill.name}
                   onPress={() =>
                     router.push({
                       pathname: '/tutor/chat',
                       params: { mode: 'concept', skillId: p.skill.id },
                     })
                   }
-                  className="min-h-touch justify-center rounded-xl border border-neutral-200 px-3 dark:border-neutral-800"
-                >
-                  <Text className="text-base text-neutral-900 dark:text-white">{p.skill.name}</Text>
-                </Pressable>
+                />
               ))}
             </View>
           ))
         ) : (
-          <Button label={t('tutor.pickSkill')} onPress={() => setPicking(true)} />
+          <Button
+            variant="ai"
+            icon="bubble"
+            label={t('tutor.pickSkill')}
+            onPress={() => setPicking(true)}
+          />
         )}
       </Card>
 
       <Text
         accessibilityRole="header"
-        className="text-lg font-bold text-neutral-900 dark:text-white"
+        className="px-1 pt-2 text-lg font-bold text-ink dark:text-white"
       >
         {t('tutor.recent')}
       </Text>
@@ -98,15 +113,23 @@ export default function TutorScreen() {
                 : { mode: 'concept', skillId: s.skill_id ?? '' },
             })
           }
-          className="min-h-touch gap-1 rounded-xl border border-neutral-200 p-3 dark:border-neutral-800"
+          style={shadow}
+          className="min-h-touch gap-1.5 rounded-3xl bg-white p-4 active:opacity-80 dark:bg-neutral-900"
         >
-          <View className="flex-row justify-between gap-2">
-            <Text className="text-xs font-semibold uppercase text-brand">
-              {t(`tutor.mode.${s.mode}`)}
-            </Text>
+          <View className="flex-row items-center justify-between gap-2">
+            <View className="flex-row items-center gap-1.5">
+              <Icon
+                name={s.mode === 'concept' ? 'lightbulb' : 'bubble'}
+                size={13}
+                color={colors.ai}
+              />
+              <Text className="text-xs font-bold uppercase tracking-wider text-ai">
+                {t(`tutor.mode.${s.mode}`)}
+              </Text>
+            </View>
             <Text className="text-xs text-neutral-500">{s.updated_at.slice(0, 10)}</Text>
           </View>
-          <Text numberOfLines={2} className="text-base text-neutral-900 dark:text-white">
+          <Text numberOfLines={2} className="text-base font-medium text-ink dark:text-white">
             {s.summary ?? ''}
           </Text>
           {s.skill_id ? (

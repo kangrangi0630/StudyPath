@@ -47,7 +47,8 @@
     "cancel": "Cancel",
     "close": "Close",
     "delete": "Delete",
-    "save": "Save"
+    "save": "Save",
+    "retry": "Try again"
   },
   "auth": {
     "title": "Welcome to StudyPath",
@@ -206,7 +207,19 @@
     "scoreTitle": "Estimated score",
     "scoreBasis": "Based on {{count}} answers",
     "trendLabel": "Weekly estimated score: {{summary}}",
-    "usage": "Free plan today: {{questions}}/{{questionLimit}} new questions · {{tutor}}/{{tutorLimit}} tutor messages"
+    "usage": "Free plan today: {{questions}}/{{questionLimit}} new questions · {{tutor}}/{{tutorLimit}} tutor messages",
+    "title": "Today's study",
+    "greeting": "Welcome back",
+    "greetingName": "Hi, {{name}}",
+    "streakShort": "{{count}} days",
+    "allDoneShort": "All done for today",
+    "todayMinutes": "About {{minutes}} minutes",
+    "statNew": "New",
+    "statReview": "Review",
+    "statWords": "Words",
+    "quickTitle": "Quick start",
+    "targetScore": "Goal {{score}}",
+    "firstStep": "First step"
   },
   "limits": {
     "questionsTitle": "You've used today's free questions",
@@ -273,7 +286,10 @@
     "noQuestions": "No new questions here right now. Try another skill or review.",
     "summaryTitle": "Session complete",
     "summary": "{{correct}} of {{total}} correct",
-    "reviewFlagged": "Revisit {{count}} marked"
+    "reviewFlagged": "Revisit {{count}} marked",
+    "remainingShort": "{{count}}/{{limit}} left",
+    "quickBody": "Questions picked for your weakest skills, mixing both sections.",
+    "start": "Start"
   },
   "report": {
     "action": "Report",
@@ -341,7 +357,8 @@
     "nativeShort": "Native",
     "explainLocked": "Full explanations open after you submit your answer.",
     "refusal": "The tutor can't help with that. Let's get back to the problem.",
-    "unavailable": "The tutor is unavailable right now. Please try again in a moment."
+    "unavailable": "The tutor is unavailable right now. Please try again in a moment.",
+    "remainingShort": "{{count}}/{{limit}} left"
   },
   "vocab": {
     "title": "Word list ({{count}})",
@@ -364,5 +381,25 @@
     "doneTitle": "All caught up",
     "doneBody": "You knew {{known}} of {{total}} words.",
     "noneDue": "No words to review now"
+  },
+  "ai": {
+    "tutorName": "AI tutor",
+    "coach": "AI coach",
+    "coachLoading": "Analyzing your recent work…",
+    "coachUnavailable": "The AI coach isn't available right now",
+    "coachEmptyTitle": "Solve a few questions first",
+    "coachEmptyBody": "After a few answers, the AI coach finds your patterns and suggests what to practice today.",
+    "refresh": "Refresh analysis",
+    "tip": "Coach's tip",
+    "practiceFocus": "Practice {{skill}}",
+    "coachDisclaimer": "Numbers come from your answers; the AI only explains them.",
+    "makeQuestion": "AI question for me",
+    "needData": "Take the diagnostic first",
+    "generating": "Creating a question…",
+    "generateSimilar": "AI: make a similar question",
+    "generatedBadge": "AI-made",
+    "limitBody": "Making an AI question uses one tutor message. Upgrade to Premium for more.",
+    "failedTitle": "Couldn't create a question",
+    "failedBody": "The AI could not make a question it was sure about. Please try again in a moment."
   }
 }

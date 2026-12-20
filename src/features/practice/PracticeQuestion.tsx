@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
+import { Pill } from '@/components/Card';
 import { MathText } from '@/components/MathText';
 import { QuestionView } from '@/components/QuestionView';
 import { type ReportTarget, ReportSheet } from '@/components/ReportSheet';
@@ -35,6 +36,9 @@ type Props = {
   onFinished: (outcome: QuestionOutcome) => void;
   onNext: () => void;
   onSimilar?: () => void;
+  /** AI가 이 문제와 비슷한 새 문제를 만들어 다음에 넣는다 */
+  onAiSimilar?: () => void;
+  aiBusy?: boolean;
   onLimitReached: () => void;
   isLast: boolean;
 };
@@ -54,6 +58,8 @@ export function PracticeQuestion({
   onFinished,
   onNext,
   onSimilar,
+  onAiSimilar,
+  aiBusy,
   onLimitReached,
   isLast,
 }: Props) {
@@ -248,6 +254,9 @@ export function PracticeQuestion({
               {timerVisible ? formatElapsed(now - startedAt) : '⏱'}
             </Text>
           </Pressable>
+          {question.generated ? (
+            <Pill tone="ai" icon="sparkles" label={t('ai.generatedBadge')} />
+          ) : null}
           <View className="flex-1" />
           <ToolButton
             label={t('practice.strike')}
@@ -302,6 +311,15 @@ export function PracticeQuestion({
                   </View>
                 ) : null}
               </View>
+              {onAiSimilar ? (
+                <Button
+                  variant="ai"
+                  icon="sparkles"
+                  label={aiBusy ? t('ai.generating') : t('ai.generateSimilar')}
+                  loading={aiBusy}
+                  onPress={onAiSimilar}
+                />
+              ) : null}
               <Button label={isLast ? t('practice.finish') : t('common.next')} onPress={onNext} />
             </>
           ) : (

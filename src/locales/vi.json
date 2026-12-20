@@ -47,7 +47,8 @@
     "cancel": "Hủy",
     "close": "Đóng",
     "delete": "Xóa",
-    "save": "Lưu"
+    "save": "Lưu",
+    "retry": "Thử lại"
   },
   "auth": {
     "title": "Chào mừng đến với StudyPath",
@@ -206,7 +207,19 @@
     "scoreTitle": "Điểm dự kiến",
     "scoreBasis": "Dựa trên {{count}} câu trả lời",
     "trendLabel": "Điểm dự kiến theo tuần: {{summary}}",
-    "usage": "Gói miễn phí hôm nay: {{questions}}/{{questionLimit}} câu mới · {{tutor}}/{{tutorLimit}} tin nhắn gia sư"
+    "usage": "Gói miễn phí hôm nay: {{questions}}/{{questionLimit}} câu mới · {{tutor}}/{{tutorLimit}} tin nhắn gia sư",
+    "title": "Học hôm nay",
+    "greeting": "Chào mừng trở lại",
+    "greetingName": "Chào {{name}}",
+    "streakShort": "{{count}} ngày",
+    "allDoneShort": "Đã xong hôm nay",
+    "todayMinutes": "Khoảng {{minutes}} phút",
+    "statNew": "Câu mới",
+    "statReview": "Ôn tập",
+    "statWords": "Từ vựng",
+    "quickTitle": "Bắt đầu nhanh",
+    "targetScore": "Mục tiêu {{score}}",
+    "firstStep": "Bước đầu tiên"
   },
   "limits": {
     "questionsTitle": "Bạn đã dùng hết câu miễn phí hôm nay",
@@ -273,7 +286,10 @@
     "noQuestions": "Hiện không có câu mới ở đây. Hãy thử kỹ năng khác hoặc ôn tập.",
     "summaryTitle": "Hoàn thành phiên",
     "summary": "Đúng {{correct}}/{{total}} câu",
-    "reviewFlagged": "Xem lại {{count}} câu đã đánh dấu"
+    "reviewFlagged": "Xem lại {{count}} câu đã đánh dấu",
+    "remainingShort": "Còn {{count}}/{{limit}}",
+    "quickBody": "Câu hỏi chọn theo kỹ năng yếu nhất, trộn cả hai phần.",
+    "start": "Bắt đầu"
   },
   "report": {
     "action": "Báo cáo",
@@ -341,7 +357,8 @@
     "nativeShort": "Tiếng mẹ đẻ",
     "explainLocked": "Giải thích đầy đủ sẽ mở sau khi bạn nộp đáp án.",
     "refusal": "Gia sư không thể giúp yêu cầu đó. Hãy quay lại bài nhé.",
-    "unavailable": "Gia sư hiện không khả dụng. Vui lòng thử lại sau."
+    "unavailable": "Gia sư hiện không khả dụng. Vui lòng thử lại sau.",
+    "remainingShort": "Còn {{count}}/{{limit}}"
   },
   "vocab": {
     "title": "Sổ từ ({{count}})",
@@ -364,5 +381,25 @@
     "doneTitle": "Đã ôn xong",
     "doneBody": "Bạn đã biết {{known}}/{{total}} từ.",
     "noneDue": "Hiện không có từ cần ôn"
+  },
+  "ai": {
+    "tutorName": "Gia sư AI",
+    "coach": "Huấn luyện viên AI",
+    "coachLoading": "Đang phân tích bài làm gần đây…",
+    "coachUnavailable": "Huấn luyện viên AI hiện không khả dụng",
+    "coachEmptyTitle": "Hãy làm vài câu trước",
+    "coachEmptyBody": "Sau vài câu trả lời, huấn luyện viên AI sẽ tìm ra thói quen của bạn và gợi ý nội dung luyện hôm nay.",
+    "refresh": "Làm mới phân tích",
+    "tip": "Mẹo của huấn luyện viên",
+    "practiceFocus": "Luyện {{skill}}",
+    "coachDisclaimer": "Số liệu lấy từ bài làm của bạn; AI chỉ giải thích.",
+    "makeQuestion": "Câu hỏi AI cho tôi",
+    "needData": "Hãy làm bài chẩn đoán trước",
+    "generating": "Đang tạo câu hỏi…",
+    "generateSimilar": "AI: tạo câu tương tự mới",
+    "generatedBadge": "Do AI tạo",
+    "limitBody": "Tạo câu hỏi AI tính là một tin nhắn gia sư. Nâng cấp Premium để dùng nhiều hơn.",
+    "failedTitle": "Không thể tạo câu hỏi",
+    "failedBody": "AI chưa tạo được câu hỏi chắc chắn đúng. Vui lòng thử lại sau."
   }
 }

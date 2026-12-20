@@ -1,0 +1,85 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { FunctionsHttpError } from '@supabase/supabase-js';
+
+import { useAuthStore } from '@/features/auth/store';
+import { supabase } from '@/lib/supabase';
+
+export type CoachBrief = {
+  headline: string;
+  insights: string[];
+  focus_skill_id: string;
+  focus_skill_name: string;
+  focus_reason: string;
+  tip: string;
+  accuracy: number;
+  answered: number;
+};
+
+/** 서버 함수 오류를 코드로 (tutor_limit, generation_failed, model_failed …) */
+export class AiError extends Error {
+  constructor(
+    public code: string,
+    public detail: Record<string, unknown> = {},
+  ) {
+    super(code);
+  }
+}
+
+async function invoke<T>(name: string, body: Record<string, unknown>): Promise<T> {
+  const { data, error } = await supabase.functions.invoke<T>(name, { body });
+  if (error) {
+    if (error instanceof FunctionsHttpError) {
+      const payload = (await error.context.json().catch(() => ({}))) as {
+        error?: string;
+      } & Record<string, unknown>;
+      throw new AiError(payload.error ?? 'server_error', payload);
+    }
+    throw new AiError('network');
+  }
+  return data as T;
+}
+
+/** 오늘의 AI 코치 브리핑 (서버가 하루 1번 만들어 캐시). 기록이 적으면 null */
+export function useCoachBrief(language: string) {
+  const userId = useAuthStore((s) => s.session?.user.id);
+  return useQuery({
+    queryKey: ['coach-brief', userId, language],
+    enabled: Boolean(userId),
+    staleTime: 60 * 60_000,
+    retry: false,
+    queryFn: async () =>
+      (await invoke<{ brief: CoachBrief | null }>('coach-brief', { language })).brief,
+  });
+}
+
+export function useRefreshCoachBrief(language: string) {
+  const queryClient = useQueryClient();
+  const userId = useAuthStore((s) => s.session?.user.id);
+  return useMutation({
+    mutationFn: async () =>
+      (await invoke<{ brief: CoachBrief | null }>('coach-brief', { language, refresh: true }))
+        .brief,
+    onSuccess: (brief) => queryClient.setQueryData(['coach-brief', userId, language], brief),
+  });
+}
+
+/** AI 맞춤 문제 만들기 → 새 문제 id. 문제 목록 캐시를 새로 고친다 */
+export function useGenerateQuestion() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: {
+      questionId?: string;
+      skillId?: string;
+      misconceptionId?: string;
+    }) => {
+      const { question_id } = await invoke<{ question_id: string }>('generate-question', {
+        question_id: input.questionId,
+        skill_id: input.skillId,
+        misconception_id: input.misconceptionId,
+      });
+      await queryClient.invalidateQueries({ queryKey: ['questions'] });
+      await queryClient.invalidateQueries({ queryKey: ['usage'] });
+      return question_id;
+    },
+  });
+}

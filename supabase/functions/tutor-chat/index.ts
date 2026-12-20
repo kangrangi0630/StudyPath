@@ -121,6 +121,7 @@ Deno.serve(async (req) => {
         .select('id, skill_id, difficulty, passage, stem, choices')
         .eq('id', questionId)
         .eq('status', 'published')
+        .or(`owner_id.is.null,owner_id.eq.${user.id}`)
         .maybeSingle(),
       admin
         .from('question_keys')

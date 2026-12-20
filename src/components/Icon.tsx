@@ -1,0 +1,59 @@
+import { SymbolView } from 'expo-symbols';
+import { Text } from 'react-native';
+
+import { colors } from './theme';
+
+// 앱에서 쓰는 아이콘 이름 → iOS SF Symbol / Android Material Symbol
+const ICONS = {
+  home: { ios: 'house.fill', android: 'home' },
+  sparkles: { ios: 'sparkles', android: 'auto_awesome' },
+  flame: { ios: 'flame.fill', android: 'local_fire_department' },
+  target: { ios: 'target', android: 'my_location' },
+  chart: { ios: 'chart.line.uptrend.xyaxis', android: 'trending_up' },
+  play: { ios: 'play.fill', android: 'play_arrow' },
+  bolt: { ios: 'bolt.fill', android: 'bolt' },
+  book: { ios: 'book.fill', android: 'menu_book' },
+  cards: { ios: 'rectangle.on.rectangle.angled', android: 'style' },
+  bubble: { ios: 'bubble.left.and.bubble.right.fill', android: 'forum' },
+  wand: { ios: 'wand.and.stars', android: 'auto_fix_high' },
+  repeat: { ios: 'arrow.triangle.2.circlepath', android: 'replay' },
+  calendar: { ios: 'calendar', android: 'calendar_month' },
+  check: { ios: 'checkmark.circle.fill', android: 'check_circle' },
+  chevron: { ios: 'chevron.right', android: 'chevron_right' },
+  lightbulb: { ios: 'lightbulb.fill', android: 'lightbulb' },
+  crown: { ios: 'crown.fill', android: 'workspace_premium' },
+  person: { ios: 'person.crop.circle.fill', android: 'account_circle' },
+  gear: { ios: 'gearshape.fill', android: 'settings' },
+  math: { ios: 'function', android: 'functions' },
+  text: { ios: 'text.book.closed.fill', android: 'import_contacts' },
+  clock: { ios: 'clock.fill', android: 'schedule' },
+  refresh: { ios: 'arrow.clockwise', android: 'refresh' },
+  warning: { ios: 'exclamationmark.triangle.fill', android: 'warning' },
+} as const;
+
+export type IconName = keyof typeof ICONS;
+
+export function Icon({
+  name,
+  size = 20,
+  color = colors.ink,
+}: {
+  name: IconName;
+  size?: number;
+  color?: string;
+}) {
+  const icon = ICONS[name];
+  return (
+    <SymbolView
+      // 아이콘은 장식: 옆의 글자가 뜻을 전한다
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      name={{ ios: icon.ios, android: icon.android }}
+      size={size}
+      tintColor={color}
+      type="monochrome"
+      fallback={<Text style={{ fontSize: size * 0.8, color }}>•</Text>}
+      style={{ width: size, height: size }}
+    />
+  );
+}

@@ -47,7 +47,8 @@
     "cancel": "취소",
     "close": "닫기",
     "delete": "삭제",
-    "save": "저장"
+    "save": "저장",
+    "retry": "다시 시도"
   },
   "auth": {
     "title": "StudyPath에 오신 것을 환영합니다",
@@ -206,7 +207,19 @@
     "scoreTitle": "예상 점수",
     "scoreBasis": "{{count}}개 답 기준",
     "trendLabel": "주별 예상 점수: {{summary}}",
-    "usage": "무료 플랜 오늘: 새 문제 {{questions}}/{{questionLimit}} · 튜터 {{tutor}}/{{tutorLimit}}"
+    "usage": "무료 플랜 오늘: 새 문제 {{questions}}/{{questionLimit}} · 튜터 {{tutor}}/{{tutorLimit}}",
+    "title": "오늘의 공부",
+    "greeting": "다시 만나서 반가워요",
+    "greetingName": "{{name}}님, 안녕하세요",
+    "streakShort": "{{count}}일",
+    "allDoneShort": "오늘 할 일 완료",
+    "todayMinutes": "약 {{minutes}}분",
+    "statNew": "새 문제",
+    "statReview": "복습",
+    "statWords": "단어",
+    "quickTitle": "바로 시작",
+    "targetScore": "목표 {{score}}",
+    "firstStep": "첫 단계"
   },
   "limits": {
     "questionsTitle": "오늘의 무료 문제를 모두 풀었어요",
@@ -273,7 +286,10 @@
     "noQuestions": "지금은 풀 새 문제가 없어요. 다른 스킬이나 복습을 해 보세요.",
     "summaryTitle": "세션 완료",
     "summary": "{{total}}문제 중 {{correct}}개 정답",
-    "reviewFlagged": "표시한 {{count}}문제 다시 보기"
+    "reviewFlagged": "표시한 {{count}}문제 다시 보기",
+    "remainingShort": "{{count}}/{{limit}} 남음",
+    "quickBody": "약한 스킬 위주로 두 영역을 섞어 골라 드려요.",
+    "start": "시작하기"
   },
   "report": {
     "action": "신고",
@@ -341,7 +357,8 @@
     "nativeShort": "모국어",
     "explainLocked": "전체 해설은 답을 제출한 뒤에 볼 수 있어요.",
     "refusal": "그 요청은 도와드릴 수 없어요. 문제로 돌아가 볼까요?",
-    "unavailable": "지금은 튜터를 쓸 수 없어요. 잠시 뒤 다시 시도해 주세요."
+    "unavailable": "지금은 튜터를 쓸 수 없어요. 잠시 뒤 다시 시도해 주세요.",
+    "remainingShort": "{{count}}/{{limit}} 남음"
   },
   "vocab": {
     "title": "단어장 ({{count}})",
@@ -364,5 +381,25 @@
     "doneTitle": "오늘 단어 복습 끝",
     "doneBody": "{{total}}개 중 {{known}}개를 알았어요.",
     "noneDue": "지금 복습할 단어가 없어요"
+  },
+  "ai": {
+    "tutorName": "AI 튜터",
+    "coach": "AI 코치",
+    "coachLoading": "최근 기록을 분석하는 중…",
+    "coachUnavailable": "지금은 AI 코치를 불러올 수 없어요",
+    "coachEmptyTitle": "먼저 문제를 몇 개 풀어 보세요",
+    "coachEmptyBody": "몇 문제만 풀면 AI 코치가 패턴을 찾아 오늘 연습할 것을 알려 드려요.",
+    "refresh": "분석 새로 고침",
+    "tip": "코치의 팁",
+    "practiceFocus": "{{skill}} 연습하기",
+    "coachDisclaimer": "숫자는 실제 풀이 기록에서 계산하고, AI는 설명만 해요.",
+    "makeQuestion": "AI 맞춤 문제",
+    "needData": "진단을 먼저 해 주세요",
+    "generating": "문제를 만드는 중…",
+    "generateSimilar": "AI로 비슷한 새 문제 만들기",
+    "generatedBadge": "AI 생성",
+    "limitBody": "AI 문제 만들기는 튜터 질문 1회로 계산돼요. 프리미엄에서는 더 많이 쓸 수 있어요.",
+    "failedTitle": "문제를 만들지 못했어요",
+    "failedBody": "AI가 정답을 확신할 수 있는 문제를 만들지 못했어요. 잠시 뒤 다시 시도해 주세요."
   }
 }
