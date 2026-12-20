@@ -1,6 +1,5 @@
 import '../global.css';
 import '@/lib/i18n';
-import '@/lib/monitoring';
 
 import { QueryClientProvider } from '@tanstack/react-query';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
