@@ -1,10 +1,15 @@
 import { NativeTabs } from 'expo-router/native-tabs';
 import { useTranslation } from 'react-i18next';
 
+import { colors } from '@/components/theme';
+import { dueRows, useReviewQueue } from '@/features/review/api';
+
 export default function TabsLayout() {
   const { t } = useTranslation();
+  const review = useReviewQueue();
+  const due = dueRows(review.data).length;
   return (
-    <NativeTabs>
+    <NativeTabs tintColor={colors.brand} badgeBackgroundColor={colors.streak}>
       <NativeTabs.Trigger name="home">
         <NativeTabs.Trigger.Label>{t('tabs.home')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="house" md="home" />
@@ -16,6 +21,10 @@ export default function TabsLayout() {
       <NativeTabs.Trigger name="review">
         <NativeTabs.Trigger.Label>{t('tabs.review')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="arrow.clockwise" md="replay" />
+        {/* 오늘 복습할 문제 수: 돌아올 이유를 탭에서 바로 보여 준다 */}
+        {due > 0 ? (
+          <NativeTabs.Trigger.Badge>{due > 99 ? '99+' : String(due)}</NativeTabs.Trigger.Badge>
+        ) : null}
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="tutor">
         <NativeTabs.Trigger.Label>{t('tabs.tutor')}</NativeTabs.Trigger.Label>

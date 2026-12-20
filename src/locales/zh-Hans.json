@@ -219,7 +219,11 @@
     "statWords": "单词",
     "quickTitle": "快速开始",
     "targetScore": "目标 {{score}}",
-    "firstStep": "第一步"
+    "firstStep": "第一步",
+    "weekLabel": "最近 7 天中学习了 {{count}} 天",
+    "toTarget": "距离目标还差 {{points}} 分",
+    "targetReached": "已达到目标分数",
+    "trendNeedsMore": "坚持到下周，就能看到每周分数趋势。"
   },
   "limits": {
     "questionsTitle": "今天的免费题目已用完",
@@ -294,7 +298,16 @@
     "summaryGood": "进步不错",
     "summaryKeep": "错题正是进步的机会",
     "accuracy": "正确率",
-    "correctCount": "答对"
+    "correctCount": "答对",
+    "difficulty": "难度 {{level}}/5",
+    "submitAgain": "再次提交",
+    "seeExplanation": "看看下面的解析再确认一下。",
+    "timeSpent": "用时",
+    "avgTime": "每题平均 {{time}}",
+    "byQuestion": "逐题结果",
+    "questionN": "第 {{n}} 题",
+    "secondTry": "第二次答对",
+    "retryWrong": "重做 {{count}} 道错题"
   },
   "report": {
     "action": "举报",

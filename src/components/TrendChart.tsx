@@ -13,6 +13,17 @@ export function TrendChart({
 }) {
   const { t } = useTranslation();
   if (points.length === 0) return null;
+  if (points.length === 1) {
+    // 한 주치만 있으면 막대 하나가 어색하다: 추세 대신 안내만
+    return (
+      <View className="flex-row items-center gap-3 rounded-2xl border border-dashed border-neutral-200 px-4 py-3 dark:border-neutral-700">
+        <View className="h-2.5 w-2.5 rounded-full bg-brand" />
+        <Text className="flex-1 text-sm text-neutral-500 dark:text-neutral-400">
+          {t('home.trendNeedsMore')}
+        </Text>
+      </View>
+    );
+  }
   const lo = Math.max(scale.min, Math.min(...points.map((p) => p.low)) - 50);
   const hi = Math.min(scale.max, Math.max(...points.map((p) => p.high)) + 50);
   const height = 120;

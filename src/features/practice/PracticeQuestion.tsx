@@ -1,13 +1,16 @@
+import { listSkills } from '@exam-content/index';
 import { useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
 import { Pill } from '@/components/Card';
-import { Icon } from '@/components/Icon';
+import { Icon, type IconName } from '@/components/Icon';
 import { MathText } from '@/components/MathText';
 import { Feedback, haptic, PopIn } from '@/components/motion';
+import { colors } from '@/components/theme';
 import { PassageGuideSheet } from '@/components/PassageGuideSheet';
 import { ReasoningSheet } from '@/components/ReasoningSheet';
 import { QuestionView } from '@/components/QuestionView';
@@ -18,6 +21,7 @@ import { TutorChat } from '@/features/tutor/TutorChat';
 import { useLayout } from '@/hooks/useLayout';
 import {
   type AttemptContext,
+  CURRENT_EXAM,
   DailyLimitError,
   type Question,
   submitAnswer,
@@ -29,7 +33,15 @@ import { track } from '@/lib/analytics';
 
 type Phase = 'answering' | 'retry' | 'revealed';
 
-export type QuestionOutcome = { questionId: string; correct: boolean; firstTryCorrect: boolean };
+export type QuestionOutcome = {
+  questionId: string;
+  skillId: string;
+  correct: boolean;
+  firstTryCorrect: boolean;
+  elapsedMs: number;
+};
+
+const SKILL_NAMES = new Map(listSkills(CURRENT_EXAM).map((p) => [p.skill.id, p.skill.name]));
 
 type Props = {
   question: Question;
@@ -86,6 +98,7 @@ export function PracticeQuestion({
   const [guideOpen, setGuideOpen] = useState(false);
   const [reasonOpen, setReasonOpen] = useState(false);
   const [timerVisible, setTimerVisible] = useState(true);
+  const [revealKey, setRevealKey] = useState(0);
   const [panel, setPanel] = useState<{
     mode: 'hint' | 'explain';
     level: number;
@@ -128,10 +141,13 @@ export function PracticeQuestion({
         setPhase('retry');
       } else {
         setPhase('revealed');
+        setRevealKey((k) => k + 1);
         onFinished({
           questionId: question.id,
+          skillId: question.skillId,
           correct: r.is_correct,
           firstTryCorrect: r.is_correct && r.attempt_number === 1,
+          elapsedMs: Date.now() - startedAt,
         });
         if (context === 'review')
           await scheduleAfterReview(reviewRow, r.is_correct).catch(() => undefined);
@@ -172,70 +188,19 @@ export function PracticeQuestion({
 
   const footer = (
     <View className="gap-3">
-      {phase === 'retry' ? (
-        <Feedback feedback="wrong">
-          <View
-            accessibilityLiveRegion="polite"
-            className="rounded-xl bg-amber-50 p-4 dark:bg-amber-950"
-          >
-            <Text className="text-base font-semibold text-amber-800 dark:text-amber-200">
-              {t('practice.tryAgain')}
-            </Text>
-            <Text className="text-sm text-amber-800 dark:text-amber-200">
-              {t('practice.tryAgainBody')}
-            </Text>
-          </View>
-        </Feedback>
-      ) : null}
-      {revealed && result ? (
-        <Feedback feedback={result.is_correct ? 'correct' : 'wrong'}>
-          <View
-            accessibilityLiveRegion="polite"
-            className={`gap-2 rounded-2xl p-4 ${
-              result.is_correct ? 'bg-green-50 dark:bg-green-950' : 'bg-red-50 dark:bg-red-950'
-            }`}
-          >
-            <View className="flex-row items-center gap-2">
-              <PopIn>
-                <View
-                  className={`h-8 w-8 items-center justify-center rounded-full ${
-                    result.is_correct ? 'bg-green-600' : 'bg-red-500'
-                  }`}
-                >
-                  <Icon name={result.is_correct ? 'check' : 'refresh'} size={16} color="#FFFFFF" />
-                </View>
-              </PopIn>
-              <Text
-                className={`text-lg font-bold ${
-                  result.is_correct
-                    ? 'text-green-800 dark:text-green-300'
-                    : 'text-red-800 dark:text-red-300'
-                }`}
-              >
-                {result.is_correct ? t('practice.correct') : t('practice.incorrect')}
-              </Text>
-            </View>
-            {correctAnswer && !result.is_correct ? (
-              <Text className="text-base text-neutral-800 dark:text-neutral-200">
-                {t('practice.correctAnswerIs', { answer: correctAnswer })}
-              </Text>
-            ) : null}
-            {!result.is_correct ? (
-              <Text className="text-sm text-neutral-600 dark:text-neutral-400">
-                {t('practice.addedToReview')}
-              </Text>
-            ) : null}
-          </View>
-        </Feedback>
-      ) : null}
       {revealed && explanationText ? (
-        <View className="gap-2 rounded-xl border border-neutral-200 p-4 dark:border-neutral-800">
-          <Text
-            accessibilityRole="header"
-            className="text-base font-bold text-neutral-900 dark:text-white"
-          >
-            {t('practice.explanation')}
-          </Text>
+        <View className="gap-3 rounded-3xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-900">
+          <View className="flex-row items-center gap-2">
+            <View className="h-8 w-8 items-center justify-center rounded-xl bg-amber-50 dark:bg-amber-950">
+              <Icon name="lightbulb" size={16} color={colors.warning} />
+            </View>
+            <Text
+              accessibilityRole="header"
+              className="text-base font-bold text-neutral-900 dark:text-white"
+            >
+              {t('practice.explanation')}
+            </Text>
+          </View>
           <MathText text={explanationText} fontSize={16} />
           {translated?.text ? (
             <>
@@ -284,46 +249,75 @@ export function PracticeQuestion({
           ) : null}
         </View>
       ) : null}
-      {error ? <Text className="text-sm text-red-600">{error}</Text> : null}
     </View>
   );
 
   return (
     <View className="flex-1 flex-row">
       <View className="flex-1">
-        {/* 도구 막대: 타이머 · 나중에 보기 · 선지 지우기 */}
-        <View className="flex-row items-center gap-2 border-b border-neutral-200 px-3 dark:border-neutral-800">
+        {/* 도구 막대: 스킬·난이도 · 타이머 · 선지 지우기 · 나중에 보기 */}
+        <View className="flex-row items-center gap-1.5 border-b border-neutral-100 px-3 pb-2 dark:border-neutral-900">
+          <View
+            accessible
+            accessibilityLabel={`${SKILL_NAMES.get(question.skillId) ?? ''}. ${t('practice.difficulty', { level: question.difficulty })}`}
+            className="flex-1 flex-row items-center gap-2 overflow-hidden"
+          >
+            {question.generated ? (
+              <View className="h-7 w-7 items-center justify-center rounded-full bg-ai-soft dark:bg-violet-950">
+                <Icon name="sparkles" size={13} color={colors.ai} />
+              </View>
+            ) : null}
+            <View className="shrink gap-0.5">
+              <Text
+                numberOfLines={1}
+                className="text-[13px] font-bold text-neutral-700 dark:text-neutral-200"
+              >
+                {SKILL_NAMES.get(question.skillId) ?? ''}
+              </Text>
+              <DifficultyDots level={question.difficulty} />
+            </View>
+          </View>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={timerVisible ? t('practice.hideTimer') : t('practice.showTimer')}
             onPress={() => setTimerVisible((v) => !v)}
-            className="min-h-touch justify-center px-2"
+            className="min-h-touch flex-row items-center justify-center gap-1 rounded-full px-2.5 active:bg-neutral-100 dark:active:bg-neutral-800"
           >
-            <Text className="font-mono text-base text-neutral-700 dark:text-neutral-300">
-              {timerVisible ? formatElapsed(now - startedAt) : '⏱'}
-            </Text>
+            <Icon name={timerVisible ? 'timer' : 'eyeSlash'} size={15} color={colors.muted} />
+            {timerVisible ? (
+              <Text
+                style={{ fontVariant: ['tabular-nums'] }}
+                className="text-[15px] font-semibold text-neutral-600 dark:text-neutral-300"
+              >
+                {formatElapsed(now - startedAt)}
+              </Text>
+            ) : null}
           </Pressable>
-          {question.generated ? (
-            <Pill tone="ai" icon="sparkles" label={t('ai.generatedBadge')} />
-          ) : null}
-          <View className="flex-1" />
           {!question.passage && !revealed ? (
             <ToolButton
+              icon="text"
               label={t('guide.mathShort')}
               active={guideOpen}
               onPress={() => setGuideOpen(true)}
             />
           ) : null}
+          {question.answerFormat === 'choice' && !revealed ? (
+            <ToolButton
+              icon="strike"
+              label={t('practice.strike')}
+              active={strikeMode}
+              onPress={() => setStrikeMode((v) => !v)}
+            />
+          ) : null}
           <ToolButton
-            label={t('practice.strike')}
-            active={strikeMode}
-            disabled={revealed || question.answerFormat !== 'choice'}
-            onPress={() => setStrikeMode((v) => !v)}
-          />
-          <ToolButton
+            icon={flagged ? 'flag' : 'flagOutline'}
             label={flagged ? t('practice.flagged') : t('practice.flag')}
             active={flagged}
-            onPress={onToggleFlag}
+            activeColor={colors.warning}
+            onPress={() => {
+              haptic.select();
+              onToggleFlag();
+            }}
           />
         </View>
 
@@ -348,32 +342,51 @@ export function PracticeQuestion({
               : null
           }
           footer={footer}
+          scrollToFooterKey={revealKey}
         />
 
-        <View className="gap-2 border-t border-neutral-200 p-3 dark:border-neutral-800">
+        <ResultPanel
+          phase={phase}
+          correct={result?.is_correct ?? null}
+          correctAnswer={correctAnswer}
+          showAnswer={question.answerFormat === 'choice' || !!correctAnswer}
+        >
           {revealed ? (
             <>
               <View className="flex-row gap-2">
                 <View className="flex-1">
                   <Button
-                    variant="secondary"
+                    variant={result?.is_correct ? 'ghost' : 'secondary'}
+                    icon="bubble"
                     label={t('practice.askTutor')}
                     onPress={() => openTutor('explain')}
                   />
                 </View>
                 {onSimilar ? (
                   <View className="flex-1">
-                    <Button variant="secondary" label={t('practice.similar')} onPress={onSimilar} />
+                    <Button
+                      variant={result?.is_correct ? 'ghost' : 'secondary'}
+                      icon="repeat"
+                      label={t('practice.similar')}
+                      onPress={onSimilar}
+                    />
                   </View>
                 ) : null}
               </View>
-              <Button label={isLast ? t('practice.finish') : t('common.next')} onPress={onNext} />
+              <Button
+                size="lg"
+                icon={isLast ? 'check' : 'arrowRight'}
+                label={isLast ? t('practice.finish') : t('common.next')}
+                onPress={onNext}
+              />
             </>
           ) : (
             <View className="flex-row gap-2">
-              <View className="flex-1">
+              <View className="flex-[0.9]">
                 <Button
                   variant="secondary"
+                  size="lg"
+                  icon={hintLevel >= 3 ? 'bubble' : 'lightbulb'}
                   label={
                     hintLevel >= 3
                       ? t('practice.askTutor')
@@ -382,9 +395,10 @@ export function PracticeQuestion({
                   onPress={hintLevel >= 3 ? () => openTutor('hint', 3) : askHint}
                 />
               </View>
-              <View className="flex-1">
+              <View className="flex-[1.1]">
                 <Button
-                  label={t('practice.submit')}
+                  size="lg"
+                  label={phase === 'retry' ? t('practice.submitAgain') : t('practice.submit')}
                   onPress={() => void submit()}
                   disabled={!answer.trim()}
                   loading={submitting}
@@ -392,7 +406,8 @@ export function PracticeQuestion({
               </View>
             </View>
           )}
-        </View>
+          {error ? <Text className="text-center text-sm text-red-600">{error}</Text> : null}
+        </ResultPanel>
       </View>
       {panel && isSplit ? (
         <View className="w-[400px] border-l border-neutral-200 dark:border-neutral-800">
@@ -434,29 +449,140 @@ export function PracticeQuestion({
 }
 
 function ToolButton({
+  icon,
   label,
   active,
+  activeColor = colors.brand,
   disabled,
   onPress,
 }: {
+  icon: IconName;
   label: string;
   active: boolean;
+  activeColor?: string;
   disabled?: boolean;
   onPress: () => void;
 }) {
   return (
     <Pressable
       accessibilityRole="togglebutton"
+      accessibilityLabel={label}
       accessibilityState={{ checked: active, disabled }}
       disabled={disabled}
       onPress={onPress}
-      className={`min-h-touch justify-center rounded-lg px-3 ${active ? 'bg-brand' : ''} ${
+      className={`min-h-touch min-w-touch items-center justify-center rounded-full active:bg-neutral-100 dark:active:bg-neutral-800 ${
         disabled ? 'opacity-40' : ''
       }`}
     >
-      <Text className={`text-sm font-semibold ${active ? 'text-white' : 'text-brand'}`}>
-        {label}
-      </Text>
+      <View
+        className="h-9 w-9 items-center justify-center rounded-full"
+        style={active ? { backgroundColor: activeColor } : undefined}
+      >
+        <Icon name={icon} size={17} color={active ? colors.white : colors.muted} />
+      </View>
     </Pressable>
+  );
+}
+
+/** 난이도 1–5를 점 다섯 개로 */
+function DifficultyDots({ level }: { level: number }) {
+  return (
+    <View className="flex-row gap-0.5">
+      {[1, 2, 3, 4, 5].map((i) => (
+        <View
+          key={i}
+          className={`h-1.5 w-3 rounded-full ${
+            i <= level ? 'bg-brand dark:bg-indigo-400' : 'bg-neutral-200 dark:bg-neutral-800'
+          }`}
+        />
+      ))}
+    </View>
+  );
+}
+
+/**
+ * 하단 고정 패널. 제출 전엔 버튼만, 결과가 나오면 패널 전체가 정답(초록)·오답(빨강)·재시도(주황)
+ * 색으로 바뀌어 스크롤하지 않아도 결과가 보인다.
+ */
+function ResultPanel({
+  phase,
+  correct,
+  correctAnswer,
+  showAnswer,
+  children,
+}: {
+  phase: Phase;
+  correct: boolean | null;
+  correctAnswer: string | null;
+  showAnswer: boolean;
+  children: ReactNode;
+}) {
+  const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
+  const tone =
+    phase === 'retry' ? 'retry' : phase === 'revealed' ? (correct ? 'correct' : 'wrong') : null;
+  const surface = {
+    correct: 'bg-green-50 dark:bg-green-950',
+    wrong: 'bg-red-50 dark:bg-red-950',
+    retry: 'bg-amber-50 dark:bg-amber-950',
+  };
+  const ink = {
+    correct: 'text-green-800 dark:text-green-200',
+    wrong: 'text-red-800 dark:text-red-200',
+    retry: 'text-amber-800 dark:text-amber-200',
+  };
+  const disc = { correct: '#16A34A', wrong: '#E11D48', retry: '#D97706' };
+  return (
+    <View
+      style={{ paddingBottom: Math.max(insets.bottom, 12) }}
+      className={`gap-3 px-4 pt-3 ${
+        tone
+          ? surface[tone]
+          : 'border-t border-neutral-100 bg-white dark:border-neutral-900 dark:bg-neutral-950'
+      }`}
+    >
+      {tone ? (
+        <Feedback feedback={tone === 'correct' ? 'correct' : 'wrong'}>
+          <View accessibilityLiveRegion="polite" accessible className="flex-row items-center gap-3">
+            <PopIn>
+              <View
+                className="h-10 w-10 items-center justify-center rounded-full"
+                style={{ backgroundColor: disc[tone] }}
+              >
+                <Icon
+                  name={tone === 'correct' ? 'check' : tone === 'wrong' ? 'close' : 'refresh'}
+                  size={tone === 'correct' ? 22 : 18}
+                  color={colors.white}
+                />
+              </View>
+            </PopIn>
+            <View className="flex-1 gap-0.5">
+              <Text className={`text-lg font-extrabold ${ink[tone]}`}>
+                {tone === 'correct'
+                  ? t('practice.correct')
+                  : tone === 'wrong'
+                    ? t('practice.incorrect')
+                    : t('practice.tryAgain')}
+              </Text>
+              <Text className={`text-sm ${ink[tone]}`}>
+                {tone === 'retry'
+                  ? t('practice.tryAgainBody')
+                  : tone === 'wrong'
+                    ? [
+                        showAnswer && correctAnswer
+                          ? t('practice.correctAnswerIs', { answer: correctAnswer })
+                          : null,
+                        t('practice.addedToReview'),
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')
+                    : t('practice.seeExplanation')}
+              </Text>
+            </View>
+          </View>
+        </Feedback>
+      ) : null}
+      {children}
+    </View>
   );
 }

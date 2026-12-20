@@ -28,3 +28,14 @@ export function computeStreak(days: readonly IsoDate[], today: IsoDate): Streak 
 
   return { current, longest, activeToday };
 }
+
+export type DayMark = { date: IsoDate; active: boolean; today: boolean };
+
+/** 오늘로 끝나는 최근 n일의 학습 여부 (오래된 날 → 오늘 순). 홈의 주간 스트릭 줄에 쓴다 */
+export function recentDays(days: readonly IsoDate[], today: IsoDate, n = 7): DayMark[] {
+  const set = new Set(days);
+  return Array.from({ length: n }, (_, i) => {
+    const date = addDays(today, i - (n - 1));
+    return { date, active: set.has(date), today: date === today };
+  });
+}

@@ -1,4 +1,4 @@
-import { computeStreak } from '../streak';
+import { computeStreak, recentDays } from '../streak';
 
 describe('computeStreak', () => {
   it('오늘까지 연속', () => {
@@ -23,5 +23,30 @@ describe('computeStreak', () => {
 
   it('기록 없음', () => {
     expect(computeStreak([], '2026-12-19')).toEqual({ current: 0, longest: 0, activeToday: false });
+  });
+});
+
+describe('recentDays', () => {
+  it('오늘로 끝나는 7일, 오래된 날부터', () => {
+    const marks = recentDays(['2026-12-15', '2026-12-19', '2026-12-30'], '2026-12-19');
+    expect(marks.map((m) => m.date)).toEqual([
+      '2026-12-13',
+      '2026-12-14',
+      '2026-12-15',
+      '2026-12-16',
+      '2026-12-17',
+      '2026-12-18',
+      '2026-12-19',
+    ]);
+    expect(marks.filter((m) => m.active).map((m) => m.date)).toEqual(['2026-12-15', '2026-12-19']);
+    expect(marks.filter((m) => m.today).map((m) => m.date)).toEqual(['2026-12-19']);
+  });
+
+  it('월 경계를 넘는다', () => {
+    expect(recentDays([], '2027-01-02', 3).map((m) => m.date)).toEqual([
+      '2026-12-31',
+      '2027-01-01',
+      '2027-01-02',
+    ]);
   });
 });

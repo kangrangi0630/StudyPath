@@ -219,7 +219,11 @@
     "statWords": "Từ vựng",
     "quickTitle": "Bắt đầu nhanh",
     "targetScore": "Mục tiêu {{score}}",
-    "firstStep": "Bước đầu tiên"
+    "firstStep": "Bước đầu tiên",
+    "weekLabel": "Đã học {{count}}/7 ngày gần đây",
+    "toTarget": "Còn {{points}} điểm nữa đến mục tiêu",
+    "targetReached": "Bạn đã đạt điểm mục tiêu",
+    "trendNeedsMore": "Luyện đến tuần sau để xem xu hướng điểm theo tuần."
   },
   "limits": {
     "questionsTitle": "Bạn đã dùng hết câu miễn phí hôm nay",
@@ -294,7 +298,16 @@
     "summaryGood": "Tiến bộ tốt",
     "summaryKeep": "Sai là cách để tiến bộ",
     "accuracy": "Tỉ lệ đúng",
-    "correctCount": "Câu đúng"
+    "correctCount": "Câu đúng",
+    "difficulty": "Độ khó {{level}}/5",
+    "submitAgain": "Nộp lại",
+    "seeExplanation": "Xem lời giải bên dưới để kiểm tra lại.",
+    "timeSpent": "Thời gian",
+    "avgTime": "Trung bình {{time}} mỗi câu",
+    "byQuestion": "Kết quả từng câu",
+    "questionN": "Câu {{n}}",
+    "secondTry": "Đúng ở lần thử thứ hai",
+    "retryWrong": "Làm lại {{count}} câu sai"
   },
   "report": {
     "action": "Báo cáo",

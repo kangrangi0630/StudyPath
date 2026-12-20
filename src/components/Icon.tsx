@@ -29,6 +29,17 @@ const ICONS = {
   clock: { ios: 'clock.fill', android: 'schedule' },
   refresh: { ios: 'arrow.clockwise', android: 'refresh' },
   warning: { ios: 'exclamationmark.triangle.fill', android: 'warning' },
+  close: { ios: 'xmark', android: 'close' },
+  flag: { ios: 'flag.fill', android: 'flag' },
+  flagOutline: { ios: 'flag', android: 'outlined_flag' },
+  strike: { ios: 'strikethrough', android: 'format_strikethrough' },
+  eliminate: { ios: 'xmark.circle', android: 'cancel' },
+  undo: { ios: 'arrow.uturn.backward.circle', android: 'undo' },
+  cross: { ios: 'xmark.circle.fill', android: 'cancel' },
+  arrowRight: { ios: 'arrow.right', android: 'arrow_forward' },
+  arrowDown: { ios: 'arrow.down', android: 'arrow_downward' },
+  timer: { ios: 'timer', android: 'timer' },
+  eyeSlash: { ios: 'eye.slash', android: 'visibility_off' },
 } as const;
 
 export type IconName = keyof typeof ICONS;

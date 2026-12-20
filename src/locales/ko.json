@@ -219,7 +219,11 @@
     "statWords": "단어",
     "quickTitle": "바로 시작",
     "targetScore": "목표 {{score}}",
-    "firstStep": "첫 단계"
+    "firstStep": "첫 단계",
+    "weekLabel": "최근 7일 중 {{count}}일 공부",
+    "toTarget": "목표까지 {{points}}점",
+    "targetReached": "목표 점수에 도달했어요",
+    "trendNeedsMore": "다음 주까지 풀면 주간 점수 추세가 보여요."
   },
   "limits": {
     "questionsTitle": "오늘의 무료 문제를 모두 풀었어요",
@@ -294,7 +298,16 @@
     "summaryGood": "잘하고 있어요",
     "summaryKeep": "틀린 문제가 실력이 돼요",
     "accuracy": "정답률",
-    "correctCount": "맞힌 문제"
+    "correctCount": "맞힌 문제",
+    "difficulty": "난이도 5단계 중 {{level}}",
+    "submitAgain": "다시 제출",
+    "seeExplanation": "아래 해설로 한 번 더 확인해 보세요.",
+    "timeSpent": "걸린 시간",
+    "avgTime": "문제당 평균 {{time}}",
+    "byQuestion": "문제별 결과",
+    "questionN": "{{n}}번 문제",
+    "secondTry": "두 번째 시도에 정답",
+    "retryWrong": "틀린 {{count}}문제 다시 풀기"
   },
   "report": {
     "action": "신고",

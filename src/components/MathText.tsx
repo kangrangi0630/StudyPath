@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Text, useColorScheme, View } from 'react-native';
 import { WebView } from 'react-native-webview';
 
+import { splitEmphasis, stripEmphasis } from '@/lib/emphasis';
 import { hasMath, mathDocument, plainText, renderMathBody, splitMath } from '@/lib/math';
 
 type MathTextProps = {
@@ -20,9 +21,28 @@ export function MathText({ text, className, fontSize = 17 }: MathTextProps) {
   const dark = useColorScheme() === 'dark';
 
   if (!hasMath(segments)) {
+    const runs = splitEmphasis(plainText(segments));
     return (
-      <Text className={className ?? 'text-neutral-900 dark:text-neutral-100'} style={{ fontSize }}>
-        {plainText(segments)}
+      <Text
+        accessibilityLabel={stripEmphasis(plainText(segments))}
+        className={className ?? 'text-neutral-900 dark:text-neutral-100'}
+        style={{ fontSize }}
+      >
+        {runs.map((run, i) =>
+          run.bold || run.italic ? (
+            <Text
+              key={i}
+              style={{
+                fontWeight: run.bold ? '700' : undefined,
+                fontStyle: run.italic ? 'italic' : undefined,
+              }}
+            >
+              {run.text}
+            </Text>
+          ) : (
+            run.text
+          ),
+        )}
       </Text>
     );
   }
@@ -34,7 +54,7 @@ export function MathText({ text, className, fontSize = 17 }: MathTextProps) {
         fontSize,
         lineHeight: 1.5,
       })}
-      label={plainText(segments)}
+      label={stripEmphasis(plainText(segments))}
       minHeight={Math.ceil(fontSize * 1.5)}
     />
   );

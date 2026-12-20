@@ -1,8 +1,17 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import {
+  Pressable,
+  ScrollView,
+  type ScrollViewInstance,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 
+import { Icon } from './Icon';
 import { Feedback, haptic } from './motion';
+import { colors } from './theme';
 
 import { MathText } from '@/components/MathText';
 import { PassageText } from '@/components/PassageText';
@@ -43,6 +52,8 @@ type QuestionViewProps = {
   footer?: ReactNode;
   /** 넓은 화면이어도 위아래 한 줄로 (옆에 튜터 패널이 열렸을 때) */
   single?: boolean;
+  /** 바뀔 때마다 footer(결과·해설) 위치로 부드럽게 스크롤 */
+  scrollToFooterKey?: number;
 };
 
 /**
@@ -58,9 +69,25 @@ export function QuestionView({
   reveal,
   footer,
   single,
+  scrollToFooterKey,
 }: QuestionViewProps) {
   const { t } = useTranslation();
   const { isSplit } = useLayout();
+  const scrollRef = useRef<ScrollViewInstance>(null);
+  const footerY = useRef(0);
+  const bodyY = useRef(0);
+
+  useEffect(() => {
+    if (!scrollToFooterKey) return;
+    // 결과 카드가 그려진 뒤 스크롤 (레이아웃 측정이 끝나도록 한 프레임 늦춘다)
+    const id = setTimeout(() => {
+      scrollRef.current?.scrollTo({
+        y: Math.max(0, bodyY.current + footerY.current - 16),
+        animated: true,
+      });
+    }, 350);
+    return () => clearTimeout(id);
+  }, [scrollToFooterKey]);
 
   const passage = question.passage ? (
     <View accessibilityLabel={t('layout.passage')} className="gap-2">
@@ -87,16 +114,25 @@ export function QuestionView({
             const eliminated = tools?.eliminated.has(choice.id) ?? false;
             const isAnswer = reveal?.correctAnswer === choice.id;
             const isWrongPick = reveal && !reveal.correct && reveal.selected === choice.id;
-            const border = isAnswer
-              ? 'border-green-600 bg-green-50 dark:bg-green-950'
+            const surface = isAnswer
+              ? 'border-green-500 bg-green-50 dark:border-green-500 dark:bg-green-950'
               : isWrongPick
-                ? 'border-red-500 bg-red-50 dark:bg-red-950'
+                ? 'border-red-400 bg-red-50 dark:border-red-500 dark:bg-red-950'
                 : selected
-                  ? 'bg-soft border-brand dark:bg-neutral-800'
-                  : 'border-neutral-300 dark:border-neutral-700';
+                  ? 'border-brand bg-brand-soft dark:border-indigo-400 dark:bg-indigo-950'
+                  : 'border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900';
+            const badge = isAnswer
+              ? 'border-green-600 bg-green-600'
+              : isWrongPick
+                ? 'border-red-500 bg-red-500'
+                : selected
+                  ? 'border-brand bg-brand'
+                  : 'border-neutral-300 bg-white dark:border-neutral-600 dark:bg-neutral-900';
             const onPress = () => {
-              if (tools?.strikeMode) tools.onToggleEliminate(choice.id);
-              else if (!eliminated) {
+              if (tools?.strikeMode) {
+                haptic.select();
+                tools.onToggleEliminate(choice.id);
+              } else if (!eliminated) {
                 haptic.select();
                 onAnswerChange(choice.id);
               }
@@ -106,7 +142,7 @@ export function QuestionView({
                 key={choice.id}
                 feedback={isAnswer && reveal ? 'correct' : isWrongPick ? 'wrong' : null}
               >
-                <View className="flex-row items-center gap-2">
+                <View className="flex-row items-center gap-1">
                   <Pressable
                     testID={`choice-${choice.id}`}
                     accessibilityRole="radio"
@@ -116,24 +152,28 @@ export function QuestionView({
                     disabled={disabled}
                     onPress={onPress}
                     onLongPress={tools ? () => tools.onToggleEliminate(choice.id) : undefined}
-                    className={`min-h-touch flex-1 flex-row items-center gap-3 rounded-xl border p-3 ${border} ${
+                    className={`min-h-[56px] flex-1 flex-row items-center gap-3 rounded-2xl border-2 px-3.5 py-3 active:opacity-80 ${surface} ${
                       eliminated ? 'opacity-40' : ''
                     }`}
                   >
                     <View
-                      className={`h-8 w-8 items-center justify-center rounded-full border ${
-                        selected ? 'border-brand bg-brand' : 'border-neutral-400'
-                      }`}
+                      className={`h-9 w-9 items-center justify-center rounded-full border-2 ${badge}`}
                     >
-                      <Text
-                        className={
-                          selected
-                            ? 'font-bold text-white'
-                            : 'font-semibold text-neutral-700 dark:text-neutral-200'
-                        }
-                      >
-                        {choice.id}
-                      </Text>
+                      {isAnswer && reveal ? (
+                        <Icon name="check" size={20} color={colors.white} />
+                      ) : isWrongPick ? (
+                        <Icon name="close" size={16} color={colors.white} />
+                      ) : (
+                        <Text
+                          className={
+                            selected
+                              ? 'text-base font-extrabold text-white'
+                              : 'text-base font-bold text-neutral-600 dark:text-neutral-300'
+                          }
+                        >
+                          {choice.id}
+                        </Text>
+                      )}
                     </View>
                     <View className="flex-1">
                       <MathText text={choice.text} fontSize={16} />
@@ -141,7 +181,7 @@ export function QuestionView({
                     {eliminated ? (
                       <View
                         pointerEvents="none"
-                        className="absolute left-3 right-3 top-1/2 h-0.5 bg-neutral-500"
+                        className="absolute left-3 right-3 top-1/2 h-0.5 rounded-full bg-neutral-500"
                       />
                     ) : null}
                   </Pressable>
@@ -153,10 +193,18 @@ export function QuestionView({
                           ? t('practice.restoreChoice', { id: choice.id })
                           : t('practice.eliminateChoice', { id: choice.id })
                       }
-                      onPress={() => tools.onToggleEliminate(choice.id)}
-                      className="min-h-touch min-w-touch items-center justify-center"
+                      onPress={() => {
+                        haptic.select();
+                        tools.onToggleEliminate(choice.id);
+                      }}
+                      hitSlop={4}
+                      className="min-h-touch min-w-touch items-center justify-center rounded-full active:bg-neutral-100 dark:active:bg-neutral-800"
                     >
-                      <Text className="text-base text-neutral-400">{eliminated ? '↺' : '⊘'}</Text>
+                      <Icon
+                        name={eliminated ? 'undo' : 'eliminate'}
+                        size={22}
+                        color={eliminated ? colors.brand : '#94A3B8'}
+                      />
                     </Pressable>
                   ) : null}
                 </View>
@@ -179,7 +227,7 @@ export function QuestionView({
             autoCorrect={false}
             placeholder={t('question.numericPlaceholder')}
             placeholderTextColor="#9ca3af"
-            className="min-h-touch rounded-xl border border-neutral-300 px-4 text-lg text-neutral-900 dark:border-neutral-700 dark:text-white"
+            className="min-h-[56px] rounded-2xl border-2 border-neutral-200 bg-white px-4 text-xl font-semibold text-neutral-900 focus:border-brand dark:border-neutral-800 dark:bg-neutral-900 dark:text-white"
           />
           <Text className="text-sm text-neutral-500 dark:text-neutral-400">
             {t('question.numericHint')}
@@ -191,7 +239,9 @@ export function QuestionView({
           ) : null}
         </View>
       )}
-      {footer}
+      {footer ? (
+        <View onLayout={(e) => (footerY.current = e.nativeEvent.layout.y)}>{footer}</View>
+      ) : null}
     </View>
   );
 
@@ -205,6 +255,7 @@ export function QuestionView({
           {passage}
         </ScrollView>
         <ScrollView
+          ref={scrollRef}
           className="flex-1"
           contentContainerClassName="p-6"
           keyboardShouldPersistTaps="handled"
@@ -217,13 +268,14 @@ export function QuestionView({
 
   return (
     <ScrollView
+      ref={scrollRef}
       className="flex-1"
-      contentContainerClassName="mx-auto w-full max-w-2xl gap-6 p-5"
+      contentContainerClassName="mx-auto w-full max-w-2xl gap-6 p-5 pb-8"
       keyboardShouldPersistTaps="handled"
     >
       {passage}
       {passage ? <View className="h-px bg-neutral-200 dark:bg-neutral-800" /> : null}
-      {body}
+      <View onLayout={(e) => (bodyY.current = e.nativeEvent.layout.y)}>{body}</View>
     </ScrollView>
   );
 }

@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { localDate } from '@/domain/dates';
 import { currentEstimate, type DatedResponse, scoreTrend } from '@/domain/progress';
-import { computeStreak } from '@/domain/streak';
+import { computeStreak, recentDays } from '@/domain/streak';
 import { useAuthStore } from '@/features/auth/store';
 import { useProfile } from '@/features/profile/api';
 import { useSettingsStore } from '@/features/settings/store';
@@ -135,7 +135,11 @@ export function useStreak() {
     queryFn: async () => {
       const { data, error } = await supabase.rpc('activity_days', { p_days: 400 });
       if (error) throw error;
-      return computeStreak(data as string[], localDate());
+      const today = localDate();
+      return {
+        ...computeStreak(data as string[], today),
+        week: recentDays(data as string[], today),
+      };
     },
   });
 }

@@ -219,7 +219,11 @@
     "statWords": "Words",
     "quickTitle": "Quick start",
     "targetScore": "Goal {{score}}",
-    "firstStep": "First step"
+    "firstStep": "First step",
+    "weekLabel": "Studied {{count}} of the last 7 days",
+    "toTarget": "{{points}} points to your goal",
+    "targetReached": "You have reached your goal range",
+    "trendNeedsMore": "Keep practicing — your weekly trend appears after next week."
   },
   "limits": {
     "questionsTitle": "You've used today's free questions",
@@ -294,7 +298,16 @@
     "summaryGood": "Nice progress",
     "summaryKeep": "Mistakes are how you improve",
     "accuracy": "Accuracy",
-    "correctCount": "Correct"
+    "correctCount": "Correct",
+    "difficulty": "Difficulty {{level}} of 5",
+    "submitAgain": "Submit again",
+    "seeExplanation": "Check the explanation below.",
+    "timeSpent": "Time",
+    "avgTime": "About {{time}} per question",
+    "byQuestion": "Question by question",
+    "questionN": "Question {{n}}",
+    "secondTry": "Correct on the second try",
+    "retryWrong": "Retry {{count}} missed"
   },
   "report": {
     "action": "Report",

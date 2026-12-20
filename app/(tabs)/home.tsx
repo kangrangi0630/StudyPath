@@ -5,7 +5,7 @@ import { ActivityIndicator, Alert, Pressable, RefreshControl, Text, View } from 
 
 import { Button } from '@/components/Button';
 import { Card, Pill, Stat } from '@/components/Card';
-import { Appear, CountUp, PressScale, Pulse } from '@/components/motion';
+import { Appear, CountUp, GrowBar, PressScale, Pulse } from '@/components/motion';
 import { Icon, type IconName } from '@/components/Icon';
 import { Screen } from '@/components/Screen';
 import { colors, shadow } from '@/components/theme';
@@ -407,10 +407,14 @@ function ActionTile({
 }
 
 function StreakCard() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const streak = useStreak();
   if (!streak.data) return null;
   const s = streak.data;
+  const weekday = (iso: string) => {
+    const [y, m, d] = iso.split('-').map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString(i18n.language, { weekday: 'narrow' });
+  };
   return (
     <Card>
       <View className="flex-row items-center gap-4">
@@ -437,6 +441,33 @@ function StreakCard() {
             {t('home.longest', { count: s.longest })}
           </Text>
         </View>
+      </View>
+      {/* 최근 7일: 공부한 날은 불꽃, 오늘은 테두리 */}
+      <View
+        accessible
+        accessibilityLabel={t('home.weekLabel', {
+          count: s.week.filter((d) => d.active).length,
+        })}
+        className="flex-row justify-between pt-1"
+      >
+        {s.week.map((day) => (
+          <View key={day.date} className="items-center gap-1.5">
+            <Text
+              className={`text-xs font-semibold ${
+                day.today ? 'text-streak' : 'text-neutral-400 dark:text-neutral-500'
+              }`}
+            >
+              {weekday(day.date)}
+            </Text>
+            <View
+              className={`h-9 w-9 items-center justify-center rounded-full ${
+                day.active ? 'bg-streak' : 'bg-neutral-100 dark:bg-neutral-800'
+              } ${day.today && !day.active ? 'border-2 border-dashed border-streak' : ''}`}
+            >
+              {day.active ? <Icon name="flame" size={16} color={colors.white} /> : null}
+            </View>
+          </View>
+        ))}
       </View>
     </Card>
   );
@@ -476,6 +507,7 @@ function ScoreCard() {
       <Text className="text-sm text-neutral-500 dark:text-neutral-400">
         {t('home.scoreBasis', { count: progress.data!.responses.length })}
       </Text>
+      {target ? <TargetProgress estimate={estimate.total} target={target} /> : null}
       <TrendChart points={progress.data!.trend} scale={totalScale(CURRENT_EXAM.sections)} />
       <Text className="text-xs text-neutral-500">{t('diagnostic.approximate')}</Text>
       {latest.data ? (
@@ -488,6 +520,34 @@ function ScoreCard() {
         />
       ) : null}
     </Card>
+  );
+}
+
+/** 목표 점수까지 얼마나 왔는지 (시험 최저점 → 목표점 구간에서 예상 점수 중앙값 위치) */
+function TargetProgress({
+  estimate,
+  target,
+}: {
+  estimate: { low: number; high: number };
+  target: number;
+}) {
+  const { t } = useTranslation();
+  const scale = totalScale(CURRENT_EXAM.sections);
+  const mid = Math.round((estimate.low + estimate.high) / 20) * 10;
+  const ratio = (mid - scale.min) / Math.max(1, target - scale.min);
+  const gap = target - mid;
+  return (
+    <View className="gap-2 rounded-2xl bg-neutral-50 p-3 dark:bg-neutral-800">
+      <View className="flex-row items-center justify-between">
+        <Text className="text-sm font-bold text-ink dark:text-white">
+          {gap > 0 ? t('home.toTarget', { points: gap }) : t('home.targetReached')}
+        </Text>
+        <Text className="text-xs font-semibold text-neutral-500">
+          {Math.min(100, Math.max(0, Math.round(ratio * 100)))}%
+        </Text>
+      </View>
+      <GrowBar value={ratio} delay={300} color={gap > 0 ? colors.brand : colors.success} />
+    </View>
   );
 }
 

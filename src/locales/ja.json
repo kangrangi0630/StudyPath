@@ -219,7 +219,11 @@
     "statWords": "単語",
     "quickTitle": "すぐに始める",
     "targetScore": "目標 {{score}}",
-    "firstStep": "最初のステップ"
+    "firstStep": "最初のステップ",
+    "weekLabel": "直近7日間のうち{{count}}日学習",
+    "toTarget": "目標まであと{{points}}点",
+    "targetReached": "目標スコアに到達しました",
+    "trendNeedsMore": "来週まで続けると、週ごとのスコア推移が見られます。"
   },
   "limits": {
     "questionsTitle": "今日の無料問題を使い切りました",
@@ -294,7 +298,16 @@
     "summaryGood": "いい調子です",
     "summaryKeep": "間違いこそ伸びしろです",
     "accuracy": "正答率",
-    "correctCount": "正解数"
+    "correctCount": "正解数",
+    "difficulty": "難易度 {{level}}/5",
+    "submitAgain": "もう一度提出",
+    "seeExplanation": "下の解説でもう一度確認しましょう。",
+    "timeSpent": "所要時間",
+    "avgTime": "1問あたり平均 {{time}}",
+    "byQuestion": "問題ごとの結果",
+    "questionN": "第{{n}}問",
+    "secondTry": "2回目で正解",
+    "retryWrong": "間違えた{{count}}問を解き直す"
   },
   "report": {
     "action": "報告",

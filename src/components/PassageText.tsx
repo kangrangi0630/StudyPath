@@ -3,20 +3,35 @@ import { Text } from 'react-native';
 
 import { MathText } from '@/components/MathText';
 
-type Token = { index: number; text: string; word: boolean; bold: boolean };
+import { splitEmphasis, stripEmphasis } from '@/lib/emphasis';
 
-/** 지문을 단어 단위로 나눈다 (**굵게** 표기 지원). 공백·문장부호도 토큰으로 남긴다 */
+type Token = { index: number; text: string; word: boolean; bold: boolean; italic: boolean };
+
+/** 지문을 단어 단위로 나눈다 (**굵게**, *기울임* 표기 지원). 공백·문장부호도 토큰으로 남긴다 */
 export function tokenizePassage(text: string): Token[] {
   const tokens: Token[] = [];
   let index = 0;
-  text.split('**').forEach((segment, segmentIndex) => {
-    const bold = segmentIndex % 2 === 1;
-    for (const part of segment.split(/(\s+)/)) {
+  for (const run of splitEmphasis(text)) {
+    for (const part of run.text.split(/(\s+)/)) {
       if (!part) continue;
-      tokens.push({ index: index++, text: part, word: /[A-Za-z]/.test(part), bold });
+      tokens.push({
+        index: index++,
+        text: part,
+        word: /[A-Za-z]/.test(part),
+        bold: run.bold,
+        italic: run.italic,
+      });
     }
-  });
+  }
   return tokens;
+}
+
+function tokenStyle(token: Token) {
+  if (!token.bold && !token.italic) return undefined;
+  return {
+    fontWeight: token.bold ? ('700' as const) : undefined,
+    fontStyle: token.italic ? ('italic' as const) : undefined,
+  };
 }
 
 /** 단어 토큰에서 앞뒤 문장부호를 뗀 순수 단어 */
@@ -26,7 +41,7 @@ export function cleanWord(token: string): string {
 
 /** 토큰이 속한 문장 (단어장 예문용) */
 export function sentenceAround(text: string, word: string): string {
-  const plain = text.replace(/\*\*/g, '');
+  const plain = stripEmphasis(text);
   const sentences = plain.split(/(?<=[.!?])\s+/);
   return sentences.find((s) => s.includes(word))?.trim() ?? '';
 }
@@ -69,12 +84,12 @@ export const PassageText = memo(function PassageText({
               if (word) onWordLongPress(word, sentenceAround(text, word));
             }}
             className={highlights.has(token.index) ? 'bg-yellow-200 dark:bg-yellow-700' : undefined}
-            style={token.bold ? { fontWeight: '700' } : undefined}
+            style={tokenStyle(token)}
           >
             {token.text}
           </Text>
         ) : (
-          <Text key={token.index} style={token.bold ? { fontWeight: '700' } : undefined}>
+          <Text key={token.index} style={tokenStyle(token)}>
             {token.text}
           </Text>
         ),

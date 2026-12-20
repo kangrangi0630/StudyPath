@@ -7,6 +7,8 @@
  */
 import katex from 'katex';
 
+import { splitEmphasis } from './emphasis';
+
 export type MathSegment =
   { type: 'text'; value: string } | { type: 'math'; value: string; display: boolean };
 
@@ -80,7 +82,14 @@ export function renderMathBody(segments: readonly MathSegment[]): string {
   return segments
     .map((segment) =>
       segment.type === 'text'
-        ? escapeHtml(segment.value).replace(/\n/g, '<br>')
+        ? splitEmphasis(segment.value)
+            .map((run) => {
+              const html = escapeHtml(run.text).replace(/\n/g, '<br>');
+              if (run.bold) return `<strong>${html}</strong>`;
+              if (run.italic) return `<em>${html}</em>`;
+              return html;
+            })
+            .join('')
         : katex.renderToString(segment.value, {
             displayMode: segment.display,
             throwOnError: false,

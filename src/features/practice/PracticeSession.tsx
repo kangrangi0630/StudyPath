@@ -1,13 +1,14 @@
+import { listSkills } from '@exam-content/index';
 import { useRouter } from 'expo-router';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Alert, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { Appear, Confetti, CountUp, GrowBar, haptic, PopIn } from '@/components/motion';
-import { colors } from '@/components/theme';
+import { colors, shadow } from '@/components/theme';
 import { localDate } from '@/domain/dates';
 import { AiError, useGenerateQuestion } from '@/features/ai/api';
 import { fetchQuestionPool } from '@/features/diagnostic/api';
@@ -37,6 +38,13 @@ export type SessionParams = {
 };
 
 const DEFAULT_COUNT = 10;
+
+const SKILL_NAMES = new Map(listSkills(CURRENT_EXAM).map((p) => [p.skill.id, p.skill.name]));
+
+function formatDuration(ms: number) {
+  const s = Math.round(ms / 1000);
+  return s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : `${s}s`;
+}
 
 type Item = { question: Question; context: AttemptContext; reviewRow?: ReviewRow };
 
@@ -196,86 +204,170 @@ function SessionRunner({
     const correct = outcomes.filter((o) => o.correct).length;
     const total = outcomes.length;
     const ratio = total ? correct / total : 0;
+    const totalMs = outcomes.reduce((sum, o) => sum + o.elapsedMs, 0);
+    const wrongIds = outcomes.filter((o) => !o.correct).map((o) => o.questionId);
     const headline =
       ratio >= 0.8
         ? t('practice.summaryGreat')
         : ratio >= 0.5
           ? t('practice.summaryGood')
           : t('practice.summaryKeep');
+    const barColor = ratio >= 0.7 ? '#10B981' : ratio >= 0.45 ? '#FBBF24' : '#F43F5E';
     return (
-      <Centered>
+      <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-canvas dark:bg-black">
         {ratio >= 0.6 ? <Confetti /> : null}
-        <PopIn>
-          <View
-            className="h-24 w-24 items-center justify-center rounded-[32px]"
-            style={{ backgroundColor: ratio >= 0.5 ? colors.brand : colors.streak }}
-          >
-            <Icon name={ratio >= 0.5 ? 'crown' : 'flame'} size={44} color={colors.white} />
+        <ScrollView contentContainerClassName="mx-auto w-full max-w-xl gap-5 px-5 pb-6 pt-10">
+          <View className="items-center gap-4">
+            <PopIn>
+              <View
+                className="h-24 w-24 items-center justify-center rounded-[32px]"
+                style={[shadow, { backgroundColor: ratio >= 0.5 ? colors.brand : colors.streak }]}
+              >
+                <Icon name={ratio >= 0.5 ? 'crown' : 'flame'} size={44} color={colors.white} />
+              </View>
+            </PopIn>
+            <Appear index={1}>
+              <Text
+                accessibilityRole="header"
+                className="text-center text-3xl font-extrabold text-ink dark:text-white"
+              >
+                {headline}
+              </Text>
+              <Text className="mt-1 text-center text-base text-neutral-500 dark:text-neutral-400">
+                {t('practice.summaryTitle')}
+              </Text>
+            </Appear>
           </View>
-        </PopIn>
-        <Appear index={1}>
-          <Text
-            accessibilityRole="header"
-            className="text-center text-3xl font-extrabold text-ink dark:text-white"
-          >
-            {headline}
-          </Text>
-          <Text className="mt-1 text-center text-base text-neutral-500 dark:text-neutral-400">
-            {t('practice.summaryTitle')}
-          </Text>
-        </Appear>
-        <Appear index={2} style={{ alignSelf: 'stretch' }}>
-          <View
-            accessible
-            accessibilityLabel={t('practice.summary', { correct, total })}
-            className="gap-3 rounded-3xl bg-white p-5 dark:bg-neutral-900"
-          >
-            <View className="flex-row items-end justify-between">
-              <View>
-                <Text className="text-xs font-bold uppercase tracking-wider text-neutral-500">
-                  {t('practice.correctCount')}
-                </Text>
-                <View className="flex-row items-baseline">
+
+          <Appear index={2}>
+            <View
+              accessible
+              accessibilityLabel={t('practice.summary', { correct, total })}
+              style={shadow}
+              className="gap-4 rounded-3xl bg-white p-5 dark:bg-neutral-900"
+            >
+              <View className="flex-row">
+                <SummaryStat label={t('practice.correctCount')}>
+                  <View className="flex-row items-baseline">
+                    <CountUp
+                      value={correct}
+                      className="text-3xl font-extrabold text-ink dark:text-white"
+                    />
+                    <Text className="text-lg font-bold text-neutral-400"> / {total}</Text>
+                  </View>
+                </SummaryStat>
+                <SummaryStat label={t('practice.accuracy')}>
                   <CountUp
-                    value={correct}
-                    className="text-4xl font-extrabold text-ink dark:text-white"
+                    value={Math.round(ratio * 100)}
+                    format={(n) => `${n}%`}
+                    className="text-3xl font-extrabold text-brand dark:text-indigo-300"
                   />
-                  <Text className="text-xl font-bold text-neutral-400"> / {total}</Text>
-                </View>
+                </SummaryStat>
+                <SummaryStat label={t('practice.timeSpent')}>
+                  <Text
+                    style={{ fontVariant: ['tabular-nums'] }}
+                    className="text-3xl font-extrabold text-ink dark:text-white"
+                  >
+                    {formatDuration(totalMs)}
+                  </Text>
+                </SummaryStat>
               </View>
-              <View className="items-end">
-                <Text className="text-xs font-bold uppercase tracking-wider text-neutral-500">
-                  {t('practice.accuracy')}
+              <GrowBar value={ratio} delay={250} height={10} color={barColor} />
+              {total > 0 ? (
+                <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+                  {t('practice.avgTime', { time: formatDuration(totalMs / total) })}
                 </Text>
-                <CountUp
-                  value={Math.round(ratio * 100)}
-                  format={(n) => `${n}%`}
-                  className="text-2xl font-extrabold text-brand"
-                />
-              </View>
+              ) : null}
             </View>
-            <GrowBar
-              value={ratio}
-              delay={250}
-              height={10}
-              color={ratio >= 0.7 ? '#10B981' : ratio >= 0.45 ? '#FBBF24' : '#F43F5E'}
+          </Appear>
+
+          {total > 0 ? (
+            <Appear index={3}>
+              <View
+                style={shadow}
+                className="gap-1 rounded-3xl bg-white px-5 py-3 dark:bg-neutral-900"
+              >
+                <Text
+                  accessibilityRole="header"
+                  className="py-2 text-base font-bold text-ink dark:text-white"
+                >
+                  {t('practice.byQuestion')}
+                </Text>
+                {outcomes.map((o, i) => (
+                  <View
+                    key={`${o.questionId}-${i}`}
+                    accessible
+                    accessibilityLabel={`${i + 1}. ${SKILL_NAMES.get(o.skillId) ?? ''}. ${
+                      o.correct ? t('practice.correct') : t('practice.incorrect')
+                    }`}
+                    className={`min-h-[52px] flex-row items-center gap-3 py-2 ${
+                      i > 0 ? 'border-t border-neutral-100 dark:border-neutral-800' : ''
+                    }`}
+                  >
+                    <View
+                      className={`h-8 w-8 items-center justify-center rounded-full ${
+                        o.correct ? 'bg-green-100 dark:bg-green-950' : 'bg-red-100 dark:bg-red-950'
+                      }`}
+                    >
+                      <Icon
+                        name={o.correct ? 'check' : 'close'}
+                        size={o.correct ? 18 : 14}
+                        color={o.correct ? colors.success : colors.danger}
+                      />
+                    </View>
+                    <View className="flex-1">
+                      <Text
+                        numberOfLines={1}
+                        className="text-[15px] font-semibold text-ink dark:text-white"
+                      >
+                        {SKILL_NAMES.get(o.skillId) ?? t('practice.questionN', { n: i + 1 })}
+                      </Text>
+                      {o.correct && !o.firstTryCorrect ? (
+                        <Text className="text-xs text-amber-600">{t('practice.secondTry')}</Text>
+                      ) : null}
+                    </View>
+                    <Text
+                      style={{ fontVariant: ['tabular-nums'] }}
+                      className="text-sm text-neutral-500"
+                    >
+                      {formatDuration(o.elapsedMs)}
+                    </Text>
+                  </View>
+                ))}
+              </View>
+            </Appear>
+          ) : null}
+        </ScrollView>
+        <View className="gap-2 px-5 pt-2">
+          {wrongIds.length > 0 ? (
+            <Button
+              variant="secondary"
+              icon="repeat"
+              label={t('practice.retryWrong', { count: wrongIds.length })}
+              onPress={() =>
+                router.replace({
+                  pathname: '/practice/session',
+                  params: { kind: 'ids', ids: wrongIds.join(',') },
+                })
+              }
             />
-          </View>
-        </Appear>
-        {flagged.size > 0 ? (
-          <Button
-            variant="secondary"
-            label={t('practice.reviewFlagged', { count: flagged.size })}
-            onPress={() =>
-              router.replace({
-                pathname: '/practice/session',
-                params: { kind: 'ids', ids: [...flagged].join(',') },
-              })
-            }
-          />
-        ) : null}
-        <Button label={t('practice.done')} onPress={exit} />
-      </Centered>
+          ) : null}
+          {flagged.size > 0 ? (
+            <Button
+              variant="ghost"
+              icon="flag"
+              label={t('practice.reviewFlagged', { count: flagged.size })}
+              onPress={() =>
+                router.replace({
+                  pathname: '/practice/session',
+                  params: { kind: 'ids', ids: [...flagged].join(',') },
+                })
+              }
+            />
+          ) : null}
+          <Button size="lg" label={t('practice.done')} onPress={exit} />
+        </View>
+      </SafeAreaView>
     );
   }
 
@@ -345,24 +437,36 @@ function SessionRunner({
   ).some((q) => !seen.has(q.id) && !queue.some((i) => i.question.id === q.id));
 
   return (
-    <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-white dark:bg-neutral-950">
-      <View className="flex-row items-center gap-3 px-4 pb-2">
-        <Pressable accessibilityRole="button" onPress={exit} className="min-h-touch justify-center">
-          <Text className="text-base text-brand">{t('practice.exit')}</Text>
+    <SafeAreaView edges={['top']} className="flex-1 bg-white dark:bg-neutral-950">
+      <View className="flex-row items-center gap-3 px-3 pb-1">
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('practice.exit')}
+          onPress={exit}
+          hitSlop={6}
+          className="min-h-touch min-w-touch items-center justify-center rounded-full active:bg-neutral-100 dark:active:bg-neutral-800"
+        >
+          <Icon name="close" size={20} color={colors.muted} />
         </Pressable>
         <View
           accessibilityRole="progressbar"
           accessibilityValue={{ min: 0, max: queue.length, now: index + 1 }}
-          className="h-1.5 flex-1 overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800"
+          className="flex-1"
         >
-          <View
-            className="h-full rounded-full bg-brand"
-            style={{ width: `${((index + 1) / queue.length) * 100}%` }}
+          <GrowBar
+            value={(index + (outcomes.length > index ? 1 : 0.5)) / queue.length}
+            height={10}
+            color={colors.brand}
           />
         </View>
-        <Text className="text-sm text-neutral-600 dark:text-neutral-400">
-          {index + 1}/{queue.length}
-        </Text>
+        <View className="min-w-[48px] items-center rounded-full bg-neutral-100 px-2.5 py-1 dark:bg-neutral-800">
+          <Text
+            style={{ fontVariant: ['tabular-nums'] }}
+            className="text-sm font-bold text-neutral-700 dark:text-neutral-200"
+          >
+            {index + 1}/{queue.length}
+          </Text>
+        </View>
       </View>
       <PracticeQuestion
         key={`${current.question.id}-${index}`}
@@ -387,6 +491,15 @@ function SessionRunner({
         isLast={isLast}
       />
     </SafeAreaView>
+  );
+}
+
+function SummaryStat({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <View className="flex-1 gap-1">
+      <Text className="text-xs font-bold text-neutral-500 dark:text-neutral-400">{label}</Text>
+      {children}
+    </View>
   );
 }
 
