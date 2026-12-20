@@ -16,7 +16,6 @@ import { identify } from '@/lib/analytics';
 import { setMonitoringUser, wrapRoot } from '@/lib/monitoring';
 import { queryClient } from '@/lib/queryClient';
 
-
 function RootStack() {
   const initialized = useAuthStore((s) => s.initialized);
   const signedIn = useAuthStore((s) => s.session !== null);
