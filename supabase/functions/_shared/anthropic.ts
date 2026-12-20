@@ -9,6 +9,11 @@ export const MODELS = {
   large: () => env('CLAUDE_MODEL_LARGE', 'claude-sonnet-5-5'),
 };
 
+/** API 키가 설정됐는지. 없으면 한도를 차감하기 전에 ai_unavailable로 돌려보낸다 */
+export function aiConfigured(): boolean {
+  return Boolean(Deno.env.get('ANTHROPIC_API_KEY'));
+}
+
 export function anthropic(): Anthropic {
   return new Anthropic({ apiKey: env('ANTHROPIC_API_KEY'), maxRetries: 2 });
 }

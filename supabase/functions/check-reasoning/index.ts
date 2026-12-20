@@ -4,7 +4,7 @@
 // 오답이고 모델이 오개념을 정하면 user_misconceptions에 'tutor'로 기록한다.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-import { anthropic, askJson, MODELS } from '../_shared/anthropic.ts';
+import { aiConfigured, anthropic, askJson, MODELS } from '../_shared/anthropic.ts';
 import {
   corsHeaders,
   env,
@@ -16,6 +16,7 @@ import {
   readJson,
   UUID_RE,
 } from '../_shared/http.ts';
+import { consumeTutorMessage, refundTutorMessage } from '../_shared/quota.ts';
 import { adminClient, hasStudyAccess, requireUser } from '../_shared/supabase.ts';
 
 type Review = {
@@ -92,10 +93,17 @@ Deno.serve(async (req) => {
     .eq('skill_id', q.skill_id);
   const tags = (misconceptions ?? []) as { id: string; label: string }[];
 
-  const { data: quota } = await admin.rpc('consume_tutor_message', { p_user_id: user.id });
-  if (!quota?.allowed) {
-    return error('tutor_limit', 429, { limit: quota?.limit ?? null, tier: quota?.tier ?? 'free' });
+  if (!aiConfigured()) return error('ai_unavailable', 503);
+  const quota = await consumeTutorMessage(admin, user.id);
+  if (!quota) return error('server_error', 500);
+  if (!quota.allowed) {
+    return error('tutor_limit', 429, { limit: quota.limit ?? null, tier: quota.tier ?? 'free' });
   }
+  // 여기부터 AI 호출·저장이 실패하면 차감한 1회를 되돌린다
+  const fail = async (code: string, status: number) => {
+    await refundTutorMessage(admin, user.id, quota);
+    return error(code, status);
+  };
 
   const choices = (q.choices as { id: string; text: string }[] | null) ?? [];
   const lang = LANGUAGE_NAMES[language];
@@ -133,7 +141,7 @@ ${choices.map((c) => `${c.id}) ${clean(c.text)}`).join('\n')}</question>
       maxTokens: 1_500,
       effort: 'low',
     });
-    if (!review) return error('model_failed', 502);
+    if (!review) return await fail('model_failed', 502);
 
     const tag = tags.find((m) => m.id === review.misconception_id);
     if (tag && !attempt.is_correct && review.verdict !== 'sound') {
@@ -149,6 +157,6 @@ ${choices.map((c) => `${c.id}) ${clean(c.text)}`).join('\n')}</question>
     });
   } catch (e) {
     console.error('check reasoning failed', e);
-    return error('model_failed', 502);
+    return await fail('model_failed', 502);
   }
 });

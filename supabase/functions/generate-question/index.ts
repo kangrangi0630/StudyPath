@@ -1,8 +1,9 @@
 // AI 맞춤 문제 생성. POST { question_id?, skill_id?, misconception_id? } → { question_id }
 // 큰 모델이 새 문제를 만들고, 다른 호출이 정답을 모른 채 직접 풀어 정답이 일치할 때만 저장한다.
 // 저장된 문제는 만든 사용자에게만 보이고, 채점은 question_keys(DB 값)로 한다.
-import { anthropic, askJson, MODELS } from '../_shared/anthropic.ts';
+import { aiConfigured, anthropic, askJson, MODELS } from '../_shared/anthropic.ts';
 import { corsHeaders, error, json, readJson, UUID_RE } from '../_shared/http.ts';
+import { consumeTutorMessage, refundTutorMessage } from '../_shared/quota.ts';
 import { adminClient, hasStudyAccess, requireUser } from '../_shared/supabase.ts';
 
 type Body = { question_id?: string; skill_id?: string; misconception_id?: string };
@@ -80,13 +81,17 @@ Deno.serve(async (req) => {
       : undefined;
 
   // ── 한도 (튜터 메시지 1회로 센다) ─────────────────────────────
-  const { data: quota, error: quotaError } = await admin.rpc('consume_tutor_message', {
-    p_user_id: user.id,
-  });
-  if (quotaError) return error('server_error', 500);
-  if (!quota?.allowed) {
-    return error('tutor_limit', 429, { limit: quota?.limit ?? null, tier: quota?.tier ?? 'free' });
+  if (!aiConfigured()) return error('ai_unavailable', 503);
+  const quota = await consumeTutorMessage(admin, user.id);
+  if (!quota) return error('server_error', 500);
+  if (!quota.allowed) {
+    return error('tutor_limit', 429, { limit: quota.limit ?? null, tier: quota.tier ?? 'free' });
   }
+  // 여기부터 AI 호출·저장이 실패하면 차감한 1회를 되돌린다
+  const fail = async (code: string, status: number) => {
+    await refundTutorMessage(admin, user.id, quota);
+    return error(code, status);
+  };
 
   const example = [
     base.passage ? `<passage>${clean(String(base.passage))}</passage>` : '',
@@ -189,9 +194,9 @@ ${example}`;
     }
   } catch (e) {
     console.error('generation failed', e);
-    return error('model_failed', 502);
+    return await fail('model_failed', 502);
   }
-  if (!accepted) return error('generation_failed', 422);
+  if (!accepted) return await fail('generation_failed', 422);
 
   // ── 저장 ─────────────────────────────────────────────────────
   const { data: inserted, error: insertError } = await admin
@@ -211,7 +216,7 @@ ${example}`;
     .single();
   if (insertError || !inserted) {
     console.error('insert failed', insertError);
-    return error('server_error', 500);
+    return await fail('server_error', 500);
   }
   const questionId = inserted.id as string;
   const { error: keyError } = await admin.from('question_keys').insert({
@@ -221,7 +226,7 @@ ${example}`;
   });
   if (keyError) {
     await admin.from('questions').delete().eq('id', questionId);
-    return error('server_error', 500);
+    return await fail('server_error', 500);
   }
   const mapped = new Map<string, string>();
   for (const d of accepted.distractors) {

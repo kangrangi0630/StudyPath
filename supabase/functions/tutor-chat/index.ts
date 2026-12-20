@@ -1,7 +1,7 @@
 // AI 튜터. POST { mode, question_id?, skill_id?, session_id?, hint_level?, language, messages }
 // 응답: text/event-stream. 이벤트: meta → delta* → tag? → done  (또는 error)
 // 정답 판정은 DB(attempts)로만 한다. 모델은 설명·힌트만 만든다.
-import { anthropic, MODELS, type Anthropic } from '../_shared/anthropic.ts';
+import { aiConfigured, anthropic, MODELS, type Anthropic } from '../_shared/anthropic.ts';
 import {
   corsHeaders,
   error,
@@ -10,6 +10,7 @@ import {
   readJson,
   UUID_RE,
 } from '../_shared/http.ts';
+import { consumeTutorMessage, refundTutorMessage } from '../_shared/quota.ts';
 import { adminClient, hasStudyAccess, requireUser } from '../_shared/supabase.ts';
 import {
   type AttemptInfo,
@@ -176,10 +177,9 @@ Deno.serve(async (req) => {
   }
 
   // ── 일일 한도 (서버에서 차감) ──────────────────────────────────
-  const { data: usage, error: usageError } = await admin.rpc('consume_tutor_message', {
-    p_user_id: user.id,
-  });
-  if (usageError) return error('usage_failed', 500);
+  if (!aiConfigured()) return error('ai_unavailable', 503);
+  const usage = await consumeTutorMessage(admin, user.id);
+  if (!usage) return error('usage_failed', 500);
   if (!usage.allowed) {
     return error('tutor_limit', 429, { limit: usage.limit, tier: usage.tier });
   }
@@ -266,6 +266,8 @@ Deno.serve(async (req) => {
         }
         const final = await response.finalMessage();
         if (final.stop_reason === 'refusal') {
+          // 아무것도 보여 주지 못한 거절이면 차감을 되돌린다
+          if (!full) await refundTutorMessage(admin, user.id, usage);
           send('error', { error: 'refusal' });
         }
 
@@ -284,7 +286,9 @@ Deno.serve(async (req) => {
         send('done', {});
       } catch (e) {
         console.error('tutor stream failed', e);
-        send('error', { error: 'model_failed' });
+        // 학생이 해설을 한 글자도 받지 못했으면 (키 없음, 연결 실패 등) 차감을 되돌린다
+        if (!full) await refundTutorMessage(admin, user.id, usage);
+        send('error', { error: 'model_failed', refunded: !full });
       } finally {
         controller.close();
       }

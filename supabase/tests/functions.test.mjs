@@ -525,6 +525,42 @@ describe('요금제 한도·해설·신고', () => {
     assert.equal((await usage(id)).tutor_messages, 10);
   });
 
+  test('AI 실패 시 튜터 메시지 차감을 되돌린다 (서버만, 0 아래로는 안 내려감)', async () => {
+    const id = await createAdultUser(db);
+    const consume = () =>
+      asService(db, async () => {
+        const { rows } = await db.query('select public.consume_tutor_message($1) as r', [id]);
+        return rows[0].r;
+      });
+    const refund = (date) =>
+      asService(db, async () => {
+        const { rows } = await db.query('select public.refund_tutor_message($1, $2) as r', [
+          id,
+          date,
+        ]);
+        return rows[0].r;
+      });
+    await asUser(db, id, () =>
+      rejectsWithCode(
+        db.query('select public.refund_tutor_message($1, current_date)', [id]),
+        '42501',
+      ),
+    );
+    const first = await consume();
+    assert.equal(first.allowed, true);
+    assert.ok(first.usage_date);
+    await consume();
+    assert.equal((await usage(id)).tutor_messages, 2);
+    assert.equal(await refund(first.usage_date), true);
+    assert.equal((await usage(id)).tutor_messages, 1);
+    // 다른 날짜는 건드리지 않는다
+    assert.equal(await refund('2000-01-01'), false);
+    assert.equal((await usage(id)).tutor_messages, 1);
+    assert.equal(await refund(first.usage_date), true);
+    assert.equal(await refund(first.usage_date), false);
+    assert.equal((await usage(id)).tutor_messages, 0);
+  });
+
   test('신고는 본인 이름으로만 남고 본인 것만 보인다', async () => {
     const alice = await createAdultUser(db);
     const bob = await createAdultUser(db);
