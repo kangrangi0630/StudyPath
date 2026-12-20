@@ -46,6 +46,7 @@ function RootStack() {
         <Stack.Screen name="diagnostic" />
         <Stack.Screen name="plan" options={{ headerShown: true }} />
         <Stack.Screen name="practice" options={{ gestureEnabled: false }} />
+        <Stack.Screen name="mock" options={{ gestureEnabled: false }} />
         <Stack.Screen name="tutor" options={{ presentation: 'modal' }} />
         <Stack.Screen name="vocab" />
         <Stack.Screen name="settings" />

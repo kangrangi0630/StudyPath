@@ -12,6 +12,9 @@ export const posthog = key ? new PostHog(key, { host, captureAppLifecycleEvents:
 export type AnalyticsEvent =
   | 'onboarding_completed'
   | 'diagnostic_completed'
+  | 'mock_started'
+  | 'mock_completed'
+  | 'mistake_reason_tagged'
   | 'practice_answered'
   | 'reasoning_checked'
   | 'pattern_practice_started'

@@ -36,3 +36,19 @@ describe('SAT 스킬 트리', () => {
     }
   });
 });
+
+describe('SAT 시험 명세', () => {
+  it('영역마다 도메인 비중 합이 1', () => {
+    for (const section of SAT.sections) {
+      const total = section.domains.reduce((sum, d) => sum + (d.weight ?? 0), 0);
+      expect(total).toBeCloseTo(1, 5);
+    }
+  });
+
+  it('영역마다 실전 모듈 구성이 있다', () => {
+    expect(SAT.sections.map((s) => s.module)).toEqual([
+      { questions: 27, minutes: 32 },
+      { questions: 22, minutes: 35 },
+    ]);
+  });
+});

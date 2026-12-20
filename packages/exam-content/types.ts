@@ -19,6 +19,8 @@ export type SkillDef = {
 export type DomainDef = {
   id: string;
   name: string;
+  /** 영역 안에서 이 도메인이 차지하는 문항 비중 (0–1, 공개 시험 명세 기준). 점수 우선순위 계산용 */
+  weight?: number;
   skills: SkillDef[];
 };
 
@@ -28,10 +30,24 @@ export type ScoreScale = {
   max: number;
 };
 
+export type SectionTool = 'calculator' | 'reference';
+
+/** 실전 시험의 모듈 구성 (적응형 2단계: 모듈 1 결과로 모듈 2 난이도가 갈린다) */
+export type ModuleSpec = {
+  /** 모듈당 문항 수 */
+  questions: number;
+  /** 모듈당 제한 시간(분) */
+  minutes: number;
+};
+
 export type SectionDef = {
   id: string;
   name: string;
   scoreScale: ScoreScale;
+  /** 실전 모듈 구성. 없으면 모의고사를 만들지 않는다 */
+  module?: ModuleSpec;
+  /** 풀이 중 열 수 있는 도구 (실전 시험이 제공하는 것) */
+  tools?: SectionTool[];
   domains: DomainDef[];
 };
 

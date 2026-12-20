@@ -12,6 +12,7 @@ import { Icon } from '@/components/Icon';
 import { Appear, PressScale } from '@/components/motion';
 import { Screen } from '@/components/Screen';
 import { SegmentedControl } from '@/components/SegmentedControl';
+import { MistakeReasonsCard, PacingCard } from '@/features/insights/InsightCards';
 import { MistakePatternsCard } from '@/features/ai/MistakePatternsCard';
 import { colors, shadow } from '@/components/theme';
 import { localDate } from '@/domain/dates';
@@ -23,7 +24,7 @@ import { plainText, splitMath } from '@/lib/math';
 
 const SKILL_NAMES = new Map(listSkills(CURRENT_EXAM).map((p) => [p.skill.id, p.skill.name]));
 
-type Tab = 'today' | 'misconceptions' | 'vocab';
+type Tab = 'today' | 'misconceptions' | 'vocab' | 'insights';
 
 export default function ReviewScreen() {
   const { t } = useTranslation();
@@ -38,6 +39,7 @@ export default function ReviewScreen() {
           { value: 'today', label: t('review.tabToday'), badge: dueCount || undefined },
           { value: 'misconceptions', label: t('review.tabMisconceptions') },
           { value: 'vocab', label: t('review.tabVocab') },
+          { value: 'insights', label: t('review.tabInsights') },
         ]}
         value={tab}
         onChange={setTab}
@@ -46,8 +48,13 @@ export default function ReviewScreen() {
         <TodayReview />
       ) : tab === 'misconceptions' ? (
         <Misconceptions />
-      ) : (
+      ) : tab === 'vocab' ? (
         <VocabList />
+      ) : (
+        <>
+          <PacingCard />
+          <MistakeReasonsCard />
+        </>
       )}
     </Screen>
   );

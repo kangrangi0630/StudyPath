@@ -71,6 +71,13 @@ export default function PracticeScreen() {
         </View>
       </Card>
 
+      <Card icon="timer" eyebrow={t('mock.cardEyebrow')} title={t('mock.title')}>
+        <Text className="text-sm leading-5 text-neutral-600 dark:text-neutral-300">
+          {t('mock.cardBody')}
+        </Text>
+        <Button icon="play" label={t('mock.cardAction')} onPress={() => router.push('/mock')} />
+      </Card>
+
       {CURRENT_EXAM.sections.map((section, i) => (
         <Card key={section.id} icon={i === 0 ? 'text' : 'math'} title={section.name}>
           {section.domains.map((domain) => (

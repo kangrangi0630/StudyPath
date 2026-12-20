@@ -6,6 +6,7 @@ import { Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
+import { CalculatorSheet } from '@/components/CalculatorSheet';
 import { Pill } from '@/components/Card';
 import { Icon, type IconName } from '@/components/Icon';
 import { MathText } from '@/components/MathText';
@@ -16,6 +17,7 @@ import { ReasoningSheet } from '@/components/ReasoningSheet';
 import { QuestionView } from '@/components/QuestionView';
 import { type ReportTarget, ReportSheet } from '@/components/ReportSheet';
 import { type WordLookup, WordSheet } from '@/components/WordSheet';
+import { MistakeReasonPicker } from '@/features/insights/MistakeReasonPicker';
 import { type ReviewRow, scheduleAfterReview } from '@/features/review/api';
 import { TutorChat } from '@/features/tutor/TutorChat';
 import { useLayout } from '@/hooks/useLayout';
@@ -97,6 +99,10 @@ export function PracticeQuestion({
   const [report, setReport] = useState<ReportTarget | null>(null);
   const [guideOpen, setGuideOpen] = useState(false);
   const [reasonOpen, setReasonOpen] = useState(false);
+  const [calcOpen, setCalcOpen] = useState(false);
+  const hasCalculator =
+    CURRENT_EXAM.sections.find((s) => s.id === question.sectionId)?.tools?.includes('calculator') ??
+    false;
   const [timerVisible, setTimerVisible] = useState(true);
   const [revealKey, setRevealKey] = useState(0);
   const [panel, setPanel] = useState<{
@@ -188,6 +194,9 @@ export function PracticeQuestion({
 
   const footer = (
     <View className="gap-3">
+      {revealed && result && !result.is_correct ? (
+        <MistakeReasonPicker attemptId={result.attempt_id} />
+      ) : null}
       {revealed && explanationText ? (
         <View className="gap-3 rounded-3xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-900">
           <View className="flex-row items-center gap-2">
@@ -299,6 +308,14 @@ export function PracticeQuestion({
               label={t('guide.mathShort')}
               active={guideOpen}
               onPress={() => setGuideOpen(true)}
+            />
+          ) : null}
+          {hasCalculator ? (
+            <ToolButton
+              icon="math"
+              label={t('tools.calculatorTitle')}
+              active={calcOpen}
+              onPress={() => setCalcOpen(true)}
             />
           ) : null}
           {question.answerFormat === 'choice' && !revealed ? (
@@ -422,6 +439,7 @@ export function PracticeQuestion({
         </View>
       ) : null}
       <WordSheet lookup={lookup} onClose={() => setLookup(null)} />
+      <CalculatorSheet visible={calcOpen} onClose={() => setCalcOpen(false)} withReference />
       <ReportSheet target={report} onClose={() => setReport(null)} />
       <ReasoningSheet
         visible={reasonOpen}

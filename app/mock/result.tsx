@@ -1,0 +1,215 @@
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { Button } from '@/components/Button';
+import { Card, Pill } from '@/components/Card';
+import { Icon } from '@/components/Icon';
+import { MathText } from '@/components/MathText';
+import { CountUp } from '@/components/motion';
+import { colors } from '@/components/theme';
+import { analyzePacing } from '@/domain/pacing';
+import { MistakeReasonPicker } from '@/features/insights/MistakeReasonPicker';
+import { pacingTargets } from '@/features/insights/api';
+import { PacingCard } from '@/features/insights/InsightCards';
+import { type MockReviewItem, useMockHistory, useMockReview } from '@/features/mock/api';
+import { useMockPool } from '@/features/mock/pool';
+import { CURRENT_EXAM } from '@/features/study/api';
+
+/** 모의고사 결과: 예상 점수, 모듈 경로, 시간 관리, 문항별 다시 보기 */
+export default function MockResultScreen() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const history = useMockHistory(CURRENT_EXAM.id);
+  const review = useMockReview(id);
+  const pool = useMockPool();
+  const test = history.data?.find((h) => h.id === id);
+
+  if (!test || !review.data || !pool.data) {
+    return (
+      <SafeAreaView className="flex-1 items-center justify-center bg-canvas dark:bg-black">
+        {history.isError || review.isError ? (
+          <Text className="text-base text-neutral-600">{t('mock.loadFailed')}</Text>
+        ) : (
+          <ActivityIndicator accessibilityLabel={t('common.loading')} />
+        )}
+      </SafeAreaView>
+    );
+  }
+
+  const { result } = test;
+  const byId = new Map(pool.data.map((q) => [q.id, q]));
+  const pacing = analyzePacing(
+    review.data.flatMap((r) => {
+      const q = byId.get(r.question_id);
+      return q ? [{ sectionId: q.sectionId, correct: r.is_correct, timeMs: r.time_spent_ms }] : [];
+    }),
+    pacingTargets(),
+  );
+  const missedIds = review.data.filter((r) => !r.is_correct).map((r) => r.question_id);
+
+  return (
+    <SafeAreaView edges={['top']} className="flex-1 bg-canvas dark:bg-black">
+      <View className="flex-row items-center px-3">
+        <Button
+          variant="link"
+          icon="close"
+          label={t('common.close')}
+          onPress={() => router.replace('/practice')}
+        />
+      </View>
+      <ScrollView contentContainerClassName="gap-4 p-5 pt-1 pb-10">
+        <Card
+          tone="brand"
+          eyebrow={result.full ? t('mock.fullLabel') : t('mock.miniLabel')}
+          title={t('mock.resultTitle')}
+        >
+          <View className="items-center gap-1 py-2">
+            <CountUp value={result.total.estimate} className="text-6xl font-extrabold text-white" />
+            <Text className="text-base text-indigo-100">
+              {t('mock.range', { low: result.total.low, high: result.total.high })}
+            </Text>
+          </View>
+          <View className="flex-row gap-2">
+            {result.sections.map((s) => (
+              <View key={s.sectionId} className="flex-1 gap-1 rounded-2xl bg-white/15 p-3">
+                <Text numberOfLines={1} className="text-xs font-bold text-indigo-100">
+                  {CURRENT_EXAM.sections.find((x) => x.id === s.sectionId)?.name}
+                </Text>
+                <Text className="text-2xl font-extrabold text-white">{s.score.estimate}</Text>
+                <Text className="text-xs text-indigo-100">
+                  {t('mock.correctOf', { correct: s.correct, total: s.attempts })}
+                </Text>
+                <Pill
+                  tone="onBrand"
+                  icon={s.route === 'harder' ? 'arrowRight' : 'arrowDown'}
+                  label={t(s.route === 'harder' ? 'mock.routeHarder' : 'mock.routeEasier')}
+                />
+              </View>
+            ))}
+          </View>
+          {result.sections.some((s) => s.capped) ? (
+            <Text className="text-xs leading-5 text-indigo-100">{t('mock.cappedNote')}</Text>
+          ) : null}
+          <Text className="text-xs text-indigo-100">{t('mock.approximate')}</Text>
+        </Card>
+
+        <PacingCard pacing={pacing} />
+
+        {missedIds.length > 0 ? (
+          <Button
+            icon="repeat"
+            label={t('mock.retryMissed', { count: missedIds.length })}
+            onPress={() =>
+              router.push({
+                pathname: '/practice/session',
+                params: { kind: 'ids', ids: missedIds.join(',') },
+              })
+            }
+          />
+        ) : null}
+
+        {result.sections.map((s) => {
+          const items = review.data.filter(
+            (r) => byId.get(r.question_id)?.sectionId === s.sectionId,
+          );
+          return (
+            <Card
+              key={s.sectionId}
+              icon={s.sectionId === CURRENT_EXAM.sections[0].id ? 'text' : 'math'}
+              title={CURRENT_EXAM.sections.find((x) => x.id === s.sectionId)?.name}
+            >
+              {([1, 2] as const).map((module) => (
+                <View key={module} className="gap-1">
+                  <Text className="pt-1 text-xs font-bold uppercase tracking-wider text-neutral-400">
+                    {t('mock.moduleTitle', { number: module })}
+                  </Text>
+                  {items
+                    .filter((r) => r.module === module)
+                    .map((r, i) => (
+                      <ReviewRow
+                        key={r.attempt_id}
+                        item={r}
+                        number={i + 1}
+                        questionText={byId.get(r.question_id)}
+                      />
+                    ))}
+                </View>
+              ))}
+            </Card>
+          );
+        })}
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+function ReviewRow({
+  item,
+  number,
+  questionText,
+}: {
+  item: MockReviewItem;
+  number: number;
+  questionText?: {
+    passage: string | null;
+    stem: string;
+    choices: { id: string; text: string }[] | null;
+  };
+}) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const seconds = Math.round(item.time_spent_ms / 1000);
+  return (
+    <View className="rounded-2xl bg-neutral-50 dark:bg-neutral-800/60">
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        accessibilityLabel={[
+          t('mock.questionNumber', { number }),
+          item.is_correct ? t('practice.correct') : t('practice.incorrect'),
+        ].join(', ')}
+        onPress={() => setOpen((v) => !v)}
+        className="min-h-[52px] flex-row items-center gap-3 px-4 py-2"
+      >
+        <View
+          className="h-7 w-7 items-center justify-center rounded-full"
+          style={{ backgroundColor: item.is_correct ? '#16A34A' : '#E11D48' }}
+        >
+          <Icon name={item.is_correct ? 'check' : 'close'} size={13} color={colors.white} />
+        </View>
+        <Text className="text-base font-bold text-ink dark:text-white">{number}</Text>
+        <Text className="flex-1 text-sm text-neutral-500">
+          {item.selected
+            ? t('mock.yourAnswer', { answer: item.selected, correct: item.correct_answer })
+            : t('mock.noAnswer', { correct: item.correct_answer })}
+        </Text>
+        <Text className="text-xs text-neutral-400">{t('mock.seconds', { seconds })}</Text>
+        <Icon name={open ? 'arrowDown' : 'chevron'} size={12} color="#94A3B8" />
+      </Pressable>
+      {open ? (
+        <View className="gap-3 px-4 pb-4">
+          {questionText?.passage ? <MathText text={questionText.passage} fontSize={15} /> : null}
+          {questionText ? <MathText text={questionText.stem} fontSize={15} /> : null}
+          {questionText?.choices?.map((c) => (
+            <MathText
+              key={c.id}
+              text={`${c.id === item.correct_answer ? '✓ ' : ''}${c.id}. ${c.text}`}
+              fontSize={15}
+            />
+          ))}
+          <View className="gap-1 rounded-2xl bg-white p-3 dark:bg-neutral-900">
+            <Text className="text-sm font-bold text-ink dark:text-white">
+              {t('practice.explanation')}
+            </Text>
+            <MathText text={item.explanation} fontSize={15} />
+          </View>
+          {!item.is_correct ? <MistakeReasonPicker attemptId={item.attempt_id} /> : null}
+        </View>
+      ) : null}
+    </View>
+  );
+}

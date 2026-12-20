@@ -32,6 +32,7 @@ export type AttemptRow = {
   is_correct: boolean;
   attempt_number: number;
   context: 'diagnostic' | 'practice' | 'review' | 'mock';
+  time_spent_ms: number;
   created_at: string;
 };
 
@@ -44,7 +45,7 @@ export function useAttempts() {
     queryFn: async (): Promise<AttemptRow[]> => {
       const { data, error } = await supabase
         .from('attempts')
-        .select('question_id, is_correct, attempt_number, context, created_at')
+        .select('question_id, is_correct, attempt_number, context, time_spent_ms, created_at')
         .order('id', { ascending: false })
         .limit(3000);
       if (error) throw error;
@@ -53,7 +54,7 @@ export function useAttempts() {
   });
 }
 
-/** 실력 추정에 쓰는 응답: 진단·연습의 첫 시도만 (복습·재시도는 이미 본 문제라 제외) */
+/** 실력 추정에 쓰는 응답: 진단·연습·모의고사의 첫 시도만 (복습·재시도는 이미 본 문제라 제외) */
 export function toDatedResponses(
   attempts: readonly AttemptRow[],
   pool: readonly Question[],
@@ -62,7 +63,7 @@ export function toDatedResponses(
   const seen = new Set<string>();
   const result: DatedResponse[] = [];
   for (const a of attempts) {
-    if (a.context !== 'diagnostic' && a.context !== 'practice') continue;
+    if (a.context === 'review') continue;
     if (a.attempt_number !== 1 || seen.has(a.question_id)) continue;
     const item = byId.get(a.question_id);
     if (!item) continue;
@@ -206,9 +207,16 @@ export function useInvalidateStudy() {
   const queryClient = useQueryClient();
   return () =>
     Promise.all(
-      ['attempts', 'usage', 'streak', 'review', 'misconceptions', 'plan'].map((key) =>
-        queryClient.invalidateQueries({ queryKey: [key] }),
-      ),
+      [
+        'attempts',
+        'usage',
+        'streak',
+        'review',
+        'misconceptions',
+        'plan',
+        'mock',
+        'mistake-reasons',
+      ].map((key) => queryClient.invalidateQueries({ queryKey: [key] })),
     );
 }
 

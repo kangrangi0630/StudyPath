@@ -4,6 +4,7 @@ import type { DomainDef, ExamDef, SkillDef } from './types';
  * Digital SAT 스킬 트리와 오개념 태그.
  * 도메인·스킬 이름은 College Board가 공개한 시험 명세의 분류를 따른다.
  * 오개념 태그는 이 앱이 직접 정의한 것이다.
+ * 도메인 비중(weight)과 모듈 구성(문항 수·시간)은 공개된 시험 명세의 대략값이다.
  *
  * 태그 ID는 DB에 저장되므로 한번 배포한 ID는 바꾸지 않는다 (라벨만 수정).
  */
@@ -16,13 +17,13 @@ function skill(id: string, name: string, tags: [slug: string, label: string][]):
   };
 }
 
-function domain(id: string, name: string, skills: SkillDef[]): DomainDef {
-  return { id, name, skills };
+function domain(id: string, name: string, weight: number, skills: SkillDef[]): DomainDef {
+  return { id, name, weight, skills };
 }
 
 // ── Reading and Writing ──────────────────────────────────────────────
 
-const informationAndIdeas = domain('sat.rw.info', 'Information and Ideas', [
+const informationAndIdeas = domain('sat.rw.info', 'Information and Ideas', 0.26, [
   skill('sat.rw.info.central-ideas', 'Central Ideas and Details', [
     ['detail-as-main-idea', 'Chooses a true detail instead of the main idea'],
     ['too-broad', 'Chooses a claim broader than the text supports'],
@@ -45,7 +46,7 @@ const informationAndIdeas = domain('sat.rw.info', 'Information and Ideas', [
   ]),
 ]);
 
-const craftAndStructure = domain('sat.rw.craft', 'Craft and Structure', [
+const craftAndStructure = domain('sat.rw.craft', 'Craft and Structure', 0.28, [
   skill('sat.rw.craft.words-in-context', 'Words in Context', [
     ['common-meaning', 'Uses the most common meaning instead of the meaning in context'],
     ['wrong-tone', 'Ignores the tone or connotation the context needs'],
@@ -63,7 +64,7 @@ const craftAndStructure = domain('sat.rw.craft', 'Craft and Structure', [
   ]),
 ]);
 
-const expressionOfIdeas = domain('sat.rw.expression', 'Expression of Ideas', [
+const expressionOfIdeas = domain('sat.rw.expression', 'Expression of Ideas', 0.2, [
   skill('sat.rw.expression.synthesis', 'Rhetorical Synthesis', [
     ['ignores-goal', 'Chooses accurate notes that do not meet the stated goal'],
     ['wrong-audience', 'Ignores what the audience already knows'],
@@ -77,7 +78,7 @@ const expressionOfIdeas = domain('sat.rw.expression', 'Expression of Ideas', [
   ]),
 ]);
 
-const conventions = domain('sat.rw.conventions', 'Standard English Conventions', [
+const conventions = domain('sat.rw.conventions', 'Standard English Conventions', 0.26, [
   skill('sat.rw.conventions.boundaries', 'Boundaries', [
     ['comma-splice', 'Joins two independent clauses with only a comma'],
     ['semicolon-misuse', 'Uses a semicolon before a dependent clause or phrase'],
@@ -95,7 +96,7 @@ const conventions = domain('sat.rw.conventions', 'Standard English Conventions',
 
 // ── Math ─────────────────────────────────────────────────────────────
 
-const algebra = domain('sat.math.algebra', 'Algebra', [
+const algebra = domain('sat.math.algebra', 'Algebra', 0.35, [
   skill('sat.math.algebra.linear-one-var', 'Linear equations in one variable', [
     ['distribution-error', 'Distributes a coefficient to only part of the parentheses'],
     ['sign-error-moving-terms', 'Keeps the sign when moving a term across the equals sign'],
@@ -123,7 +124,7 @@ const algebra = domain('sat.math.algebra', 'Algebra', [
   ]),
 ]);
 
-const advancedMath = domain('sat.math.advanced', 'Advanced Math', [
+const advancedMath = domain('sat.math.advanced', 'Advanced Math', 0.35, [
   skill('sat.math.advanced.nonlinear-functions', 'Nonlinear functions', [
     ['growth-vs-decay', 'Confuses exponential growth with decay'],
     ['vertex-sign', 'Reads the vertex from vertex form with the wrong sign'],
@@ -141,7 +142,7 @@ const advancedMath = domain('sat.math.advanced', 'Advanced Math', [
   ]),
 ]);
 
-const problemSolving = domain('sat.math.psda', 'Problem-Solving and Data Analysis', [
+const problemSolving = domain('sat.math.psda', 'Problem-Solving and Data Analysis', 0.15, [
   skill('sat.math.psda.ratios-rates', 'Ratios, rates, proportional relationships, and units', [
     ['unit-conversion', 'Converts units in the wrong direction'],
     ['inverted-ratio', 'Inverts the ratio'],
@@ -179,7 +180,7 @@ const problemSolving = domain('sat.math.psda', 'Problem-Solving and Data Analysi
   ]),
 ]);
 
-const geometry = domain('sat.math.geometry', 'Geometry and Trigonometry', [
+const geometry = domain('sat.math.geometry', 'Geometry and Trigonometry', 0.15, [
   skill('sat.math.geometry.area-volume', 'Area and volume', [
     ['radius-diameter', 'Uses the diameter where the radius is needed'],
     ['scale-factor-power', 'Scales area or volume by the length factor'],
@@ -210,12 +211,15 @@ export const SAT: ExamDef = {
       id: 'sat.rw',
       name: 'Reading and Writing',
       scoreScale: { min: 200, max: 800 },
+      module: { questions: 27, minutes: 32 },
       domains: [informationAndIdeas, craftAndStructure, expressionOfIdeas, conventions],
     },
     {
       id: 'sat.math',
       name: 'Math',
       scoreScale: { min: 200, max: 800 },
+      module: { questions: 22, minutes: 35 },
+      tools: ['calculator', 'reference'],
       domains: [algebra, advancedMath, problemSolving, geometry],
     },
   ],

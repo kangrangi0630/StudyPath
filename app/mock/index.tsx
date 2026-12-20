@@ -1,0 +1,127 @@
+import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { Button } from '@/components/Button';
+import { Card, ListRow, Pill } from '@/components/Card';
+import { Icon } from '@/components/Icon';
+import { NotAffiliatedNotice } from '@/components/NotAffiliatedNotice';
+import { colors } from '@/components/theme';
+import { planMock } from '@/domain/mock';
+import { useMockHistory } from '@/features/mock/api';
+import { useMockPool } from '@/features/mock/pool';
+import { CURRENT_EXAM } from '@/features/study/api';
+
+/** 모의고사 소개: 구성·시간·규칙, 지난 결과 */
+export default function MockIntroScreen() {
+  const { t, i18n } = useTranslation();
+  const router = useRouter();
+  const pool = useMockPool();
+  const history = useMockHistory(CURRENT_EXAM.id);
+  const plan = pool.data ? planMock(CURRENT_EXAM.sections, pool.data) : undefined;
+  const full = plan?.every((p) => p.full) ?? false;
+  const totalMinutes = plan?.reduce((sum, p) => sum + p.minutes * 2, 0) ?? 0;
+
+  return (
+    <SafeAreaView className="flex-1 bg-canvas dark:bg-black">
+      <View className="flex-row items-center px-3">
+        <Button
+          variant="link"
+          icon="close"
+          label={t('common.close')}
+          onPress={() => router.back()}
+        />
+      </View>
+      <ScrollView contentContainerClassName="gap-4 p-5 pt-1">
+        <View className="gap-2">
+          <Pill icon="timer" label={full ? t('mock.fullLabel') : t('mock.miniLabel')} />
+          <Text
+            accessibilityRole="header"
+            className="text-3xl font-extrabold text-ink dark:text-white"
+          >
+            {t('mock.title')}
+          </Text>
+          <Text className="text-base leading-6 text-neutral-600 dark:text-neutral-300">
+            {t('mock.intro')}
+          </Text>
+        </View>
+
+        {pool.isLoading ? <ActivityIndicator accessibilityLabel={t('common.loading')} /> : null}
+
+        {plan === null ? (
+          <Card icon="warning" title={t('mock.notEnoughTitle')}>
+            <Text className="text-sm text-neutral-600 dark:text-neutral-300">
+              {t('mock.notEnoughBody')}
+            </Text>
+          </Card>
+        ) : null}
+
+        {plan ? (
+          <Card icon="calendar" title={t('mock.formatTitle', { minutes: totalMinutes })}>
+            {plan.map((p, i) => {
+              const section = CURRENT_EXAM.sections.find((s) => s.id === p.sectionId)!;
+              return (
+                <View key={p.sectionId} className="flex-row items-center gap-3">
+                  <View className="h-9 w-9 items-center justify-center rounded-xl bg-brand-soft dark:bg-indigo-950">
+                    <Icon name={i === 0 ? 'text' : 'math'} size={16} color={colors.brand} />
+                  </View>
+                  <View className="flex-1">
+                    <Text className="text-base font-semibold text-ink dark:text-white">
+                      {section.name}
+                    </Text>
+                    <Text className="text-sm text-neutral-500">
+                      {t('mock.sectionFormat', { questions: p.questions, minutes: p.minutes })}
+                    </Text>
+                  </View>
+                </View>
+              );
+            })}
+            {!full ? (
+              <Text className="text-xs leading-5 text-neutral-500">{t('mock.miniNote')}</Text>
+            ) : null}
+          </Card>
+        ) : null}
+
+        <Card icon="lightbulb" title={t('mock.rulesTitle')}>
+          {(['adaptive', 'noFeedback', 'tools', 'timer'] as const).map((rule) => (
+            <View key={rule} className="flex-row gap-2">
+              <Text className="text-base text-brand">•</Text>
+              <Text className="flex-1 text-sm leading-5 text-neutral-700 dark:text-neutral-200">
+                {t(`mock.rules.${rule}`)}
+              </Text>
+            </View>
+          ))}
+        </Card>
+
+        <Button
+          size="lg"
+          icon="play"
+          label={t('mock.start')}
+          disabled={!plan}
+          onPress={() => router.replace('/mock/run')}
+        />
+        <Text className="text-center text-xs text-neutral-500">{t('mock.approximate')}</Text>
+
+        {history.data && history.data.length > 0 ? (
+          <Card icon="chart" title={t('mock.historyTitle')}>
+            {history.data.map((h) => (
+              <ListRow
+                key={h.id}
+                icon="doc"
+                title={t('mock.historyScore', {
+                  score: h.result.total.estimate,
+                  low: h.result.total.low,
+                  high: h.result.total.high,
+                })}
+                subtitle={new Date(h.completedAt).toLocaleDateString(i18n.language)}
+                onPress={() => router.push({ pathname: '/mock/result', params: { id: h.id } })}
+              />
+            ))}
+          </Card>
+        ) : null}
+        <NotAffiliatedNotice />
+      </ScrollView>
+    </SafeAreaView>
+  );
+}

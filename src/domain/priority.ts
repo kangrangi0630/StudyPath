@@ -1,0 +1,58 @@
+/**
+ * 점수 우선순위: 어떤 스킬을 올리면 예상 점수가 가장 많이 오르는지.
+ *
+ * 스킬의 '점수 몫' = 영역 점수 폭 × 도메인 비중 ÷ 도메인 스킬 수.
+ * 기대 상승 = 점수 몫 × max(0, 목표 숙련도 − 현재 숙련도).
+ * 측정 전 스킬은 기본 숙련도(0.5)로 본다. 결정적 코드.
+ */
+import type { ScoreScale } from '@exam-content/types';
+
+import { DEFAULT_MASTERY } from './practice';
+
+export type PrioritySection = {
+  id: string;
+  scoreScale: ScoreScale;
+  domains: readonly { id: string; weight?: number; skills: readonly { id: string }[] }[];
+};
+
+export type SkillPriority = {
+  skillId: string;
+  domainId: string;
+  sectionId: string;
+  mastery: number;
+  measured: boolean;
+  /** 목표 숙련도까지 올렸을 때 기대 점수 상승 (정수) */
+  gain: number;
+};
+
+export const TARGET_MASTERY = 0.85;
+
+export function skillPriorities(
+  sections: readonly PrioritySection[],
+  mastery: ReadonlyMap<string, number>,
+  { limit, targetMastery = TARGET_MASTERY }: { limit?: number; targetMastery?: number } = {},
+): SkillPriority[] {
+  const all = sections.flatMap((section) => {
+    const range = section.scoreScale.max - section.scoreScale.min;
+    const equalWeight = 1 / Math.max(1, section.domains.length);
+    return section.domains.flatMap((domain) => {
+      const share = (range * (domain.weight ?? equalWeight)) / Math.max(1, domain.skills.length);
+      return domain.skills.map((skill) => {
+        const measured = mastery.has(skill.id);
+        const m = mastery.get(skill.id) ?? DEFAULT_MASTERY;
+        return {
+          skillId: skill.id,
+          domainId: domain.id,
+          sectionId: section.id,
+          mastery: m,
+          measured,
+          gain: Math.round(share * Math.max(0, targetMastery - m)),
+        };
+      });
+    });
+  });
+  const sorted = all
+    .filter((p) => p.gain > 0)
+    .sort((a, b) => b.gain - a.gain || a.skillId.localeCompare(b.skillId));
+  return limit === undefined ? sorted : sorted.slice(0, limit);
+}

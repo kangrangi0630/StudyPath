@@ -17,6 +17,7 @@ import {
   useRefreshCoachBrief,
 } from '@/features/ai/api';
 import { useLatestDiagnostic, useOpenDiagnostic } from '@/features/diagnostic/api';
+import { ScoreLiftCard } from '@/features/insights/InsightCards';
 import { totalScale } from '@/features/onboarding/validation';
 import { useStudyPlan } from '@/features/plan/api';
 import { useProfile } from '@/features/profile/api';
@@ -74,10 +75,15 @@ export default function HomeScreen() {
       <Appear index={3}>
         <ScoreCard />
       </Appear>
-      <Appear index={4}>
+      {progress.data ? (
+        <Appear index={4}>
+          <ScoreLiftCard mastery={progress.data.mastery} />
+        </Appear>
+      ) : null}
+      <Appear index={5}>
         <StreakCard />
       </Appear>
-      <Appear index={5}>
+      <Appear index={6}>
         <UsageLine />
       </Appear>
     </Screen>
@@ -203,7 +209,7 @@ function CoachCard() {
     return (
       <Card tone="ai" icon="sparkles" eyebrow={t('ai.coach')} title={t('ai.coachUnavailable')}>
         {__DEV__ && brief.error instanceof AiError ? (
-          <Text selectable className="mb-2 text-xs text-muted">
+          <Text selectable className="text-muted mb-2 text-xs">
             {brief.error.code} {String(brief.error.detail.reason ?? '')}
           </Text>
         ) : null}
