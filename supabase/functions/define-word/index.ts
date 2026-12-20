@@ -1,6 +1,6 @@
 // 단어 뜻. POST { word, language, context? } → { word, definition, example, cached }
 // 단어 + 설명 언어 단위로 전 사용자 공용 캐시(vocab_definitions)에 저장한다.
-import { anthropic, MODELS, type Anthropic } from '../_shared/anthropic.ts';
+import { anthropic, MIN_OUTPUT_TOKENS, MODELS, type Anthropic } from '../_shared/anthropic.ts';
 import { corsHeaders, error, isLanguage, json, LANGUAGE_NAMES, readJson } from '../_shared/http.ts';
 import { adminClient, hasStudyAccess, requireUser } from '../_shared/supabase.ts';
 
@@ -43,7 +43,7 @@ Deno.serve(async (req) => {
     const client = anthropic();
     const response = await client.messages.create({
       model: MODELS.small(),
-      max_tokens: 512,
+      max_tokens: MIN_OUTPUT_TOKENS,
       output_config: {
         effort: 'low',
         format: {

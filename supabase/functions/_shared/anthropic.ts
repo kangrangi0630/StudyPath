@@ -20,6 +20,13 @@ export function anthropic(): Anthropic {
 
 export { Anthropic };
 
+/**
+ * 출력 상한 하한선. Haiku 5.5·Sonnet 5.5는 생각(thinking)이 기본으로 켜져 있고
+ * 생각 토큰도 max_tokens에 들어간다. 상한이 작으면 JSON을 쓰기 전에 잘려
+ * stop_reason이 max_tokens가 된다. 과금은 실제로 만든 토큰만 되므로 넉넉히 둔다.
+ */
+export const MIN_OUTPUT_TOKENS = 16_000;
+
 /** 구조화 출력(JSON 스키마) 한 번 호출. 실패하면 null */
 export async function askJson<T>(
   client: Anthropic,
@@ -34,7 +41,7 @@ export async function askJson<T>(
 ): Promise<T | null> {
   const params = {
     model: input.model,
-    max_tokens: input.maxTokens,
+    max_tokens: Math.max(input.maxTokens, MIN_OUTPUT_TOKENS),
     system: input.system,
     messages: [{ role: 'user' as const, content: input.user }],
     output_config: {
@@ -49,7 +56,14 @@ export async function askJson<T>(
         fallbacks: 'default',
       } as unknown as Anthropic.Beta.MessageCreateParamsNonStreaming)
     : await client.messages.create(params as Anthropic.MessageCreateParamsNonStreaming);
-  if (response.stop_reason !== 'end_turn') return null;
+  if (response.stop_reason !== 'end_turn') {
+    console.error('askJson stopped early', {
+      model: input.model,
+      stop_reason: response.stop_reason,
+      output_tokens: response.usage?.output_tokens,
+    });
+    return null;
+  }
   const block = response.content.find((b) => b.type === 'text');
   if (!block || block.type !== 'text') return null;
   try {

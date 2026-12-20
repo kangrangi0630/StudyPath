@@ -1,7 +1,7 @@
 // AI 튜터. POST { mode, question_id?, skill_id?, session_id?, hint_level?, language, messages }
 // 응답: text/event-stream. 이벤트: meta → delta* → tag? → done  (또는 error)
 // 정답 판정은 DB(attempts)로만 한다. 모델은 설명·힌트만 만든다.
-import { aiConfigured, anthropic, MODELS, type Anthropic } from '../_shared/anthropic.ts';
+import { aiConfigured, anthropic, MIN_OUTPUT_TOKENS, MODELS, type Anthropic } from '../_shared/anthropic.ts';
 import {
   corsHeaders,
   error,
@@ -246,7 +246,7 @@ Deno.serve(async (req) => {
       try {
         const params = {
           model,
-          max_tokens: mode === 'hint' ? 1024 : 4096,
+          max_tokens: mode === 'hint' ? MIN_OUTPUT_TOKENS : 32_000,
           system,
           messages: apiMessages,
           output_config: { effort: 'low' as const },
@@ -336,7 +336,7 @@ async function classifyMisconception(
   try {
     const response = await client.messages.create({
       model: MODELS.small(),
-      max_tokens: 256,
+      max_tokens: MIN_OUTPUT_TOKENS,
       output_config: {
         effort: 'low',
         format: {
