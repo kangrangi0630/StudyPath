@@ -68,7 +68,7 @@ export default function ProfileScreen() {
   const p = profile.data;
   return (
     <Screen title={t('tabs.profile')} subtitle={email ?? undefined}>
-      <Card title={t('profile.planTitle')}>
+      <Card icon="crown" tone={premium ? 'ai' : 'default'} title={t('profile.planTitle')}>
         <Text className="text-base text-neutral-800 dark:text-neutral-200">
           {premium
             ? t('profile.premium', { date: usage.data?.expires_at?.slice(0, 10) ?? '—' })
@@ -83,7 +83,11 @@ export default function ProfileScreen() {
             />
           ) : null
         ) : (
-          <Button label={t('paywall.upgrade')} onPress={() => router.push('/paywall')} />
+          <Button
+            icon="sparkles"
+            label={t('paywall.upgrade')}
+            onPress={() => router.push('/paywall')}
+          />
         )}
         {purchasesEnabled ? (
           <Button
@@ -96,6 +100,7 @@ export default function ProfileScreen() {
       </Card>
 
       <Card
+        icon="target"
         title={t('profile.goalsTitle')}
         right={
           <Pressable
@@ -116,11 +121,11 @@ export default function ProfileScreen() {
         </Text>
       </Card>
 
-      <Card title={t('profile.language')}>
+      <Card icon="gear" title={t('profile.language')}>
         <LanguagePicker />
       </Card>
 
-      <Card title={t('profile.about')}>
+      <Card icon="book" title={t('profile.about')}>
         <LinkRow label={t('profile.privacy')} url={PRIVACY_URL} />
         <LinkRow label={t('profile.terms')} url={TERMS_URL} />
         {SUPPORT_EMAIL ? (
@@ -136,7 +141,7 @@ export default function ProfileScreen() {
       </Card>
 
       <Button
-        variant="secondary"
+        variant="ghost"
         label={t('common.signOut')}
         onPress={() => void signOutEverywhere()}
       />
