@@ -438,7 +438,9 @@
     "conditions": "조건 정리",
     "trap": "읽기 함정",
     "mathBadge": "AI · 풀이는 하지 않아요",
-    "mathShort": "읽기 도움"
+    "mathShort": "읽기 도움",
+    "mathLoading": "문제를 읽는 중… 처음엔 10초쯤 걸려요.",
+    "mathFailed": "지금은 문제 읽기 도움을 불러올 수 없어요."
   },
   "welcome": {
     "tag": "디지털 SAT · AI 튜터",

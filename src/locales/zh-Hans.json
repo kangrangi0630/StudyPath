@@ -438,7 +438,9 @@
     "conditions": "条件",
     "trap": "阅读陷阱",
     "mathBadge": "AI · 不解答",
-    "mathShort": "读题"
+    "mathShort": "读题",
+    "mathLoading": "正在读题…第一次大约需要10秒。",
+    "mathFailed": "目前无法加载读题帮助。"
   },
   "welcome": {
     "tag": "Digital SAT · AI 导师",

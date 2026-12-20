@@ -56,12 +56,18 @@ export function PassageGuideSheet({
       {guide.isLoading ? (
         <View className="items-center gap-3 py-10">
           <ActivityIndicator color={colors.ai} />
-          <Text className="text-sm text-neutral-500">{t('guide.loading')}</Text>
+          <Text className="text-sm text-neutral-500">
+            {math ? t('guide.mathLoading') : t('guide.loading')}
+          </Text>
         </View>
       ) : guide.isError ? (
         <View className="gap-3 rounded-3xl bg-neutral-100 p-5 dark:bg-neutral-900">
           <Text className="text-base text-ink dark:text-white">
-            {code === 'tutor_limit' ? t('ai.limitBody') : t('guide.failed')}
+            {code === 'tutor_limit'
+              ? t('ai.limitBody')
+              : math
+                ? t('guide.mathFailed')
+                : t('guide.failed')}
           </Text>
           {code === 'tutor_limit' ? (
             <Button icon="sparkles" label={t('paywall.upgrade')} onPress={onUpgrade} />

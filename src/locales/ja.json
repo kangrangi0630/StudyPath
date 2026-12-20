@@ -438,7 +438,9 @@
     "conditions": "条件",
     "trap": "読解の落とし穴",
     "mathBadge": "AI · 解答なし",
-    "mathShort": "読解"
+    "mathShort": "読解",
+    "mathLoading": "問題文を読んでいます…初回は10秒ほどかかります。",
+    "mathFailed": "今は読解サポートを読み込めません。"
   },
   "welcome": {
     "tag": "デジタルSAT · AIチューター",

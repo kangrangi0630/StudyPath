@@ -438,7 +438,9 @@
     "conditions": "Conditions",
     "trap": "Reading trap",
     "mathBadge": "AI · no solving",
-    "mathShort": "Read help"
+    "mathShort": "Read help",
+    "mathLoading": "Reading the problem… This takes about 10 seconds the first time.",
+    "mathFailed": "Couldn't load reading help right now."
   },
   "welcome": {
     "tag": "Digital SAT · AI tutor",

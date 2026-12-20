@@ -438,7 +438,9 @@
     "conditions": "Điều kiện",
     "trap": "Bẫy đọc hiểu",
     "mathBadge": "AI · không giải bài",
-    "mathShort": "Đọc đề"
+    "mathShort": "Đọc đề",
+    "mathLoading": "Đang đọc đề… Lần đầu mất khoảng 10 giây.",
+    "mathFailed": "Không thể tải hỗ trợ đọc lúc này."
   },
   "welcome": {
     "tag": "Digital SAT · Gia sư AI",
