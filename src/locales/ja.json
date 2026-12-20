@@ -289,7 +289,12 @@
     "reviewFlagged": "マークした{{count}}問を見直す",
     "remainingShort": "残り {{count}}/{{limit}}",
     "quickBody": "弱いスキルを中心に、両方の分野から選びます。",
-    "start": "始める"
+    "start": "始める",
+    "summaryGreat": "すばらしい！",
+    "summaryGood": "いい調子です",
+    "summaryKeep": "間違いこそ伸びしろです",
+    "accuracy": "正答率",
+    "correctCount": "正解数"
   },
   "report": {
     "action": "報告",
@@ -411,7 +416,8 @@
     "generatedBadge": "AI作成",
     "limitBody": "AI問題の作成はチューター1回分として数えます。プレミアムならもっと使えます。",
     "failedTitle": "問題を作成できませんでした",
-    "failedBody": "AIが正解に確信を持てる問題を作れませんでした。しばらくしてからお試しください。"
+    "failedBody": "AIが正解に確信を持てる問題を作れませんでした。しばらくしてからお試しください。",
+    "toolsTitle": "AI 学習ツール"
   },
   "guide": {
     "open": "本文の訳・構造を見る",
@@ -424,6 +430,52 @@
     "sentences": "難しい文の構造",
     "vocabulary": "重要単語",
     "questionLink": "設問とのつながり",
-    "disclaimer": "AIが作成しました。訳が完璧でない場合があります。採点は常に正解データで行います。"
+    "disclaimer": "AIが作成しました。訳が完璧でない場合があります。採点は常に正解データで行います。",
+    "mathOpen": "問題文の読解サポート",
+    "mathTitle": "問題文の読解サポート",
+    "asked": "何が問われているか",
+    "mathTranslation": "翻訳",
+    "conditions": "条件",
+    "trap": "読解の落とし穴",
+    "mathBadge": "AI · 解答なし",
+    "mathShort": "読解"
+  },
+  "welcome": {
+    "tag": "デジタルSAT · AIチューター",
+    "f1Title": "つまずいたらAIチューターがヒントから",
+    "f1Body": "答えではなく段階的なヒントを、あなたの言語で説明します。",
+    "f2Title": "苦手を正確に見つけます",
+    "f2Body": "解くたびにスキルマップと今日のプランが更新されます。",
+    "f3Title": "間違えた問題は忘れる前にもう一度",
+    "f3Body": "間違いと単語が1・3・7・14・30日後に戻ってきます。"
+  },
+  "reason": {
+    "open": "解き方をチェック",
+    "title": "AI 解き方チェック",
+    "hint": "どう解いたかを書いてください。AIが考えがずれたところを指摘します。",
+    "placeholder": "例: 本文に…とあるのでBを選びました",
+    "submit": "確認する",
+    "checking": "解き方を読んでいます…",
+    "verdictSound": "あなたの論理は成立しています",
+    "verdictGap": "抜けているステップがあります",
+    "verdictFlawed": "ここでずれました",
+    "brokeAt": "ずれたところ",
+    "why": "なぜ",
+    "fix": "こう考えてみましょう",
+    "tag": "関連するミス",
+    "again": "書き直す",
+    "tooShort": "ステップについてもう少し詳しく書いてください。",
+    "failed": "あなたの論理を確認できませんでした。しばらくしてからもう一度お試しください。"
+  },
+  "patterns": {
+    "eyebrow": "AIによるミス分析",
+    "title": "繰り返すミス",
+    "count": "{{count}}回（30日間）",
+    "practice": "このパターンを練習",
+    "empty": "質問に答え続けると、AIが繰り返すミスを見つけます。",
+    "noNote": "AIの説明はまだ準備されていません。",
+    "checklist": "回答前に確認",
+    "noQuestions": "このパターンの練習問題はまだありません。",
+    "failed": "あなたのミスパターンを読み込めませんでした。"
   }
 }

@@ -289,7 +289,12 @@
     "reviewFlagged": "Revisit {{count}} marked",
     "remainingShort": "{{count}}/{{limit}} left",
     "quickBody": "Questions picked for your weakest skills, mixing both sections.",
-    "start": "Start"
+    "start": "Start",
+    "summaryGreat": "Great work!",
+    "summaryGood": "Nice progress",
+    "summaryKeep": "Mistakes are how you improve",
+    "accuracy": "Accuracy",
+    "correctCount": "Correct"
   },
   "report": {
     "action": "Report",
@@ -411,7 +416,8 @@
     "generatedBadge": "AI-made",
     "limitBody": "Making an AI question uses one tutor message. Upgrade to Premium for more.",
     "failedTitle": "Couldn't create a question",
-    "failedBody": "The AI could not make a question it was sure about. Please try again in a moment."
+    "failedBody": "The AI could not make a question it was sure about. Please try again in a moment.",
+    "toolsTitle": "AI study tools"
   },
   "guide": {
     "open": "Passage translation & structure",
@@ -424,6 +430,52 @@
     "sentences": "Hard sentences, broken down",
     "vocabulary": "Key words",
     "questionLink": "How it connects to the question",
-    "disclaimer": "AI-written; translations may be imperfect. Grading always uses the answer key."
+    "disclaimer": "AI-written; translations may be imperfect. Grading always uses the answer key.",
+    "mathOpen": "Reading help",
+    "mathTitle": "Reading help",
+    "asked": "What it asks",
+    "mathTranslation": "Translation",
+    "conditions": "Conditions",
+    "trap": "Reading trap",
+    "mathBadge": "AI · no solving",
+    "mathShort": "Read help"
+  },
+  "welcome": {
+    "tag": "Digital SAT · AI tutor",
+    "f1Title": "Stuck? Your AI tutor starts with a hint",
+    "f1Body": "Step-by-step hints before the answer, explained in your language.",
+    "f2Title": "It finds your weak spots",
+    "f2Body": "Every answer updates your skill map and today's plan.",
+    "f3Title": "Never forget what you missed",
+    "f3Body": "Wrong answers and words come back after 1·3·7·14·30 days."
+  },
+  "reason": {
+    "open": "Check my reasoning",
+    "title": "AI reasoning check",
+    "hint": "Write how you solved it. The AI points to where your thinking went off track.",
+    "placeholder": "e.g. I chose B because the passage says…",
+    "submit": "Check it",
+    "checking": "Reading your reasoning…",
+    "verdictSound": "Your reasoning holds up",
+    "verdictGap": "A step is missing",
+    "verdictFlawed": "Here is where it went off",
+    "brokeAt": "Where it went off",
+    "why": "Why",
+    "fix": "Try thinking this way",
+    "tag": "Related mistake",
+    "again": "Write again",
+    "tooShort": "Please write a little more about your steps.",
+    "failed": "Couldn't check your reasoning. Please try again shortly."
+  },
+  "patterns": {
+    "eyebrow": "AI mistake analysis",
+    "title": "Mistakes you repeat",
+    "count": "{{count}} times in 30 days",
+    "practice": "Practice this pattern",
+    "empty": "As you answer more questions, the AI finds the mistakes you keep making.",
+    "noNote": "The AI explanation isn't ready yet.",
+    "checklist": "Check before answering",
+    "noQuestions": "No practice questions for this pattern yet.",
+    "failed": "Couldn't load your mistake patterns."
   }
 }

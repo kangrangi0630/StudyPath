@@ -13,6 +13,8 @@ export type AnalyticsEvent =
   | 'onboarding_completed'
   | 'diagnostic_completed'
   | 'practice_answered'
+  | 'reasoning_checked'
+  | 'pattern_practice_started'
   | 'tutor_first_message'
   | 'tutor_message'
   | 'review_completed'

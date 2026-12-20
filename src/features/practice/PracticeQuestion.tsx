@@ -5,8 +5,11 @@ import { Pressable, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Pill } from '@/components/Card';
+import { Icon } from '@/components/Icon';
 import { MathText } from '@/components/MathText';
+import { Feedback, haptic, PopIn } from '@/components/motion';
 import { PassageGuideSheet } from '@/components/PassageGuideSheet';
+import { ReasoningSheet } from '@/components/ReasoningSheet';
 import { QuestionView } from '@/components/QuestionView';
 import { type ReportTarget, ReportSheet } from '@/components/ReportSheet';
 import { type WordLookup, WordSheet } from '@/components/WordSheet';
@@ -81,6 +84,7 @@ export function PracticeQuestion({
   const [lookup, setLookup] = useState<WordLookup | null>(null);
   const [report, setReport] = useState<ReportTarget | null>(null);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [reasonOpen, setReasonOpen] = useState(false);
   const [timerVisible, setTimerVisible] = useState(true);
   const [panel, setPanel] = useState<{
     mode: 'hint' | 'explain';
@@ -114,6 +118,8 @@ export function PracticeQuestion({
     try {
       const r = await submitAnswer(question.id, answer, context, Date.now() - startedAt, hintLevel);
       setResult(r);
+      if (r.is_correct) haptic.success();
+      else haptic.error();
       track('practice_answered', { correct: r.is_correct, context, attempt: r.attempt_number });
       if (r.can_retry) {
         setFirstAnswer(answer);
@@ -167,45 +173,60 @@ export function PracticeQuestion({
   const footer = (
     <View className="gap-3">
       {phase === 'retry' ? (
-        <View
-          accessibilityLiveRegion="polite"
-          className="rounded-xl bg-amber-50 p-4 dark:bg-amber-950"
-        >
-          <Text className="text-base font-semibold text-amber-800 dark:text-amber-200">
-            {t('practice.tryAgain')}
-          </Text>
-          <Text className="text-sm text-amber-800 dark:text-amber-200">
-            {t('practice.tryAgainBody')}
-          </Text>
-        </View>
+        <Feedback feedback="wrong">
+          <View
+            accessibilityLiveRegion="polite"
+            className="rounded-xl bg-amber-50 p-4 dark:bg-amber-950"
+          >
+            <Text className="text-base font-semibold text-amber-800 dark:text-amber-200">
+              {t('practice.tryAgain')}
+            </Text>
+            <Text className="text-sm text-amber-800 dark:text-amber-200">
+              {t('practice.tryAgainBody')}
+            </Text>
+          </View>
+        </Feedback>
       ) : null}
       {revealed && result ? (
-        <View
-          accessibilityLiveRegion="polite"
-          className={`gap-2 rounded-xl p-4 ${
-            result.is_correct ? 'bg-green-50 dark:bg-green-950' : 'bg-red-50 dark:bg-red-950'
-          }`}
-        >
-          <Text
-            className={`text-lg font-bold ${
-              result.is_correct
-                ? 'text-green-800 dark:text-green-300'
-                : 'text-red-800 dark:text-red-300'
+        <Feedback feedback={result.is_correct ? 'correct' : 'wrong'}>
+          <View
+            accessibilityLiveRegion="polite"
+            className={`gap-2 rounded-2xl p-4 ${
+              result.is_correct ? 'bg-green-50 dark:bg-green-950' : 'bg-red-50 dark:bg-red-950'
             }`}
           >
-            {result.is_correct ? t('practice.correct') : t('practice.incorrect')}
-          </Text>
-          {correctAnswer && !result.is_correct ? (
-            <Text className="text-base text-neutral-800 dark:text-neutral-200">
-              {t('practice.correctAnswerIs', { answer: correctAnswer })}
-            </Text>
-          ) : null}
-          {!result.is_correct ? (
-            <Text className="text-sm text-neutral-600 dark:text-neutral-400">
-              {t('practice.addedToReview')}
-            </Text>
-          ) : null}
-        </View>
+            <View className="flex-row items-center gap-2">
+              <PopIn>
+                <View
+                  className={`h-8 w-8 items-center justify-center rounded-full ${
+                    result.is_correct ? 'bg-green-600' : 'bg-red-500'
+                  }`}
+                >
+                  <Icon name={result.is_correct ? 'check' : 'refresh'} size={16} color="#FFFFFF" />
+                </View>
+              </PopIn>
+              <Text
+                className={`text-lg font-bold ${
+                  result.is_correct
+                    ? 'text-green-800 dark:text-green-300'
+                    : 'text-red-800 dark:text-red-300'
+                }`}
+              >
+                {result.is_correct ? t('practice.correct') : t('practice.incorrect')}
+              </Text>
+            </View>
+            {correctAnswer && !result.is_correct ? (
+              <Text className="text-base text-neutral-800 dark:text-neutral-200">
+                {t('practice.correctAnswerIs', { answer: correctAnswer })}
+              </Text>
+            ) : null}
+            {!result.is_correct ? (
+              <Text className="text-sm text-neutral-600 dark:text-neutral-400">
+                {t('practice.addedToReview')}
+              </Text>
+            ) : null}
+          </View>
+        </Feedback>
       ) : null}
       {revealed && explanationText ? (
         <View className="gap-2 rounded-xl border border-neutral-200 p-4 dark:border-neutral-800">
@@ -237,6 +258,32 @@ export function PracticeQuestion({
           </Pressable>
         </View>
       ) : null}
+      {revealed ? (
+        <View className="gap-2 rounded-3xl bg-ai-soft p-4 dark:bg-violet-950">
+          <Pill tone="ai" icon="sparkles" label={t('ai.toolsTitle')} />
+          <Button
+            variant="ai"
+            icon="wand"
+            label={t('reason.open')}
+            onPress={() => setReasonOpen(true)}
+          />
+          <Button
+            variant="ghost"
+            icon="text"
+            label={question.passage ? t('guide.open') : t('guide.mathOpen')}
+            onPress={() => setGuideOpen(true)}
+          />
+          {onAiSimilar ? (
+            <Button
+              variant="ghost"
+              icon="sparkles"
+              label={aiBusy ? t('ai.generating') : t('ai.generateSimilar')}
+              loading={aiBusy}
+              onPress={onAiSimilar}
+            />
+          ) : null}
+        </View>
+      ) : null}
       {error ? <Text className="text-sm text-red-600">{error}</Text> : null}
     </View>
   );
@@ -260,6 +307,13 @@ export function PracticeQuestion({
             <Pill tone="ai" icon="sparkles" label={t('ai.generatedBadge')} />
           ) : null}
           <View className="flex-1" />
+          {!question.passage && !revealed ? (
+            <ToolButton
+              label={t('guide.mathShort')}
+              active={guideOpen}
+              onPress={() => setGuideOpen(true)}
+            />
+          ) : null}
           <ToolButton
             label={t('practice.strike')}
             active={strikeMode}
@@ -313,23 +367,6 @@ export function PracticeQuestion({
                   </View>
                 ) : null}
               </View>
-              {question.passage ? (
-                <Button
-                  variant="secondary"
-                  icon="text"
-                  label={t('guide.open')}
-                  onPress={() => setGuideOpen(true)}
-                />
-              ) : null}
-              {onAiSimilar ? (
-                <Button
-                  variant="ai"
-                  icon="sparkles"
-                  label={aiBusy ? t('ai.generating') : t('ai.generateSimilar')}
-                  loading={aiBusy}
-                  onPress={onAiSimilar}
-                />
-              ) : null}
               <Button label={isLast ? t('practice.finish') : t('common.next')} onPress={onNext} />
             </>
           ) : (
@@ -371,18 +408,27 @@ export function PracticeQuestion({
       ) : null}
       <WordSheet lookup={lookup} onClose={() => setLookup(null)} />
       <ReportSheet target={report} onClose={() => setReport(null)} />
-      {question.passage ? (
-        <PassageGuideSheet
-          visible={guideOpen}
-          questionId={question.id}
-          language={language}
-          onClose={() => setGuideOpen(false)}
-          onUpgrade={() => {
-            setGuideOpen(false);
-            router.push('/paywall');
-          }}
-        />
-      ) : null}
+      <ReasoningSheet
+        visible={reasonOpen}
+        questionId={question.id}
+        language={language}
+        onClose={() => setReasonOpen(false)}
+        onUpgrade={() => {
+          setReasonOpen(false);
+          router.push('/paywall');
+        }}
+      />
+      <PassageGuideSheet
+        visible={guideOpen}
+        math={!question.passage}
+        questionId={question.id}
+        language={language}
+        onClose={() => setGuideOpen(false)}
+        onUpgrade={() => {
+          setGuideOpen(false);
+          router.push('/paywall');
+        }}
+      />
     </View>
   );
 }

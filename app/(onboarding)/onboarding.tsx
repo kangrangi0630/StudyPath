@@ -3,10 +3,14 @@ import { useRouter } from 'expo-router';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
+import Animated, { FadeInLeft, FadeInRight } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
 import { ChoiceChips } from '@/components/ChoiceChips';
+import { Icon, type IconName } from '@/components/Icon';
+import { GrowBar, haptic, PopIn } from '@/components/motion';
+import { colors } from '@/components/theme';
 import { TextField } from '@/components/TextField';
 import { signOut } from '@/features/auth/api';
 import { localToday } from '@/features/auth/validation';
@@ -30,6 +34,7 @@ import {
 const UPCOMING_EXAMS = ['TOEFL', 'ACT', 'AP', 'IELTS'] as const;
 const SCORE_PRESETS = [1200, 1300, 1400, 1500, 1550] as const;
 const STEPS = 4;
+const STEP_ICONS: IconName[] = ['book', 'target', 'bubble', 'clock'];
 
 export default function OnboardingScreen() {
   const { t } = useTranslation();
@@ -41,6 +46,7 @@ export default function OnboardingScreen() {
   const scale = totalScale(SAT.sections);
 
   const [step, setStep] = useState(0);
+  const [forward, setForward] = useState(true);
   const [examId, setExamId] = useState<string>(SAT.id);
   const [score, setScore] = useState('');
   const [knowsDate, setKnowsDate] = useState(true);
@@ -69,8 +75,12 @@ export default function OnboardingScreen() {
 
   const next = () => {
     setError(null);
-    if (step === 1 && !validateGoal()) return;
+    if (step === 1 && !validateGoal()) {
+      haptic.error();
+      return;
+    }
     if (step < STEPS - 1) {
+      setForward(true);
       setStep(step + 1);
       return;
     }
@@ -85,6 +95,7 @@ export default function OnboardingScreen() {
       {
         // 진단 안내로 먼저 이동한 뒤 프로필 캐시를 바꿔 화면 묶음을 전환한다
         onSuccess: (saved) => {
+          haptic.success();
           track('onboarding_completed', { minutes });
           router.replace('/diagnostic');
           applyProfile(saved);
@@ -219,7 +230,7 @@ export default function OnboardingScreen() {
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-white dark:bg-neutral-950">
+    <SafeAreaView className="flex-1 bg-canvas dark:bg-black">
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         className="flex-1"
@@ -235,16 +246,25 @@ export default function OnboardingScreen() {
             <View
               accessibilityRole="progressbar"
               accessibilityValue={{ min: 0, max: STEPS, now: step + 1 }}
-              className="h-1.5 overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800"
             >
-              <View
-                className="h-full rounded-full bg-brand"
-                style={{ width: `${((step + 1) / STEPS) * 100}%` }}
-              />
+              <GrowBar value={(step + 1) / STEPS} height={6} />
             </View>
           </View>
 
-          <View className="grow gap-4">{content}</View>
+          <Animated.View
+            key={step}
+            entering={(forward ? FadeInRight : FadeInLeft).duration(360).springify().damping(18)}
+            style={{ flexGrow: 1 }}
+          >
+            <View className="gap-5">
+              <PopIn>
+                <View className="h-14 w-14 items-center justify-center rounded-2xl bg-brand-soft dark:bg-indigo-950">
+                  <Icon name={STEP_ICONS[step]} size={26} color={colors.brand} />
+                </View>
+              </PopIn>
+              {content}
+            </View>
+          </Animated.View>
 
           {error ? (
             <Text accessibilityLiveRegion="polite" className="text-sm text-red-600">
@@ -254,6 +274,7 @@ export default function OnboardingScreen() {
 
           <View className="gap-2">
             <Button
+              size="lg"
               label={step === STEPS - 1 ? t('onboarding.finish') : t('common.next')}
               onPress={next}
               loading={complete.isPending}
@@ -264,6 +285,7 @@ export default function OnboardingScreen() {
                 label={t('common.back')}
                 onPress={() => {
                   setError(null);
+                  setForward(false);
                   setStep(step - 1);
                 }}
               />

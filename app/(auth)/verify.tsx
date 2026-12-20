@@ -2,9 +2,13 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
+import { Icon } from '@/components/Icon';
+import { Appear, haptic, PopIn, Pulse, useShake } from '@/components/motion';
+import { colors } from '@/components/theme';
 import { TextField } from '@/components/TextField';
 import { sendEmailCode, verifyEmailCode } from '@/features/auth/api';
 import { normalizeOtp } from '@/features/auth/validation';
@@ -15,20 +19,26 @@ export default function VerifyScreen() {
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState<'verify' | 'resend' | null>(null);
+  const { style: shakeStyle, shake } = useShake();
 
   const onVerify = async () => {
     const token = normalizeOtp(code);
     if (!token) {
       setError(t('auth.invalidCode'));
+      shake();
+      haptic.error();
       return;
     }
     setError(null);
     setPending('verify');
     try {
       await verifyEmailCode(email, token);
+      haptic.success();
       // 세션이 생기면 루트 레이아웃이 다음 화면으로 보낸다
     } catch {
       setError(t('auth.wrongCode'));
+      shake();
+      haptic.error();
     } finally {
       setPending(null);
     }
@@ -47,7 +57,7 @@ export default function VerifyScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-white dark:bg-neutral-950">
+    <SafeAreaView className="flex-1 bg-canvas dark:bg-black">
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         className="flex-1"
@@ -56,37 +66,53 @@ export default function VerifyScreen() {
           keyboardShouldPersistTaps="handled"
           contentContainerClassName="mx-auto w-full max-w-md grow justify-center gap-6 p-6"
         >
-          <Text className="text-base text-neutral-700 dark:text-neutral-300">
-            {t('auth.codeSentTo', { email })}
-          </Text>
-          <View className="gap-3">
-            <TextField
-              label={t('auth.codeLabel')}
-              value={code}
-              onChangeText={setCode}
-              keyboardType="number-pad"
-              autoComplete="one-time-code"
-              textContentType="oneTimeCode"
-              maxLength={7}
-              returnKeyType="done"
-              onSubmitEditing={() => void onVerify()}
-              error={error}
-            />
-            <Button
-              label={t('auth.verify')}
-              onPress={() => void onVerify()}
-              loading={pending === 'verify'}
-              disabled={pending === 'resend'}
-            />
-            <Button
-              variant="link"
-              label={t('auth.resend')}
-              onPress={() => void onResend()}
-              loading={pending === 'resend'}
-              disabled={pending === 'verify'}
-            />
-            <Button variant="link" label={t('auth.changeEmail')} onPress={() => router.back()} />
+          <View className="items-center gap-4">
+            <PopIn>
+              <Pulse amount={1.05} period={2200}>
+                <View className="h-20 w-20 items-center justify-center rounded-[28px] bg-brand-soft dark:bg-indigo-950">
+                  <Icon name="bubble" size={34} color={colors.brand} />
+                </View>
+              </Pulse>
+            </PopIn>
+            <Appear index={1}>
+              <Text className="text-center text-base text-neutral-700 dark:text-neutral-300">
+                {t('auth.codeSentTo', { email })}
+              </Text>
+            </Appear>
           </View>
+          <Appear index={2}>
+            <View className="gap-3">
+              <Animated.View style={shakeStyle}>
+                <TextField
+                  label={t('auth.codeLabel')}
+                  value={code}
+                  onChangeText={setCode}
+                  keyboardType="number-pad"
+                  autoComplete="one-time-code"
+                  textContentType="oneTimeCode"
+                  maxLength={7}
+                  returnKeyType="done"
+                  onSubmitEditing={() => void onVerify()}
+                  error={error}
+                />
+              </Animated.View>
+              <Button
+                size="lg"
+                label={t('auth.verify')}
+                onPress={() => void onVerify()}
+                loading={pending === 'verify'}
+                disabled={pending === 'resend'}
+              />
+              <Button
+                variant="link"
+                label={t('auth.resend')}
+                onPress={() => void onResend()}
+                loading={pending === 'resend'}
+                disabled={pending === 'verify'}
+              />
+              <Button variant="link" label={t('auth.changeEmail')} onPress={() => router.back()} />
+            </View>
+          </Appear>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

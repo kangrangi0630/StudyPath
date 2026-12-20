@@ -85,6 +85,8 @@ export function useGenerateQuestion() {
 }
 
 export type PassageGuide = {
+  /** 'math': 수학 문장제 읽기 도움 (풀이 없음, 답하기 전에도 열림) */
+  kind?: 'passage' | 'math';
   main_idea: string;
   translation: string;
   sentences: { text: string; structure: string }[];
@@ -106,5 +108,55 @@ export function usePassageGuide(questionId: string, language: string, enabled: b
           language,
         })
       ).guide,
+  });
+}
+
+export type ReasoningReview = {
+  verdict: 'sound' | 'gap' | 'flawed';
+  summary: string;
+  broke_at: string;
+  why: string;
+  fix: string;
+  misconception_label: string | null;
+  correct: boolean;
+};
+
+/** AI 풀이 점검: 학생이 쓴 풀이에서 어긋난 곳을 짚는다 (답을 확인한 뒤에만) */
+export function useCheckReasoning() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: { questionId: string; language: string; reasoning: string }) => {
+      const { review } = await invoke<{ review: ReasoningReview }>('check-reasoning', {
+        question_id: input.questionId,
+        language: input.language,
+        reasoning: input.reasoning,
+      });
+      void queryClient.invalidateQueries({ queryKey: ['usage'] });
+      void queryClient.invalidateQueries({ queryKey: ['mistake-patterns'] });
+      return review;
+    },
+  });
+}
+
+export type MistakePattern = {
+  misconception_id: string;
+  label: string;
+  skill_id: string;
+  skill_name: string;
+  count: number;
+  question_ids: string[];
+  note: { title: string; why: string; checklist: string[] } | null;
+};
+
+/** 최근 30일 반복되는 오답 패턴 (횟수는 서버가 DB에서 계산, 설명만 AI) */
+export function useMistakePatterns(language: string) {
+  const userId = useAuthStore((s) => s.session?.user.id);
+  return useQuery({
+    queryKey: ['mistake-patterns', userId, language],
+    enabled: Boolean(userId),
+    staleTime: 10 * 60_000,
+    retry: false,
+    queryFn: async () =>
+      (await invoke<{ patterns: MistakePattern[] }>('mistake-patterns', { language })).patterns,
   });
 }

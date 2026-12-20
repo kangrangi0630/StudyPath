@@ -289,7 +289,12 @@
     "reviewFlagged": "回看 {{count}} 道标记题",
     "remainingShort": "剩 {{count}}/{{limit}}",
     "quickBody": "优先选择你的薄弱技能，并混合两个部分。",
-    "start": "开始"
+    "start": "开始",
+    "summaryGreat": "太棒了！",
+    "summaryGood": "进步不错",
+    "summaryKeep": "错题正是进步的机会",
+    "accuracy": "正确率",
+    "correctCount": "答对"
   },
   "report": {
     "action": "举报",
@@ -411,7 +416,8 @@
     "generatedBadge": "AI 生成",
     "limitBody": "生成 AI 题目会消耗 1 次辅导次数。升级高级版可获得更多次数。",
     "failedTitle": "未能生成题目",
-    "failedBody": "AI 未能生成有把握的题目，请稍后再试。"
+    "failedBody": "AI 未能生成有把握的题目，请稍后再试。",
+    "toolsTitle": "AI 学习工具"
   },
   "guide": {
     "open": "文章翻译与结构",
@@ -424,6 +430,52 @@
     "sentences": "难句结构分析",
     "vocabulary": "重点词汇",
     "questionLink": "与题目的关联",
-    "disclaimer": "由 AI 撰写，翻译可能不完美。评分始终依据标准答案。"
+    "disclaimer": "由 AI 撰写，翻译可能不完美。评分始终依据标准答案。",
+    "mathOpen": "读题帮助",
+    "mathTitle": "读题帮助",
+    "asked": "题目要求",
+    "mathTranslation": "翻译",
+    "conditions": "条件",
+    "trap": "阅读陷阱",
+    "mathBadge": "AI · 不解答",
+    "mathShort": "读题"
+  },
+  "welcome": {
+    "tag": "Digital SAT · AI 导师",
+    "f1Title": "卡住了？AI 导师先给提示",
+    "f1Body": "先给分步提示而不是答案，并用你的语言讲解。",
+    "f2Title": "精准找到你的薄弱点",
+    "f2Body": "每做一道题，技能图和今日计划都会更新。",
+    "f3Title": "错题在遗忘前再出现",
+    "f3Body": "错题和单词会在 1·3·7·14·30 天后回来。"
+  },
+  "reason": {
+    "open": "检查我的解题思路",
+    "title": "AI 思路检查",
+    "hint": "写下你的解题过程，AI 会指出你的思路在哪里出了偏差。",
+    "placeholder": "例如：我选B是因为文章中说……",
+    "submit": "检查",
+    "checking": "正在阅读你的思路……",
+    "verdictSound": "你的推理没问题",
+    "verdictGap": "缺少一步",
+    "verdictFlawed": "这里出错了",
+    "brokeAt": "出错的地方",
+    "why": "为什么",
+    "fix": "试试这样想",
+    "tag": "相关错误",
+    "again": "再写一次",
+    "tooShort": "请多写一些你的步骤。",
+    "failed": "无法检查你的推理。请稍后再试。"
+  },
+  "patterns": {
+    "eyebrow": "AI错误分析",
+    "title": "你常犯的错误",
+    "count": "30天内{{count}}次",
+    "practice": "练习这个模式",
+    "empty": "随着你回答更多问题，AI会找到你反复犯的错误。",
+    "noNote": "AI解释尚未准备好。",
+    "checklist": "回答前检查",
+    "noQuestions": "目前还没有这个模式的练习题。",
+    "failed": "无法加载你的错误模式。"
   }
 }

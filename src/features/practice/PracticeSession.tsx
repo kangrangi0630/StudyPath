@@ -5,6 +5,9 @@ import { ActivityIndicator, Alert, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
+import { Icon } from '@/components/Icon';
+import { Appear, Confetti, CountUp, GrowBar, haptic, PopIn } from '@/components/motion';
+import { colors } from '@/components/theme';
 import { localDate } from '@/domain/dates';
 import { AiError, useGenerateQuestion } from '@/features/ai/api';
 import { fetchQuestionPool } from '@/features/diagnostic/api';
@@ -191,17 +194,74 @@ function SessionRunner({
 
   if (done) {
     const correct = outcomes.filter((o) => o.correct).length;
+    const total = outcomes.length;
+    const ratio = total ? correct / total : 0;
+    const headline =
+      ratio >= 0.8
+        ? t('practice.summaryGreat')
+        : ratio >= 0.5
+          ? t('practice.summaryGood')
+          : t('practice.summaryKeep');
     return (
       <Centered>
-        <Text
-          accessibilityRole="header"
-          className="text-2xl font-bold text-neutral-900 dark:text-white"
-        >
-          {t('practice.summaryTitle')}
-        </Text>
-        <Text className="text-lg text-neutral-700 dark:text-neutral-300">
-          {t('practice.summary', { correct, total: outcomes.length })}
-        </Text>
+        {ratio >= 0.6 ? <Confetti /> : null}
+        <PopIn>
+          <View
+            className="h-24 w-24 items-center justify-center rounded-[32px]"
+            style={{ backgroundColor: ratio >= 0.5 ? colors.brand : colors.streak }}
+          >
+            <Icon name={ratio >= 0.5 ? 'crown' : 'flame'} size={44} color={colors.white} />
+          </View>
+        </PopIn>
+        <Appear index={1}>
+          <Text
+            accessibilityRole="header"
+            className="text-center text-3xl font-extrabold text-ink dark:text-white"
+          >
+            {headline}
+          </Text>
+          <Text className="mt-1 text-center text-base text-neutral-500 dark:text-neutral-400">
+            {t('practice.summaryTitle')}
+          </Text>
+        </Appear>
+        <Appear index={2} style={{ alignSelf: 'stretch' }}>
+          <View
+            accessible
+            accessibilityLabel={t('practice.summary', { correct, total })}
+            className="gap-3 rounded-3xl bg-white p-5 dark:bg-neutral-900"
+          >
+            <View className="flex-row items-end justify-between">
+              <View>
+                <Text className="text-xs font-bold uppercase tracking-wider text-neutral-500">
+                  {t('practice.correctCount')}
+                </Text>
+                <View className="flex-row items-baseline">
+                  <CountUp
+                    value={correct}
+                    className="text-4xl font-extrabold text-ink dark:text-white"
+                  />
+                  <Text className="text-xl font-bold text-neutral-400"> / {total}</Text>
+                </View>
+              </View>
+              <View className="items-end">
+                <Text className="text-xs font-bold uppercase tracking-wider text-neutral-500">
+                  {t('practice.accuracy')}
+                </Text>
+                <CountUp
+                  value={Math.round(ratio * 100)}
+                  format={(n) => `${n}%`}
+                  className="text-2xl font-extrabold text-brand"
+                />
+              </View>
+            </View>
+            <GrowBar
+              value={ratio}
+              delay={250}
+              height={10}
+              color={ratio >= 0.7 ? '#10B981' : ratio >= 0.45 ? '#FBBF24' : '#F43F5E'}
+            />
+          </View>
+        </Appear>
         {flagged.size > 0 ? (
           <Button
             variant="secondary"
@@ -226,6 +286,7 @@ function SessionRunner({
     if (isLast) {
       if (params.kind === 'review') track('review_completed', { count: outcomes.length });
       setDone(true);
+      haptic.success();
       void invalidate();
     } else setIndex(index + 1);
   };
@@ -331,7 +392,7 @@ function SessionRunner({
 
 function Centered({ children }: { children: ReactNode }) {
   return (
-    <SafeAreaView className="flex-1 items-center justify-center gap-4 bg-white p-6 dark:bg-neutral-950">
+    <SafeAreaView className="flex-1 items-center justify-center gap-5 bg-canvas p-6 dark:bg-black">
       {children}
     </SafeAreaView>
   );

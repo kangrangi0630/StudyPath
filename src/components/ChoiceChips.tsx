@@ -1,5 +1,7 @@
 import { Pressable, Text, View } from 'react-native';
 
+import { haptic } from './motion';
+
 type Option<T extends string | number> = {
   value: T;
   label: string;
@@ -37,7 +39,10 @@ export function ChoiceChips<T extends string | number>({
             accessibilityLabel={option.note ? `${option.label}, ${option.note}` : option.label}
             accessibilityState={{ selected, disabled: option.disabled }}
             disabled={option.disabled}
-            onPress={() => onChange(option.value)}
+            onPress={() => {
+              haptic.select();
+              onChange(option.value);
+            }}
             className={`min-h-touch justify-center rounded-full border px-4 py-2 ${
               selected ? 'border-brand bg-brand' : 'border-neutral-300 dark:border-neutral-700'
             } ${option.disabled ? 'opacity-40' : ''}`}

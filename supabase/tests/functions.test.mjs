@@ -636,3 +636,27 @@ describe('지문 해석 캐시', () => {
     assert.ok(rows === 0 || rows === '42501');
   });
 });
+
+describe('오답 패턴 메모', () => {
+  test('자기 메모만 보이고 다른 사용자 메모는 안 보인다', async () => {
+    const a = await createAdultUser(db);
+    const b = await createAdultUser(db);
+    await db.query(
+      `insert into public.ai_pattern_notes (user_id, note_date, language, body)
+       values ($1, '2026-12-21', 'ko', '{"x":{"title":"t","why":"w","checklist":[]}}')`,
+      [a],
+    );
+    const mine = await asUser(
+      db,
+      a,
+      async () => (await db.query('select * from public.ai_pattern_notes')).rows.length,
+    );
+    const theirs = await asUser(
+      db,
+      b,
+      async () => (await db.query('select * from public.ai_pattern_notes')).rows.length,
+    );
+    assert.equal(mine, 1);
+    assert.equal(theirs, 0);
+  });
+});

@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { Icon, type IconName } from './Icon';
+import { CountUp, GrowBar, PressScale } from './motion';
 import { colors, shadow } from './theme';
 
 type Tone = 'default' | 'brand' | 'ai' | 'muted';
@@ -48,6 +50,14 @@ export function Card({
       style={tone === 'muted' ? undefined : shadow}
       className={`gap-3 rounded-3xl p-5 ${surface[tone]}`}
     >
+      {tone === 'brand' ? (
+        <LinearGradient
+          colors={[colors.brand, '#6D28D9']}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={[StyleSheet.absoluteFill, { borderRadius: 24 }]}
+        />
+      ) : null}
       {title || eyebrow ? (
         <View className="flex-row items-center gap-3">
           {icon ? (
@@ -110,13 +120,14 @@ export function ListRow({
   accessibilityLabel?: string;
 }) {
   return (
-    <Pressable
+    <PressScale
       accessibilityRole={onPress ? 'button' : undefined}
       accessibilityLabel={accessibilityLabel}
       disabled={disabled || !onPress}
       onPress={onPress}
-      style={disabled ? { opacity: 0.4 } : undefined}
-      className="min-h-[56px] flex-row items-center gap-3 py-2 active:opacity-60"
+      scaleTo={0.98}
+      innerStyle={disabled ? { opacity: 0.4 } : undefined}
+      className="min-h-[56px] flex-row items-center gap-3 py-2"
     >
       {icon ? (
         <View className="h-10 w-10 items-center justify-center rounded-2xl bg-brand-soft dark:bg-indigo-950">
@@ -131,7 +142,7 @@ export function ListRow({
       </View>
       {right}
       {onPress ? <Icon name="chevron" size={14} color="#94A3B8" /> : null}
-    </Pressable>
+    </PressScale>
   );
 }
 
@@ -182,11 +193,18 @@ export function Stat({
       accessibilityLabel={`${label} ${value}`}
       className={`flex-1 items-center rounded-2xl px-2 py-3 ${onBrand ? 'bg-white/15' : 'bg-neutral-50 dark:bg-neutral-800'}`}
     >
-      <Text
-        className={`text-2xl font-extrabold ${onBrand ? 'text-white' : 'text-ink dark:text-white'}`}
-      >
-        {value}
-      </Text>
+      {typeof value === 'number' ? (
+        <CountUp
+          value={value}
+          className={`text-2xl font-extrabold ${onBrand ? 'text-white' : 'text-ink dark:text-white'}`}
+        />
+      ) : (
+        <Text
+          className={`text-2xl font-extrabold ${onBrand ? 'text-white' : 'text-ink dark:text-white'}`}
+        >
+          {value}
+        </Text>
+      )}
       <Text
         className={`text-xs font-medium ${onBrand ? 'text-indigo-100' : 'text-neutral-500 dark:text-neutral-400'}`}
       >
@@ -196,28 +214,24 @@ export function Stat({
   );
 }
 
-/** 숙련도 막대 (0–1) */
+/** 숙련도 막대 (0–1), 채워지며 늘어난다 */
 export function MasteryBar({ value, label }: { value: number | undefined; label: string }) {
   const pct = value === undefined ? 0 : Math.round(value * 100);
   const color =
     value === undefined
-      ? 'bg-neutral-300'
+      ? '#CBD5E1'
       : value >= 0.7
-        ? 'bg-emerald-500'
+        ? '#10B981'
         : value < 0.45
-          ? 'bg-rose-500'
-          : 'bg-amber-400';
+          ? '#F43F5E'
+          : '#FBBF24';
   return (
     <View
       accessibilityRole="progressbar"
       accessibilityLabel={label}
       accessibilityValue={{ min: 0, max: 100, now: pct }}
-      className="h-2 overflow-hidden rounded-full bg-neutral-100 dark:bg-neutral-800"
     >
-      <View
-        className={`h-full rounded-full ${color}`}
-        style={{ width: `${value === undefined ? 0 : Math.max(4, pct)}%` }}
-      />
+      <GrowBar value={value === undefined ? 0 : Math.max(0.04, value)} color={color} />
     </View>
   );
 }

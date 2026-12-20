@@ -16,7 +16,7 @@ export default function GuardianScreen() {
   const denied = profile.data?.guardian_consent === 'denied';
 
   return (
-    <SafeAreaView className="flex-1 bg-white dark:bg-neutral-950">
+    <SafeAreaView className="flex-1 bg-canvas dark:bg-black">
       <View className="mx-auto w-full max-w-md flex-1 justify-center gap-6 p-6">
         <View className="gap-2">
           <Text

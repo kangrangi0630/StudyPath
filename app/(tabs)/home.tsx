@@ -5,6 +5,7 @@ import { ActivityIndicator, Alert, Pressable, RefreshControl, Text, View } from 
 
 import { Button } from '@/components/Button';
 import { Card, Pill, Stat } from '@/components/Card';
+import { Appear, CountUp, PressScale, Pulse } from '@/components/motion';
 import { Icon, type IconName } from '@/components/Icon';
 import { Screen } from '@/components/Screen';
 import { colors, shadow } from '@/components/theme';
@@ -63,12 +64,22 @@ export default function HomeScreen() {
         />
       }
     >
-      {latest.data === null ? <DiagnosticCard /> : <TodayHero />}
-      <CoachCard />
-      <QuickActions />
-      <ScoreCard />
-      <StreakCard />
-      <UsageLine />
+      <Appear index={0}>{latest.data === null ? <DiagnosticCard /> : <TodayHero />}</Appear>
+      <Appear index={1}>
+        <CoachCard />
+      </Appear>
+      <Appear index={2}>
+        <QuickActions />
+      </Appear>
+      <Appear index={3}>
+        <ScoreCard />
+      </Appear>
+      <Appear index={4}>
+        <StreakCard />
+      </Appear>
+      <Appear index={5}>
+        <UsageLine />
+      </Appear>
     </Screen>
   );
 }
@@ -354,16 +365,16 @@ function ActionTile({
   disabled?: boolean;
 }) {
   return (
-    <Pressable
-      accessibilityRole="button"
+    <PressScale
       accessibilityLabel={subtitle ? `${title}. ${subtitle}` : title}
-      accessibilityState={{ disabled: disabled || busy, busy }}
+      accessibilityState={{ busy }}
       disabled={disabled || busy}
       onPress={onPress}
-      style={[shadow, disabled ? { opacity: 0.5 } : null]}
-      className={`min-h-[104px] flex-1 justify-between gap-3 rounded-3xl p-4 ${
+      style={[{ flex: 1 }, shadow]}
+      innerStyle={disabled ? { opacity: 0.5 } : undefined}
+      className={`min-h-[104px] grow justify-between gap-3 rounded-3xl p-4 ${
         ai ? 'bg-ai' : 'bg-white dark:bg-neutral-900'
-      } active:opacity-80`}
+      }`}
     >
       <View
         className={`h-10 w-10 items-center justify-center rounded-2xl ${
@@ -391,7 +402,7 @@ function ActionTile({
           </Text>
         ) : null}
       </View>
-    </Pressable>
+    </PressScale>
   );
 }
 
@@ -404,7 +415,13 @@ function StreakCard() {
     <Card>
       <View className="flex-row items-center gap-4">
         <View className="h-14 w-14 items-center justify-center rounded-2xl bg-orange-50 dark:bg-orange-950">
-          <Icon name="flame" size={28} color={colors.streak} />
+          {s.current > 0 ? (
+            <Pulse amount={1.12} period={1200}>
+              <Icon name="flame" size={28} color={colors.streak} />
+            </Pulse>
+          ) : (
+            <Icon name="flame" size={28} color={colors.streak} />
+          )}
         </View>
         <View className="flex-1 gap-1">
           <Text className="text-xl font-extrabold text-ink dark:text-white">
@@ -437,9 +454,23 @@ function ScoreCard() {
   return (
     <Card icon="chart" title={t('home.scoreTitle')}>
       <View className="flex-row items-end justify-between gap-3">
-        <Text className="text-4xl font-extrabold tracking-tight text-ink dark:text-white">
-          {estimate.total.low}–{estimate.total.high}
-        </Text>
+        <View
+          accessible
+          accessibilityLabel={`${estimate.total.low}–${estimate.total.high}`}
+          className="flex-row items-baseline"
+        >
+          <CountUp
+            value={estimate.total.low}
+            duration={1100}
+            className="text-4xl font-extrabold tracking-tight text-ink dark:text-white"
+          />
+          <Text className="text-4xl font-extrabold tracking-tight text-ink dark:text-white">–</Text>
+          <CountUp
+            value={estimate.total.high}
+            duration={1100}
+            className="text-4xl font-extrabold tracking-tight text-ink dark:text-white"
+          />
+        </View>
         {target ? <Pill icon="target" label={t('home.targetScore', { score: target })} /> : null}
       </View>
       <Text className="text-sm text-neutral-500 dark:text-neutral-400">
@@ -466,11 +497,11 @@ function UsageLine() {
   const usage = useUsage();
   if (!usage.data || usage.data.tier === 'premium') return null;
   return (
-    <Pressable
-      accessibilityRole="button"
+    <PressScale
       onPress={() => router.push('/paywall')}
-      className="min-h-touch flex-row items-center gap-3 rounded-3xl bg-white px-4 py-4 dark:bg-neutral-900"
+      scaleTo={0.98}
       style={shadow}
+      className="min-h-touch flex-row items-center gap-3 rounded-3xl bg-white px-4 py-4 dark:bg-neutral-900"
     >
       <View className="h-10 w-10 items-center justify-center rounded-2xl bg-amber-50 dark:bg-amber-950">
         <Icon name="crown" size={19} color={colors.warning} />
@@ -487,7 +518,7 @@ function UsageLine() {
         </Text>
       </View>
       <Icon name="chevron" size={14} color="#94A3B8" />
-    </Pressable>
+    </PressScale>
   );
 }
 

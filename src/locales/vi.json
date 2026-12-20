@@ -289,7 +289,12 @@
     "reviewFlagged": "Xem lại {{count}} câu đã đánh dấu",
     "remainingShort": "Còn {{count}}/{{limit}}",
     "quickBody": "Câu hỏi chọn theo kỹ năng yếu nhất, trộn cả hai phần.",
-    "start": "Bắt đầu"
+    "start": "Bắt đầu",
+    "summaryGreat": "Tuyệt vời!",
+    "summaryGood": "Tiến bộ tốt",
+    "summaryKeep": "Sai là cách để tiến bộ",
+    "accuracy": "Tỉ lệ đúng",
+    "correctCount": "Câu đúng"
   },
   "report": {
     "action": "Báo cáo",
@@ -411,7 +416,8 @@
     "generatedBadge": "Do AI tạo",
     "limitBody": "Tạo câu hỏi AI tính là một tin nhắn gia sư. Nâng cấp Premium để dùng nhiều hơn.",
     "failedTitle": "Không thể tạo câu hỏi",
-    "failedBody": "AI chưa tạo được câu hỏi chắc chắn đúng. Vui lòng thử lại sau."
+    "failedBody": "AI chưa tạo được câu hỏi chắc chắn đúng. Vui lòng thử lại sau.",
+    "toolsTitle": "Công cụ học AI"
   },
   "guide": {
     "open": "Dịch & cấu trúc đoạn văn",
@@ -424,6 +430,52 @@
     "sentences": "Phân tích câu khó",
     "vocabulary": "Từ quan trọng",
     "questionLink": "Liên hệ với câu hỏi",
-    "disclaimer": "Do AI viết; bản dịch có thể chưa hoàn hảo. Chấm điểm luôn dựa trên đáp án chuẩn."
+    "disclaimer": "Do AI viết; bản dịch có thể chưa hoàn hảo. Chấm điểm luôn dựa trên đáp án chuẩn.",
+    "mathOpen": "Hỗ trợ đọc hiểu",
+    "mathTitle": "Hỗ trợ đọc hiểu",
+    "asked": "Câu hỏi yêu cầu",
+    "mathTranslation": "Dịch câu hỏi",
+    "conditions": "Điều kiện",
+    "trap": "Bẫy đọc hiểu",
+    "mathBadge": "AI · không giải bài",
+    "mathShort": "Đọc đề"
+  },
+  "welcome": {
+    "tag": "Digital SAT · Gia sư AI",
+    "f1Title": "Bí bài? Gia sư AI gợi ý trước",
+    "f1Body": "Gợi ý từng bước thay vì đưa đáp án, giải thích bằng ngôn ngữ của bạn.",
+    "f2Title": "Tìm đúng điểm yếu của bạn",
+    "f2Body": "Mỗi câu trả lời cập nhật bản đồ kỹ năng và kế hoạch hôm nay.",
+    "f3Title": "Ôn lại câu sai trước khi quên",
+    "f3Body": "Câu sai và từ vựng quay lại sau 1·3·7·14·30 ngày."
+  },
+  "reason": {
+    "open": "Kiểm tra lập luận của tôi",
+    "title": "Kiểm tra lập luận AI",
+    "hint": "Viết cách bạn đã giải quyết. AI sẽ chỉ ra nơi lập luận của bạn sai lệch.",
+    "placeholder": "Ví dụ: Tôi chọn B vì đoạn văn nói…",
+    "submit": "Kiểm tra",
+    "checking": "Đang đọc lập luận của bạn…",
+    "verdictSound": "Lập luận của bạn vững chắc",
+    "verdictGap": "Thiếu một bước",
+    "verdictFlawed": "Đây là nơi lập luận sai",
+    "brokeAt": "Nơi lập luận sai",
+    "why": "Tại sao",
+    "fix": "Hãy suy nghĩ theo cách này",
+    "tag": "Lỗi liên quan",
+    "again": "Viết lại",
+    "tooShort": "Vui lòng viết thêm một chút về các bước của bạn.",
+    "failed": "Không thể kiểm tra lập luận của bạn. Vui lòng thử lại sau."
+  },
+  "patterns": {
+    "eyebrow": "Phân tích lỗi AI",
+    "title": "Những lỗi bạn thường mắc",
+    "count": "{{count}} lần trong 30 ngày",
+    "practice": "Luyện tập mẫu này",
+    "empty": "Khi bạn trả lời nhiều câu hỏi hơn, AI sẽ tìm ra những lỗi bạn thường mắc.",
+    "noNote": "Giải thích của AI chưa sẵn sàng.",
+    "checklist": "Kiểm tra trước khi trả lời",
+    "noQuestions": "Chưa có câu hỏi luyện tập cho mẫu này.",
+    "failed": "Không thể tải mẫu lỗi của bạn."
   }
 }

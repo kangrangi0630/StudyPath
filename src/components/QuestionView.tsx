@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 
+import { Feedback, haptic } from './motion';
+
 import { MathText } from '@/components/MathText';
 import { PassageText } from '@/components/PassageText';
 import { useLayout } from '@/hooks/useLayout';
@@ -94,63 +96,71 @@ export function QuestionView({
                   : 'border-neutral-300 dark:border-neutral-700';
             const onPress = () => {
               if (tools?.strikeMode) tools.onToggleEliminate(choice.id);
-              else if (!eliminated) onAnswerChange(choice.id);
+              else if (!eliminated) {
+                haptic.select();
+                onAnswerChange(choice.id);
+              }
             };
             return (
-              <View key={choice.id} className="flex-row items-center gap-2">
-                <Pressable
-                  testID={`choice-${choice.id}`}
-                  accessibilityRole="radio"
-                  accessibilityState={{ selected, disabled: disabled || eliminated }}
-                  accessibilityLabel={`${choice.id}. ${choice.text.replace(/\$/g, '')}`}
-                  accessibilityHint={eliminated ? t('practice.eliminatedHint') : undefined}
-                  disabled={disabled}
-                  onPress={onPress}
-                  onLongPress={tools ? () => tools.onToggleEliminate(choice.id) : undefined}
-                  className={`min-h-touch flex-1 flex-row items-center gap-3 rounded-xl border p-3 ${border} ${
-                    eliminated ? 'opacity-40' : ''
-                  }`}
-                >
-                  <View
-                    className={`h-8 w-8 items-center justify-center rounded-full border ${
-                      selected ? 'border-brand bg-brand' : 'border-neutral-400'
+              <Feedback
+                key={choice.id}
+                feedback={isAnswer && reveal ? 'correct' : isWrongPick ? 'wrong' : null}
+              >
+                <View className="flex-row items-center gap-2">
+                  <Pressable
+                    testID={`choice-${choice.id}`}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected, disabled: disabled || eliminated }}
+                    accessibilityLabel={`${choice.id}. ${choice.text.replace(/\$/g, '')}`}
+                    accessibilityHint={eliminated ? t('practice.eliminatedHint') : undefined}
+                    disabled={disabled}
+                    onPress={onPress}
+                    onLongPress={tools ? () => tools.onToggleEliminate(choice.id) : undefined}
+                    className={`min-h-touch flex-1 flex-row items-center gap-3 rounded-xl border p-3 ${border} ${
+                      eliminated ? 'opacity-40' : ''
                     }`}
                   >
-                    <Text
-                      className={
-                        selected
-                          ? 'font-bold text-white'
-                          : 'font-semibold text-neutral-700 dark:text-neutral-200'
-                      }
-                    >
-                      {choice.id}
-                    </Text>
-                  </View>
-                  <View className="flex-1">
-                    <MathText text={choice.text} fontSize={16} />
-                  </View>
-                  {eliminated ? (
                     <View
-                      pointerEvents="none"
-                      className="absolute left-3 right-3 top-1/2 h-0.5 bg-neutral-500"
-                    />
-                  ) : null}
-                </Pressable>
-                {tools && !disabled ? (
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel={
-                      eliminated
-                        ? t('practice.restoreChoice', { id: choice.id })
-                        : t('practice.eliminateChoice', { id: choice.id })
-                    }
-                    onPress={() => tools.onToggleEliminate(choice.id)}
-                    className="min-h-touch min-w-touch items-center justify-center"
-                  >
-                    <Text className="text-base text-neutral-400">{eliminated ? '↺' : '⊘'}</Text>
+                      className={`h-8 w-8 items-center justify-center rounded-full border ${
+                        selected ? 'border-brand bg-brand' : 'border-neutral-400'
+                      }`}
+                    >
+                      <Text
+                        className={
+                          selected
+                            ? 'font-bold text-white'
+                            : 'font-semibold text-neutral-700 dark:text-neutral-200'
+                        }
+                      >
+                        {choice.id}
+                      </Text>
+                    </View>
+                    <View className="flex-1">
+                      <MathText text={choice.text} fontSize={16} />
+                    </View>
+                    {eliminated ? (
+                      <View
+                        pointerEvents="none"
+                        className="absolute left-3 right-3 top-1/2 h-0.5 bg-neutral-500"
+                      />
+                    ) : null}
                   </Pressable>
-                ) : null}
-              </View>
+                  {tools && !disabled ? (
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel={
+                        eliminated
+                          ? t('practice.restoreChoice', { id: choice.id })
+                          : t('practice.eliminateChoice', { id: choice.id })
+                      }
+                      onPress={() => tools.onToggleEliminate(choice.id)}
+                      className="min-h-touch min-w-touch items-center justify-center"
+                    >
+                      <Text className="text-base text-neutral-400">{eliminated ? '↺' : '⊘'}</Text>
+                    </Pressable>
+                  ) : null}
+                </View>
+              </Feedback>
             );
           })}
         </View>

@@ -7,6 +7,7 @@ import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
+import { Appear, Confetti, CountUp, GradientHero } from '@/components/motion';
 import { NotAffiliatedNotice } from '@/components/NotAffiliatedNotice';
 import type { DiagnosticResult, DomainLevel } from '@/domain/scoring';
 import { useAuthStore } from '@/features/auth/store';
@@ -78,18 +79,35 @@ export default function DiagnosticResultScreen() {
           {t('diagnostic.resultTitle')}
         </Text>
 
-        <View className="gap-1 rounded-2xl bg-brand p-5">
-          <Text className="text-sm font-medium text-white/80">{t('diagnostic.totalLabel')}</Text>
-          <Text
-            accessibilityLabel={t('diagnostic.rangeA11y', result.total)}
-            className="text-4xl font-bold text-white"
-          >
-            {result.total.low}–{result.total.high}
-          </Text>
-          <Text className="text-sm text-white/80">
-            {t('diagnostic.midpoint', { score: result.total.estimate })}
-          </Text>
-        </View>
+        <Appear>
+          <GradientHero rounded={24}>
+            <View className="gap-1 p-6">
+              <Text className="text-sm font-medium text-white/80">
+                {t('diagnostic.totalLabel')}
+              </Text>
+              <View
+                accessible
+                accessibilityLabel={t('diagnostic.rangeA11y', result.total)}
+                className="flex-row items-baseline"
+              >
+                <CountUp
+                  value={result.total.low}
+                  duration={1400}
+                  className="text-5xl font-extrabold text-white"
+                />
+                <Text className="text-5xl font-extrabold text-white">–</Text>
+                <CountUp
+                  value={result.total.high}
+                  duration={1400}
+                  className="text-5xl font-extrabold text-white"
+                />
+              </View>
+              <Text className="text-sm text-white/80">
+                {t('diagnostic.midpoint', { score: result.total.estimate })}
+              </Text>
+            </View>
+          </GradientHero>
+        </Appear>
 
         <Text className="text-sm leading-5 text-neutral-600 dark:text-neutral-400">
           {t('diagnostic.approximate')}
@@ -182,6 +200,7 @@ export default function DiagnosticResultScreen() {
 
         <NotAffiliatedNotice />
       </ScrollView>
+      <Confetti />
     </SafeAreaView>
   );
 }

@@ -1,6 +1,7 @@
-import { ActivityIndicator, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Text, View } from 'react-native';
 
 import { Icon, type IconName } from './Icon';
+import { PressScale } from './motion';
 import { colors } from './theme';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'link' | 'inverse' | 'ai';
@@ -53,16 +54,17 @@ export function Button({
 }: ButtonProps) {
   const inactive = disabled || loading;
   return (
-    <Pressable
-      accessibilityRole="button"
+    <PressScale
       accessibilityLabel={label}
-      accessibilityState={{ disabled: inactive, busy: loading }}
+      accessibilityState={{ busy: loading }}
       disabled={inactive}
       onPress={onPress}
+      hapticOnPress={variant !== 'link'}
+      scaleTo={variant === 'link' ? 0.98 : 0.96}
       className={`flex-row items-center justify-center rounded-2xl px-5 ${
         size === 'lg' ? 'min-h-[56px]' : 'min-h-[48px]'
-      } ${container[variant]} active:opacity-80`}
-      style={inactive ? { opacity: 0.5 } : undefined}
+      } ${container[variant]}`}
+      innerStyle={inactive ? { opacity: 0.5 } : undefined}
     >
       {loading ? (
         <ActivityIndicator color={iconColor[variant]} />
@@ -74,6 +76,6 @@ export function Button({
           </Text>
         </View>
       )}
-    </Pressable>
+    </PressScale>
   );
 }

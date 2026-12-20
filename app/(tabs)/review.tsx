@@ -7,6 +7,7 @@ import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { ChoiceChips } from '@/components/ChoiceChips';
 import { Screen } from '@/components/Screen';
+import { MistakePatternsCard } from '@/features/ai/MistakePatternsCard';
 import { shadow } from '@/components/theme';
 import { localDate } from '@/domain/dates';
 import { dueRows, useMisconceptionGroups, useReviewQueue } from '@/features/review/api';
@@ -56,6 +57,7 @@ function TodayReview() {
 
   return (
     <>
+      <MistakePatternsCard />
       <Card icon="repeat" title={t('review.dueTitle', { count: due.length })}>
         <Text className="text-sm text-neutral-600 dark:text-neutral-400">
           {t('review.howItWorks')}

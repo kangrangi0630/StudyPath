@@ -15,12 +15,15 @@ import { colors } from './theme';
 /** AI 지문 해석·구조 분석 시트 (답을 확인한 뒤에 연다) */
 export function PassageGuideSheet({
   visible,
+  math = false,
   questionId,
   language,
   onClose,
   onUpgrade,
 }: {
   visible: boolean;
+  /** 수학 문장제: 풀이 없이 문제 문장 해석과 조건만 */
+  math?: boolean;
   questionId: string;
   language: string;
   onClose: () => void;
@@ -44,8 +47,12 @@ export function PassageGuideSheet({
   const code = guide.error instanceof AiError ? guide.error.code : null;
 
   return (
-    <Sheet visible={visible} title={t('guide.title')} onClose={onClose}>
-      <Pill tone="ai" icon="sparkles" label={t('guide.badge')} />
+    <Sheet
+      visible={visible}
+      title={math ? t('guide.mathTitle') : t('guide.title')}
+      onClose={onClose}
+    >
+      <Pill tone="ai" icon="sparkles" label={math ? t('guide.mathBadge') : t('guide.badge')} />
       {guide.isLoading ? (
         <View className="items-center gap-3 py-10">
           <ActivityIndicator color={colors.ai} />
@@ -69,14 +76,14 @@ export function PassageGuideSheet({
         </View>
       ) : guide.data ? (
         <>
-          <Section icon="target" title={t('guide.mainIdea')}>
+          <Section icon="target" title={math ? t('guide.asked') : t('guide.mainIdea')}>
             <Body>{guide.data.main_idea}</Body>
           </Section>
-          <Section icon="text" title={t('guide.translation')}>
+          <Section icon="text" title={math ? t('guide.mathTranslation') : t('guide.translation')}>
             <Body>{guide.data.translation}</Body>
           </Section>
           {guide.data.sentences.length ? (
-            <Section icon="lightbulb" title={t('guide.sentences')}>
+            <Section icon="lightbulb" title={math ? t('guide.conditions') : t('guide.sentences')}>
               {guide.data.sentences.map((s, i) => (
                 <View
                   key={i}
@@ -116,7 +123,10 @@ export function PassageGuideSheet({
               ))}
             </Section>
           ) : null}
-          <Section icon="check" title={t('guide.questionLink')}>
+          <Section
+            icon={math ? 'lightbulb' : 'check'}
+            title={math ? t('guide.trap') : t('guide.questionLink')}
+          >
             <Body>{guide.data.question_link}</Body>
           </Section>
           <Text className="text-xs text-neutral-500">{t('guide.disclaimer')}</Text>

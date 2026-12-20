@@ -5,6 +5,7 @@ import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-na
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
+import { Appear } from '@/components/motion';
 import { NotAffiliatedNotice } from '@/components/NotAffiliatedNotice';
 import { TextField } from '@/components/TextField';
 import {
@@ -15,6 +16,7 @@ import {
   signInWithAppleNative,
   signInWithBrowser,
 } from '@/features/auth/api';
+import { WelcomeHero } from '@/features/auth/WelcomeHero';
 import { isValidEmail } from '@/features/auth/validation';
 import { isSupabaseConfigured } from '@/lib/supabase';
 
@@ -65,19 +67,25 @@ export default function SignInScreen() {
       >
         <ScrollView
           keyboardShouldPersistTaps="handled"
-          contentContainerClassName="mx-auto w-full max-w-md grow justify-center gap-6 p-6"
+          contentContainerClassName="mx-auto w-full max-w-md grow gap-6 p-5"
         >
-          <View className="gap-2">
-            <Text
-              accessibilityRole="header"
-              className="text-[32px] font-extrabold tracking-tight text-ink dark:text-white"
-            >
-              {t('auth.title')}
-            </Text>
-            <Text className="text-base text-neutral-500 dark:text-neutral-400">
-              {t('auth.subtitle')}
-            </Text>
-          </View>
+          <Appear>
+            <WelcomeHero />
+          </Appear>
+
+          <Appear index={2}>
+            <View className="gap-1">
+              <Text
+                accessibilityRole="header"
+                className="text-2xl font-extrabold tracking-tight text-ink dark:text-white"
+              >
+                {t('auth.title')}
+              </Text>
+              <Text className="text-base text-neutral-500 dark:text-neutral-400">
+                {t('auth.subtitle')}
+              </Text>
+            </View>
+          </Appear>
 
           {!isSupabaseConfigured ? (
             <Text className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">
@@ -85,28 +93,30 @@ export default function SignInScreen() {
             </Text>
           ) : null}
 
-          <View className="gap-3">
-            <TextField
-              label={t('auth.emailLabel')}
-              placeholder={t('auth.emailPlaceholder')}
-              value={email}
-              onChangeText={setEmail}
-              autoCapitalize="none"
-              autoComplete="email"
-              keyboardType="email-address"
-              textContentType="emailAddress"
-              returnKeyType="send"
-              onSubmitEditing={onSendCode}
-              error={error}
-            />
-            <Button
-              size="lg"
-              label={t('auth.sendCode')}
-              onPress={onSendCode}
-              loading={pending === 'email'}
-              disabled={!isSupabaseConfigured || (pending !== null && pending !== 'email')}
-            />
-          </View>
+          <Appear index={3}>
+            <View className="gap-3">
+              <TextField
+                label={t('auth.emailLabel')}
+                placeholder={t('auth.emailPlaceholder')}
+                value={email}
+                onChangeText={setEmail}
+                autoCapitalize="none"
+                autoComplete="email"
+                keyboardType="email-address"
+                textContentType="emailAddress"
+                returnKeyType="send"
+                onSubmitEditing={onSendCode}
+                error={error}
+              />
+              <Button
+                size="lg"
+                label={t('auth.sendCode')}
+                onPress={onSendCode}
+                loading={pending === 'email'}
+                disabled={!isSupabaseConfigured || (pending !== null && pending !== 'email')}
+              />
+            </View>
+          </Appear>
 
           {anySocial ? (
             <Text className="text-center text-sm text-neutral-400">{t('common.or')}</Text>
