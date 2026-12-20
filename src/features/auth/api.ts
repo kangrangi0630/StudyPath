@@ -82,3 +82,19 @@ export async function signInWithAppleNative(): Promise<boolean> {
 export async function signOut() {
   await supabase.auth.signOut();
 }
+
+export type SocialProviders = { google: boolean; apple: boolean };
+
+/** Supabase에서 켜 둔 소셜 로그인. 꺼진 버튼은 숨긴다 (실패하면 둘 다 꺼짐으로) */
+export async function fetchSocialProviders(): Promise<SocialProviders> {
+  const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
+  const key = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) return { google: false, apple: false };
+  try {
+    const res = await fetch(`${url}/auth/v1/settings`, { headers: { apikey: key } });
+    const body = (await res.json()) as { external?: Record<string, boolean> };
+    return { google: Boolean(body.external?.google), apple: Boolean(body.external?.apple) };
+  } catch {
+    return { google: false, apple: false };
+  }
+}
