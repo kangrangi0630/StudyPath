@@ -578,7 +578,9 @@ describe('AI 생성 문제·코치 브리핑', () => {
 
   const visible = (userId, questionId) =>
     asUser(db, userId, async () => {
-      const { rows } = await db.query('select id from public.questions where id = $1', [questionId]);
+      const { rows } = await db.query('select id from public.questions where id = $1', [
+        questionId,
+      ]);
       return rows.length === 1;
     });
 

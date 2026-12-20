@@ -42,7 +42,8 @@ Deno.serve(async (req) => {
       .eq('id', body.question_id)
       .eq('status', 'published')
       .maybeSingle();
-    if (!data || (data.owner_id && data.owner_id !== user.id)) return error('question_not_found', 404);
+    if (!data || (data.owner_id && data.owner_id !== user.id))
+      return error('question_not_found', 404);
     base = data;
   } else if (typeof body.skill_id === 'string' && body.skill_id.length <= 100) {
     const { data } = await admin
@@ -136,7 +137,10 @@ ${example}`;
           type: 'object',
           properties: {
             choice_id: { type: 'string', enum: IDS },
-            misconception_id: { type: 'string', enum: [...misconceptions.map((m) => m.id), 'none'] },
+            misconception_id: {
+              type: 'string',
+              enum: [...misconceptions.map((m) => m.id), 'none'],
+            },
           },
           required: ['choice_id', 'misconception_id'],
           additionalProperties: false,
@@ -241,7 +245,10 @@ ${example}`;
 function wellFormed(q: Generated): boolean {
   if (!q.stem?.trim() || !q.explanation?.trim()) return false;
   if (!Array.isArray(q.choices) || q.choices.length !== 4) return false;
-  const ids = q.choices.map((c) => c.id).sort().join('');
+  const ids = q.choices
+    .map((c) => c.id)
+    .sort()
+    .join('');
   if (ids !== 'ABCD') return false;
   if (q.choices.some((c) => !c.text?.trim())) return false;
   if (new Set(q.choices.map((c) => c.text.trim().toLowerCase())).size !== 4) return false;

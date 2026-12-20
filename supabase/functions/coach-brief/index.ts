@@ -69,11 +69,7 @@ Deno.serve(async (req) => {
       .select('id', { count: 'exact', head: true })
       .eq('user_id', user.id)
       .lte('due_on', date),
-    admin
-      .from('profiles')
-      .select('target_score, test_date')
-      .eq('id', user.id)
-      .maybeSingle(),
+    admin.from('profiles').select('target_score, test_date').eq('id', user.id).maybeSingle(),
     admin.from('skills').select('id, name'),
   ]);
 
