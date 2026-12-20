@@ -202,7 +202,7 @@ export function TutorChat({
           keyboardShouldPersistTaps="handled"
         >
           {question ? (
-            <View className="gap-1 rounded-xl bg-neutral-100 p-3 dark:bg-neutral-900">
+            <View className="gap-1 rounded-2xl bg-neutral-50 p-3 dark:bg-neutral-900">
               <Text className="text-xs font-semibold uppercase text-neutral-500">
                 {t('tutor.aboutQuestion')}
               </Text>
@@ -217,13 +217,16 @@ export function TutorChat({
 
           {messages.map((m, i) =>
             m.role === 'user' ? (
-              <View key={i} className="max-w-[85%] self-end rounded-2xl bg-brand px-4 py-2">
+              <View
+                key={i}
+                className="max-w-[85%] self-end rounded-3xl rounded-tr-md bg-brand px-4 py-3"
+              >
                 <Text className="text-base text-white">{m.content}</Text>
               </View>
             ) : (
               <View
                 key={i}
-                className="max-w-[92%] gap-1 self-start rounded-2xl bg-neutral-100 px-4 py-3 dark:bg-neutral-900"
+                className="max-w-[92%] gap-1 self-start rounded-3xl rounded-tl-md bg-ai-soft px-4 py-3 dark:bg-violet-950"
               >
                 <MathText text={m.content} fontSize={16} />
                 <Pressable
@@ -247,7 +250,7 @@ export function TutorChat({
           {busy ? (
             <View
               accessibilityLiveRegion="polite"
-              className="max-w-[92%] self-start rounded-2xl bg-neutral-100 px-4 py-3 dark:bg-neutral-900"
+              className="max-w-[92%] self-start rounded-3xl rounded-tl-md bg-ai-soft px-4 py-3 dark:bg-violet-950"
             >
               <Text className="text-base text-neutral-900 dark:text-neutral-100">
                 {streaming || t('tutor.thinking')}
@@ -277,7 +280,7 @@ export function TutorChat({
             />
           </View>
         ) : null}
-        <View className="flex-row items-end gap-2 border-t border-neutral-200 p-3 dark:border-neutral-800">
+        <View className="flex-row items-end gap-2 border-t border-neutral-100 p-3 dark:border-neutral-900">
           <TextInput
             accessibilityLabel={t('tutor.inputLabel')}
             placeholder={t('tutor.inputPlaceholder')}
@@ -286,7 +289,7 @@ export function TutorChat({
             onChangeText={setInput}
             multiline
             maxLength={2000}
-            className="max-h-32 min-h-touch flex-1 rounded-xl border border-neutral-300 px-3 py-2 text-base text-neutral-900 dark:border-neutral-700 dark:text-white"
+            className="max-h-32 min-h-[48px] flex-1 rounded-3xl bg-neutral-100 px-4 py-3 text-base text-ink dark:bg-neutral-900 dark:text-white"
           />
           <Pressable
             accessibilityRole="button"
@@ -294,7 +297,7 @@ export function TutorChat({
             accessibilityState={{ disabled: busy || !input.trim() }}
             disabled={busy || !input.trim()}
             onPress={() => send(input)}
-            className={`min-h-touch min-w-touch items-center justify-center rounded-xl bg-brand px-4 ${
+            className={`min-h-[48px] min-w-touch items-center justify-center rounded-3xl bg-ai px-5 ${
               busy || !input.trim() ? 'opacity-40' : ''
             }`}
           >

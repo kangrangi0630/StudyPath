@@ -7,6 +7,7 @@ import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { ChoiceChips } from '@/components/ChoiceChips';
 import { Screen } from '@/components/Screen';
+import { shadow } from '@/components/theme';
 import { localDate } from '@/domain/dates';
 import { dueRows, useMisconceptionGroups, useReviewQueue } from '@/features/review/api';
 import { useQuestionPool, useStudyLanguage } from '@/features/study/api';
@@ -55,12 +56,13 @@ function TodayReview() {
 
   return (
     <>
-      <Card title={t('review.dueTitle', { count: due.length })}>
+      <Card icon="repeat" title={t('review.dueTitle', { count: due.length })}>
         <Text className="text-sm text-neutral-600 dark:text-neutral-400">
           {t('review.howItWorks')}
         </Text>
         {due.length > 0 ? (
           <Button
+            icon="play"
             label={t('review.startToday')}
             onPress={() =>
               router.push({ pathname: '/practice/session', params: { kind: 'review' } })
@@ -87,7 +89,8 @@ function TodayReview() {
             onPress={() =>
               router.push({ pathname: '/practice/[questionId]', params: { questionId: q.id } })
             }
-            className="min-h-touch rounded-xl border border-neutral-200 p-3 dark:border-neutral-800"
+            style={shadow}
+            className="min-h-touch rounded-3xl bg-white p-4 active:opacity-80 dark:bg-neutral-900"
           >
             <Text numberOfLines={2} className="text-base text-neutral-800 dark:text-neutral-200">
               {preview(q.passage ?? q.stem)}
@@ -118,7 +121,7 @@ function Misconceptions() {
       {(groups.data ?? []).map((g) => (
         <Card key={g.misconceptionId}>
           <View className="flex-row items-center justify-between gap-2">
-            <Text className="flex-1 text-base font-semibold text-neutral-900 dark:text-white">
+            <Text className="flex-1 text-base font-semibold text-ink dark:text-white">
               {g.label}
             </Text>
             <Text className="text-sm text-neutral-500">
@@ -183,7 +186,7 @@ function VocabList() {
 
   return (
     <>
-      <Card title={t('vocab.title', { count: cards.data?.length ?? 0 })}>
+      <Card icon="cards" title={t('vocab.title', { count: cards.data?.length ?? 0 })}>
         <Text className="text-sm text-neutral-600 dark:text-neutral-400">
           {t('vocab.howToAdd')}
         </Text>
@@ -199,12 +202,11 @@ function VocabList() {
           accessibilityRole="button"
           accessibilityHint={t('vocab.longPressDelete')}
           onLongPress={() => remove(c.id, c.word)}
-          className="min-h-touch gap-1 rounded-xl border border-neutral-200 p-3 dark:border-neutral-800"
+          style={shadow}
+          className="min-h-touch gap-1 rounded-3xl bg-white p-4 active:opacity-80 dark:bg-neutral-900"
         >
           <View className="flex-row justify-between">
-            <Text className="text-base font-semibold text-neutral-900 dark:text-white">
-              {c.word}
-            </Text>
+            <Text className="text-base font-semibold text-ink dark:text-white">{c.word}</Text>
             <Text className="text-xs text-neutral-500">
               {c.due_on <= today ? t('vocab.dueNow') : c.due_on}
             </Text>
