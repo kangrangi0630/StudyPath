@@ -455,3 +455,52 @@ export function PopIn({ children, delay = 0 }: { children: ReactNode; delay?: nu
   const style = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
   return <Animated.View style={style}>{children}</Animated.View>;
 }
+
+/**
+ * 앞뒤가 있는 카드. flipped가 바뀌면 Y축으로 뒤집힌다.
+ * 동작 줄이기 설정이면 뒤집지 않고 바로 바꿔 보여 준다.
+ */
+export function FlipCard({
+  flipped,
+  front,
+  back,
+  style,
+}: {
+  flipped: boolean;
+  front: ReactNode;
+  back: ReactNode;
+  style?: StyleProp<ViewStyle>;
+}) {
+  const reduced = useReducedMotion();
+  const angle = useSharedValue(0);
+  useEffect(() => {
+    const target = flipped ? 180 : 0;
+    angle.set(
+      reduced ? target : withTiming(target, { duration: 420, easing: Easing.out(Easing.cubic) }),
+    );
+  }, [flipped, reduced, angle]);
+  const frontStyle = useAnimatedStyle(() => ({
+    transform: [{ perspective: 1200 }, { rotateY: `${angle.value}deg` }],
+    opacity: angle.value < 90 ? 1 : 0,
+  }));
+  const backStyle = useAnimatedStyle(() => ({
+    transform: [{ perspective: 1200 }, { rotateY: `${angle.value - 180}deg` }],
+    opacity: angle.value >= 90 ? 1 : 0,
+  }));
+  return (
+    <View style={style}>
+      <Animated.View
+        pointerEvents={flipped ? 'none' : 'auto'}
+        style={[StyleSheet.absoluteFill, { backfaceVisibility: 'hidden' }, frontStyle]}
+      >
+        {front}
+      </Animated.View>
+      <Animated.View
+        pointerEvents={flipped ? 'auto' : 'none'}
+        style={[StyleSheet.absoluteFill, { backfaceVisibility: 'hidden' }, backStyle]}
+      >
+        {back}
+      </Animated.View>
+    </View>
+  );
+}

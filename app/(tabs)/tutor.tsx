@@ -2,10 +2,12 @@ import { listSkills } from '@exam-content/index';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Pressable, Text, View } from 'react-native';
+import { Alert, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Card, ListRow, Pill } from '@/components/Card';
+import { EmptyState } from '@/components/EmptyState';
+import { Appear, PressScale } from '@/components/motion';
 import { Icon } from '@/components/Icon';
 import { colors, shadow } from '@/components/theme';
 import { Screen } from '@/components/Screen';
@@ -61,9 +63,16 @@ export default function TutorScreen() {
         {picking ? (
           CURRENT_EXAM.sections.map((section) => (
             <View key={section.id} className="gap-1 rounded-2xl bg-white p-3 dark:bg-neutral-900">
-              <Text className="px-1 text-xs font-bold uppercase tracking-wider text-neutral-400">
-                {section.name}
-              </Text>
+              <View className="flex-row items-center gap-2 px-1 pb-1">
+                <Icon
+                  name={section.id.includes('math') ? 'math' : 'text'}
+                  size={14}
+                  color={colors.ai}
+                />
+                <Text className="text-xs font-bold uppercase tracking-wider text-ai">
+                  {section.name}
+                </Text>
+              </View>
               {SKILLS.filter((p) => p.sectionId === section.id).map((p) => (
                 <ListRow
                   key={p.skill.id}
@@ -95,49 +104,57 @@ export default function TutorScreen() {
         {t('tutor.recent')}
       </Text>
       {sessions.data?.length === 0 ? (
-        <Text className="text-base text-neutral-600 dark:text-neutral-400">
-          {t('tutor.noSessions')}
-        </Text>
+        <EmptyState
+          icon="bubble"
+          tone="ai"
+          title={t('tutor.noSessions')}
+          body={t('tutor.noSessionsBody')}
+        />
       ) : null}
-      {(sessions.data ?? []).map((s) => (
-        <Pressable
-          key={s.id}
-          accessibilityRole="button"
-          accessibilityHint={t('tutor.longPressDelete')}
-          onLongPress={() => remove(s.id)}
-          onPress={() =>
-            router.push({
-              pathname: '/tutor/chat',
-              params: s.question_id
-                ? { mode: s.mode === 'concept' ? 'hint' : s.mode, questionId: s.question_id }
-                : { mode: 'concept', skillId: s.skill_id ?? '' },
-            })
-          }
-          style={shadow}
-          className="min-h-touch gap-1.5 rounded-3xl bg-white p-4 active:opacity-80 dark:bg-neutral-900"
-        >
-          <View className="flex-row items-center justify-between gap-2">
-            <View className="flex-row items-center gap-1.5">
+      {(sessions.data ?? []).map((s, i) => (
+        <Appear key={s.id} index={Math.min(i, 8)}>
+          <PressScale
+            scaleTo={0.98}
+            accessibilityRole="button"
+            accessibilityHint={t('tutor.longPressDelete')}
+            onLongPress={() => remove(s.id)}
+            onPress={() =>
+              router.push({
+                pathname: '/tutor/chat',
+                params: s.question_id
+                  ? { mode: s.mode === 'concept' ? 'hint' : s.mode, questionId: s.question_id }
+                  : { mode: 'concept', skillId: s.skill_id ?? '' },
+              })
+            }
+            style={shadow}
+            className="min-h-touch flex-row items-center gap-3 rounded-3xl bg-white p-4 dark:bg-neutral-900"
+          >
+            <View className="h-11 w-11 items-center justify-center rounded-2xl bg-ai-soft dark:bg-violet-950">
               <Icon
-                name={s.mode === 'concept' ? 'lightbulb' : 'bubble'}
-                size={13}
+                name={s.mode === 'concept' ? 'lightbulb' : s.mode === 'hint' ? 'wand' : 'bubble'}
+                size={19}
                 color={colors.ai}
               />
-              <Text className="text-xs font-bold uppercase tracking-wider text-ai">
-                {t(`tutor.mode.${s.mode}`)}
-              </Text>
             </View>
-            <Text className="text-xs text-neutral-500">{s.updated_at.slice(0, 10)}</Text>
-          </View>
-          <Text numberOfLines={2} className="text-base font-medium text-ink dark:text-white">
-            {s.summary ?? ''}
-          </Text>
-          {s.skill_id ? (
-            <Text className="text-xs text-neutral-500">
-              {SKILL_NAMES.get(s.skill_id) ?? s.skill_id}
-            </Text>
-          ) : null}
-        </Pressable>
+            <View className="flex-1 gap-1">
+              <View className="flex-row items-center justify-between gap-2">
+                <Text className="text-xs font-bold uppercase tracking-wider text-ai">
+                  {t(`tutor.mode.${s.mode}`)}
+                </Text>
+                <Text className="text-xs text-neutral-500">{s.updated_at.slice(0, 10)}</Text>
+              </View>
+              <Text numberOfLines={2} className="text-base font-medium text-ink dark:text-white">
+                {s.summary ?? ''}
+              </Text>
+              {s.skill_id ? (
+                <Text numberOfLines={1} className="text-xs text-neutral-500">
+                  {SKILL_NAMES.get(s.skill_id) ?? s.skill_id}
+                </Text>
+              ) : null}
+            </View>
+            <Icon name="chevron" size={14} color="#94A3B8" />
+          </PressScale>
+        </Appear>
       ))}
       <Text className="text-xs text-neutral-400">{t('tutor.privacyNote')}</Text>
     </Screen>

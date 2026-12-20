@@ -32,7 +32,13 @@
     "privacy": "개인정보처리방침",
     "terms": "이용약관",
     "support": "고객지원 문의",
-    "comingSoon": "준비 중"
+    "comingSoon": "준비 중",
+    "statStreak": "연속 학습일",
+    "statSolved": "푼 문제",
+    "goalScore": "목표 점수",
+    "goalDaily": "하루 학습",
+    "minutes": "{{count}}분",
+    "languageBody": "해설과 튜터가 이 언어로 설명해요. 문제는 영어 원문 그대로예요."
   },
   "legal": {
     "notAffiliated": "SAT®는 College Board의 등록상표이며, College Board는 이 앱과 제휴하거나 이 앱을 보증하지 않습니다."
@@ -255,7 +261,9 @@
     "notReady": "구독 결제는 준비 중이에요. 곧 이용할 수 있어요.",
     "noPackages": "지금은 선택할 수 있는 플랜이 없어요. 나중에 다시 시도해 주세요.",
     "legalIos": "결제는 구매 확인 시 Apple ID로 청구돼요. 기간 종료 24시간 전까지 해지하지 않으면 자동 갱신돼요. App Store 계정 설정에서 관리하거나 해지할 수 있어요.",
-    "legalAndroid": "결제는 Google Play 계정으로 청구되고, Google Play에서 해지할 때까지 자동 갱신돼요."
+    "legalAndroid": "결제는 Google Play 계정으로 청구되고, Google Play에서 해지할 때까지 자동 갱신돼요.",
+    "tagline": "약점에 맞춘 AI 튜터와 문제 연습을 한도 없이.",
+    "bestValue": "가장 알뜰해요"
   },
   "practice": {
     "subtitle": "스킬별 문제 은행",
@@ -339,7 +347,11 @@
     "noMisconceptions": "아직 패턴이 없어요. 연습하면 여기에 모여요.",
     "times": "{{count}}회",
     "practiceGroup": "{{count}}문제 다시 풀기",
-    "askConcept": "이 개념을 튜터에게 묻기"
+    "askConcept": "이 개념을 튜터에게 묻기",
+    "dueList": "복습할 문제",
+    "stage": "{{days}}일 간격",
+    "missed": "틀린 문제",
+    "noMisconceptionsTitle": "아직 오답 패턴이 없어요"
   },
   "tutor": {
     "subtitle": "힌트, 해설, 개념 질문",
@@ -387,7 +399,8 @@
       "conceptExample": "예시 문제로 설명해 줘",
       "commonMistakes": "학생들이 자주 하는 실수는?",
       "trick": "쉽게 기억하는 요령 있어?"
-    }
+    },
+    "noSessionsBody": "위에서 스킬을 고르거나, 문제를 풀다가 '튜터에게 묻기'를 눌러 보세요."
   },
   "vocab": {
     "title": "단어장 ({{count}})",
@@ -409,7 +422,9 @@
     },
     "doneTitle": "오늘 단어 복습 끝",
     "doneBody": "{{total}}개 중 {{known}}개를 알았어요.",
-    "noneDue": "지금 복습할 단어가 없어요"
+    "noneDue": "지금 복습할 단어가 없어요",
+    "emptyTitle": "아직 저장한 단어가 없어요",
+    "emptyBody": "지문에서 모르는 단어를 길게 누르면 뜻을 보고 여기에 저장할 수 있어요."
   },
   "ai": {
     "tutorName": "AI 튜터",

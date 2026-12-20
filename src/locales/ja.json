@@ -32,7 +32,13 @@
     "privacy": "プライバシーポリシー",
     "terms": "利用規約",
     "support": "サポートに問い合わせ",
-    "comingSoon": "準備中"
+    "comingSoon": "準備中",
+    "statStreak": "連続日数",
+    "statSolved": "解いた問題",
+    "goalScore": "目標スコア",
+    "goalDaily": "1日あたり",
+    "minutes": "{{count}}分",
+    "languageBody": "解説とチューターはこの言語で説明します。問題は英語のままです。"
   },
   "legal": {
     "notAffiliated": "SAT® は College Board の登録商標です。College Board は本アプリと提携しておらず、本アプリを推奨するものではありません。"
@@ -255,7 +261,9 @@
     "notReady": "サブスクリプションは準備中です。まもなく利用できます。",
     "noPackages": "現在利用できるプランがありません。後でもう一度お試しください。",
     "legalIos": "購入確定時に Apple ID に請求されます。期間終了の24時間前までに解約しない限り自動更新されます。App Store のアカウント設定で管理・解約できます。",
-    "legalAndroid": "Google Play アカウントに請求され、Google Play で解約するまで自動更新されます。"
+    "legalAndroid": "Google Play アカウントに請求され、Google Play で解約するまで自動更新されます。",
+    "tagline": "弱点に合わせたAIチューターと演習を無制限に。",
+    "bestValue": "いちばんお得"
   },
   "practice": {
     "subtitle": "スキル別の問題",
@@ -339,7 +347,11 @@
     "noMisconceptions": "まだパターンはありません。練習するとここにまとまります。",
     "times": "{{count}}回",
     "practiceGroup": "{{count}}問を解き直す",
-    "askConcept": "この概念をチューターに聞く"
+    "askConcept": "この概念をチューターに聞く",
+    "dueList": "復習する問題",
+    "stage": "{{days}}日間隔",
+    "missed": "間違えた問題",
+    "noMisconceptionsTitle": "まだ誤答パターンはありません"
   },
   "tutor": {
     "subtitle": "ヒント・解説・概念の質問",
@@ -387,7 +399,8 @@
       "conceptExample": "例題で説明して",
       "commonMistakes": "よくある間違いは？",
       "trick": "覚えるコツはある？"
-    }
+    },
+    "noSessionsBody": "上でスキルを選ぶか、問題を解きながら「チューターに聞く」を押してください。"
   },
   "vocab": {
     "title": "単語帳（{{count}}）",
@@ -409,7 +422,9 @@
     },
     "doneTitle": "今日の単語は完了",
     "doneBody": "{{total}}語中{{known}}語を覚えていました。",
-    "noneDue": "今復習する単語はありません"
+    "noneDue": "今復習する単語はありません",
+    "emptyTitle": "保存した単語はまだありません",
+    "emptyBody": "文章中の単語を長押しすると意味を確認してここに保存できます。"
   },
   "ai": {
     "tutorName": "AIチューター",

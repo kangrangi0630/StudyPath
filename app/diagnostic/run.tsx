@@ -3,11 +3,14 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { ActivityIndicator, Text, View } from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
+import { Icon } from '@/components/Icon';
 import { QuestionView } from '@/components/QuestionView';
+import { SessionHeader } from '@/components/SessionHeader';
+import { colors } from '@/components/theme';
 import {
   DIAGNOSTIC_ITEMS_PER_SECTION,
   type DiagnosticResponse,
@@ -156,42 +159,41 @@ export default function DiagnosticRunScreen() {
     DIAGNOSTIC_ITEMS_PER_SECTION,
     pool.filter((q) => q.sectionId === section.id).length,
   );
+  const totalItems = SECTION_IDS.reduce(
+    (sum, id) =>
+      sum + Math.min(DIAGNOSTIC_ITEMS_PER_SECTION, pool.filter((q) => q.sectionId === id).length),
+    0,
+  );
 
   return (
-    <SafeAreaView className="flex-1 bg-white dark:bg-neutral-950">
-      <View className="gap-2 border-b border-neutral-200 px-5 pb-3 pt-1 dark:border-neutral-800">
-        <View className="flex-row items-center justify-between">
-          <Text className="flex-1 text-sm font-semibold text-neutral-700 dark:text-neutral-300">
-            {t('diagnostic.sectionProgress', {
-              section: section.name,
-              index: sectionIndex + 1,
-              sections: SECTION_IDS.length,
-            })}
-          </Text>
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => router.replace('/home')}
-            className="min-h-touch justify-center px-2"
-          >
-            <Text className="text-base text-brand">{t('diagnostic.exit')}</Text>
-          </Pressable>
+    <SafeAreaView edges={['top']} className="flex-1 bg-white dark:bg-neutral-950">
+      <SessionHeader
+        onClose={() => router.replace('/home')}
+        closeLabel={t('diagnostic.exit')}
+        progress={answered.length / Math.max(1, totalItems)}
+        current={answered.length + 1}
+        total={totalItems}
+      />
+      <View className="flex-row items-center gap-2 border-b border-neutral-100 px-4 pb-2 dark:border-neutral-900">
+        <View className="h-7 w-7 items-center justify-center rounded-full bg-brand-soft dark:bg-indigo-950">
+          <Icon name={sectionIndex === 0 ? 'text' : 'math'} size={13} color={colors.brand} />
         </View>
-        <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+        <Text
+          numberOfLines={1}
+          className="flex-1 text-[13px] font-bold text-neutral-700 dark:text-neutral-200"
+        >
+          {t('diagnostic.sectionProgress', {
+            section: section.name,
+            index: sectionIndex + 1,
+            sections: SECTION_IDS.length,
+          })}
+        </Text>
+        <Text className="text-[13px] font-semibold text-neutral-500">
           {t('diagnostic.questionProgress', {
             current: answeredInSection + 1,
             total: sectionTotal,
           })}
         </Text>
-        <View
-          accessibilityRole="progressbar"
-          accessibilityValue={{ min: 0, max: sectionTotal, now: answeredInSection }}
-          className="h-1.5 overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800"
-        >
-          <View
-            className="h-full rounded-full bg-brand"
-            style={{ width: `${(answeredInSection / Math.max(sectionTotal, 1)) * 100}%` }}
-          />
-        </View>
       </View>
 
       <QuestionStep key={current.id} question={current} error={error} onSubmit={submit} />
@@ -213,6 +215,7 @@ function QuestionStep({
   const [answer, setAnswer] = useState('');
   const [shownAt] = useState(() => Date.now());
   const [submitting, setSubmitting] = useState(false);
+  const insets = useSafeAreaInsets();
 
   const submit = async () => {
     if (!answer.trim() || submitting) return;
@@ -232,13 +235,18 @@ function QuestionStep({
         onAnswerChange={setAnswer}
         disabled={submitting}
       />
-      <View className="gap-2 border-t border-neutral-200 p-4 dark:border-neutral-800">
+      <View
+        style={{ paddingBottom: Math.max(insets.bottom, 12) }}
+        className="gap-2 border-t border-neutral-100 px-4 pt-3 dark:border-neutral-900"
+      >
         {error ? (
           <Text accessibilityLiveRegion="polite" className="text-sm text-red-600">
             {error}
           </Text>
         ) : null}
         <Button
+          size="lg"
+          icon="arrowRight"
           label={t('common.next')}
           onPress={() => void submit()}
           disabled={!answer.trim()}
@@ -251,7 +259,7 @@ function QuestionStep({
 
 function Centered({ children }: { children: ReactNode }) {
   return (
-    <SafeAreaView className="flex-1 items-center justify-center gap-4 bg-white p-6 dark:bg-neutral-950">
+    <SafeAreaView className="flex-1 items-center justify-center gap-4 bg-canvas p-6 dark:bg-black">
       {children}
     </SafeAreaView>
   );

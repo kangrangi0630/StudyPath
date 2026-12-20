@@ -32,7 +32,13 @@
     "privacy": "隐私政策",
     "terms": "使用条款",
     "support": "联系客服",
-    "comingSoon": "即将推出"
+    "comingSoon": "即将推出",
+    "statStreak": "连续天数",
+    "statSolved": "已答题",
+    "goalScore": "目标分数",
+    "goalDaily": "每天",
+    "minutes": "{{count}} 分钟",
+    "languageBody": "解析和导师会使用该语言，题目保持英文原文。"
   },
   "legal": {
     "notAffiliated": "SAT® 是 College Board 的注册商标，College Board 与本应用无关联，也不为其背书。"
@@ -255,7 +261,9 @@
     "notReady": "订阅功能正在准备中，即将上线。",
     "noPackages": "目前没有可用的套餐，请稍后再试。",
     "legalIos": "确认购买后将通过 Apple ID 扣款。除非在当前周期结束前至少 24 小时取消，否则订阅将自动续订。可在 App Store 账户设置中管理或取消。",
-    "legalAndroid": "将通过 Google Play 账户扣款，在 Google Play 中取消前会自动续订。"
+    "legalAndroid": "将通过 Google Play 账户扣款，在 Google Play 中取消前会自动续订。",
+    "tagline": "针对薄弱点的 AI 辅导和练习，不限次数。",
+    "bestValue": "最划算"
   },
   "practice": {
     "subtitle": "按技能分类的题库",
@@ -339,7 +347,11 @@
     "noMisconceptions": "还没有规律。继续练习后会显示在这里。",
     "times": "{{count}} 次",
     "practiceGroup": "重做 {{count}} 道题",
-    "askConcept": "向辅导老师询问这个概念"
+    "askConcept": "向辅导老师询问这个概念",
+    "dueList": "待复习题目",
+    "stage": "间隔 {{days}} 天",
+    "missed": "做错的题",
+    "noMisconceptionsTitle": "还没有错题模式"
   },
   "tutor": {
     "subtitle": "提示、讲解与概念答疑",
@@ -387,7 +399,8 @@
       "conceptExample": "用例题讲解",
       "commonMistakes": "学生常犯哪些错误？",
       "trick": "有什么记忆技巧吗？"
-    }
+    },
+    "noSessionsBody": "在上方选择一项技能，或在做题时点“问导师”。"
   },
   "vocab": {
     "title": "单词本（{{count}}）",
@@ -409,7 +422,9 @@
     },
     "doneTitle": "今天的单词复习完成",
     "doneBody": "{{total}} 个单词中认识 {{known}} 个。",
-    "noneDue": "现在没有要复习的单词"
+    "noneDue": "现在没有要复习的单词",
+    "emptyTitle": "还没有保存单词",
+    "emptyBody": "在阅读文章中长按单词即可查看释义并保存到这里。"
   },
   "ai": {
     "tutorName": "AI 辅导",

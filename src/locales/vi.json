@@ -32,7 +32,13 @@
     "privacy": "Chính sách quyền riêng tư",
     "terms": "Điều khoản sử dụng",
     "support": "Liên hệ hỗ trợ",
-    "comingSoon": "sắp có"
+    "comingSoon": "sắp có",
+    "statStreak": "Chuỗi ngày",
+    "statSolved": "Đã làm",
+    "goalScore": "Điểm mục tiêu",
+    "goalDaily": "Mỗi ngày",
+    "minutes": "{{count}} phút",
+    "languageBody": "Lời giải và gia sư dùng ngôn ngữ này. Đề bài giữ nguyên tiếng Anh."
   },
   "legal": {
     "notAffiliated": "SAT® là nhãn hiệu đã đăng ký của College Board. College Board không liên kết và không xác nhận ứng dụng này."
@@ -255,7 +261,9 @@
     "notReady": "Gói đăng ký đang được chuẩn bị và sẽ sớm có.",
     "noPackages": "Hiện chưa có gói nào. Vui lòng thử lại sau.",
     "legalIos": "Thanh toán được tính vào Apple ID khi xác nhận. Gói tự động gia hạn trừ khi hủy ít nhất 24 giờ trước khi hết kỳ. Quản lý hoặc hủy trong cài đặt tài khoản App Store.",
-    "legalAndroid": "Thanh toán qua tài khoản Google Play và tự động gia hạn cho đến khi hủy trong Google Play."
+    "legalAndroid": "Thanh toán qua tài khoản Google Play và tự động gia hạn cho đến khi hủy trong Google Play.",
+    "tagline": "Gia sư AI và luyện tập không giới hạn, theo đúng điểm yếu của bạn.",
+    "bestValue": "Tiết kiệm nhất"
   },
   "practice": {
     "subtitle": "Ngân hàng câu hỏi theo kỹ năng",
@@ -339,7 +347,11 @@
     "noMisconceptions": "Chưa có mẫu lỗi nào. Hãy tiếp tục luyện tập.",
     "times": "{{count}} lần",
     "practiceGroup": "Làm lại {{count}} câu",
-    "askConcept": "Hỏi gia sư về khái niệm này"
+    "askConcept": "Hỏi gia sư về khái niệm này",
+    "dueList": "Câu cần ôn",
+    "stage": "Ôn sau {{days}} ngày",
+    "missed": "Câu làm sai",
+    "noMisconceptionsTitle": "Chưa có mẫu lỗi nào"
   },
   "tutor": {
     "subtitle": "Gợi ý, giải thích và hỏi khái niệm",
@@ -387,7 +399,8 @@
       "conceptExample": "Giải thích bằng câu ví dụ",
       "commonMistakes": "Học sinh hay mắc lỗi gì?",
       "trick": "Có mẹo nào để nhớ không?"
-    }
+    },
+    "noSessionsBody": "Chọn một kỹ năng ở trên, hoặc nhấn “Hỏi gia sư” khi đang làm bài."
   },
   "vocab": {
     "title": "Sổ từ ({{count}})",
@@ -409,7 +422,9 @@
     },
     "doneTitle": "Đã ôn xong",
     "doneBody": "Bạn đã biết {{known}}/{{total}} từ.",
-    "noneDue": "Hiện không có từ cần ôn"
+    "noneDue": "Hiện không có từ cần ôn",
+    "emptyTitle": "Chưa lưu từ nào",
+    "emptyBody": "Nhấn giữ một từ trong bài đọc để xem nghĩa và lưu vào đây."
   },
   "ai": {
     "tutorName": "Gia sư AI",

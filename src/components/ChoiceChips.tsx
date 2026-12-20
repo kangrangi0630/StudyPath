@@ -44,12 +44,16 @@ export function ChoiceChips<T extends string | number>({
               onChange(option.value);
             }}
             className={`min-h-touch justify-center rounded-full border px-4 py-2 ${
-              selected ? 'border-brand bg-brand' : 'border-neutral-300 dark:border-neutral-700'
+              selected
+                ? 'border-brand bg-brand'
+                : 'border-neutral-200 bg-white active:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-900'
             } ${option.disabled ? 'opacity-40' : ''}`}
           >
             <Text
               className={
-                selected ? 'font-semibold text-white' : 'text-neutral-800 dark:text-neutral-200'
+                selected
+                  ? 'font-bold text-white'
+                  : 'font-medium text-neutral-800 dark:text-neutral-200'
               }
             >
               {option.label}

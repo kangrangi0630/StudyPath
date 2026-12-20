@@ -2,11 +2,12 @@ import { listSkills } from '@exam-content/index';
 import { useRouter } from 'expo-router';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Alert, Pressable, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
+import { SessionHeader } from '@/components/SessionHeader';
 import { Appear, Confetti, CountUp, GrowBar, haptic, PopIn } from '@/components/motion';
 import { colors, shadow } from '@/components/theme';
 import { localDate } from '@/domain/dates';
@@ -438,36 +439,12 @@ function SessionRunner({
 
   return (
     <SafeAreaView edges={['top']} className="flex-1 bg-white dark:bg-neutral-950">
-      <View className="flex-row items-center gap-3 px-3 pb-1">
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('practice.exit')}
-          onPress={exit}
-          hitSlop={6}
-          className="min-h-touch min-w-touch items-center justify-center rounded-full active:bg-neutral-100 dark:active:bg-neutral-800"
-        >
-          <Icon name="close" size={20} color={colors.muted} />
-        </Pressable>
-        <View
-          accessibilityRole="progressbar"
-          accessibilityValue={{ min: 0, max: queue.length, now: index + 1 }}
-          className="flex-1"
-        >
-          <GrowBar
-            value={(index + (outcomes.length > index ? 1 : 0.5)) / queue.length}
-            height={10}
-            color={colors.brand}
-          />
-        </View>
-        <View className="min-w-[48px] items-center rounded-full bg-neutral-100 px-2.5 py-1 dark:bg-neutral-800">
-          <Text
-            style={{ fontVariant: ['tabular-nums'] }}
-            className="text-sm font-bold text-neutral-700 dark:text-neutral-200"
-          >
-            {index + 1}/{queue.length}
-          </Text>
-        </View>
-      </View>
+      <SessionHeader
+        onClose={exit}
+        progress={(index + (outcomes.length > index ? 1 : 0.5)) / queue.length}
+        current={index + 1}
+        total={queue.length}
+      />
       <PracticeQuestion
         key={`${current.question.id}-${index}`}
         question={current.question}

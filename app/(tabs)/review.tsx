@@ -3,29 +3,39 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, Text, View } from 'react-native';
 
+import { listSkills } from '@exam-content/index';
+
 import { Button } from '@/components/Button';
-import { Card } from '@/components/Card';
-import { ChoiceChips } from '@/components/ChoiceChips';
+import { Card, Pill } from '@/components/Card';
+import { EmptyState } from '@/components/EmptyState';
+import { Icon } from '@/components/Icon';
+import { Appear, PressScale } from '@/components/motion';
 import { Screen } from '@/components/Screen';
+import { SegmentedControl } from '@/components/SegmentedControl';
 import { MistakePatternsCard } from '@/features/ai/MistakePatternsCard';
-import { shadow } from '@/components/theme';
+import { colors, shadow } from '@/components/theme';
 import { localDate } from '@/domain/dates';
 import { dueRows, useMisconceptionGroups, useReviewQueue } from '@/features/review/api';
-import { useQuestionPool, useStudyLanguage } from '@/features/study/api';
+import { CURRENT_EXAM, useQuestionPool, useStudyLanguage } from '@/features/study/api';
 import { deleteVocab, useSyncVocab, useVocabCards } from '@/features/vocab/api';
+import { stripEmphasis } from '@/lib/emphasis';
 import { plainText, splitMath } from '@/lib/math';
+
+const SKILL_NAMES = new Map(listSkills(CURRENT_EXAM).map((p) => [p.skill.id, p.skill.name]));
 
 type Tab = 'today' | 'misconceptions' | 'vocab';
 
 export default function ReviewScreen() {
   const { t } = useTranslation();
   const [tab, setTab] = useState<Tab>('today');
+  const queue = useReviewQueue();
+  const dueCount = dueRows(queue.data).length;
   return (
     <Screen title={t('tabs.review')} subtitle={t('review.subtitle')}>
-      <ChoiceChips
+      <SegmentedControl
         label={t('review.view')}
         options={[
-          { value: 'today', label: t('review.tabToday') },
+          { value: 'today', label: t('review.tabToday'), badge: dueCount || undefined },
           { value: 'misconceptions', label: t('review.tabMisconceptions') },
           { value: 'vocab', label: t('review.tabVocab') },
         ]}
@@ -43,7 +53,7 @@ export default function ReviewScreen() {
   );
 }
 
-const preview = (text: string) => plainText(splitMath(text)).replace(/\*\*/g, '').slice(0, 90);
+const preview = (text: string) => stripEmphasis(plainText(splitMath(text))).slice(0, 110);
 
 function TodayReview() {
   const { t } = useTranslation();
@@ -57,47 +67,86 @@ function TodayReview() {
 
   return (
     <>
-      <MistakePatternsCard />
-      <Card icon="repeat" title={t('review.dueTitle', { count: due.length })}>
-        <Text className="text-sm text-neutral-600 dark:text-neutral-400">
-          {t('review.howItWorks')}
-        </Text>
-        {due.length > 0 ? (
+      {due.length > 0 ? (
+        <Card
+          tone="brand"
+          icon="repeat"
+          eyebrow={t('review.tabToday')}
+          title={t('review.dueTitle', { count: due.length })}
+        >
+          <Text className="text-sm leading-5 text-indigo-100">{t('review.howItWorks')}</Text>
           <Button
+            variant="inverse"
+            size="lg"
             icon="play"
             label={t('review.startToday')}
             onPress={() =>
               router.push({ pathname: '/practice/session', params: { kind: 'review' } })
             }
           />
-        ) : (
-          <Text className="text-base text-neutral-700 dark:text-neutral-300">
-            {t('review.nothingDue')}
-          </Text>
-        )}
-        {upcoming.length > 0 ? (
-          <Text className="text-sm text-neutral-500">
-            {t('review.upcoming', { count: upcoming.length, date: upcoming[0].due_on })}
-          </Text>
-        ) : null}
-      </Card>
-      {due.slice(0, 30).map((row) => {
+        </Card>
+      ) : (
+        <EmptyState
+          icon="check"
+          tone="success"
+          title={t('review.nothingDue')}
+          body={
+            upcoming.length > 0
+              ? t('review.upcoming', { count: upcoming.length, date: upcoming[0].due_on })
+              : t('review.howItWorks')
+          }
+        />
+      )}
+      <MistakePatternsCard />
+      {due.length > 0 ? (
+        <Text
+          accessibilityRole="header"
+          className="px-1 pt-1 text-lg font-bold text-ink dark:text-white"
+        >
+          {t('review.dueList')}
+        </Text>
+      ) : null}
+      {due.slice(0, 30).map((row, i) => {
         const q = byId.get(row.question_id);
         if (!q) return null;
         return (
-          <Pressable
-            key={row.id}
-            accessibilityRole="button"
-            onPress={() =>
-              router.push({ pathname: '/practice/[questionId]', params: { questionId: q.id } })
-            }
-            style={shadow}
-            className="min-h-touch rounded-3xl bg-white p-4 active:opacity-80 dark:bg-neutral-900"
-          >
-            <Text numberOfLines={2} className="text-base text-neutral-800 dark:text-neutral-200">
-              {preview(q.passage ?? q.stem)}
-            </Text>
-          </Pressable>
+          <Appear key={row.id} index={Math.min(i, 8)}>
+            <PressScale
+              accessibilityRole="button"
+              onPress={() =>
+                router.push({ pathname: '/practice/[questionId]', params: { questionId: q.id } })
+              }
+              scaleTo={0.98}
+              style={shadow}
+              className="min-h-touch gap-2 rounded-3xl bg-white p-4 dark:bg-neutral-900"
+            >
+              <View className="flex-row items-center justify-between gap-2">
+                <Text
+                  numberOfLines={1}
+                  className="flex-1 text-xs font-bold uppercase tracking-wider text-brand dark:text-indigo-300"
+                >
+                  {SKILL_NAMES.get(q.skillId) ?? ''}
+                </Text>
+                <Pill
+                  tone={row.correct_streak > 0 ? 'brand' : 'streak'}
+                  label={
+                    row.correct_streak > 0
+                      ? t('review.stage', { days: row.interval_days })
+                      : t('review.missed')
+                  }
+                />
+              </View>
+              <View className="flex-row items-center gap-3">
+                <Text
+                  numberOfLines={2}
+                  className="flex-1 text-[15px] leading-5 text-neutral-800 dark:text-neutral-200"
+                >
+                  {preview(q.passage ?? q.stem)}
+                </Text>
+                <Icon name="chevron" size={14} color="#94A3B8" />
+              </View>
+            </PressScale>
+          </Appear>
         );
       })}
     </>
@@ -110,9 +159,12 @@ function Misconceptions() {
   const groups = useMisconceptionGroups();
   if (groups.data && groups.data.length === 0) {
     return (
-      <Text className="text-base text-neutral-600 dark:text-neutral-400">
-        {t('review.noMisconceptions')}
-      </Text>
+      <EmptyState
+        icon="lightbulb"
+        tone="ai"
+        title={t('review.noMisconceptionsTitle')}
+        body={t('review.noMisconceptions')}
+      />
     );
   }
   return (
@@ -120,41 +172,52 @@ function Misconceptions() {
       <Text className="text-sm text-neutral-600 dark:text-neutral-400">
         {t('review.misconceptionsBody')}
       </Text>
-      {(groups.data ?? []).map((g) => (
-        <Card key={g.misconceptionId}>
-          <View className="flex-row items-center justify-between gap-2">
-            <Text className="flex-1 text-base font-semibold text-ink dark:text-white">
-              {g.label}
-            </Text>
-            <Text className="text-sm text-neutral-500">
-              {t('review.times', { count: g.count })}
-            </Text>
-          </View>
-          {g.questionIds.length > 0 ? (
-            <Button
-              variant="secondary"
-              label={t('review.practiceGroup', { count: g.questionIds.length })}
-              onPress={() =>
-                router.push({
-                  pathname: '/practice/session',
-                  params: { kind: 'ids', ids: g.questionIds.join(',') },
-                })
-              }
-            />
-          ) : null}
-          {g.skillId ? (
-            <Button
-              variant="link"
-              label={t('review.askConcept')}
-              onPress={() =>
-                router.push({
-                  pathname: '/tutor/chat',
-                  params: { mode: 'concept', skillId: g.skillId },
-                })
-              }
-            />
-          ) : null}
-        </Card>
+      {(groups.data ?? []).map((g, i) => (
+        <Appear key={g.misconceptionId} index={Math.min(i, 8)}>
+          <Card>
+            <View className="flex-row items-start gap-3">
+              <View className="h-10 w-10 items-center justify-center rounded-2xl bg-rose-50 dark:bg-rose-950">
+                <Icon name="warning" size={18} color={colors.danger} />
+              </View>
+              <View className="flex-1 gap-0.5">
+                <Text className="text-base font-bold leading-6 text-ink dark:text-white">
+                  {g.label}
+                </Text>
+                {g.skillId ? (
+                  <Text className="text-xs text-neutral-500">
+                    {SKILL_NAMES.get(g.skillId) ?? ''}
+                  </Text>
+                ) : null}
+              </View>
+              <Pill tone="streak" label={t('review.times', { count: g.count })} />
+            </View>
+            {g.questionIds.length > 0 ? (
+              <Button
+                variant="secondary"
+                icon="repeat"
+                label={t('review.practiceGroup', { count: g.questionIds.length })}
+                onPress={() =>
+                  router.push({
+                    pathname: '/practice/session',
+                    params: { kind: 'ids', ids: g.questionIds.join(',') },
+                  })
+                }
+              />
+            ) : null}
+            {g.skillId ? (
+              <Button
+                variant="link"
+                label={t('review.askConcept')}
+                onPress={() =>
+                  router.push({
+                    pathname: '/tutor/chat',
+                    params: { mode: 'concept', skillId: g.skillId },
+                  })
+                }
+              />
+            ) : null}
+          </Card>
+        </Appear>
       ))}
     </>
   );
@@ -189,15 +252,23 @@ function VocabList() {
   return (
     <>
       <Card icon="cards" title={t('vocab.title', { count: cards.data?.length ?? 0 })}>
-        <Text className="text-sm text-neutral-600 dark:text-neutral-400">
+        <Text className="text-sm leading-5 text-neutral-600 dark:text-neutral-400">
           {t('vocab.howToAdd')}
         </Text>
-        <Button
-          label={t('vocab.startCards', { count: due.length })}
-          disabled={due.length === 0}
-          onPress={() => router.push('/vocab/cards')}
-        />
+        {cards.data && cards.data.length > 0 ? (
+          <Button
+            icon="cards"
+            label={
+              due.length > 0 ? t('vocab.startCards', { count: due.length }) : t('vocab.noneDue')
+            }
+            disabled={due.length === 0}
+            onPress={() => router.push('/vocab/cards')}
+          />
+        ) : null}
       </Card>
+      {cards.data?.length === 0 ? (
+        <EmptyState icon="book" title={t('vocab.emptyTitle')} body={t('vocab.emptyBody')} />
+      ) : null}
       {(cards.data ?? []).map((c) => (
         <Pressable
           key={c.id}
@@ -207,11 +278,13 @@ function VocabList() {
           style={shadow}
           className="min-h-touch gap-1 rounded-3xl bg-white p-4 active:opacity-80 dark:bg-neutral-900"
         >
-          <View className="flex-row justify-between">
-            <Text className="text-base font-semibold text-ink dark:text-white">{c.word}</Text>
-            <Text className="text-xs text-neutral-500">
-              {c.due_on <= today ? t('vocab.dueNow') : c.due_on}
-            </Text>
+          <View className="flex-row items-center justify-between gap-2">
+            <Text className="text-lg font-bold text-ink dark:text-white">{c.word}</Text>
+            {c.due_on <= today ? (
+              <Pill tone="streak" label={t('vocab.dueNow')} />
+            ) : (
+              <Text className="text-xs text-neutral-500">{c.due_on}</Text>
+            )}
           </View>
           {c.definition ? (
             <Text className="text-sm text-neutral-600 dark:text-neutral-400">{c.definition}</Text>

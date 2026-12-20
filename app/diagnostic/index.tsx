@@ -5,6 +5,9 @@ import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
+import { Icon, type IconName } from '@/components/Icon';
+import { Appear, Float } from '@/components/motion';
+import { colors, shadow } from '@/components/theme';
 import { NotAffiliatedNotice } from '@/components/NotAffiliatedNotice';
 import { DIAGNOSTIC_ITEMS_PER_SECTION } from '@/domain/adaptive';
 import { useOpenDiagnostic } from '@/features/diagnostic/api';
@@ -16,50 +19,67 @@ export default function DiagnosticIntroScreen() {
   const open = useOpenDiagnostic(SAT.id);
   const resuming = Boolean(open.data);
 
-  const points = [
-    t('diagnostic.introPointCount', {
-      count: DIAGNOSTIC_ITEMS_PER_SECTION,
-      sections: SAT.sections.length,
-    }),
-    t('diagnostic.introPointAdaptive'),
-    t('diagnostic.introPointNoAnswers'),
-    t('diagnostic.introPointResume'),
+  const points: { icon: IconName; text: string }[] = [
+    {
+      icon: 'clock',
+      text: t('diagnostic.introPointCount', {
+        count: DIAGNOSTIC_ITEMS_PER_SECTION,
+        sections: SAT.sections.length,
+      }),
+    },
+    { icon: 'chart', text: t('diagnostic.introPointAdaptive') },
+    { icon: 'eyeSlash', text: t('diagnostic.introPointNoAnswers') },
+    { icon: 'refresh', text: t('diagnostic.introPointResume') },
   ];
 
   return (
-    <SafeAreaView className="flex-1 bg-white dark:bg-neutral-950">
+    <SafeAreaView className="flex-1 bg-canvas dark:bg-black">
       <ScrollView contentContainerClassName="mx-auto w-full max-w-md grow justify-center gap-6 p-6">
-        <View className="gap-2">
+        <Float>
+          <View
+            style={[shadow, { backgroundColor: colors.brand }]}
+            className="h-20 w-20 items-center justify-center self-center rounded-[28px]"
+          >
+            <Icon name="target" size={38} color={colors.white} />
+          </View>
+        </Float>
+        <View className="items-center gap-2">
           <Text
             accessibilityRole="header"
-            className="text-3xl font-bold text-neutral-900 dark:text-white"
+            className="text-center text-3xl font-extrabold text-ink dark:text-white"
           >
             {t('diagnostic.introTitle')}
           </Text>
-          <Text className="text-base text-neutral-500 dark:text-neutral-400">
+          <Text className="text-center text-base leading-6 text-neutral-500 dark:text-neutral-400">
             {t('diagnostic.introBody')}
           </Text>
         </View>
 
-        <View className="bg-soft gap-3 rounded-2xl p-4 dark:bg-neutral-900">
-          {points.map((point) => (
-            <View key={point} className="flex-row gap-3">
-              <Text className="text-base text-brand">•</Text>
-              <Text className="flex-1 text-base text-neutral-800 dark:text-neutral-200">
-                {point}
-              </Text>
-            </View>
+        <View style={shadow} className="gap-4 rounded-3xl bg-white p-5 dark:bg-neutral-900">
+          {points.map((point, i) => (
+            <Appear key={point.text} index={i}>
+              <View className="flex-row items-center gap-3">
+                <View className="h-10 w-10 items-center justify-center rounded-2xl bg-brand-soft dark:bg-indigo-950">
+                  <Icon name={point.icon} size={18} color={colors.brand} />
+                </View>
+                <Text className="flex-1 text-[15px] leading-5 text-neutral-800 dark:text-neutral-200">
+                  {point.text}
+                </Text>
+              </View>
+            </Appear>
           ))}
         </View>
 
         <View className="gap-2">
           <Button
+            size="lg"
+            icon="play"
             label={resuming ? t('diagnostic.resume') : t('diagnostic.start')}
             onPress={() => router.push('/diagnostic/run')}
             loading={open.isLoading}
           />
           <Button
-            variant="secondary"
+            variant="link"
             label={t('diagnostic.later')}
             onPress={() => router.replace('/home')}
           />

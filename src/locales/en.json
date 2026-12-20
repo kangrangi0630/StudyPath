@@ -32,7 +32,13 @@
     "privacy": "Privacy policy",
     "terms": "Terms of use",
     "support": "Contact support",
-    "comingSoon": "coming soon"
+    "comingSoon": "coming soon",
+    "statStreak": "Day streak",
+    "statSolved": "Answered",
+    "goalScore": "Target score",
+    "goalDaily": "Per day",
+    "minutes": "{{count}} min",
+    "languageBody": "Explanations and the tutor use this language. Questions stay in English."
   },
   "legal": {
     "notAffiliated": "SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this app."
@@ -255,7 +261,9 @@
     "notReady": "Subscriptions are being prepared and will be available soon.",
     "noPackages": "No plans are available right now. Please try again later.",
     "legalIos": "Payment is charged to your Apple ID at confirmation. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Manage or cancel in your App Store account settings.",
-    "legalAndroid": "Payment is charged to your Google Play account. Subscriptions renew automatically until cancelled in Google Play."
+    "legalAndroid": "Payment is charged to your Google Play account. Subscriptions renew automatically until cancelled in Google Play.",
+    "tagline": "Unlimited AI tutoring and practice, built around your weak spots.",
+    "bestValue": "Best value"
   },
   "practice": {
     "subtitle": "Question bank by skill",
@@ -339,7 +347,11 @@
     "noMisconceptions": "No patterns yet. Keep practicing and they will show up here.",
     "times": "{{count}} times",
     "practiceGroup": "Retry {{count}} questions",
-    "askConcept": "Ask the tutor about this concept"
+    "askConcept": "Ask the tutor about this concept",
+    "dueList": "Questions to review",
+    "stage": "{{days}}-day review",
+    "missed": "Missed",
+    "noMisconceptionsTitle": "No patterns yet"
   },
   "tutor": {
     "subtitle": "Hints, explanations and concept help",
@@ -387,7 +399,8 @@
       "conceptExample": "Explain with an example question",
       "commonMistakes": "What mistakes do students often make?",
       "trick": "Any trick to remember this?"
-    }
+    },
+    "noSessionsBody": "Pick a skill above, or tap “Ask the tutor” while solving a question."
   },
   "vocab": {
     "title": "Word list ({{count}})",
@@ -409,7 +422,9 @@
     },
     "doneTitle": "All caught up",
     "doneBody": "You knew {{known}} of {{total}} words.",
-    "noneDue": "No words to review now"
+    "noneDue": "No words to review now",
+    "emptyTitle": "Your word list is empty",
+    "emptyBody": "Long-press any word in a reading passage to see its meaning and save it here."
   },
   "ai": {
     "tutorName": "AI tutor",

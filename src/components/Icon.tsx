@@ -40,6 +40,10 @@ const ICONS = {
   arrowDown: { ios: 'arrow.down', android: 'arrow_downward' },
   timer: { ios: 'timer', android: 'timer' },
   eyeSlash: { ios: 'eye.slash', android: 'visibility_off' },
+  lock: { ios: 'lock.fill', android: 'lock' },
+  doc: { ios: 'doc.text.fill', android: 'description' },
+  envelope: { ios: 'envelope.fill', android: 'mail' },
+  signOut: { ios: 'rectangle.portrait.and.arrow.right', android: 'logout' },
 } as const;
 
 export type IconName = keyof typeof ICONS;

@@ -15,6 +15,9 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
+import { Icon, type IconName } from '@/components/Icon';
+import { Appear, Float, GradientHero } from '@/components/motion';
+import { colors, shadow } from '@/components/theme';
 import { supabase } from '@/lib/supabase';
 import {
   loadPackages,
@@ -94,39 +97,70 @@ export default function PaywallScreen() {
     }
   };
 
-  const benefits = ['tutor', 'questions', 'mock', 'report'] as const;
+  const benefits: { key: 'tutor' | 'questions' | 'mock' | 'report'; icon: IconName }[] = [
+    { key: 'tutor', icon: 'sparkles' },
+    { key: 'questions', icon: 'book' },
+    { key: 'mock', icon: 'clock' },
+    { key: 'report', icon: 'chart' },
+  ];
   return (
-    <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-white dark:bg-neutral-950">
-      <View className="flex-row justify-end px-4">
+    <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-canvas dark:bg-black">
+      <View className="flex-row justify-end px-3">
         <Pressable
           accessibilityRole="button"
+          accessibilityLabel={t('common.close')}
           onPress={() => router.back()}
-          className="min-h-touch min-w-touch items-center justify-center"
+          className="min-h-touch min-w-touch items-center justify-center rounded-full active:bg-neutral-200 dark:active:bg-neutral-800"
         >
-          <Text className="text-base font-semibold text-brand">{t('common.close')}</Text>
+          <Icon name="close" size={20} color={colors.muted} />
         </Pressable>
       </View>
-      <ScrollView contentContainerClassName="mx-auto w-full max-w-xl gap-5 p-6">
-        <Text
-          accessibilityRole="header"
-          className="text-3xl font-bold text-neutral-900 dark:text-white"
-        >
-          {t('paywall.title')}
-        </Text>
-        <View className="gap-3">
-          {benefits.map((b) => (
-            <View key={b} className="flex-row gap-3">
-              <Text className="text-lg text-brand">✓</Text>
-              <Text className="flex-1 text-base text-neutral-800 dark:text-neutral-200">
-                {t(`paywall.benefits.${b}`)}
+      <ScrollView contentContainerClassName="mx-auto w-full max-w-xl gap-5 px-5 pb-6">
+        <Appear>
+          <GradientHero rounded={28}>
+            <View className="items-center gap-3 px-6 py-8">
+              <Float>
+                <View className="h-16 w-16 items-center justify-center rounded-3xl bg-white/20">
+                  <Icon name="crown" size={32} color={colors.white} />
+                </View>
+              </Float>
+              <Text
+                accessibilityRole="header"
+                className="text-center text-3xl font-extrabold text-white"
+              >
+                {t('paywall.title')}
+              </Text>
+              <Text className="text-center text-base leading-6 text-indigo-100">
+                {t('paywall.tagline')}
               </Text>
             </View>
+          </GradientHero>
+        </Appear>
+
+        <View style={shadow} className="gap-4 rounded-3xl bg-white p-5 dark:bg-neutral-900">
+          {benefits.map((b, i) => (
+            <Appear key={b.key} index={i + 1}>
+              <View className="flex-row items-center gap-3">
+                <View className="h-10 w-10 items-center justify-center rounded-2xl bg-ai-soft dark:bg-violet-950">
+                  <Icon name={b.icon} size={18} color={colors.ai} />
+                </View>
+                <Text className="flex-1 text-[15px] font-semibold leading-5 text-ink dark:text-white">
+                  {t(`paywall.benefits.${b.key}`)}
+                </Text>
+                <Icon name="check" size={18} color={colors.success} />
+              </View>
+            </Appear>
           ))}
         </View>
-        <Text className="text-sm text-neutral-500">{t('paywall.freeIncludes')}</Text>
+        <View className="flex-row items-start gap-2 px-1">
+          <Icon name="lightbulb" size={14} color={colors.muted} />
+          <Text className="flex-1 text-sm leading-5 text-neutral-500 dark:text-neutral-400">
+            {t('paywall.freeIncludes')}
+          </Text>
+        </View>
 
         {!purchasesEnabled ? (
-          <View className="rounded-xl bg-neutral-100 p-4 dark:bg-neutral-900">
+          <View className="rounded-2xl bg-neutral-100 p-4 dark:bg-neutral-900">
             <Text className="text-base text-neutral-700 dark:text-neutral-300">
               {t('paywall.notReady')}
             </Text>
@@ -143,18 +177,34 @@ export default function PaywallScreen() {
                   accessibilityRole="radio"
                   accessibilityState={{ selected: active }}
                   onPress={() => setSelected(p.id)}
-                  className={`min-h-touch flex-row items-center justify-between rounded-xl border p-4 ${
+                  className={`min-h-[64px] flex-row items-center gap-3 rounded-2xl border-2 px-4 py-3 ${
                     active
-                      ? 'border-brand bg-brand-soft dark:bg-neutral-800'
-                      : 'border-neutral-300 dark:border-neutral-700'
+                      ? 'border-brand bg-brand-soft dark:border-indigo-400 dark:bg-indigo-950'
+                      : 'border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900'
                   }`}
                 >
-                  <Text className="text-base font-semibold text-neutral-900 dark:text-white">
-                    {t(`paywall.plans.${p.kind}`)}
-                  </Text>
-                  <Text className="text-base text-neutral-800 dark:text-neutral-200">
-                    {p.price}
-                  </Text>
+                  <View
+                    className={`h-6 w-6 items-center justify-center rounded-full border-2 ${
+                      active
+                        ? 'border-brand bg-brand'
+                        : 'border-neutral-300 dark:border-neutral-600'
+                    }`}
+                  >
+                    {active ? <View className="h-2.5 w-2.5 rounded-full bg-white" /> : null}
+                  </View>
+                  <View className="flex-1 gap-0.5">
+                    <Text className="text-base font-bold text-ink dark:text-white">
+                      {t(`paywall.plans.${p.kind}`)}
+                    </Text>
+                    {p.kind === 'annual' ? (
+                      <View className="self-start rounded-full bg-streak px-2 py-0.5">
+                        <Text className="text-[11px] font-bold text-white">
+                          {t('paywall.bestValue')}
+                        </Text>
+                      </View>
+                    ) : null}
+                  </View>
+                  <Text className="text-lg font-extrabold text-ink dark:text-white">{p.price}</Text>
                 </Pressable>
               );
             })}
@@ -168,6 +218,8 @@ export default function PaywallScreen() {
         {purchasesEnabled ? (
           <>
             <Button
+              size="lg"
+              icon="crown"
               label={t('paywall.subscribe')}
               onPress={() => void buy()}
               disabled={!chosen}
