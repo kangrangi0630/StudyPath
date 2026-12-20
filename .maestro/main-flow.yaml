@@ -1,0 +1,49 @@
+# 가입 → 진단 → 문제 풀이 → 튜터 → 복습 흐름 (Maestro E2E)
+#
+#   maestro test .maestro/main-flow.yaml -e EMAIL=test@example.com -e OTP=123456
+#
+# 준비: Supabase 대시보드 Auth에서 테스트 계정의 고정 OTP를 쓰거나, 로그인된 기기에서
+#       첫 두 단계를 건너뛰고(이미 로그인) 실행한다. 문구는 영어 UI 기준(기기 언어 English).
+appId: ${APP_ID || 'com.studypath.app'}
+---
+- launchApp
+- runFlow:
+    when:
+      visible: 'Email'
+    commands:
+      - tapOn: 'Email'
+      - inputText: ${EMAIL}
+      - tapOn: 'Send code'
+      - tapOn: '6-digit code'
+      - inputText: ${OTP}
+      - tapOn: 'Verify'
+# 진단 (처음이면 온보딩·진단이 먼저 나온다)
+- runFlow:
+    when:
+      visible: 'Start diagnostic'
+    commands:
+      - tapOn: 'Start diagnostic'
+      - repeat:
+          times: 24
+          commands:
+            - tapOn:
+                id: 'choice-A'
+                optional: true
+            - tapOn: 'Next'
+- assertVisible: 'Home'
+# 문제 풀이
+- tapOn: 'Practice'
+- tapOn: '10 questions for my weak spots'
+- tapOn:
+    id: 'choice-A'
+    optional: true
+- tapOn: 'Submit'
+# 튜터
+- tapOn:
+    text: 'Ask the tutor|Hint 1'
+- assertVisible: 'Send'
+- tapOn: 'Close'
+- tapOn: 'Exit'
+# 복습
+- tapOn: 'Review'
+- assertVisible: 'Due today'

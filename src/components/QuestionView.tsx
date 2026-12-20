@@ -39,6 +39,8 @@ type QuestionViewProps = {
   reveal?: QuestionReveal | null;
   /** 문항 아래에 붙일 내용 (결과·해설 등) */
   footer?: ReactNode;
+  /** 넓은 화면이어도 위아래 한 줄로 (옆에 튜터 패널이 열렸을 때) */
+  single?: boolean;
 };
 
 /**
@@ -53,6 +55,7 @@ export function QuestionView({
   tools,
   reveal,
   footer,
+  single,
 }: QuestionViewProps) {
   const { t } = useTranslation();
   const { isSplit } = useLayout();
@@ -96,6 +99,7 @@ export function QuestionView({
             return (
               <View key={choice.id} className="flex-row items-center gap-2">
                 <Pressable
+                  testID={`choice-${choice.id}`}
                   accessibilityRole="radio"
                   accessibilityState={{ selected, disabled: disabled || eliminated }}
                   accessibilityLabel={`${choice.id}. ${choice.text.replace(/\$/g, '')}`}
@@ -181,7 +185,7 @@ export function QuestionView({
     </View>
   );
 
-  if (isSplit && passage) {
+  if (isSplit && !single && passage) {
     return (
       <View className="flex-1 flex-row">
         <ScrollView

@@ -69,8 +69,8 @@ app/                      Expo Router 화면 ((tabs) 5개, (auth), (onboarding))
 src/components/           공용 UI
 src/features/<기능>/      기능별 상태·로직 (settings: 언어 스토어)
 src/hooks/                useLayout 등
-src/lib/                  i18n, React Query 클라이언트 (이후 supabase, analytics)
-src/domain/               순수 로직: scoring, adaptive, srs, planner (3단계부터)
+src/lib/                  i18n, React Query, supabase, analytics(PostHog), monitoring(Sentry), math(KaTeX)
+src/domain/               순수 로직: adaptive, scoring, srs, planner, practice, streak, progress
 src/locales/              UI 번역 JSON 5개
 supabase/                 migrations, functions, seed (2단계부터)
 packages/exam-content/    시험별 스킬 트리·오개념 태그 (2단계부터)
@@ -100,6 +100,63 @@ SQL 파일을 직접 고치지 말고 원본을 고친 뒤 `npm run db:build`를
 
 앱에서 읽는 값은 `EXPO_PUBLIC_` 접두사가 붙고 앱 번들에 포함되므로 공개 키만 넣습니다.
 `ANTHROPIC_API_KEY` 같은 비밀값은 Supabase secrets에만 저장합니다. `.env`는 커밋하지 않습니다.
+
+## 서버 함수 (Supabase Edge Functions)
+
+| 함수                 | 역할                                                                            |
+| -------------------- | ------------------------------------------------------------------------------- |
+| `tutor-chat`         | AI 튜터 (힌트 3단계·해설·개념). 스트리밍, 프롬프트 캐싱, 오개념 태그, 일일 한도 |
+| `define-word`        | 단어 뜻 (작은 모델, 단어+언어 단위 공용 캐시)                                   |
+| `revenuecat-webhook` | 구독 상태 → `subscriptions` 테이블 (JWT 검증 끔, 비밀 헤더로 확인)              |
+| `delete-account`     | 계정과 모든 학습 기록 삭제                                                      |
+
+```bash
+npx supabase functions deploy tutor-chat --use-api
+npx supabase functions deploy revenuecat-webhook --use-api --no-verify-jwt
+npx supabase secrets set ANTHROPIC_API_KEY=... REVENUECAT_WEBHOOK_SECRET=...
+# 선택: CLAUDE_MODEL_SMALL (기본 claude-haiku-5-5), CLAUDE_MODEL_LARGE (기본 claude-sonnet-5-5)
+```
+
+요금제 한도(무료: 하루 새 문제 20개, 튜터 10회)는 DB `plan_limits` 테이블에 있고 서버가 강제합니다.
+
+튜터 품질 점검 (실제 API 호출, 약 15회):
+
+```bash
+ANTHROPIC_API_KEY=... deno run --sloppy-imports -A --config supabase/functions/deno.json scripts/tutor-eval.ts ko
+```
+
+## E2E 테스트 (Maestro)
+
+```bash
+maestro test .maestro/main-flow.yaml -e EMAIL=... -e OTP=...
+```
+
+## 빌드와 출시 (EAS)
+
+| 프로필        | 용도                                           | 명령                                                              |
+| ------------- | ---------------------------------------------- | ----------------------------------------------------------------- |
+| `development` | 개발 빌드 (내 기기, Metro 연결)                | `npx eas-cli@latest build --profile development -p ios`           |
+| `preview`     | 내부 테스트 (TestFlight 전 QA, 기기 직접 설치) | `npx eas-cli@latest build --profile preview -p all`               |
+| `production`  | 스토어 제출                                    | `npx eas-cli@latest build --profile production -p all` → `submit` |
+
+EAS 환경 변수(대시보드 › Environment variables)에 `.env.example`의 `EXPO_PUBLIC_*` 값을 프로필별로 넣습니다.
+Sentry 소스맵 업로드가 필요하면 `@sentry/react-native` 설정 플러그인과 `SENTRY_AUTH_TOKEN`을 추가합니다
+(지금은 플러그인 없이 오류 수집만 합니다).
+
+### 스토어 제출 체크리스트
+
+- [ ] Apple Developer Program(유료) 가입, `app.json`의 `bundleIdentifier`/`package` 확정, Apple 로그인 사용 설정
+- [ ] App Store Connect / Google Play Console 앱 생성, 구독 상품 3종(월간·3개월·연간)과 국가별 가격
+- [ ] RevenueCat: 상품 연결, `premium` entitlement, 오퍼링, 웹훅(URL: `.../functions/v1/revenuecat-webhook`, Authorization 헤더 = `REVENUECAT_WEBHOOK_SECRET`)
+- [ ] `.env`/EAS: RevenueCat 키, Sentry DSN, PostHog 키, 개인정보처리방침·이용약관 URL, 고객지원 이메일
+- [ ] Supabase secrets: `ANTHROPIC_API_KEY`, `REVENUECAT_WEBHOOK_SECRET`
+- [ ] Resend 도메인 인증 (모든 이메일로 로그인 코드 발송), Google/Apple 로그인 설정
+- [ ] 개인정보처리방침·이용약관 게시 (미성년자, AI 처리, 대화 요약 보관, 삭제 방법 포함)
+- [ ] App Store 개인정보 라벨 / Google 데이터 보안 양식, 연령 등급, 계정 삭제 안내
+- [ ] 문제 은행: 영역별 약 100문항 (도메인 × 난이도마다 4~5개), 영어 해설 사람 검수
+- [ ] 5개 언어 번역 검수, 스토어 문구에 "공식 제휴 아님" 표기
+- [ ] 화면 점검: iPhone SE, iPhone Pro Max, iPad 가로·세로, Android 중간 크기 (다이내믹 타입 최대 포함)
+- [ ] `npm run typecheck && npm run lint && npm test && npm run test:db`, 튜터 품질 점검, Maestro 흐름
 
 ## 고지
 

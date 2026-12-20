@@ -9,6 +9,8 @@ import { QuestionView } from '@/components/QuestionView';
 import { type ReportTarget, ReportSheet } from '@/components/ReportSheet';
 import { type WordLookup, WordSheet } from '@/components/WordSheet';
 import { type ReviewRow, scheduleAfterReview } from '@/features/review/api';
+import { TutorChat } from '@/features/tutor/TutorChat';
+import { useLayout } from '@/hooks/useLayout';
 import {
   type AttemptContext,
   DailyLimitError,
@@ -72,6 +74,12 @@ export function PracticeQuestion({
   const [lookup, setLookup] = useState<WordLookup | null>(null);
   const [report, setReport] = useState<ReportTarget | null>(null);
   const [timerVisible, setTimerVisible] = useState(true);
+  const [panel, setPanel] = useState<{
+    mode: 'hint' | 'explain';
+    level: number;
+    key: number;
+  } | null>(null);
+  const { isSplit } = useLayout();
   const [startedAt] = useState(() => Date.now());
   const [now, setNow] = useState(startedAt);
 
@@ -122,7 +130,12 @@ export function PracticeQuestion({
     }
   };
 
-  const openTutor = (mode: 'hint' | 'explain', level?: number) =>
+  const openTutor = (mode: 'hint' | 'explain', level?: number) => {
+    // iPad(넓은 화면): 문제 오른쪽에 튜터 패널을 연다
+    if (isSplit) {
+      setPanel((prev) => ({ mode, level: level ?? 1, key: (prev?.key ?? 0) + 1 }));
+      return;
+    }
     router.push({
       pathname: '/tutor/chat',
       params: {
@@ -131,6 +144,7 @@ export function PracticeQuestion({
         ...(level ? { hintLevel: String(level) } : {}),
       },
     });
+  };
 
   const askHint = () => {
     const level = Math.min(3, hintLevel + 1);
@@ -220,99 +234,113 @@ export function PracticeQuestion({
   );
 
   return (
-    <View className="flex-1">
-      {/* 도구 막대: 타이머 · 나중에 보기 · 선지 지우기 */}
-      <View className="flex-row items-center gap-2 border-b border-neutral-200 px-3 dark:border-neutral-800">
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={timerVisible ? t('practice.hideTimer') : t('practice.showTimer')}
-          onPress={() => setTimerVisible((v) => !v)}
-          className="min-h-touch justify-center px-2"
-        >
-          <Text className="font-mono text-base text-neutral-700 dark:text-neutral-300">
-            {timerVisible ? formatElapsed(now - startedAt) : '⏱'}
-          </Text>
-        </Pressable>
-        <View className="flex-1" />
-        <ToolButton
-          label={t('practice.strike')}
-          active={strikeMode}
-          disabled={revealed || question.answerFormat !== 'choice'}
-          onPress={() => setStrikeMode((v) => !v)}
-        />
-        <ToolButton
-          label={flagged ? t('practice.flagged') : t('practice.flag')}
-          active={flagged}
-          onPress={onToggleFlag}
-        />
-      </View>
+    <View className="flex-1 flex-row">
+      <View className="flex-1">
+        {/* 도구 막대: 타이머 · 나중에 보기 · 선지 지우기 */}
+        <View className="flex-row items-center gap-2 border-b border-neutral-200 px-3 dark:border-neutral-800">
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={timerVisible ? t('practice.hideTimer') : t('practice.showTimer')}
+            onPress={() => setTimerVisible((v) => !v)}
+            className="min-h-touch justify-center px-2"
+          >
+            <Text className="font-mono text-base text-neutral-700 dark:text-neutral-300">
+              {timerVisible ? formatElapsed(now - startedAt) : '⏱'}
+            </Text>
+          </Pressable>
+          <View className="flex-1" />
+          <ToolButton
+            label={t('practice.strike')}
+            active={strikeMode}
+            disabled={revealed || question.answerFormat !== 'choice'}
+            onPress={() => setStrikeMode((v) => !v)}
+          />
+          <ToolButton
+            label={flagged ? t('practice.flagged') : t('practice.flag')}
+            active={flagged}
+            onPress={onToggleFlag}
+          />
+        </View>
 
-      <QuestionView
-        question={question}
-        answer={answer}
-        onAnswerChange={setAnswer}
-        disabled={submitting || revealed}
-        tools={{
-          eliminated,
-          strikeMode,
-          onToggleEliminate: (id) => setEliminated((prev) => toggleIn(prev, id)),
-          highlights,
-          onToggleHighlight: (i) => setHighlights((prev) => toggleIn(prev, i)),
-          onWordLongPress: (word, sentence) =>
-            setLookup({ word, sentence, questionId: question.id }),
-        }}
-        reveal={
-          revealed && result
-            ? { correctAnswer, selected: answer || firstAnswer || '', correct: result.is_correct }
-            : null
-        }
-        footer={footer}
-      />
+        <QuestionView
+          single={panel !== null}
+          question={question}
+          answer={answer}
+          onAnswerChange={setAnswer}
+          disabled={submitting || revealed}
+          tools={{
+            eliminated,
+            strikeMode,
+            onToggleEliminate: (id) => setEliminated((prev) => toggleIn(prev, id)),
+            highlights,
+            onToggleHighlight: (i) => setHighlights((prev) => toggleIn(prev, i)),
+            onWordLongPress: (word, sentence) =>
+              setLookup({ word, sentence, questionId: question.id }),
+          }}
+          reveal={
+            revealed && result
+              ? { correctAnswer, selected: answer || firstAnswer || '', correct: result.is_correct }
+              : null
+          }
+          footer={footer}
+        />
 
-      <View className="gap-2 border-t border-neutral-200 p-3 dark:border-neutral-800">
-        {revealed ? (
-          <>
+        <View className="gap-2 border-t border-neutral-200 p-3 dark:border-neutral-800">
+          {revealed ? (
+            <>
+              <View className="flex-row gap-2">
+                <View className="flex-1">
+                  <Button
+                    variant="secondary"
+                    label={t('practice.askTutor')}
+                    onPress={() => openTutor('explain')}
+                  />
+                </View>
+                {onSimilar ? (
+                  <View className="flex-1">
+                    <Button variant="secondary" label={t('practice.similar')} onPress={onSimilar} />
+                  </View>
+                ) : null}
+              </View>
+              <Button label={isLast ? t('practice.finish') : t('common.next')} onPress={onNext} />
+            </>
+          ) : (
             <View className="flex-row gap-2">
               <View className="flex-1">
                 <Button
                   variant="secondary"
-                  label={t('practice.askTutor')}
-                  onPress={() => openTutor('explain')}
+                  label={
+                    hintLevel >= 3
+                      ? t('practice.askTutor')
+                      : t('practice.hint', { level: hintLevel + 1 })
+                  }
+                  onPress={hintLevel >= 3 ? () => openTutor('hint', 3) : askHint}
                 />
               </View>
-              {onSimilar ? (
-                <View className="flex-1">
-                  <Button variant="secondary" label={t('practice.similar')} onPress={onSimilar} />
-                </View>
-              ) : null}
+              <View className="flex-1">
+                <Button
+                  label={t('practice.submit')}
+                  onPress={() => void submit()}
+                  disabled={!answer.trim()}
+                  loading={submitting}
+                />
+              </View>
             </View>
-            <Button label={isLast ? t('practice.finish') : t('common.next')} onPress={onNext} />
-          </>
-        ) : (
-          <View className="flex-row gap-2">
-            <View className="flex-1">
-              <Button
-                variant="secondary"
-                label={
-                  hintLevel >= 3
-                    ? t('practice.askTutor')
-                    : t('practice.hint', { level: hintLevel + 1 })
-                }
-                onPress={hintLevel >= 3 ? () => openTutor('hint', 3) : askHint}
-              />
-            </View>
-            <View className="flex-1">
-              <Button
-                label={t('practice.submit')}
-                onPress={() => void submit()}
-                disabled={!answer.trim()}
-                loading={submitting}
-              />
-            </View>
-          </View>
-        )}
+          )}
+        </View>
       </View>
-
+      {panel && isSplit ? (
+        <View className="w-[400px] border-l border-neutral-200 dark:border-neutral-800">
+          <TutorChat
+            key={panel.key}
+            embedded
+            mode={panel.mode}
+            questionId={question.id}
+            initialHintLevel={panel.level}
+            onClose={() => setPanel(null)}
+          />
+        </View>
+      ) : null}
       <WordSheet lookup={lookup} onClose={() => setLookup(null)} />
       <ReportSheet target={report} onClose={() => setReport(null)} />
     </View>
