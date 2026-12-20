@@ -93,9 +93,8 @@ export default function PracticeScreen() {
                     accessibilityLabel={`${skill.name}. ${level}. ${t('practice.unseen', { count: unseen, total })}`}
                     disabled={unseen === 0}
                     onPress={() => start({ kind: 'skill', skillId: skill.id })}
-                    className={`min-h-[60px] gap-2 rounded-2xl bg-neutral-50 px-4 py-3 dark:bg-neutral-800/60 ${
-                      unseen === 0 ? 'opacity-50' : 'active:opacity-70'
-                    }`}
+                    style={unseen === 0 ? { opacity: 0.5 } : undefined}
+                    className="min-h-[60px] gap-2 rounded-2xl bg-neutral-50 px-4 py-3 active:opacity-70 dark:bg-neutral-800/60"
                   >
                     <View className="flex-row items-center justify-between gap-2">
                       <Text className="flex-1 text-[15px] font-semibold text-ink dark:text-white">

@@ -115,9 +115,8 @@ export function ListRow({
       accessibilityLabel={accessibilityLabel}
       disabled={disabled || !onPress}
       onPress={onPress}
-      className={`min-h-[56px] flex-row items-center gap-3 py-2 ${
-        disabled ? 'opacity-40' : 'active:opacity-60'
-      }`}
+      style={disabled ? { opacity: 0.4 } : undefined}
+      className="min-h-[56px] flex-row items-center gap-3 py-2 active:opacity-60"
     >
       {icon ? (
         <View className="h-10 w-10 items-center justify-center rounded-2xl bg-brand-soft dark:bg-indigo-950">

@@ -61,7 +61,8 @@ export function Button({
       onPress={onPress}
       className={`flex-row items-center justify-center rounded-2xl px-5 ${
         size === 'lg' ? 'min-h-[56px]' : 'min-h-[48px]'
-      } ${container[variant]} ${inactive ? 'opacity-50' : 'active:scale-[0.98] active:opacity-90'}`}
+      } ${container[variant]} active:opacity-80`}
+      style={inactive ? { opacity: 0.5 } : undefined}
     >
       {loading ? (
         <ActivityIndicator color={iconColor[variant]} />

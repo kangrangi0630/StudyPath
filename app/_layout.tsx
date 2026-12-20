@@ -4,7 +4,7 @@ import '@/lib/i18n';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { useEffect } from 'react';
-import { useColorScheme } from 'react-native';
+import { LogBox, useColorScheme } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { getAccess } from '@/features/auth/entry';
@@ -14,6 +14,13 @@ import { configurePurchases } from '@/features/subscription/purchases';
 import { identify } from '@/lib/analytics';
 import { setMonitoringUser, wrapRoot } from '@/lib/monitoring';
 import { queryClient } from '@/lib/queryClient';
+
+// 라이브러리 내부 경고 (앱 코드와 무관). 개발 화면 아래를 가리지 않게 숨긴다
+LogBox.ignoreLogs([
+  'ImageBackground is deprecated',
+  'Sending `onAnimatedValueUpdate` with no listeners registered',
+  'WebCrypto API is not supported',
+]);
 
 function RootStack() {
   const initialized = useAuthStore((s) => s.initialized);

@@ -360,10 +360,10 @@ function ActionTile({
       accessibilityState={{ disabled: disabled || busy, busy }}
       disabled={disabled || busy}
       onPress={onPress}
-      style={shadow}
+      style={[shadow, disabled ? { opacity: 0.5 } : null]}
       className={`min-h-[104px] flex-1 justify-between gap-3 rounded-3xl p-4 ${
         ai ? 'bg-ai' : 'bg-white dark:bg-neutral-900'
-      } ${disabled ? 'opacity-50' : 'active:scale-[0.98]'}`}
+      } active:opacity-80`}
     >
       <View
         className={`h-10 w-10 items-center justify-center rounded-2xl ${
