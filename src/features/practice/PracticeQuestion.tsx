@@ -6,6 +6,7 @@ import { Pressable, Text, View } from 'react-native';
 import { Button } from '@/components/Button';
 import { Pill } from '@/components/Card';
 import { MathText } from '@/components/MathText';
+import { PassageGuideSheet } from '@/components/PassageGuideSheet';
 import { QuestionView } from '@/components/QuestionView';
 import { type ReportTarget, ReportSheet } from '@/components/ReportSheet';
 import { type WordLookup, WordSheet } from '@/components/WordSheet';
@@ -79,6 +80,7 @@ export function PracticeQuestion({
   const [error, setError] = useState<string | null>(null);
   const [lookup, setLookup] = useState<WordLookup | null>(null);
   const [report, setReport] = useState<ReportTarget | null>(null);
+  const [guideOpen, setGuideOpen] = useState(false);
   const [timerVisible, setTimerVisible] = useState(true);
   const [panel, setPanel] = useState<{
     mode: 'hint' | 'explain';
@@ -311,6 +313,14 @@ export function PracticeQuestion({
                   </View>
                 ) : null}
               </View>
+              {question.passage ? (
+                <Button
+                  variant="secondary"
+                  icon="text"
+                  label={t('guide.open')}
+                  onPress={() => setGuideOpen(true)}
+                />
+              ) : null}
               {onAiSimilar ? (
                 <Button
                   variant="ai"
@@ -361,6 +371,18 @@ export function PracticeQuestion({
       ) : null}
       <WordSheet lookup={lookup} onClose={() => setLookup(null)} />
       <ReportSheet target={report} onClose={() => setReport(null)} />
+      {question.passage ? (
+        <PassageGuideSheet
+          visible={guideOpen}
+          questionId={question.id}
+          language={language}
+          onClose={() => setGuideOpen(false)}
+          onUpgrade={() => {
+            setGuideOpen(false);
+            router.push('/paywall');
+          }}
+        />
+      ) : null}
     </View>
   );
 }

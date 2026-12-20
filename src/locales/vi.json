@@ -358,7 +358,18 @@
     "explainLocked": "Giải thích đầy đủ sẽ mở sau khi bạn nộp đáp án.",
     "refusal": "Gia sư không thể giúp yêu cầu đó. Hãy quay lại bài nhé.",
     "unavailable": "Gia sư hiện không khả dụng. Vui lòng thử lại sau.",
-    "remainingShort": "Còn {{count}}/{{limit}}"
+    "remainingShort": "Còn {{count}}/{{limit}}",
+    "quick": {
+      "whatAsked": "Câu này hỏi gì vậy?",
+      "whereStart": "Mình nên bắt đầu từ đâu?",
+      "whyWrong": "Sao đáp án của mình sai?",
+      "simpler": "Giải thích đơn giản hơn",
+      "example": "Cho mình một ví dụ tương tự",
+      "summary": "Tóm tắt khái niệm chính",
+      "conceptExample": "Giải thích bằng câu ví dụ",
+      "commonMistakes": "Học sinh hay mắc lỗi gì?",
+      "trick": "Có mẹo nào để nhớ không?"
+    }
   },
   "vocab": {
     "title": "Sổ từ ({{count}})",
@@ -401,5 +412,18 @@
     "limitBody": "Tạo câu hỏi AI tính là một tin nhắn gia sư. Nâng cấp Premium để dùng nhiều hơn.",
     "failedTitle": "Không thể tạo câu hỏi",
     "failedBody": "AI chưa tạo được câu hỏi chắc chắn đúng. Vui lòng thử lại sau."
+  },
+  "guide": {
+    "open": "Dịch & cấu trúc đoạn văn",
+    "title": "Hướng dẫn đoạn văn",
+    "badge": "Phân tích AI",
+    "loading": "Đang phân tích đoạn văn… lần đầu mất khoảng 15 giây.",
+    "failed": "Hiện chưa tải được hướng dẫn đoạn văn.",
+    "mainIdea": "Ý chính",
+    "translation": "Bản dịch",
+    "sentences": "Phân tích câu khó",
+    "vocabulary": "Từ quan trọng",
+    "questionLink": "Liên hệ với câu hỏi",
+    "disclaimer": "Do AI viết; bản dịch có thể chưa hoàn hảo. Chấm điểm luôn dựa trên đáp án chuẩn."
   }
 }

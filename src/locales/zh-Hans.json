@@ -358,7 +358,18 @@
     "explainLocked": "提交答案后才能查看完整讲解。",
     "refusal": "这个请求无法协助。我们回到题目吧。",
     "unavailable": "辅导老师暂时不可用，请稍后再试。",
-    "remainingShort": "剩 {{count}}/{{limit}}"
+    "remainingShort": "剩 {{count}}/{{limit}}",
+    "quick": {
+      "whatAsked": "这道题在问什么？",
+      "whereStart": "我该从哪里开始？",
+      "whyWrong": "我的答案为什么错？",
+      "simpler": "讲得更简单一点",
+      "example": "给我一个类似的例子",
+      "summary": "总结一下核心概念",
+      "conceptExample": "用例题讲解",
+      "commonMistakes": "学生常犯哪些错误？",
+      "trick": "有什么记忆技巧吗？"
+    }
   },
   "vocab": {
     "title": "单词本（{{count}}）",
@@ -401,5 +412,18 @@
     "limitBody": "生成 AI 题目会消耗 1 次辅导次数。升级高级版可获得更多次数。",
     "failedTitle": "未能生成题目",
     "failedBody": "AI 未能生成有把握的题目，请稍后再试。"
+  },
+  "guide": {
+    "open": "文章翻译与结构",
+    "title": "文章解析",
+    "badge": "AI 分析",
+    "loading": "正在分析文章…首次约需 15 秒。",
+    "failed": "暂时无法获取文章解析。",
+    "mainIdea": "主旨",
+    "translation": "翻译",
+    "sentences": "难句结构分析",
+    "vocabulary": "重点词汇",
+    "questionLink": "与题目的关联",
+    "disclaimer": "由 AI 撰写，翻译可能不完美。评分始终依据标准答案。"
   }
 }

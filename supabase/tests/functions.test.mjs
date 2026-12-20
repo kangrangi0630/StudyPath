@@ -622,3 +622,17 @@ describe('AI 생성 문제·코치 브리핑', () => {
     assert.equal(await read(b), 0);
   });
 });
+
+describe('지문 해석 캐시', () => {
+  test('클라이언트는 지문 해석 캐시를 읽을 수 없다', async () => {
+    const id = await createAdultUser(db);
+    const rows = await asUser(db, id, async () => {
+      try {
+        return (await db.query('select * from public.passage_guides')).rows.length;
+      } catch (e) {
+        return e.code;
+      }
+    });
+    assert.ok(rows === 0 || rows === '42501');
+  });
+});

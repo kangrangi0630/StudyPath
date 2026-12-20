@@ -23,6 +23,18 @@ import { CURRENT_EXAM, useQuestionPool, useStudyLanguage } from '@/features/stud
 import { askTutor, type TutorMessage, type TutorMode, TutorError } from '@/features/tutor/api';
 import { track } from '@/lib/analytics';
 
+// 학생이 자주 묻는 후속 질문 (눌러서 바로 보내기)
+const QUICK_REPLIES = {
+  hint: ['tutor.quick.whatAsked', 'tutor.quick.whereStart'],
+  explain: [
+    'tutor.quick.whyWrong',
+    'tutor.quick.simpler',
+    'tutor.quick.example',
+    'tutor.quick.summary',
+  ],
+  concept: ['tutor.quick.conceptExample', 'tutor.quick.commonMistakes', 'tutor.quick.trick'],
+} as const;
+
 const FIRST_TUTOR_KEY = 'analytics.firstTutorMessage';
 
 type Failure = { code: string; limit?: number };
@@ -279,6 +291,25 @@ export function TutorChat({
               onPress={nextHint}
             />
           </View>
+        ) : null}
+        {!busy && (messages.length > 1 || mode === 'concept') ? (
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            contentContainerClassName="gap-2 px-3 pb-2"
+          >
+            {QUICK_REPLIES[mode].map((key) => (
+              <Pressable
+                key={key}
+                accessibilityRole="button"
+                onPress={() => send(t(key))}
+                className="min-h-touch justify-center rounded-full border border-violet-200 bg-ai-soft px-4 active:opacity-70 dark:border-violet-800 dark:bg-violet-950"
+              >
+                <Text className="text-sm font-semibold text-ai dark:text-violet-200">{t(key)}</Text>
+              </Pressable>
+            ))}
+          </ScrollView>
         ) : null}
         <View className="flex-row items-end gap-2 border-t border-neutral-100 p-3 dark:border-neutral-900">
           <TextInput

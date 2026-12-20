@@ -358,7 +358,18 @@
     "explainLocked": "Full explanations open after you submit your answer.",
     "refusal": "The tutor can't help with that. Let's get back to the problem.",
     "unavailable": "The tutor is unavailable right now. Please try again in a moment.",
-    "remainingShort": "{{count}}/{{limit}} left"
+    "remainingShort": "{{count}}/{{limit}} left",
+    "quick": {
+      "whatAsked": "What is this question asking?",
+      "whereStart": "Where should I start?",
+      "whyWrong": "Why was my answer wrong?",
+      "simpler": "Explain it more simply",
+      "example": "Give me a similar example",
+      "summary": "Summarize the key concept",
+      "conceptExample": "Explain with an example question",
+      "commonMistakes": "What mistakes do students often make?",
+      "trick": "Any trick to remember this?"
+    }
   },
   "vocab": {
     "title": "Word list ({{count}})",
@@ -401,5 +412,18 @@
     "limitBody": "Making an AI question uses one tutor message. Upgrade to Premium for more.",
     "failedTitle": "Couldn't create a question",
     "failedBody": "The AI could not make a question it was sure about. Please try again in a moment."
+  },
+  "guide": {
+    "open": "Passage translation & structure",
+    "title": "Passage guide",
+    "badge": "AI analysis",
+    "loading": "Reading the passage… this takes about 15 seconds the first time.",
+    "failed": "The passage guide isn't available right now.",
+    "mainIdea": "Main idea",
+    "translation": "Translation",
+    "sentences": "Hard sentences, broken down",
+    "vocabulary": "Key words",
+    "questionLink": "How it connects to the question",
+    "disclaimer": "AI-written; translations may be imperfect. Grading always uses the answer key."
   }
 }

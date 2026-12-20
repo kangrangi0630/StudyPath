@@ -358,7 +358,18 @@
     "explainLocked": "完全な解説は解答を提出した後に見られます。",
     "refusal": "その依頼には対応できません。問題に戻りましょう。",
     "unavailable": "現在チューターを利用できません。しばらくしてからお試しください。",
-    "remainingShort": "残り {{count}}/{{limit}}"
+    "remainingShort": "残り {{count}}/{{limit}}",
+    "quick": {
+      "whatAsked": "この問題は何を聞いているの？",
+      "whereStart": "どこから始めればいい？",
+      "whyWrong": "私の答えはなぜ違うの？",
+      "simpler": "もっと簡単に説明して",
+      "example": "似た例を見せて",
+      "summary": "要点だけまとめて",
+      "conceptExample": "例題で説明して",
+      "commonMistakes": "よくある間違いは？",
+      "trick": "覚えるコツはある？"
+    }
   },
   "vocab": {
     "title": "単語帳（{{count}}）",
@@ -401,5 +412,18 @@
     "limitBody": "AI問題の作成はチューター1回分として数えます。プレミアムならもっと使えます。",
     "failedTitle": "問題を作成できませんでした",
     "failedBody": "AIが正解に確信を持てる問題を作れませんでした。しばらくしてからお試しください。"
+  },
+  "guide": {
+    "open": "本文の訳・構造を見る",
+    "title": "本文ガイド",
+    "badge": "AI分析",
+    "loading": "本文を分析中…初回は15秒ほどかかります。",
+    "failed": "今は本文ガイドを表示できません。",
+    "mainIdea": "要旨",
+    "translation": "訳",
+    "sentences": "難しい文の構造",
+    "vocabulary": "重要単語",
+    "questionLink": "設問とのつながり",
+    "disclaimer": "AIが作成しました。訳が完璧でない場合があります。採点は常に正解データで行います。"
   }
 }

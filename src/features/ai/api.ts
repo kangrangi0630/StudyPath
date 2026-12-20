@@ -83,3 +83,28 @@ export function useGenerateQuestion() {
     },
   });
 }
+
+export type PassageGuide = {
+  main_idea: string;
+  translation: string;
+  sentences: { text: string; structure: string }[];
+  vocabulary: { word: string; meaning: string }[];
+  question_link: string;
+};
+
+/** AI 지문 해석·구조 분석 (답을 확인한 뒤에만). 문제 + 언어마다 서버가 한 번 만들어 공유 */
+export function usePassageGuide(questionId: string, language: string, enabled: boolean) {
+  return useQuery({
+    queryKey: ['passage-guide', questionId, language],
+    enabled,
+    staleTime: Infinity,
+    retry: false,
+    queryFn: async () =>
+      (
+        await invoke<{ guide: PassageGuide }>('passage-guide', {
+          question_id: questionId,
+          language,
+        })
+      ).guide,
+  });
+}
