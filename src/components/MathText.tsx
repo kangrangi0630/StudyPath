@@ -4,6 +4,7 @@ import { WebView } from 'react-native-webview';
 
 import { splitEmphasis, stripEmphasis } from '@/lib/emphasis';
 import { hasMath, mathDocument, plainText, renderMathBody, splitMath } from '@/lib/math';
+import { speakableText } from '@/lib/speech';
 
 type MathTextProps = {
   text: string;
@@ -54,7 +55,7 @@ export function MathText({ text, className, fontSize = 17 }: MathTextProps) {
         fontSize,
         lineHeight: 1.5,
       })}
-      label={stripEmphasis(plainText(segments))}
+      label={stripEmphasis(speakableText(text))}
       minHeight={Math.ceil(fontSize * 1.5)}
     />
   );

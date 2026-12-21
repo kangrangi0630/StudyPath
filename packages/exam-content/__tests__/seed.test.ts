@@ -5,8 +5,8 @@ const skillPaths = new Map(listSkills(SAT).map((p) => [p.skill.id, p]));
 const misconceptionIds = new Set(listMisconceptions(SAT).map((m) => m.id));
 
 describe('SAT 시드 문제', () => {
-  it('155개: R&W 70, Math 85, 스킬마다 4개 이상', () => {
-    expect(SAT_SEED_QUESTIONS).toHaveLength(155);
+  it('203개: R&W 118, Math 85, 스킬마다 4개 이상', () => {
+    expect(SAT_SEED_QUESTIONS).toHaveLength(203);
     for (const skillId of skillPaths.keys()) {
       expect(SAT_SEED_QUESTIONS.filter((q) => q.skillId === skillId).length).toBeGreaterThanOrEqual(
         3,
@@ -17,7 +17,7 @@ describe('SAT 시드 문제', () => {
       acc[section] = (acc[section] ?? 0) + 1;
       return acc;
     }, {});
-    expect(bySection).toEqual({ 'sat.rw': 70, 'sat.math': 85 });
+    expect(bySection).toEqual({ 'sat.rw': 118, 'sat.math': 85 });
   });
 
   it('모든 도메인에 문제가 있고, 섹션마다 난이도 1~5가 모두 있다', () => {

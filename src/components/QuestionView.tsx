@@ -16,6 +16,7 @@ import { colors } from './theme';
 import { MathText } from '@/components/MathText';
 import { PassageText } from '@/components/PassageText';
 import { useLayout } from '@/hooks/useLayout';
+import { speakableText } from '@/lib/speech';
 
 export type QuestionChoice = { id: string; text: string };
 
@@ -147,7 +148,7 @@ export function QuestionView({
                     testID={`choice-${choice.id}`}
                     accessibilityRole="radio"
                     accessibilityState={{ selected, disabled: disabled || eliminated }}
-                    accessibilityLabel={`${choice.id}. ${choice.text.replace(/\$/g, '')}`}
+                    accessibilityLabel={`${choice.id}. ${speakableText(choice.text)}`}
                     accessibilityHint={eliminated ? t('practice.eliminatedHint') : undefined}
                     disabled={disabled}
                     onPress={onPress}

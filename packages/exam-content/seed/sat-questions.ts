@@ -2,9 +2,10 @@ import type { ChoiceId, Difficulty, SeedQuestion } from '../types';
 
 import { MORE_MATH_DRAFTS } from './sat-math-more.ts';
 import { MORE_RW_DRAFTS } from './sat-rw-more.ts';
+import { READING_RW_DRAFTS } from './sat-rw-reading.ts';
 
 /**
- * SAT 스타일 문제. 처음 30개(R&W 15, Math 15)와 추가분(sat-rw-more, sat-math-more).
+ * SAT 스타일 문제. 처음 30개(R&W 15, Math 15)와 추가분(sat-rw-more, sat-rw-reading, sat-math-more).
  * 모두 이 프로젝트에서 직접 작성했다. 공식 시험 문제를 복제하지 않는다.
  * 지문 속 인물·작품은 실존 인물(Amelia Earhart)을 제외하고 모두 가상이다.
  *
@@ -628,5 +629,6 @@ const drafts: Draft[] = [
 export const SAT_SEED_QUESTIONS: SeedQuestion[] = [
   ...drafts,
   ...MORE_RW_DRAFTS,
+  ...READING_RW_DRAFTS,
   ...MORE_MATH_DRAFTS,
 ].map(build);
