@@ -2,8 +2,10 @@
  * 적응형 진단: 다음 문항 고르기와 능력·스킬 숙련도 추정.
  *
  * - 난이도 규칙: 영역마다 3에서 시작해 정답이면 +1, 오답이면 −1 (1–5).
- * - 능력 추정: 1모수 로지스틱(Rasch) 모델, 정규 사전분포를 둔 MAP 추정.
- *   P(정답) = σ(θ − b), b = 난이도 − 3.
+ * - 능력 추정: 찍기 확률을 넣은 로지스틱 모델, 정규 사전분포를 둔 MAP 추정.
+ *   P(정답) = c + (1 − c)·σ(θ − b), b = 난이도 − 3,
+ *   c = 객관식 4지선다면 0.25 (찍어도 맞는 확률), 주관식·형식 모름이면 0.
+ *   찍기를 빼지 않으면 객관식 정답률이 실력보다 높게 보여 예상 점수가 부풀려진다.
  * - 스킬 숙련도: 스킬 응답만으로 θ를 다시 추정하되 사전분포 중심을 영역 θ로 둔다
  *   (응답이 적은 스킬은 영역 평균 쪽으로 당겨짐). 숙련도 = 중간 난이도 문항 정답 확률.
  *
@@ -18,7 +20,22 @@ export type DiagnosticItem = {
   domainId: string;
   skillId: string;
   difficulty: Difficulty;
+  /** 객관식이면 찍기 확률을 보정한다. 없으면 보정하지 않는다 */
+  answerFormat?: 'choice' | 'numeric';
 };
+
+/** 4지선다를 무작위로 찍어 맞힐 확률 */
+export const CHOICE_GUESS = 0.25;
+
+export function guessRate(item: Pick<DiagnosticItem, 'answerFormat'>): number {
+  return item.answerFormat === 'choice' ? CHOICE_GUESS : 0;
+}
+
+/** 이 능력의 학생이 이 문항을 맞힐 확률 (찍기 포함) */
+export function correctProbability(theta: number, item: DiagnosticItem): number {
+  const c = guessRate(item);
+  return c + (1 - c) * logistic(theta - itemLocation(item.difficulty));
+}
 
 export type DiagnosticResponse = {
   item: DiagnosticItem;
@@ -115,7 +132,7 @@ export function logistic(x: number): number {
   return 1 / (1 + Math.exp(-x));
 }
 
-/** MAP 추정 (뉴턴법). 응답이 없으면 사전분포 그대로 */
+/** MAP 추정 (피셔 점수법). 응답이 없으면 사전분포 그대로 */
 export function estimateAbility(
   responses: readonly DiagnosticResponse[],
   priorMean = 0,
@@ -129,11 +146,16 @@ export function estimateAbility(
     let gradient = -(theta - priorMean) * priorPrecision;
     information = priorPrecision;
     for (const { item, correct } of responses) {
-      const p = logistic(theta - itemLocation(item.difficulty));
-      gradient += (correct ? 1 : 0) - p;
-      information += p * (1 - p);
+      const c = guessRate(item);
+      const core = logistic(theta - itemLocation(item.difficulty));
+      const p = c + (1 - c) * core;
+      // dP/dθ = (1 − c)·σ(1 − σ). c = 0이면 기울기 (u − p), 정보량 p(1 − p)로 Rasch와 같다
+      const slope = (1 - c) * core * (1 - core);
+      const pq = Math.max(1e-9, p * (1 - p));
+      gradient += (((correct ? 1 : 0) - p) * slope) / pq;
+      information += (slope * slope) / pq;
     }
-    const step = gradient / information;
+    const step = clamp(gradient / information, -1, 1);
     theta = clamp(theta + step, -THETA_LIMIT, THETA_LIMIT);
     if (Math.abs(step) < 1e-9) break;
   }

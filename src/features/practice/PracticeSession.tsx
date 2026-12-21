@@ -1,4 +1,5 @@
 import { listSkills } from '@exam-content/index';
+import { TWIN_SKILL_IDS } from '@exam-content/twin-skills';
 import { useRouter } from 'expo-router';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -17,7 +18,9 @@ import { fetchQuestionPool } from '@/features/diagnostic/api';
 import {
   DEFAULT_MASTERY,
   pickPracticeItems,
+  planTopUp,
   practiceDifficulty,
+  type TopUpRequest,
   similarItems,
 } from '@/domain/practice';
 import { type QuestionOutcome, PracticeQuestion } from '@/features/practice/PracticeQuestion';
@@ -104,8 +107,64 @@ export function PracticeSession({ params }: { params: SessionParams }) {
   const progress = useProgress();
   const review = useReviewQueue();
   const usage = useUsage();
+  const generate = useGenerateMore();
 
-  if (progress.isLoading || review.isLoading || usage.isLoading) {
+  // 시작 전: 집중 스킬의 안 푼 문제가 모자라면 쌍둥이 문제(템플릿 없는 스킬은 AI 1개)로 채운다.
+  // 실패해도 있는 문제로 진행한다. 계획은 처음 데이터가 준비됐을 때 한 번만 정한다.
+  const ready = Boolean(progress.data && progress.pool && review.data) && !usage.isLoading;
+  const [requests, setRequests] = useState<TopUpRequest[] | null>(null);
+  const [topUpDone, setTopUpDone] = useState(false);
+  if (ready && requests === null && progress.data && progress.pool) {
+    const remaining = remainingNewQuestions(usage.data);
+    const wanted = params.count ?? DEFAULT_COUNT;
+    setRequests(
+      params.kind === 'review' || params.kind === 'ids' || remaining === 0
+        ? []
+        : planTopUp(progress.pool, {
+            seen: progress.data.seen,
+            mastery: progress.data.mastery,
+            focusSkillIds:
+              params.kind === 'skill' && params.skillId
+                ? [params.skillId]
+                : (params.skillIds ?? []),
+            count: remaining === null ? wanted : Math.min(wanted, remaining),
+            supportsTwin: (id) => TWIN_SKILL_IDS.has(id),
+            allowAi: true,
+            candidateSkillIds: listSkills(CURRENT_EXAM)
+              .filter((p) => params.kind !== 'section' || p.sectionId === params.sectionId)
+              .map((p) => p.skill.id),
+          }),
+    );
+  }
+  const toppingUp = Boolean(requests?.length) && !topUpDone;
+  const started = useRef(false);
+  useEffect(() => {
+    if (!toppingUp || !requests || started.current) return;
+    started.current = true;
+    void (async () => {
+      // AI 요청은 generate-similar가 twin_unsupported를 돌려주면 useGenerateMore가 AI 생성으로 넘긴다
+      await Promise.allSettled(
+        requests.map((r) =>
+          generate.mutateAsync({ skillId: r.skillId, difficulty: r.difficulty, count: r.count }),
+        ),
+      );
+      await progress.refetch();
+      setTopUpDone(true);
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [toppingUp]);
+
+  if (toppingUp) {
+    return (
+      <Centered>
+        <ActivityIndicator accessibilityLabel={t('ai.generating')} />
+        <Text className="text-center text-base text-neutral-700 dark:text-neutral-300">
+          {t('practice.makingMore')}
+        </Text>
+      </Centered>
+    );
+  }
+  if (progress.isLoading || review.isLoading || usage.isLoading || requests === null) {
     return (
       <Centered>
         <ActivityIndicator accessibilityLabel={t('common.loading')} />

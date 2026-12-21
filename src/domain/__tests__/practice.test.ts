@@ -1,6 +1,6 @@
 import type { Difficulty } from '@exam-content/types';
 
-import { pickPracticeItems, practiceDifficulty, similarItems } from '../practice';
+import { pickPracticeItems, planTopUp, practiceDifficulty, similarItems } from '../practice';
 
 const item = (id: string, skillId: string, difficulty: number, sectionId = 'rw') => ({
   id,
@@ -65,5 +65,54 @@ describe('similarItems', () => {
   it('같은 스킬, 안 푼 문제·가까운 난이도 먼저', () => {
     const similar = similarItems(pool, pool[1], new Set(['a1']));
     expect(similar.map((q) => q.id)).toEqual(['a5', 'a1']);
+  });
+});
+
+describe('planTopUp', () => {
+  const supports = (id: string) => id !== 'b';
+  const base = {
+    seen: new Set<string>(),
+    mastery: new Map([
+      ['a', 0.3],
+      ['b', 0.4],
+      ['m', 0.8],
+    ]),
+    supportsTwin: supports,
+    candidateSkillIds: ['a', 'b', 'm'],
+  };
+
+  it('집중 스킬의 안 푼 문제가 몫보다 적으면 그 스킬로 채운다', () => {
+    const plan = planTopUp(pool, { ...base, focusSkillIds: ['a', 'm'], count: 10 });
+    expect(plan).toEqual([
+      { skillId: 'a', difficulty: 2, count: 2, source: 'twin' },
+      { skillId: 'm', difficulty: 4, count: 4, source: 'twin' },
+    ]);
+  });
+
+  it('충분하면 만들지 않는다', () => {
+    expect(planTopUp(pool, { ...base, focusSkillIds: ['a'], count: 3 })).toEqual([]);
+  });
+
+  it('쌍둥이를 못 만드는 스킬은 AI가 허용될 때만 1개 요청한다', () => {
+    expect(planTopUp(pool, { ...base, focusSkillIds: ['b'], count: 10 })).toEqual([]);
+    expect(
+      planTopUp(pool, { ...base, focusSkillIds: ['b', 'a'], count: 10, allowAi: true }),
+    ).toEqual([
+      { skillId: 'a', difficulty: 2, count: 2, source: 'twin' },
+      { skillId: 'b', difficulty: 3, count: 1, source: 'ai' },
+    ]);
+  });
+
+  it('한 번에 5개까지만 요청한다', () => {
+    const seen = new Set(pool.map((q) => q.id));
+    const plan = planTopUp(pool, { ...base, seen, focusSkillIds: ['a'], count: 20 });
+    expect(plan).toEqual([{ skillId: 'a', difficulty: 2, count: 5, source: 'twin' }]);
+  });
+
+  it('집중 스킬이 없으면 문제가 모자랄 때 약한 지원 스킬 2개로 채운다', () => {
+    const seen = new Set(pool.map((q) => q.id));
+    const plan = planTopUp(pool, { ...base, seen, focusSkillIds: [], count: 6 });
+    expect(plan.map((r) => r.skillId)).toEqual(['a', 'm']);
+    expect(planTopUp(pool, { ...base, focusSkillIds: [], count: 6 })).toEqual([]);
   });
 });

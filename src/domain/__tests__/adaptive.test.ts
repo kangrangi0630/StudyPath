@@ -4,6 +4,7 @@ import {
   DIAGNOSTIC_ITEMS_PER_SECTION,
   type DiagnosticItem,
   type DiagnosticResponse,
+  correctProbability,
   estimateAbility,
   estimateSkillMastery,
   isDiagnosticComplete,
@@ -153,6 +154,45 @@ describe('estimateAbility', () => {
     const hard = estimateAbility([{ item: item(5), correct: true }]);
     const easy = estimateAbility([{ item: item(1), correct: true }]);
     expect(hard.theta).toBeGreaterThan(easy.theta);
+  });
+
+  it('객관식은 찍기 확률을 빼고 추정한다 (같은 정답률이면 주관식보다 낮다)', () => {
+    const answers = [true, true, false, true, false, true, false, false];
+    const as = (format: 'choice' | 'numeric') =>
+      answers.map((correct, i) => ({
+        item: { ...item(3, 's1.d1.k1', `q${i}`), answerFormat: format },
+        correct,
+      }));
+    expect(estimateAbility(as('choice')).theta).toBeLessThan(estimateAbility(as('numeric')).theta);
+  });
+
+  it('찍기 보정 추정은 실제 능력을 편향 없이 되찾는다', () => {
+    let state = 12345;
+    const rand = () => {
+      state = (state + 0x6d2b79f5) >>> 0;
+      let t = state;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    for (const truth of [-1.5, 0, 1.5]) {
+      const responses = Array.from({ length: 2000 }, (_, i) => {
+        const it = {
+          ...item(((i % 5) + 1) as Difficulty, 's1.d1.k1', `q${i}`),
+          answerFormat: 'choice' as const,
+        };
+        return { item: it, correct: rand() < correctProbability(truth, it) };
+      });
+      expect(Math.abs(estimateAbility(responses, 0, 10).theta - truth)).toBeLessThan(0.2);
+    }
+  });
+
+  it('전부 찍기 수준(25%)이면 평균보다 확실히 낮게 본다', () => {
+    const responses = Array.from({ length: 40 }, (_, i) => ({
+      item: { ...item(3, 's1.d1.k1', `q${i}`), answerFormat: 'choice' as const },
+      correct: i % 4 === 0,
+    }));
+    expect(estimateAbility(responses).theta).toBeLessThan(-1.5);
   });
 });
 

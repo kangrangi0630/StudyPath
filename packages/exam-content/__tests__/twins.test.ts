@@ -1,4 +1,5 @@
 import { listMisconceptions, listSkills, SAT } from '../index';
+import { TWIN_SKILL_IDS } from '../twin-skills';
 import {
   frac,
   makeTwin,
@@ -28,6 +29,10 @@ describe('쌍둥이 문제 생성기', () => {
     for (const id of TWIN_SKILLS) expect(skills.has(id)).toBe(true);
     for (const id of skills) if (id.startsWith('sat.math.')) expect(supportsTwin(id)).toBe(true);
     expect(makeTwin('sat.rw.info.central-ideas', 3, seededRng(1))).toBeNull();
+  });
+
+  it('앱의 쌍둥이 스킬 목록이 서버와 같다', () => {
+    expect([...TWIN_SKILL_IDS].sort()).toEqual([...TWIN_SKILLS].sort());
   });
 
   it('같은 시드면 같은 문제, 다른 시드면 대부분 다른 문제', () => {

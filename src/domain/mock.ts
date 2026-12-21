@@ -28,6 +28,7 @@ export type MockSection = {
   id: string;
   scoreScale: ScoreScale;
   module?: ModuleSpec;
+  domains?: readonly { id: string; weight?: number }[];
 };
 
 export type MockSectionPlan = {

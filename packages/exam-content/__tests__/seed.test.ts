@@ -8,7 +8,9 @@ describe('SAT 시드 문제', () => {
   it('155개: R&W 70, Math 85, 스킬마다 4개 이상', () => {
     expect(SAT_SEED_QUESTIONS).toHaveLength(155);
     for (const skillId of skillPaths.keys()) {
-      expect(SAT_SEED_QUESTIONS.filter((q) => q.skillId === skillId).length).toBeGreaterThanOrEqual(3);
+      expect(SAT_SEED_QUESTIONS.filter((q) => q.skillId === skillId).length).toBeGreaterThanOrEqual(
+        3,
+      );
     }
     const bySection = SAT_SEED_QUESTIONS.reduce<Record<string, number>>((acc, q) => {
       const section = skillPaths.get(q.skillId)!.sectionId;

@@ -122,13 +122,52 @@ export type DiagnosticResult = {
   skills: SkillMastery[];
 };
 
+export type ScoredSection = {
+  id: string;
+  scoreScale: ScoreScale;
+  /** 도메인 비중 (시험 명세). 있으면 영역 추정을 이 비중에 맞춘다 */
+  domains?: readonly { id: string; weight?: number }[];
+};
+
+/**
+ * 영역 θ를 시험 구성에 맞춘다: 스킬 숙련도(영역 θ 쪽으로 당겨 추정)를 도메인 안에서 평균하고,
+ * 도메인 비중으로 더한다. 응답이 없는 도메인은 영역 전체 추정을 쓴다.
+ * 이렇게 하지 않으면 많이 푼 스킬(보통 연습 중인 약점)이 영역 점수를 과하게 움직인다.
+ */
+export function blueprintTheta(
+  rawTheta: number,
+  skills: readonly SkillMastery[],
+  domains: ScoredSection['domains'],
+): number {
+  if (!domains?.length) return rawTheta;
+  const total = sum(domains.map((d) => d.weight ?? 1));
+  return sum(
+    domains.map((d) => {
+      const thetas = skills.filter((s) => s.domainId === d.id).map((s) => s.theta);
+      const domainTheta = thetas.length ? sum(thetas) / thetas.length : rawTheta;
+      return ((d.weight ?? 1) / total) * domainTheta;
+    }),
+  );
+}
+
 /** 영역 순서는 sections 순서를 따른다. 응답이 없는 영역도 사전분포 기준으로 포함한다 */
 export function buildDiagnosticResult(
   responses: readonly DiagnosticResponse[],
-  sections: readonly { id: string; scoreScale: ScoreScale }[],
+  sections: readonly ScoredSection[],
 ): DiagnosticResult {
+  const skills = estimateSkillMastery(responses);
   const sectionResults = sections.map((section) => {
-    const ability = estimateAbility(responses.filter((r) => r.item.sectionId === section.id));
+    const raw = estimateAbility(responses.filter((r) => r.item.sectionId === section.id));
+    const ability = {
+      ...raw,
+      theta: raw.attempts
+        ? blueprintTheta(
+            raw.theta,
+            skills.filter((s) => s.sectionId === section.id),
+            section.domains,
+          )
+        : raw.theta,
+    };
     return {
       result: {
         sectionId: section.id,
@@ -141,7 +180,6 @@ export function buildDiagnosticResult(
       scale: section.scoreScale,
     };
   });
-  const skills = estimateSkillMastery(responses);
 
   return {
     version: 1,

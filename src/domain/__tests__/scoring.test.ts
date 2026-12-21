@@ -1,7 +1,7 @@
 import { SAT } from '@exam-content/sat';
 import type { Difficulty } from '@exam-content/types';
 
-import { type DiagnosticResponse, estimateSkillMastery } from '../adaptive';
+import { type DiagnosticResponse, estimateAbility, estimateSkillMastery } from '../adaptive';
 import {
   buildDiagnosticResult,
   combineScores,
@@ -120,5 +120,42 @@ describe('buildDiagnosticResult', () => {
   it('JSON으로 저장해도 그대로 복원된다', () => {
     const result = buildDiagnosticResult([response(3, true, 'sat.rw.info.k', 'sat.rw')], sections);
     expect(JSON.parse(JSON.stringify(result))).toEqual(result);
+  });
+});
+
+describe('blueprintTheta', () => {
+  const r = (skillId: string, domainId: string, correct: boolean, n: number) =>
+    Array.from({ length: n }, (_, i) => ({
+      item: {
+        id: `${skillId}-${i}`,
+        sectionId: 's',
+        domainId,
+        skillId,
+        difficulty: 3 as Difficulty,
+      },
+      correct,
+    }));
+  const section = {
+    id: 's',
+    scoreScale: { min: 200, max: 800 },
+    domains: [
+      { id: 'A', weight: 0.5 },
+      { id: 'B', weight: 0.5 },
+    ],
+  };
+
+  it('한 스킬만 많이 맞혀도 영역 점수가 그 스킬 쪽으로 쏠리지 않는다', () => {
+    const responses = [...r('a1', 'A', true, 30), ...r('b1', 'B', false, 6)];
+    const plain = estimateAbility(responses);
+    const result = buildDiagnosticResult(responses, [section]);
+    expect(result.sections[0].theta).toBeLessThan(plain.theta);
+    expect(result.sections[0].attempts).toBe(36);
+    expect(result.sections[0].correct).toBe(30);
+  });
+
+  it('도메인 정보가 없으면 영역 전체 추정 그대로', () => {
+    const responses = [...r('a1', 'A', true, 5), ...r('b1', 'B', false, 2)];
+    const result = buildDiagnosticResult(responses, [{ id: 's', scoreScale: section.scoreScale }]);
+    expect(result.sections[0].theta).toBeCloseTo(estimateAbility(responses).theta);
   });
 });

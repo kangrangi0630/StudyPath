@@ -2,11 +2,10 @@
  * 진도: 지금까지의 첫 시도 기록으로 스킬 숙련도와 주별 예상 점수 추이를 계산한다.
  * 진단과 같은 모델(adaptive.ts, scoring.ts)을 쓴다.
  */
-import type { ScoreScale } from '@exam-content/types';
 
 import type { DiagnosticResponse } from './adaptive';
 import { type IsoDate, weekStart } from './dates';
-import { buildDiagnosticResult, type DiagnosticResult } from './scoring';
+import { buildDiagnosticResult, type DiagnosticResult, type ScoredSection } from './scoring';
 
 export type DatedResponse = DiagnosticResponse & { date: IsoDate };
 
@@ -18,7 +17,7 @@ export type ScorePoint = {
   attempts: number;
 };
 
-type Sections = readonly { id: string; scoreScale: ScoreScale }[];
+type Sections = readonly ScoredSection[];
 
 /** 최근 기록일수록 현재 실력을 잘 보여주므로, 스킬당 최근 N개만 쓴다 */
 export const RECENT_PER_SKILL = 30;
