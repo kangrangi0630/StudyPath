@@ -25,7 +25,8 @@ export type AnalyticsEvent =
   | 'paywall_viewed'
   | 'subscription_started'
   | 'subscription_restored'
-  | 'account_deleted';
+  | 'account_deleted'
+  | 'guardian_consent_requested';
 
 export function track(
   event: AnalyticsEvent,

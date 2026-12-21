@@ -1,0 +1,229 @@
+<!doctype html>
+<!--
+  보호자 동의 페이지. 개인정보처리방침과 같은 곳에 정적 파일로 올리고, 그 주소를
+  Supabase secret GUARDIAN_CONSENT_PAGE_URL에 넣는다. 아래 API 값을 실제 프로젝트 주소로 바꾼다.
+  링크를 여는 것만으로는 결정되지 않는다. 보호자가 버튼을 눌러야 서버에 보낸다.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>StudyPath · Parent or guardian consent</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --brand: #4f46e5;
+      }
+      body {
+        font:
+          17px/1.55 -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          'Noto Sans',
+          sans-serif;
+        margin: 0;
+        padding: 24px;
+        display: flex;
+        justify-content: center;
+      }
+      main {
+        max-width: 520px;
+        width: 100%;
+      }
+      h1 {
+        font-size: 24px;
+        line-height: 1.3;
+        margin: 8px 0 12px;
+      }
+      p,
+      li {
+        color: color-mix(in srgb, CanvasText 80%, transparent);
+      }
+      .buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 24px;
+      }
+      button {
+        min-height: 48px;
+        border-radius: 12px;
+        font-size: 17px;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid color-mix(in srgb, CanvasText 25%, transparent);
+        background: Canvas;
+        color: CanvasText;
+      }
+      button.primary {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: #fff;
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+      .status {
+        margin-top: 20px;
+        font-weight: 600;
+      }
+      small {
+        display: block;
+        margin-top: 28px;
+        color: color-mix(in srgb, CanvasText 55%, transparent);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 id="title"></h1>
+      <p id="intro"></p>
+      <ul>
+        <li id="collect"></li>
+        <li id="delete"></li>
+      </ul>
+      <div class="buttons" id="buttons">
+        <button class="primary" id="grant" type="button"></button>
+        <button id="deny" type="button"></button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <small id="notice"></small>
+    </main>
+    <script>
+      const API = 'https://<project-ref>.supabase.co/functions/v1/guardian-consent';
+
+      const T = {
+        en: {
+          title: 'Approve your child’s StudyPath account?',
+          intro:
+            'A student entered your email while signing up for StudyPath, an SAT study app with an AI tutor. Because of their age, they need your approval before they can start studying.',
+          collect:
+            'We collect email, birth date, country, and study activity. For tutor conversations we keep only a short summary.',
+          delete: 'You can ask us to delete the account at any time.',
+          grant: 'I approve',
+          deny: 'I do not approve',
+          granted: 'Thank you. The account is approved. Your child can now start studying.',
+          denied: 'The request was declined. The account cannot be used for studying.',
+          invalid:
+            'This link is invalid or has expired. Ask the student to send a new request from the app.',
+          failed: 'Something went wrong. Please try again.',
+          notice:
+            'SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this app.',
+        },
+        ko: {
+          title: '자녀의 StudyPath 계정 이용에 동의하시나요?',
+          intro:
+            'AI 튜터 SAT 학습 앱 StudyPath에 가입하는 학생이 이 이메일을 보호자 연락처로 입력했습니다. 학생의 나이 때문에 학습을 시작하려면 보호자의 동의가 필요합니다.',
+          collect:
+            '이메일, 생년월일, 거주 국가, 학습 기록을 수집합니다. 튜터 대화는 짧은 요약만 보관합니다.',
+          delete: '언제든 계정 삭제를 요청할 수 있습니다.',
+          grant: '동의합니다',
+          deny: '동의하지 않습니다',
+          granted: '감사합니다. 계정이 승인되어 이제 학습을 시작할 수 있습니다.',
+          denied: '요청을 거절했습니다. 이 계정으로는 학습할 수 없습니다.',
+          invalid:
+            '링크가 올바르지 않거나 만료되었습니다. 학생이 앱에서 다시 요청하도록 해 주세요.',
+          failed: '문제가 생겼습니다. 다시 시도해 주세요.',
+          notice:
+            'SAT®는 College Board의 등록상표이며, College Board는 이 앱과 제휴하거나 이 앱을 보증하지 않습니다.',
+        },
+        'zh-Hans': {
+          title: '是否同意您的孩子使用 StudyPath 账户？',
+          intro:
+            '一名学生在注册 StudyPath（带 AI 辅导的 SAT 学习应用）时填写了您的邮箱。由于其年龄，开始学习前需要您的同意。',
+          collect: '我们收集邮箱、出生日期、所在国家和学习记录。辅导对话只保存简短摘要。',
+          delete: '您可以随时要求删除账户。',
+          grant: '我同意',
+          deny: '我不同意',
+          granted: '谢谢。账户已获批准，您的孩子现在可以开始学习。',
+          denied: '您已拒绝该请求。此账户无法用于学习。',
+          invalid: '链接无效或已过期。请让学生在应用中重新发送请求。',
+          failed: '出现问题，请重试。',
+          notice: 'SAT® 是 College Board 的注册商标，College Board 与本应用无关联，也不为其背书。',
+        },
+        ja: {
+          title: 'お子さまの StudyPath アカウントの利用に同意しますか？',
+          intro:
+            'AI チューター付き SAT 学習アプリ StudyPath に登録した生徒が、このメールアドレスを保護者の連絡先として入力しました。年齢のため、学習を始めるには保護者の同意が必要です。',
+          collect:
+            'メールアドレス、生年月日、居住国、学習記録を収集します。チューターとの会話は短い要約のみ保存します。',
+          delete: 'アカウントの削除はいつでも依頼できます。',
+          grant: '同意します',
+          deny: '同意しません',
+          granted: 'ありがとうございます。アカウントが承認され、学習を始められます。',
+          denied: 'リクエストを拒否しました。このアカウントでは学習できません。',
+          invalid:
+            'リンクが無効か期限切れです。アプリからもう一度リクエストするよう生徒に伝えてください。',
+          failed: '問題が発生しました。もう一度お試しください。',
+          notice:
+            'SAT® は College Board の登録商標です。College Board は本アプリと提携しておらず、推奨もしていません。',
+        },
+        vi: {
+          title: 'Bạn có đồng ý cho con sử dụng tài khoản StudyPath?',
+          intro:
+            'Một học sinh đã nhập email của bạn khi đăng ký StudyPath, ứng dụng ôn thi SAT có gia sư AI. Do độ tuổi, học sinh cần sự đồng ý của bạn trước khi bắt đầu học.',
+          collect:
+            'Chúng tôi thu thập email, ngày sinh, quốc gia và quá trình học. Với các cuộc trò chuyện với gia sư, chúng tôi chỉ lưu một bản tóm tắt ngắn.',
+          delete: 'Bạn có thể yêu cầu xóa tài khoản bất cứ lúc nào.',
+          grant: 'Tôi đồng ý',
+          deny: 'Tôi không đồng ý',
+          granted: 'Cảm ơn bạn. Tài khoản đã được chấp thuận, con bạn có thể bắt đầu học.',
+          denied: 'Bạn đã từ chối yêu cầu. Tài khoản này không thể dùng để học.',
+          invalid:
+            'Liên kết không hợp lệ hoặc đã hết hạn. Hãy nhờ học sinh gửi lại yêu cầu từ ứng dụng.',
+          failed: 'Đã xảy ra lỗi. Vui lòng thử lại.',
+          notice:
+            'SAT® là nhãn hiệu đã đăng ký của College Board, tổ chức không liên kết và không xác nhận ứng dụng này.',
+        },
+      };
+
+      const params = new URLSearchParams(location.search);
+      const token = params.get('token') || '';
+      const lang = T[params.get('lang')] ? params.get('lang') : 'en';
+      const t = T[lang];
+      document.documentElement.lang = lang;
+      for (const id of ['title', 'intro', 'collect', 'delete', 'grant', 'deny', 'notice']) {
+        document.getElementById(id).textContent = t[id];
+      }
+      // 주소창·기록에 토큰을 남기지 않는다
+      history.replaceState(null, '', location.pathname + '?lang=' + encodeURIComponent(lang));
+
+      const status = document.getElementById('status');
+      const buttons = document.getElementById('buttons');
+      if (!token) {
+        buttons.hidden = true;
+        status.textContent = t.invalid;
+      }
+
+      async function decide(decision) {
+        for (const b of buttons.querySelectorAll('button')) b.disabled = true;
+        status.textContent = '';
+        try {
+          const res = await fetch(API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token, decision }),
+          });
+          if (res.ok) {
+            buttons.hidden = true;
+            status.textContent = decision === 'granted' ? t.granted : t.denied;
+          } else if (res.status === 400) {
+            buttons.hidden = true;
+            status.textContent = t.invalid;
+          } else {
+            throw new Error(String(res.status));
+          }
+        } catch {
+          status.textContent = t.failed;
+          for (const b of buttons.querySelectorAll('button')) b.disabled = false;
+        }
+      }
+      document.getElementById('grant').addEventListener('click', () => decide('granted'));
+      document.getElementById('deny').addEventListener('click', () => decide('denied'));
+    </script>
+  </body>
+</html>

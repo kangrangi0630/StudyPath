@@ -97,11 +97,10 @@ export default function PaywallScreen() {
     }
   };
 
-  const benefits: { key: 'tutor' | 'questions' | 'mock' | 'report'; icon: IconName }[] = [
+  // 출시된 혜택만 적는다 (스토어 심사: 아직 없는 기능을 결제 혜택으로 내세우지 않는다)
+  const benefits: { key: 'tutor' | 'questions'; icon: IconName }[] = [
     { key: 'tutor', icon: 'sparkles' },
     { key: 'questions', icon: 'book' },
-    { key: 'mock', icon: 'clock' },
-    { key: 'report', icon: 'chart' },
   ];
   return (
     <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-canvas dark:bg-black">

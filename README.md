@@ -112,12 +112,16 @@ SQL 파일을 직접 고치지 말고 원본을 고친 뒤 `npm run db:build`를
 | `generate-similar`   | 쌍둥이 문제 (서버 템플릿, AI 없음): 수학 전 스킬·문법·전환어                    |
 | `refill-pool`        | 공용 독해 문제 풀 (AI 생성 + 독립 풀이 검증). 예약 실행과 학생 요청 둘 다       |
 | `generate-question`  | 개인 맞춤 AI 문제 (오개념 집중 등, 튜터 한도 1회)                               |
+| `guardian-consent`   | 보호자 동의 메일 발송(학생)과 동의·거절 처리(보호자 웹 페이지, JWT 검증 끔)     |
 
 ```bash
 npx supabase functions deploy tutor-chat --use-api
 npx supabase functions deploy revenuecat-webhook --use-api --no-verify-jwt
 npx supabase functions deploy refill-pool --use-api
-npx supabase secrets set ANTHROPIC_API_KEY=... REVENUECAT_WEBHOOK_SECRET=... POOL_CRON_SECRET=...
+npx supabase functions deploy guardian-consent --use-api --no-verify-jwt
+npx supabase secrets set ANTHROPIC_API_KEY=... REVENUECAT_WEBHOOK_SECRET=... POOL_CRON_SECRET=... \
+  RESEND_API_KEY=... GUARDIAN_FROM_EMAIL='StudyPath <noreply@your-domain>' \
+  GUARDIAN_CONSENT_PAGE_URL=https://your-domain/guardian-consent.html
 # 선택: CLAUDE_MODEL_SMALL (기본 claude-haiku-5-5), CLAUDE_MODEL_LARGE (기본 claude-sonnet-5-5),
 #       POOL_DAILY_CAP (공용 독해 풀 하루 최대 생성 수, 기본 200)
 ```
@@ -177,6 +181,8 @@ Sentry 소스맵 업로드가 필요하면 `@sentry/react-native` 설정 플러�
 - [ ] RevenueCat: 상품 연결, `premium` entitlement, 오퍼링, 웹훅(URL: `.../functions/v1/revenuecat-webhook`, Authorization 헤더 = `REVENUECAT_WEBHOOK_SECRET`)
 - [ ] `.env`/EAS: RevenueCat 키, Sentry DSN, PostHog 키, 개인정보처리방침·이용약관 URL, 고객지원 이메일
 - [ ] Supabase secrets: `ANTHROPIC_API_KEY`, `REVENUECAT_WEBHOOK_SECRET`, `POOL_CRON_SECRET`
+- [ ] 보호자 동의: `docs/web/guardian-consent.html`의 `API`를 실제 주소로 바꿔 개인정보처리방침과 같은 곳에 게시, Resend 키·발신 주소·페이지 URL을 secrets에
+- [ ] `docs/legal/*.md`의 `[[…]]` 자리(운영 주체, 주소, 고객지원 이메일, 준거법) 채우고 법률 검토
 - [ ] 공용 독해 풀 예약 실행 등록 (위 SQL), 출시 전에 한 번 수동 실행해 풀을 미리 채우기
 - [ ] Resend 도메인 인증 (모든 이메일로 로그인 코드 발송), Google/Apple 로그인 설정
 - [ ] 개인정보처리방침·이용약관 게시 (미성년자, AI 처리, 대화 요약 보관, 삭제 방법 포함)

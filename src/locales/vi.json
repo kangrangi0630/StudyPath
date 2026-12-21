@@ -98,10 +98,21 @@
   },
   "guardian": {
     "pendingTitle": "Cần sự đồng ý của cha mẹ hoặc người giám hộ",
-    "pendingBody": "Theo độ tuổi của bạn, cha mẹ hoặc người giám hộ cần phê duyệt tài khoản trước khi bạn bắt đầu học. Tính năng gửi yêu cầu sẽ sớm có.",
+    "pendingBody": "Do độ tuổi của bạn, phụ huynh hoặc người giám hộ cần chấp thuận tài khoản trước khi bạn bắt đầu học. Nhập email của họ, chúng tôi sẽ gửi liên kết để chấp thuận.",
     "deniedTitle": "Chưa nhận được sự đồng ý",
     "deniedBody": "Cha mẹ hoặc người giám hộ đã từ chối yêu cầu. Nếu có nhầm lẫn, vui lòng liên hệ bộ phận hỗ trợ.",
-    "refresh": "Kiểm tra lại"
+    "refresh": "Kiểm tra lại",
+    "emailLabel": "Email của phụ huynh hoặc người giám hộ",
+    "send": "Gửi yêu cầu",
+    "sent": "Chúng tôi đã gửi yêu cầu đến {{email}}. Sau khi họ chấp thuận, hãy nhấn “Kiểm tra lại”. Liên kết có hiệu lực 7 ngày.",
+    "changeEmail": "Dùng email khác",
+    "errors": {
+      "bad_email": "Hãy nhập địa chỉ email hợp lệ.",
+      "own_email": "Hãy dùng email của phụ huynh hoặc người giám hộ, không phải email của bạn.",
+      "too_soon": "Yêu cầu vừa được gửi. Vui lòng chờ 2 phút trước khi gửi lại.",
+      "mail_failed": "Không gửi được email. Hãy kiểm tra địa chỉ và thử lại.",
+      "generic": "Đã xảy ra lỗi. Vui lòng thử lại."
+    }
   },
   "onboarding": {
     "stepOf": "Bước {{current}}/{{total}}",
@@ -242,9 +253,7 @@
     "upgrade": "Nâng cấp Premium",
     "benefits": {
       "tutor": "Gợi ý và giải thích của gia sư AI không giới hạn",
-      "questions": "Toàn bộ ngân hàng câu hỏi, không giới hạn mỗi ngày",
-      "mock": "Bài thi thử thích ứng đầy đủ (sắp có)",
-      "report": "Báo cáo tiến độ cho phụ huynh (sắp có)"
+      "questions": "Câu hỏi mới không giới hạn cho mọi kỹ năng, không giới hạn mỗi ngày"
     },
     "freeIncludes": "Gói miễn phí: bài kiểm tra chẩn đoán, 20 câu mới và 10 tin nhắn gia sư mỗi ngày, ôn tập không giới hạn.",
     "plans": {

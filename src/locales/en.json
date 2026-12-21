@@ -98,10 +98,21 @@
   },
   "guardian": {
     "pendingTitle": "Parent or guardian consent needed",
-    "pendingBody": "Because of your age, a parent or guardian must approve your account before you can start studying. A way to send the request is coming soon.",
+    "pendingBody": "Because of your age, a parent or guardian must approve your account before you can start studying. Enter their email and we’ll send them a link to approve.",
     "deniedTitle": "Consent was not given",
     "deniedBody": "A parent or guardian declined the request. If this is a mistake, please contact support.",
-    "refresh": "Check again"
+    "refresh": "Check again",
+    "emailLabel": "Parent or guardian’s email",
+    "send": "Send request",
+    "sent": "We sent a request to {{email}}. After they approve it, tap “Check again”. The link works for 7 days.",
+    "changeEmail": "Use a different email",
+    "errors": {
+      "bad_email": "Enter a valid email address.",
+      "own_email": "Use your parent or guardian’s email, not your own.",
+      "too_soon": "A request was just sent. Please wait 2 minutes before sending another.",
+      "mail_failed": "We couldn’t send the email. Check the address and try again.",
+      "generic": "Something went wrong. Please try again."
+    }
   },
   "onboarding": {
     "stepOf": "Step {{current}} of {{total}}",
@@ -242,9 +253,7 @@
     "upgrade": "Upgrade to Premium",
     "benefits": {
       "tutor": "Unlimited AI tutor hints and explanations",
-      "questions": "The full question bank, no daily limit",
-      "mock": "Full-length adaptive practice tests (coming soon)",
-      "report": "Progress reports for parents (coming soon)"
+      "questions": "Endless new questions in every skill, with no daily limit"
     },
     "freeIncludes": "Free plan: diagnostic test, 20 new questions and 10 tutor messages a day, unlimited reviews.",
     "plans": {
