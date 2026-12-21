@@ -34,6 +34,7 @@ export default function PlanScreen() {
         options={{
           title: t('plan.title'),
           headerTintColor: colors.brand,
+          headerBackButtonDisplayMode: 'minimal',
           headerShadowVisible: false,
           headerStyle: { backgroundColor: colors.canvas },
         }}

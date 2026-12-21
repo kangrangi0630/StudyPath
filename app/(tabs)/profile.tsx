@@ -12,6 +12,7 @@ import { daysBetween, localDate } from '@/domain/dates';
 import { LanguagePicker } from '@/components/LanguagePicker';
 import { NotAffiliatedNotice } from '@/components/NotAffiliatedNotice';
 import { Screen } from '@/components/Screen';
+import { LevelCard, ReminderCard } from '@/features/engagement/components';
 import { deleteAccount, signOutEverywhere } from '@/features/account/api';
 import { useAuthStore } from '@/features/auth/store';
 import { useProfile } from '@/features/profile/api';
@@ -110,6 +111,8 @@ export default function ProfileScreen() {
         </View>
       </View>
 
+      <LevelCard />
+
       <Card icon="crown" tone={premium ? 'ai' : 'default'} title={t('profile.planTitle')}>
         <Text className="text-base text-neutral-800 dark:text-neutral-200">
           {premium
@@ -172,6 +175,8 @@ export default function ProfileScreen() {
           />
         </View>
       </Card>
+
+      <ReminderCard />
 
       <Card icon="gear" title={t('profile.language')}>
         <Text className="text-sm text-neutral-500 dark:text-neutral-400">

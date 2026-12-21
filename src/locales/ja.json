@@ -280,8 +280,8 @@
     "finish": "終える",
     "done": "完了",
     "strike": "選択肢を消す",
-    "flag": "あとで見る",
-    "flagged": "マーク済み",
+    "flag": "保存",
+    "flagged": "保存済み",
     "hideTimer": "タイマーを隠す",
     "showTimer": "タイマーを表示",
     "eliminateChoice": "選択肢{{id}}を消す",
@@ -298,7 +298,7 @@
     "noQuestions": "今は新しい問題がありません。他のスキルや復習をどうぞ。",
     "summaryTitle": "セッション完了",
     "summary": "{{total}}問中{{correct}}問正解",
-    "reviewFlagged": "マークした{{count}}問を見直す",
+    "reviewFlagged": "保存した{{count}}問を見直す",
     "remainingShort": "残り {{count}}/{{limit}}",
     "quickBody": "弱いスキルを中心に、両方の分野から選びます。",
     "start": "始める",
@@ -621,5 +621,104 @@
     "liftBody": "出題比率と現在の習熟度から、伸ばしたときに最も点数が上がる順に並べています。",
     "liftGain": "最大+{{points}}点",
     "liftNote": "概算です。スキルをタップすると練習できます。"
+  },
+  "achievements": {
+    "title": "実績",
+    "level": "レベル {{level}}",
+    "toNext": "次のレベルまで {{xp}} XP",
+    "noneYet": "あと1問で最初のバッジです",
+    "badgeCount": "バッジ {{earned}}/{{total}}",
+    "earned": "獲得",
+    "newBadge": "新しいバッジを獲得",
+    "andMore": "ほか {{count}} 個",
+    "seeAll": "すべて見る",
+    "totalXp": "これまでに {{xp}} XP を獲得",
+    "howToEarn": "XP の獲得方法",
+    "xp_correct": "初回で正解",
+    "xp_wrong": "挑戦（不正解でも）",
+    "xp_review": "復習問題",
+    "xp_mock": "模試の問題",
+    "earnedTitle": "獲得済み ({{count}})",
+    "lockedTitle": "挑戦中"
+  },
+  "badges": {
+    "first_step": {
+      "name": "はじめの一歩",
+      "desc": "最初の問題を解く"
+    },
+    "century": {
+      "name": "100問達成",
+      "desc": "{{count}}問解く"
+    },
+    "marathon": {
+      "name": "マラソンランナー",
+      "desc": "{{count}}問解く"
+    },
+    "streak_3": {
+      "name": "ウォームアップ",
+      "desc": "{{count}}日連続で学習"
+    },
+    "streak_7": {
+      "name": "絶好調",
+      "desc": "{{count}}日連続で学習"
+    },
+    "streak_30": {
+      "name": "止まらない",
+      "desc": "{{count}}日連続で学習"
+    },
+    "sharpshooter": {
+      "name": "スナイパー",
+      "desc": "新しい問題を{{count}}問連続で正解"
+    },
+    "comeback": {
+      "name": "逆転",
+      "desc": "復習で過去の間違いを{{count}}問直す"
+    },
+    "skill_master": {
+      "name": "スキルマスター",
+      "desc": "{{count}}個のスキルで習熟度「強い」に到達"
+    },
+    "mock_finisher": {
+      "name": "本番準備OK",
+      "desc": "模試を最後まで解く"
+    },
+    "word_collector": {
+      "name": "単語コレクター",
+      "desc": "単語帳に{{count}}語保存"
+    }
+  },
+  "weekly": {
+    "title": "週間レポート",
+    "answered": "解いた問題",
+    "time": "学習時間",
+    "activeDays": "学習した日",
+    "days": "{{count}}日",
+    "range": "{{from}} – {{to}}",
+    "lastWeekTitle": "先週",
+    "headlineEmpty": "新しい1週間。今日は5問から始めよう",
+    "headlineUp": "先週より{{count}}問多く解きました！",
+    "headlineSharper": "正答率が先週より{{points}}ポイント上がりました",
+    "headlineSteady": "安定した1週間。このリズムを続けよう",
+    "share": "今週をシェア",
+    "shareText": "今週の StudyPath：{{answered}}問、正答率{{accuracy}}%、{{minutes}}分、{{streak}}日連続、レベル{{level}}"
+  },
+  "reminder": {
+    "title": "学習リマインダー",
+    "time": "通知の時刻",
+    "body": "選んだ時刻にそっとお知らせします。すでに学習した日はスキップし、連続記録が途切れそうなときは事前に知らせます。",
+    "deniedTitle": "通知がオフです",
+    "deniedBody": "設定で StudyPath の通知を許可するとリマインダーを受け取れます。",
+    "openSettings": "設定を開く",
+    "streakTitle": "{{count}}日連続の記録を守ろう 🔥",
+    "streakBody": "今日は5分で十分です。",
+    "reviewTitle": "復習の時間です",
+    "reviewBody": "{{count}}問の復習が待っています。記憶が新しいうちに片付けましょう。",
+    "dailyTitle": "今日のセットの時間",
+    "dailyBody": "1日数問の積み重ねが点数を変えます。続きから解きましょう。"
+  },
+  "saved": {
+    "title": "保存した問題 ({{count}})",
+    "practiceAll": "すべて解く",
+    "remove": "保存を解除"
   }
 }

@@ -45,6 +45,8 @@ function RootStack() {
       <Stack.Protected guard={access.study}>
         <Stack.Screen name="diagnostic" />
         <Stack.Screen name="plan" options={{ headerShown: true }} />
+        <Stack.Screen name="achievements" options={{ headerShown: true }} />
+        <Stack.Screen name="report" options={{ headerShown: true }} />
         <Stack.Screen name="practice" options={{ gestureEnabled: false }} />
         <Stack.Screen name="mock" options={{ gestureEnabled: false }} />
         <Stack.Screen name="tutor" options={{ presentation: 'modal' }} />

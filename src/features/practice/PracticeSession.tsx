@@ -11,6 +11,7 @@ import { SessionHeader } from '@/components/SessionHeader';
 import { Appear, Confetti, CountUp, GrowBar, haptic, PopIn } from '@/components/motion';
 import { colors, shadow } from '@/components/theme';
 import { localDate } from '@/domain/dates';
+import { useSavedQuestions } from '@/features/engagement/api';
 import { AiError, useGenerateQuestion } from '@/features/ai/api';
 import { fetchQuestionPool } from '@/features/diagnostic/api';
 import { pickPracticeItems, similarItems } from '@/domain/practice';
@@ -156,6 +157,7 @@ function SessionRunner({
   const [index, setIndex] = useState(0);
   const [outcomes, setOutcomes] = useState<QuestionOutcome[]>([]);
   const [flagged, setFlagged] = useState<Set<string>>(() => new Set());
+  const saved = useSavedQuestions();
   const [limitReached, setLimitReached] = useState(limitReachedAtStart);
   const [done, setDone] = useState(false);
   const generate = useGenerateQuestion();
@@ -450,15 +452,19 @@ function SessionRunner({
         question={current.question}
         context={current.context}
         reviewRow={current.reviewRow}
-        flagged={flagged.has(current.question.id)}
-        onToggleFlag={() =>
+        flagged={flagged.has(current.question.id) || saved.isSaved(current.question.id)}
+        onToggleFlag={() => {
+          // 표시 = 저장: 세션 요약의 '다시 보기'와 복습 탭의 '저장한 문제'에 함께 남는다
+          const id = current.question.id;
+          const on = !(flagged.has(id) || saved.isSaved(id));
           setFlagged((prev) => {
             const nextSet = new Set(prev);
-            if (nextSet.has(current.question.id)) nextSet.delete(current.question.id);
-            else nextSet.add(current.question.id);
+            if (on) nextSet.add(id);
+            else nextSet.delete(id);
             return nextSet;
-          })
-        }
+          });
+          if (saved.isSaved(id) !== on) saved.toggle(id);
+        }}
         onFinished={(o) => setOutcomes((prev) => [...prev, o])}
         onNext={next}
         onSimilar={unseenSimilarExists ? similar : undefined}

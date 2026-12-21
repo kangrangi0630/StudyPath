@@ -280,8 +280,8 @@
     "finish": "Finish",
     "done": "Done",
     "strike": "Strike",
-    "flag": "Mark",
-    "flagged": "Marked",
+    "flag": "Save",
+    "flagged": "Saved",
     "hideTimer": "Hide timer",
     "showTimer": "Show timer",
     "eliminateChoice": "Cross out choice {{id}}",
@@ -298,7 +298,7 @@
     "noQuestions": "No new questions here right now. Try another skill or review.",
     "summaryTitle": "Session complete",
     "summary": "{{correct}} of {{total}} correct",
-    "reviewFlagged": "Revisit {{count}} marked",
+    "reviewFlagged": "Revisit {{count}} saved",
     "remainingShort": "{{count}}/{{limit}} left",
     "quickBody": "Questions picked for your weakest skills, mixing both sections.",
     "start": "Start",
@@ -621,5 +621,104 @@
     "liftBody": "Skills ranked by how many points you could gain, based on how often they appear on the test and your current mastery.",
     "liftGain": "up to +{{points}}",
     "liftNote": "Approximate. Tap a skill to practice it."
+  },
+  "achievements": {
+    "title": "Achievements",
+    "level": "Level {{level}}",
+    "toNext": "{{xp}} XP to the next level",
+    "noneYet": "Your first badge is one question away",
+    "badgeCount": "{{earned}}/{{total}} badges",
+    "earned": "Earned",
+    "newBadge": "New badge",
+    "andMore": "and {{count}} more",
+    "seeAll": "See all",
+    "totalXp": "{{xp}} XP earned in total",
+    "howToEarn": "How to earn XP",
+    "xp_correct": "Correct on the first try",
+    "xp_wrong": "Attempted (even if wrong)",
+    "xp_review": "Review question",
+    "xp_mock": "Mock test question",
+    "earnedTitle": "Earned ({{count}})",
+    "lockedTitle": "Still to unlock"
+  },
+  "badges": {
+    "first_step": {
+      "name": "First Step",
+      "desc": "Answer your first question"
+    },
+    "century": {
+      "name": "Century",
+      "desc": "Answer {{count}} questions"
+    },
+    "marathon": {
+      "name": "Marathoner",
+      "desc": "Answer {{count}} questions"
+    },
+    "streak_3": {
+      "name": "Warming Up",
+      "desc": "Study {{count}} days in a row"
+    },
+    "streak_7": {
+      "name": "On Fire",
+      "desc": "Study {{count}} days in a row"
+    },
+    "streak_30": {
+      "name": "Unstoppable",
+      "desc": "Study {{count}} days in a row"
+    },
+    "sharpshooter": {
+      "name": "Sharpshooter",
+      "desc": "Get {{count}} new questions right in a row"
+    },
+    "comeback": {
+      "name": "Comeback",
+      "desc": "Fix {{count}} past mistakes in review"
+    },
+    "skill_master": {
+      "name": "Skill Master",
+      "desc": "Reach strong mastery in {{count}} skills"
+    },
+    "mock_finisher": {
+      "name": "Test Day Ready",
+      "desc": "Finish a full mock test"
+    },
+    "word_collector": {
+      "name": "Word Collector",
+      "desc": "Save {{count}} words to your deck"
+    }
+  },
+  "weekly": {
+    "title": "Weekly report",
+    "answered": "Questions",
+    "time": "Study time",
+    "activeDays": "Active days",
+    "days": "{{count}} d",
+    "range": "{{from}} – {{to}}",
+    "lastWeekTitle": "Last week",
+    "headlineEmpty": "A fresh week — start with 5 questions today",
+    "headlineUp": "{{count}} more questions than last week!",
+    "headlineSharper": "Accuracy up {{points}} points from last week",
+    "headlineSteady": "Steady week — keep the rhythm going",
+    "share": "Share my week",
+    "shareText": "My StudyPath week: {{answered}} questions, {{accuracy}}% accuracy, {{minutes}} min, {{streak}}-day streak, level {{level}}."
+  },
+  "reminder": {
+    "title": "Study reminders",
+    "time": "Remind me at",
+    "body": "A gentle nudge at your chosen time. It skips days you have already studied and warns you before a streak breaks.",
+    "deniedTitle": "Notifications are off",
+    "deniedBody": "Allow notifications for StudyPath in Settings to get reminders.",
+    "openSettings": "Open Settings",
+    "streakTitle": "Keep your {{count}}-day streak 🔥",
+    "streakBody": "Five minutes is enough to keep it alive today.",
+    "reviewTitle": "Reviews are ready",
+    "reviewBody": "{{count}} questions are due — clear them while they are fresh.",
+    "dailyTitle": "Time for today’s set",
+    "dailyBody": "A few questions a day adds up. Pick up where you left off."
+  },
+  "saved": {
+    "title": "Saved questions ({{count}})",
+    "practiceAll": "Practice all",
+    "remove": "Remove from saved"
   }
 }

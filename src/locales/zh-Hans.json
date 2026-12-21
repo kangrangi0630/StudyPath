@@ -280,8 +280,8 @@
     "finish": "完成",
     "done": "完成",
     "strike": "排除选项",
-    "flag": "标记",
-    "flagged": "已标记",
+    "flag": "收藏",
+    "flagged": "已收藏",
     "hideTimer": "隐藏计时",
     "showTimer": "显示计时",
     "eliminateChoice": "排除选项 {{id}}",
@@ -298,7 +298,7 @@
     "noQuestions": "这里暂时没有新题。试试其他技能或复习。",
     "summaryTitle": "本轮完成",
     "summary": "{{total}} 题中答对 {{correct}} 题",
-    "reviewFlagged": "回看 {{count}} 道标记题",
+    "reviewFlagged": "重做已收藏的 {{count}} 道题",
     "remainingShort": "剩 {{count}}/{{limit}}",
     "quickBody": "优先选择你的薄弱技能，并混合两个部分。",
     "start": "开始",
@@ -621,5 +621,104 @@
     "liftBody": "根据考试出题比重和你当前的掌握度，按可提升分数排序。",
     "liftGain": "最多 +{{points}} 分",
     "liftNote": "仅为估算。点击技能即可练习。"
+  },
+  "achievements": {
+    "title": "成就",
+    "level": "等级 {{level}}",
+    "toNext": "距下一级还差 {{xp}} XP",
+    "noneYet": "再做一道题就能拿到第一枚徽章",
+    "badgeCount": "徽章 {{earned}}/{{total}}",
+    "earned": "已获得",
+    "newBadge": "获得新徽章",
+    "andMore": "另有 {{count}} 枚",
+    "seeAll": "查看全部",
+    "totalXp": "累计获得 {{xp}} XP",
+    "howToEarn": "如何获得 XP",
+    "xp_correct": "首次作答正确",
+    "xp_wrong": "尝试作答（答错也算）",
+    "xp_review": "复习题",
+    "xp_mock": "模拟考试题",
+    "earnedTitle": "已获得 ({{count}})",
+    "lockedTitle": "待解锁"
+  },
+  "badges": {
+    "first_step": {
+      "name": "第一步",
+      "desc": "完成第一道题"
+    },
+    "century": {
+      "name": "百题达成",
+      "desc": "完成 {{count}} 道题"
+    },
+    "marathon": {
+      "name": "马拉松",
+      "desc": "完成 {{count}} 道题"
+    },
+    "streak_3": {
+      "name": "热身",
+      "desc": "连续学习 {{count}} 天"
+    },
+    "streak_7": {
+      "name": "火力全开",
+      "desc": "连续学习 {{count}} 天"
+    },
+    "streak_30": {
+      "name": "势不可挡",
+      "desc": "连续学习 {{count}} 天"
+    },
+    "sharpshooter": {
+      "name": "神射手",
+      "desc": "新题连续答对 {{count}} 道"
+    },
+    "comeback": {
+      "name": "逆转",
+      "desc": "在复习中纠正 {{count}} 道错题"
+    },
+    "skill_master": {
+      "name": "技能大师",
+      "desc": "{{count}} 项技能达到熟练"
+    },
+    "mock_finisher": {
+      "name": "备考就绪",
+      "desc": "完成一次完整模拟考试"
+    },
+    "word_collector": {
+      "name": "单词收藏家",
+      "desc": "在单词本中保存 {{count}} 个单词"
+    }
+  },
+  "weekly": {
+    "title": "每周报告",
+    "answered": "做题数",
+    "time": "学习时间",
+    "activeDays": "学习天数",
+    "days": "{{count}} 天",
+    "range": "{{from}} – {{to}}",
+    "lastWeekTitle": "上周",
+    "headlineEmpty": "新的一周，今天先做 5 道题吧",
+    "headlineUp": "比上周多做了 {{count}} 道题！",
+    "headlineSharper": "正确率比上周提高了 {{points}} 个百分点",
+    "headlineSteady": "稳定的一周，保持节奏",
+    "share": "分享本周",
+    "shareText": "我的 StudyPath 本周：{{answered}} 道题，正确率 {{accuracy}}%，{{minutes}} 分钟，连续 {{streak}} 天，等级 {{level}}。"
+  },
+  "reminder": {
+    "title": "学习提醒",
+    "time": "提醒时间",
+    "body": "在你选定的时间轻声提醒。已经学习过的日子会跳过，连续记录快中断时会提前提醒。",
+    "deniedTitle": "通知已关闭",
+    "deniedBody": "请在设置中允许 StudyPath 发送通知以接收提醒。",
+    "openSettings": "打开设置",
+    "streakTitle": "保持 {{count}} 天连续记录 🔥",
+    "streakBody": "今天 5 分钟就够了。",
+    "reviewTitle": "该复习了",
+    "reviewBody": "有 {{count}} 道题等待复习，趁记忆犹新把它们解决掉。",
+    "dailyTitle": "今日练习时间到了",
+    "dailyBody": "每天几道题，积少成多。继续上次的进度吧。"
+  },
+  "saved": {
+    "title": "已收藏的题目 ({{count}})",
+    "practiceAll": "全部练习",
+    "remove": "取消收藏"
   }
 }

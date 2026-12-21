@@ -8,6 +8,7 @@ import { Card, Pill, Stat } from '@/components/Card';
 import { Appear, CountUp, GrowBar, PressScale, Pulse } from '@/components/motion';
 import { Icon, type IconName } from '@/components/Icon';
 import { Screen } from '@/components/Screen';
+import { NewBadgeCard, WeeklyReportCard } from '@/features/engagement/components';
 import { colors, shadow } from '@/components/theme';
 import { TrendChart } from '@/components/TrendChart';
 import {
@@ -65,6 +66,7 @@ export default function HomeScreen() {
         />
       }
     >
+      <NewBadgeCard />
       <Appear index={0}>{latest.data === null ? <DiagnosticCard /> : <TodayHero />}</Appear>
       <Appear index={1}>
         <CoachCard />
@@ -84,6 +86,9 @@ export default function HomeScreen() {
         <StreakCard />
       </Appear>
       <Appear index={6}>
+        <WeeklyReportCard />
+      </Appear>
+      <Appear index={7}>
         <UsageLine />
       </Appear>
     </Screen>

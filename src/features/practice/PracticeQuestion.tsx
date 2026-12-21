@@ -327,7 +327,7 @@ export function PracticeQuestion({
             />
           ) : null}
           <ToolButton
-            icon={flagged ? 'flag' : 'flagOutline'}
+            icon={flagged ? 'bookmark' : 'bookmarkOutline'}
             label={flagged ? t('practice.flagged') : t('practice.flag')}
             active={flagged}
             activeColor={colors.warning}

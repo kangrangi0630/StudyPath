@@ -16,6 +16,7 @@ import { MistakeReasonsCard, PacingCard } from '@/features/insights/InsightCards
 import { MistakePatternsCard } from '@/features/ai/MistakePatternsCard';
 import { colors, shadow } from '@/components/theme';
 import { localDate } from '@/domain/dates';
+import { useSavedQuestions } from '@/features/engagement/api';
 import { dueRows, useMisconceptionGroups, useReviewQueue } from '@/features/review/api';
 import { CURRENT_EXAM, useQuestionPool, useStudyLanguage } from '@/features/study/api';
 import { deleteVocab, useSyncVocab, useVocabCards } from '@/features/vocab/api';
@@ -156,6 +157,76 @@ function TodayReview() {
           </Appear>
         );
       })}
+      <SavedQuestions />
+    </>
+  );
+}
+
+/** 연습 중 저장한 문제. 출제 가능성이 높거나 다시 보고 싶은 문제를 모아 둔다 */
+function SavedQuestions() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const pool = useQuestionPool();
+  const { saved, toggle } = useSavedQuestions();
+  const byId = new Map((pool.data ?? []).map((q) => [q.id, q]));
+  const items = saved.map((id) => byId.get(id)).filter((q) => q !== undefined);
+  if (items.length === 0) return null;
+  return (
+    <>
+      <View className="flex-row items-center justify-between px-1 pt-1">
+        <Text accessibilityRole="header" className="text-lg font-bold text-ink dark:text-white">
+          {t('saved.title', { count: items.length })}
+        </Text>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() =>
+            router.push({
+              pathname: '/practice/session',
+              params: { kind: 'ids', ids: items.map((q) => q.id).join(',') },
+            })
+          }
+          className="min-h-touch flex-row items-center gap-1"
+        >
+          <Icon name="play" size={12} color={colors.brand} />
+          <Text className="text-sm font-semibold text-brand">{t('saved.practiceAll')}</Text>
+        </Pressable>
+      </View>
+      {items.slice(0, 50).map((q, i) => (
+        <Appear key={q.id} index={Math.min(i, 8)}>
+          <PressScale
+            accessibilityRole="button"
+            onPress={() =>
+              router.push({ pathname: '/practice/[questionId]', params: { questionId: q.id } })
+            }
+            scaleTo={0.98}
+            style={shadow}
+            className="min-h-touch gap-2 rounded-3xl bg-white p-4 dark:bg-neutral-900"
+          >
+            <View className="flex-row items-center justify-between gap-2">
+              <Text
+                numberOfLines={1}
+                className="flex-1 text-xs font-bold uppercase tracking-wider text-brand dark:text-indigo-300"
+              >
+                {SKILL_NAMES.get(q.skillId) ?? ''}
+              </Text>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t('saved.remove')}
+                hitSlop={12}
+                onPress={() => toggle(q.id)}
+              >
+                <Icon name="bookmark" size={16} color={colors.brand} />
+              </Pressable>
+            </View>
+            <Text
+              numberOfLines={2}
+              className="text-[15px] leading-5 text-neutral-800 dark:text-neutral-200"
+            >
+              {preview(q.passage ?? q.stem)}
+            </Text>
+          </PressScale>
+        </Appear>
+      ))}
     </>
   );
 }

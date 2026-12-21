@@ -280,8 +280,8 @@
     "finish": "Hoàn thành",
     "done": "Xong",
     "strike": "Loại đáp án",
-    "flag": "Đánh dấu",
-    "flagged": "Đã đánh dấu",
+    "flag": "Lưu",
+    "flagged": "Đã lưu",
     "hideTimer": "Ẩn đồng hồ",
     "showTimer": "Hiện đồng hồ",
     "eliminateChoice": "Loại đáp án {{id}}",
@@ -298,7 +298,7 @@
     "noQuestions": "Hiện không có câu mới ở đây. Hãy thử kỹ năng khác hoặc ôn tập.",
     "summaryTitle": "Hoàn thành phiên",
     "summary": "Đúng {{correct}}/{{total}} câu",
-    "reviewFlagged": "Xem lại {{count}} câu đã đánh dấu",
+    "reviewFlagged": "Xem lại {{count}} câu đã lưu",
     "remainingShort": "Còn {{count}}/{{limit}}",
     "quickBody": "Câu hỏi chọn theo kỹ năng yếu nhất, trộn cả hai phần.",
     "start": "Bắt đầu",
@@ -621,5 +621,104 @@
     "liftBody": "Các kỹ năng xếp theo số điểm có thể tăng, dựa trên tần suất xuất hiện trong đề và mức thành thạo hiện tại.",
     "liftGain": "tối đa +{{points}}",
     "liftNote": "Ước tính. Chạm vào kỹ năng để luyện tập."
+  },
+  "achievements": {
+    "title": "Thành tích",
+    "level": "Cấp {{level}}",
+    "toNext": "Còn {{xp}} XP để lên cấp",
+    "noneYet": "Chỉ còn một câu nữa là có huy hiệu đầu tiên",
+    "badgeCount": "{{earned}}/{{total}} huy hiệu",
+    "earned": "Đã đạt",
+    "newBadge": "Huy hiệu mới",
+    "andMore": "và {{count}} huy hiệu khác",
+    "seeAll": "Xem tất cả",
+    "totalXp": "Tổng cộng {{xp}} XP",
+    "howToEarn": "Cách nhận XP",
+    "xp_correct": "Đúng ngay lần đầu",
+    "xp_wrong": "Đã thử (kể cả khi sai)",
+    "xp_review": "Câu ôn tập",
+    "xp_mock": "Câu thi thử",
+    "earnedTitle": "Đã đạt ({{count}})",
+    "lockedTitle": "Chưa mở khóa"
+  },
+  "badges": {
+    "first_step": {
+      "name": "Bước đầu tiên",
+      "desc": "Làm câu hỏi đầu tiên"
+    },
+    "century": {
+      "name": "Trăm câu",
+      "desc": "Làm {{count}} câu hỏi"
+    },
+    "marathon": {
+      "name": "Marathon",
+      "desc": "Làm {{count}} câu hỏi"
+    },
+    "streak_3": {
+      "name": "Khởi động",
+      "desc": "Học {{count}} ngày liên tiếp"
+    },
+    "streak_7": {
+      "name": "Bùng cháy",
+      "desc": "Học {{count}} ngày liên tiếp"
+    },
+    "streak_30": {
+      "name": "Không thể cản",
+      "desc": "Học {{count}} ngày liên tiếp"
+    },
+    "sharpshooter": {
+      "name": "Xạ thủ",
+      "desc": "Trả lời đúng liên tiếp {{count}} câu mới"
+    },
+    "comeback": {
+      "name": "Lội ngược dòng",
+      "desc": "Sửa {{count}} lỗi cũ khi ôn tập"
+    },
+    "skill_master": {
+      "name": "Bậc thầy kỹ năng",
+      "desc": "Đạt mức thành thạo cao ở {{count}} kỹ năng"
+    },
+    "mock_finisher": {
+      "name": "Sẵn sàng thi",
+      "desc": "Hoàn thành một bài thi thử"
+    },
+    "word_collector": {
+      "name": "Nhà sưu tầm từ",
+      "desc": "Lưu {{count}} từ vào sổ từ"
+    }
+  },
+  "weekly": {
+    "title": "Báo cáo tuần",
+    "answered": "Câu đã làm",
+    "time": "Thời gian học",
+    "activeDays": "Ngày đã học",
+    "days": "{{count}} ngày",
+    "range": "{{from}} – {{to}}",
+    "lastWeekTitle": "Tuần trước",
+    "headlineEmpty": "Tuần mới — bắt đầu với 5 câu hôm nay",
+    "headlineUp": "Nhiều hơn tuần trước {{count}} câu!",
+    "headlineSharper": "Độ chính xác tăng {{points}} điểm so với tuần trước",
+    "headlineSteady": "Một tuần đều đặn — giữ nhịp nhé",
+    "share": "Chia sẻ tuần của tôi",
+    "shareText": "Tuần StudyPath của tôi: {{answered}} câu, chính xác {{accuracy}}%, {{minutes}} phút, chuỗi {{streak}} ngày, cấp {{level}}."
+  },
+  "reminder": {
+    "title": "Nhắc học",
+    "time": "Giờ nhắc",
+    "body": "Nhắc nhẹ vào giờ bạn chọn. Bỏ qua những ngày bạn đã học và báo trước khi chuỗi ngày học sắp bị đứt.",
+    "deniedTitle": "Thông báo đang tắt",
+    "deniedBody": "Hãy cho phép StudyPath gửi thông báo trong Cài đặt để nhận lời nhắc.",
+    "openSettings": "Mở Cài đặt",
+    "streakTitle": "Giữ chuỗi {{count}} ngày 🔥",
+    "streakBody": "Hôm nay chỉ cần 5 phút là đủ.",
+    "reviewTitle": "Đến giờ ôn tập",
+    "reviewBody": "Có {{count}} câu cần ôn — làm ngay khi còn nhớ.",
+    "dailyTitle": "Đến giờ làm bài hôm nay",
+    "dailyBody": "Mỗi ngày vài câu sẽ tạo nên khác biệt. Tiếp tục nhé."
+  },
+  "saved": {
+    "title": "Câu đã lưu ({{count}})",
+    "practiceAll": "Luyện tất cả",
+    "remove": "Bỏ lưu"
   }
 }

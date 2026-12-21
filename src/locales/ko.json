@@ -280,8 +280,8 @@
     "finish": "마치기",
     "done": "완료",
     "strike": "선지 지우기",
-    "flag": "나중에 보기",
-    "flagged": "표시됨",
+    "flag": "저장",
+    "flagged": "저장됨",
     "hideTimer": "타이머 숨기기",
     "showTimer": "타이머 보기",
     "eliminateChoice": "{{id}} 선지 지우기",
@@ -298,7 +298,7 @@
     "noQuestions": "지금은 풀 새 문제가 없어요. 다른 스킬이나 복습을 해 보세요.",
     "summaryTitle": "세션 완료",
     "summary": "{{total}}문제 중 {{correct}}개 정답",
-    "reviewFlagged": "표시한 {{count}}문제 다시 보기",
+    "reviewFlagged": "저장한 {{count}}문제 다시 보기",
     "remainingShort": "{{count}}/{{limit}} 남음",
     "quickBody": "약한 스킬 위주로 두 영역을 섞어 골라 드려요.",
     "start": "시작하기",
@@ -621,5 +621,104 @@
     "liftBody": "시험 출제 비중과 지금 숙련도로 계산해, 올렸을 때 점수가 가장 많이 오르는 순서예요.",
     "liftGain": "최대 +{{points}}점",
     "liftNote": "근사치예요. 스킬을 누르면 바로 연습해요."
+  },
+  "achievements": {
+    "title": "업적",
+    "level": "레벨 {{level}}",
+    "toNext": "다음 레벨까지 {{xp}} XP",
+    "noneYet": "첫 배지까지 한 문제만 풀면 돼요",
+    "badgeCount": "배지 {{earned}}/{{total}}",
+    "earned": "획득",
+    "newBadge": "새 배지 획득",
+    "andMore": "외 {{count}}개",
+    "seeAll": "모두 보기",
+    "totalXp": "지금까지 {{xp}} XP를 모았어요",
+    "howToEarn": "XP 얻는 법",
+    "xp_correct": "처음 푼 문제 정답",
+    "xp_wrong": "틀려도 도전하면",
+    "xp_review": "복습 문제",
+    "xp_mock": "모의고사 문제",
+    "earnedTitle": "획득한 배지 ({{count}})",
+    "lockedTitle": "도전 중인 배지"
+  },
+  "badges": {
+    "first_step": {
+      "name": "첫걸음",
+      "desc": "첫 문제 풀기"
+    },
+    "century": {
+      "name": "백 문제",
+      "desc": "{{count}}문제 풀기"
+    },
+    "marathon": {
+      "name": "마라토너",
+      "desc": "{{count}}문제 풀기"
+    },
+    "streak_3": {
+      "name": "몸풀기",
+      "desc": "{{count}}일 연속 공부"
+    },
+    "streak_7": {
+      "name": "불타는 일주일",
+      "desc": "{{count}}일 연속 공부"
+    },
+    "streak_30": {
+      "name": "멈추지 않는 한 달",
+      "desc": "{{count}}일 연속 공부"
+    },
+    "sharpshooter": {
+      "name": "명사수",
+      "desc": "새 문제 {{count}}개 연속 정답"
+    },
+    "comeback": {
+      "name": "역전의 명수",
+      "desc": "복습에서 틀렸던 문제 {{count}}개 바로잡기"
+    },
+    "skill_master": {
+      "name": "스킬 마스터",
+      "desc": "스킬 {{count}}개 숙련도 강함 달성"
+    },
+    "mock_finisher": {
+      "name": "실전 준비 완료",
+      "desc": "모의고사 한 회 끝까지 풀기"
+    },
+    "word_collector": {
+      "name": "단어 수집가",
+      "desc": "단어장에 {{count}}개 저장"
+    }
+  },
+  "weekly": {
+    "title": "주간 리포트",
+    "answered": "푼 문제",
+    "time": "공부 시간",
+    "activeDays": "공부한 날",
+    "days": "{{count}}일",
+    "range": "{{from}} – {{to}}",
+    "lastWeekTitle": "지난주",
+    "headlineEmpty": "새로운 한 주, 오늘 5문제로 시작해요",
+    "headlineUp": "지난주보다 {{count}}문제 더 풀었어요!",
+    "headlineSharper": "정답률이 지난주보다 {{points}}%p 올랐어요",
+    "headlineSteady": "꾸준한 한 주였어요. 리듬을 이어가요",
+    "share": "이번 주 공유하기",
+    "shareText": "StudyPath 이번 주 기록: {{answered}}문제, 정답률 {{accuracy}}%, {{minutes}}분, {{streak}}일 연속, 레벨 {{level}}"
+  },
+  "reminder": {
+    "title": "학습 알림",
+    "time": "알림 시각",
+    "body": "정한 시각에 가볍게 알려 드려요. 이미 공부한 날은 건너뛰고, 연속 기록이 끊기기 직전엔 미리 알려 줘요.",
+    "deniedTitle": "알림이 꺼져 있어요",
+    "deniedBody": "설정에서 StudyPath 알림을 허용하면 학습 알림을 받을 수 있어요.",
+    "openSettings": "설정 열기",
+    "streakTitle": "{{count}}일 연속 기록을 지켜요 🔥",
+    "streakBody": "오늘 5분이면 충분해요.",
+    "reviewTitle": "복습할 시간이에요",
+    "reviewBody": "복습할 문제 {{count}}개가 기다려요. 기억이 남아 있을 때 정리해요.",
+    "dailyTitle": "오늘의 세트를 풀 시간",
+    "dailyBody": "하루 몇 문제가 점수를 바꿔요. 이어서 풀어 볼까요?"
+  },
+  "saved": {
+    "title": "저장한 문제 ({{count}})",
+    "practiceAll": "모두 풀기",
+    "remove": "저장 취소"
   }
 }
