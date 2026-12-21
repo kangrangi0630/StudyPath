@@ -5,7 +5,7 @@ import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 import { Button } from '@/components/Button';
 import { Card, MasteryBar, Pill } from '@/components/Card';
 import { Icon } from '@/components/Icon';
-import { Screen } from '@/components/Screen';
+import { Columns, Screen } from '@/components/Screen';
 import { colors } from '@/components/theme';
 import { masteryLevel } from '@/domain/scoring';
 import { CURRENT_EXAM, remainingNewQuestions, useProgress, useUsage } from '@/features/study/api';
@@ -78,49 +78,53 @@ export default function PracticeScreen() {
         <Button icon="play" label={t('mock.cardAction')} onPress={() => router.push('/mock')} />
       </Card>
 
-      {CURRENT_EXAM.sections.map((section, i) => (
-        <Card key={section.id} icon={i === 0 ? 'text' : 'math'} title={section.name}>
-          {section.domains.map((domain) => (
-            <View key={domain.id} className="gap-1">
-              <Text className="pt-2 text-xs font-bold uppercase tracking-wider text-neutral-400">
-                {domain.name}
-              </Text>
-              {domain.skills.map((skill) => {
-                const mastery = progress.data?.mastery.get(skill.id);
-                const total = pool.filter((q) => q.skillId === skill.id).length;
-                const unseen = pool.filter((q) => q.skillId === skill.id && !seen.has(q.id)).length;
-                const level =
-                  mastery === undefined
-                    ? t('practice.notMeasured')
-                    : t(`diagnostic.level.${masteryLevel(mastery)}`);
-                return (
-                  <Pressable
-                    key={skill.id}
-                    accessibilityRole="button"
-                    accessibilityLabel={`${skill.name}. ${level}. ${t('practice.unseen', { count: unseen, total })}`}
-                    disabled={unseen === 0}
-                    onPress={() => start({ kind: 'skill', skillId: skill.id })}
-                    style={unseen === 0 ? { opacity: 0.5 } : undefined}
-                    className="min-h-[60px] gap-2 rounded-2xl bg-neutral-50 px-4 py-3 active:opacity-70 dark:bg-neutral-800/60"
-                  >
-                    <View className="flex-row items-center justify-between gap-2">
-                      <Text className="flex-1 text-[15px] font-semibold text-ink dark:text-white">
-                        {skill.name}
+      <Columns>
+        {CURRENT_EXAM.sections.map((section, i) => (
+          <Card key={section.id} icon={i === 0 ? 'text' : 'math'} title={section.name}>
+            {section.domains.map((domain) => (
+              <View key={domain.id} className="gap-1">
+                <Text className="pt-2 text-xs font-bold uppercase tracking-wider text-neutral-400">
+                  {domain.name}
+                </Text>
+                {domain.skills.map((skill) => {
+                  const mastery = progress.data?.mastery.get(skill.id);
+                  const total = pool.filter((q) => q.skillId === skill.id).length;
+                  const unseen = pool.filter(
+                    (q) => q.skillId === skill.id && !seen.has(q.id),
+                  ).length;
+                  const level =
+                    mastery === undefined
+                      ? t('practice.notMeasured')
+                      : t(`diagnostic.level.${masteryLevel(mastery)}`);
+                  return (
+                    <Pressable
+                      key={skill.id}
+                      accessibilityRole="button"
+                      accessibilityLabel={`${skill.name}. ${level}. ${t('practice.unseen', { count: unseen, total })}`}
+                      onPress={() => start({ kind: 'skill', skillId: skill.id })}
+                      className="min-h-[60px] gap-2 rounded-2xl bg-neutral-50 px-4 py-3 active:opacity-70 dark:bg-neutral-800/60"
+                    >
+                      <View className="flex-row items-center justify-between gap-2">
+                        <Text className="flex-1 text-[15px] font-semibold text-ink dark:text-white">
+                          {skill.name}
+                        </Text>
+                        <Text className="text-xs font-medium text-neutral-500">{level}</Text>
+                        <Icon name="chevron" size={12} color="#94A3B8" />
+                      </View>
+                      <MasteryBar value={mastery} label={skill.name} />
+                      <Text className="text-xs text-neutral-500">
+                        {unseen === 0
+                          ? t('practice.allSeenMore')
+                          : t('practice.unseen', { count: unseen, total })}
                       </Text>
-                      <Text className="text-xs font-medium text-neutral-500">{level}</Text>
-                      <Icon name="chevron" size={12} color="#94A3B8" />
-                    </View>
-                    <MasteryBar value={mastery} label={skill.name} />
-                    <Text className="text-xs text-neutral-500">
-                      {t('practice.unseen', { count: unseen, total })}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-          ))}
-        </Card>
-      ))}
+                    </Pressable>
+                  );
+                })}
+              </View>
+            ))}
+          </Card>
+        ))}
+      </Columns>
     </Screen>
   );
 }

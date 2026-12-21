@@ -65,6 +65,22 @@ export default function HomeScreen() {
           }}
         />
       }
+      aside={
+        <>
+          <Appear index={4}>
+            <ScoreCard />
+          </Appear>
+          <Appear index={5}>
+            <StreakCard />
+          </Appear>
+          <Appear index={6}>
+            <WeeklyReportCard />
+          </Appear>
+          <Appear index={7}>
+            <UsageLine />
+          </Appear>
+        </>
+      }
     >
       <NewBadgeCard />
       <Appear index={0}>{latest.data === null ? <DiagnosticCard /> : <TodayHero />}</Appear>
@@ -74,23 +90,11 @@ export default function HomeScreen() {
       <Appear index={2}>
         <QuickActions />
       </Appear>
-      <Appear index={3}>
-        <ScoreCard />
-      </Appear>
       {progress.data ? (
-        <Appear index={4}>
+        <Appear index={3}>
           <ScoreLiftCard mastery={progress.data.mastery} />
         </Appear>
       ) : null}
-      <Appear index={5}>
-        <StreakCard />
-      </Appear>
-      <Appear index={6}>
-        <WeeklyReportCard />
-      </Appear>
-      <Appear index={7}>
-        <UsageLine />
-      </Appear>
     </Screen>
   );
 }

@@ -63,6 +63,45 @@ export function useRefreshCoachBrief(language: string) {
   });
 }
 
+/**
+ * 새 문제 더 만들기 → 새 문제 id 목록.
+ * 먼저 쌍둥이 문제(서버 템플릿, AI 없음, 수학 전 스킬·문법·연결어)를 만들고,
+ * 그 스킬을 지원하지 않으면 AI 생성으로 넘어간다.
+ */
+export function useGenerateMore() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: {
+      questionId?: string;
+      skillId?: string;
+      difficulty?: number;
+      count?: number;
+    }): Promise<string[]> => {
+      let ids: string[];
+      try {
+        ids = (
+          await invoke<{ question_ids: string[] }>('generate-similar', {
+            question_id: input.questionId,
+            skill_id: input.skillId,
+            difficulty: input.difficulty,
+            count: input.count ?? 1,
+          })
+        ).question_ids;
+      } catch (e) {
+        if (!(e instanceof AiError && e.code === 'twin_unsupported')) throw e;
+        const { question_id } = await invoke<{ question_id: string }>('generate-question', {
+          question_id: input.questionId,
+          skill_id: input.skillId,
+        });
+        ids = [question_id];
+      }
+      await queryClient.invalidateQueries({ queryKey: ['questions'] });
+      await queryClient.invalidateQueries({ queryKey: ['usage'] });
+      return ids;
+    },
+  });
+}
+
 /** AI 맞춤 문제 만들기 → 새 문제 id. 문제 목록 캐시를 새로 고친다 */
 export function useGenerateQuestion() {
   const queryClient = useQueryClient();

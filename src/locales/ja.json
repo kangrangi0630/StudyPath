@@ -316,7 +316,10 @@
     "questionN": "第{{n}}問",
     "secondTry": "2回目で正解",
     "retryWrong": "間違えた{{count}}問を解き直す",
-    "generateNew": "AIで新しい問題を作る"
+    "generateNew": "問題をもっと作る",
+    "makingMore": "新しい問題を作成中…",
+    "twinBadge": "類題",
+    "allSeenMore": "すべて解きました · タップで類題を作成"
   },
   "report": {
     "action": "報告",
@@ -442,7 +445,7 @@
     "makeQuestion": "AIおすすめ問題",
     "needData": "先に診断を受けてください",
     "generating": "問題を作成中…",
-    "generateSimilar": "AIで似た新しい問題を作る",
+    "generateSimilar": "類題を作る",
     "generatedBadge": "AI作成",
     "limitBody": "AI問題の作成はチューター1回分として数えます。プレミアムならもっと使えます。",
     "failedTitle": "問題を作成できませんでした",

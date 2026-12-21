@@ -316,7 +316,10 @@
     "questionN": "第 {{n}} 题",
     "secondTry": "第二次答对",
     "retryWrong": "重做 {{count}} 道错题",
-    "generateNew": "用 AI 生成新题"
+    "generateNew": "生成更多题目",
+    "makingMore": "正在为你生成新题目…",
+    "twinBadge": "变式题",
+    "allSeenMore": "已全部完成 · 点击生成新的变式题"
   },
   "report": {
     "action": "举报",
@@ -442,7 +445,7 @@
     "makeQuestion": "AI 专属题目",
     "needData": "请先完成诊断",
     "generating": "正在出题…",
-    "generateSimilar": "用 AI 生成相似新题",
+    "generateSimilar": "生成类似的新题",
     "generatedBadge": "AI 生成",
     "limitBody": "生成 AI 题目会消耗 1 次辅导次数。升级高级版可获得更多次数。",
     "failedTitle": "未能生成题目",

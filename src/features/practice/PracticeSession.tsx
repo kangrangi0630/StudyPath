@@ -1,6 +1,6 @@
 import { listSkills } from '@exam-content/index';
 import { useRouter } from 'expo-router';
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -12,9 +12,14 @@ import { Appear, Confetti, CountUp, GrowBar, haptic, PopIn } from '@/components/
 import { colors, shadow } from '@/components/theme';
 import { localDate } from '@/domain/dates';
 import { useSavedQuestions } from '@/features/engagement/api';
-import { AiError, useGenerateQuestion } from '@/features/ai/api';
+import { AiError, useGenerateMore } from '@/features/ai/api';
 import { fetchQuestionPool } from '@/features/diagnostic/api';
-import { pickPracticeItems, similarItems } from '@/domain/practice';
+import {
+  DEFAULT_MASTERY,
+  pickPracticeItems,
+  practiceDifficulty,
+  similarItems,
+} from '@/domain/practice';
 import { type QuestionOutcome, PracticeQuestion } from '@/features/practice/PracticeQuestion';
 import { dueRows, type ReviewRow, useReviewQueue } from '@/features/review/api';
 import {
@@ -130,9 +135,9 @@ export function PracticeSession({ params }: { params: SessionParams }) {
         remainingNewQuestions(usage.data),
       )}
       seen={progress.data.seen}
+      mastery={progress.data.mastery}
       weakestSkillId={
-        [...progress.data.mastery].sort((a, b) => a[1] - b[1])[0]?.[0] ??
-        progress.pool[0]?.skillId
+        [...progress.data.mastery].sort((a, b) => a[1] - b[1])[0]?.[0] ?? progress.pool[0]?.skillId
       }
       limitReachedAtStart={
         params.kind !== 'review' && params.kind !== 'ids' && remainingNewQuestions(usage.data) === 0
@@ -146,6 +151,7 @@ function SessionRunner({
   pool,
   initialQueue,
   seen,
+  mastery,
   weakestSkillId,
   limitReachedAtStart,
 }: {
@@ -153,6 +159,7 @@ function SessionRunner({
   pool: readonly Question[];
   initialQueue: Item[];
   seen: ReadonlySet<string>;
+  mastery: ReadonlyMap<string, number>;
   weakestSkillId: string | undefined;
   limitReachedAtStart: boolean;
 }) {
@@ -166,7 +173,7 @@ function SessionRunner({
   const saved = useSavedQuestions();
   const [limitReached, setLimitReached] = useState(limitReachedAtStart);
   const [done, setDone] = useState(false);
-  const generate = useGenerateQuestion();
+  const generate = useGenerateMore();
 
   const exit = () => {
     void invalidate();
@@ -185,23 +192,46 @@ function SessionRunner({
     }
   };
 
-  /** 풀 새 문제가 다 떨어졌을 때: 집중 스킬(없으면 가장 약한 스킬)로 AI 새 문제를 만든다 */
+  /**
+   * 풀 새 문제가 다 떨어졌을 때: 집중 스킬(없으면 가장 약한 스킬)로 쌍둥이 문제 5개를 만든다.
+   * 쌍둥이를 지원하지 않는 스킬은 AI가 1개를 만든다. 처음 한 번은 자동으로 시작한다.
+   */
   const freshSkillId =
     params.kind === 'skill' ? params.skillId : (params.skillIds?.[0] ?? weakestSkillId);
+  const freshKind = params.kind !== 'review' && params.kind !== 'ids';
   const generateFresh = () => {
     if (!freshSkillId) return;
     generate.mutate(
-      { skillId: freshSkillId },
       {
-        onSuccess: async (id) => {
+        skillId: freshSkillId,
+        difficulty: practiceDifficulty(mastery.get(freshSkillId) ?? DEFAULT_MASTERY),
+        count: 5,
+      },
+      {
+        onSuccess: async (ids) => {
           const fresh = await fetchQuestionPool(CURRENT_EXAM, { includeGenerated: true });
-          const question = fresh.find((q) => q.id === id);
-          if (question) setQueue([{ question, context: 'practice' }]);
+          const byId = new Map(fresh.map((q) => [q.id, q]));
+          const items = ids.flatMap((id) => {
+            const question = byId.get(id);
+            return question ? [{ question, context: 'practice' as const }] : [];
+          });
+          if (items.length) {
+            setQueue(items);
+            setIndex(0);
+          }
         },
         onError: onAiError,
       },
     );
   };
+  const autoStarted = useRef(false);
+  useEffect(() => {
+    if (queue.length === 0 && freshKind && freshSkillId && !limitReached && !autoStarted.current) {
+      autoStarted.current = true;
+      generateFresh();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [queue.length]);
 
   if (limitReached) {
     return (
@@ -232,9 +262,14 @@ function SessionRunner({
     return (
       <Centered>
         <Text className="text-center text-base text-neutral-700 dark:text-neutral-300">
-          {params.kind === 'review' ? t('review.nothingDue') : t('practice.noQuestions')}
+          {generate.isPending
+            ? t('practice.makingMore')
+            : params.kind === 'review'
+              ? t('review.nothingDue')
+              : t('practice.noQuestions')}
         </Text>
-        {params.kind !== 'review' && params.kind !== 'ids' && freshSkillId ? (
+        {generate.isPending ? <ActivityIndicator accessibilityLabel={t('ai.generating')} /> : null}
+        {freshKind && freshSkillId && !generate.isPending ? (
           <Button
             label={generate.isPending ? t('ai.generating') : t('practice.generateNew')}
             disabled={generate.isPending}
@@ -453,9 +488,9 @@ function SessionRunner({
     generate.mutate(
       { questionId: current.question.id },
       {
-        onSuccess: async (id) => {
+        onSuccess: async (ids) => {
           const fresh = await fetchQuestionPool(CURRENT_EXAM, { includeGenerated: true });
-          const question = fresh.find((q) => q.id === id);
+          const question = fresh.find((q) => q.id === ids[0]);
           if (!question) return;
           setQueue((prev) => [
             ...prev.slice(0, at + 1),
@@ -505,7 +540,7 @@ function SessionRunner({
         onFinished={(o) => setOutcomes((prev) => [...prev, o])}
         onNext={next}
         onSimilar={unseenSimilarExists ? similar : undefined}
-        onAiSimilar={current.question.answerFormat === 'choice' ? aiSimilar : undefined}
+        onAiSimilar={aiSimilar}
         aiBusy={generate.isPending}
         onLimitReached={() => setLimitReached(true)}
         isLast={isLast}

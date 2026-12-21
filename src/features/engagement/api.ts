@@ -127,7 +127,10 @@ export function useSavedQuestions() {
       const { error } = on
         ? await supabase
             .from('saved_questions')
-            .upsert({ question_id: id }, { onConflict: 'user_id,question_id', ignoreDuplicates: true })
+            .upsert(
+              { question_id: id },
+              { onConflict: 'user_id,question_id', ignoreDuplicates: true },
+            )
         : await supabase.from('saved_questions').delete().eq('question_id', id);
       if (error) throw error;
     },

@@ -316,7 +316,10 @@
     "questionN": "Question {{n}}",
     "secondTry": "Correct on the second try",
     "retryWrong": "Retry {{count}} missed",
-    "generateNew": "Make a new question with AI"
+    "generateNew": "Make more questions",
+    "makingMore": "Making new questions for you…",
+    "twinBadge": "Twin",
+    "allSeenMore": "All done · tap for new twin questions"
   },
   "report": {
     "action": "Report",
@@ -442,7 +445,7 @@
     "makeQuestion": "AI question for me",
     "needData": "Take the diagnostic first",
     "generating": "Creating a question…",
-    "generateSimilar": "AI: make a similar question",
+    "generateSimilar": "Make a similar new question",
     "generatedBadge": "AI-made",
     "limitBody": "Making an AI question uses one tutor message. Upgrade to Premium for more.",
     "failedTitle": "Couldn't create a question",

@@ -276,6 +276,11 @@ export function PracticeQuestion({
                 <Icon name="sparkles" size={13} color={colors.ai} />
               </View>
             ) : null}
+            {question.twin ? (
+              <View className="rounded-full bg-indigo-50 px-2 py-1 dark:bg-indigo-950">
+                <Text className="text-[11px] font-bold text-brand">{t('practice.twinBadge')}</Text>
+              </View>
+            ) : null}
             <View className="shrink gap-0.5">
               <Text
                 numberOfLines={1}

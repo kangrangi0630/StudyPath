@@ -93,9 +93,7 @@ export default function WeeklyReportScreen() {
                 <MiniStat
                   value={t('weekly.days', { count: report.thisWeek.activeDays })}
                   label={t('weekly.activeDays')}
-                  delta={
-                    <Delta value={report.thisWeek.activeDays - report.lastWeek.activeDays} />
-                  }
+                  delta={<Delta value={report.thisWeek.activeDays - report.lastWeek.activeDays} />}
                 />
               </View>
             </Appear>

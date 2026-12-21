@@ -79,7 +79,50 @@ export default function ProfileScreen() {
     : null;
   const daysLeft = p?.test_date ? daysBetween(localDate(), p.test_date) : null;
   return (
-    <Screen title={t('tabs.profile')}>
+    <Screen
+      title={t('tabs.profile')}
+      aside={
+        <>
+          <ReminderCard />
+
+          <Card icon="gear" title={t('profile.language')}>
+            <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+              {t('profile.languageBody')}
+            </Text>
+            <LanguagePicker />
+          </Card>
+
+          <Card icon="book" title={t('profile.about')}>
+            <View>
+              <LinkRow icon="lock" label={t('profile.privacy')} url={PRIVACY_URL} />
+              <LinkRow icon="doc" label={t('profile.terms')} url={TERMS_URL} />
+              {SUPPORT_EMAIL ? (
+                <ListRow
+                  icon="envelope"
+                  title={t('profile.support')}
+                  onPress={() => void Linking.openURL(`mailto:${SUPPORT_EMAIL}`)}
+                />
+              ) : null}
+            </View>
+            <NotAffiliatedNotice />
+          </Card>
+
+          <View style={shadow} className="rounded-3xl bg-white px-5 py-1 dark:bg-neutral-900">
+            <ListRow
+              icon="signOut"
+              title={t('common.signOut')}
+              onPress={() => void signOutEverywhere()}
+            />
+          </View>
+          <Button
+            variant="link"
+            label={t('account.delete')}
+            onPress={confirmDelete}
+            loading={busy === 'delete'}
+          />
+        </>
+      }
+    >
       {/* 머리: 이니셜 아바타 · 이름 · 이메일 · 학습 요약 */}
       <View style={shadow} className="gap-4 rounded-3xl bg-white p-5 dark:bg-neutral-900">
         <View className="flex-row items-center gap-4">
@@ -175,44 +218,6 @@ export default function ProfileScreen() {
           />
         </View>
       </Card>
-
-      <ReminderCard />
-
-      <Card icon="gear" title={t('profile.language')}>
-        <Text className="text-sm text-neutral-500 dark:text-neutral-400">
-          {t('profile.languageBody')}
-        </Text>
-        <LanguagePicker />
-      </Card>
-
-      <Card icon="book" title={t('profile.about')}>
-        <View>
-          <LinkRow icon="lock" label={t('profile.privacy')} url={PRIVACY_URL} />
-          <LinkRow icon="doc" label={t('profile.terms')} url={TERMS_URL} />
-          {SUPPORT_EMAIL ? (
-            <ListRow
-              icon="envelope"
-              title={t('profile.support')}
-              onPress={() => void Linking.openURL(`mailto:${SUPPORT_EMAIL}`)}
-            />
-          ) : null}
-        </View>
-        <NotAffiliatedNotice />
-      </Card>
-
-      <View style={shadow} className="rounded-3xl bg-white px-5 py-1 dark:bg-neutral-900">
-        <ListRow
-          icon="signOut"
-          title={t('common.signOut')}
-          onPress={() => void signOutEverywhere()}
-        />
-      </View>
-      <Button
-        variant="link"
-        label={t('account.delete')}
-        onPress={confirmDelete}
-        loading={busy === 'delete'}
-      />
     </Screen>
   );
 }

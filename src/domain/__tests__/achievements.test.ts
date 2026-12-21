@@ -59,7 +59,12 @@ describe('배지', () => {
   it('진행도는 목표에서 멈추고 달성 여부를 표시', () => {
     const badges = computeBadges({ ...base, attempts: [first(true)], longestStreak: 4 });
     const byId = new Map(badges.map((b) => [b.id, b]));
-    expect(byId.get('first_step')).toEqual({ id: 'first_step', goal: 1, progress: 1, earned: true });
+    expect(byId.get('first_step')).toEqual({
+      id: 'first_step',
+      goal: 1,
+      progress: 1,
+      earned: true,
+    });
     expect(byId.get('streak_3')?.earned).toBe(true);
     expect(byId.get('streak_7')).toMatchObject({ progress: 4, earned: false });
     expect(byId.get('century')).toMatchObject({ progress: 1, earned: false });

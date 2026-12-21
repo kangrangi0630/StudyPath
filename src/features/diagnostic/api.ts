@@ -8,7 +8,12 @@ import type { DiagnosticResult } from '@/domain/scoring';
 import { useAuthStore } from '@/features/auth/store';
 import { supabase } from '@/lib/supabase';
 
-export type DiagnosticQuestion = DiagnosticItem & QuestionContent & { generated?: boolean };
+export type DiagnosticQuestion = DiagnosticItem &
+  QuestionContent & {
+    generated?: boolean;
+    /** 서버 템플릿으로 만든 쌍둥이 문제 */
+    twin?: boolean;
+  };
 
 type QuestionRow = {
   id: string;
@@ -18,7 +23,7 @@ type QuestionRow = {
   stem: string;
   answer_format: 'choice' | 'numeric';
   choices: { id: string; text: string }[] | null;
-  source: 'original' | 'generated';
+  source: 'original' | 'generated' | 'twin';
 };
 
 /** 시험의 공개 문항 (정답 없이). 스킬의 영역·도메인은 콘텐츠 정의에서 붙인다 */
@@ -50,6 +55,7 @@ export async function fetchQuestionPool(
         answerFormat: row.answer_format,
         choices: row.choices,
         generated: row.source === 'generated',
+        twin: row.source === 'twin',
       },
     ];
   });

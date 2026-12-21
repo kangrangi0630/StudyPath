@@ -59,7 +59,10 @@ export function LevelProgress({ level }: { level: Level }) {
         <Text className="text-base font-bold text-ink dark:text-white">
           {t('achievements.level', { level: level.level })}
         </Text>
-        <Text className="text-xs font-semibold text-neutral-500" style={{ fontVariant: ['tabular-nums'] }}>
+        <Text
+          className="text-xs font-semibold text-neutral-500"
+          style={{ fontVariant: ['tabular-nums'] }}
+        >
           {level.xpIntoLevel} / {level.xpForNext} XP
         </Text>
       </View>
@@ -418,9 +421,11 @@ export function ReminderCard() {
 
 export function SectionTitle({ children }: { children: string }) {
   return (
-    <Text accessibilityRole="header" className="px-1 pt-1 text-lg font-bold text-ink dark:text-white">
+    <Text
+      accessibilityRole="header"
+      className="px-1 pt-1 text-lg font-bold text-ink dark:text-white"
+    >
       {children}
     </Text>
   );
 }
-

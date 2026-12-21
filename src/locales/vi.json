@@ -316,7 +316,10 @@
     "questionN": "Câu {{n}}",
     "secondTry": "Đúng ở lần thử thứ hai",
     "retryWrong": "Làm lại {{count}} câu sai",
-    "generateNew": "Tạo câu hỏi mới bằng AI"
+    "generateNew": "Tạo thêm câu hỏi",
+    "makingMore": "Đang tạo câu hỏi mới…",
+    "twinBadge": "Song sinh",
+    "allSeenMore": "Đã làm hết · chạm để tạo câu hỏi song sinh mới"
   },
   "report": {
     "action": "Báo cáo",
@@ -442,7 +445,7 @@
     "makeQuestion": "Câu hỏi AI cho tôi",
     "needData": "Hãy làm bài chẩn đoán trước",
     "generating": "Đang tạo câu hỏi…",
-    "generateSimilar": "AI: tạo câu tương tự mới",
+    "generateSimilar": "Tạo câu hỏi tương tự",
     "generatedBadge": "Do AI tạo",
     "limitBody": "Tạo câu hỏi AI tính là một tin nhắn gia sư. Nâng cấp Premium để dùng nhiều hơn.",
     "failedTitle": "Không thể tạo câu hỏi",
