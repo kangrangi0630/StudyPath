@@ -29,6 +29,7 @@ import {
   useStudyLanguage,
   useUsage,
 } from '@/features/study/api';
+import { useLayout } from '@/hooks/useLayout';
 import { examName } from '@/lib/examNames';
 
 export default function HomeScreen() {
@@ -39,6 +40,7 @@ export default function HomeScreen() {
   const profile = useProfile();
   const streak = useStreak();
   const name = profile.data?.display_name;
+  const { isWide } = useLayout();
 
   return (
     <Screen
@@ -68,29 +70,44 @@ export default function HomeScreen() {
           <Appear index={4}>
             <ScoreCard />
           </Appear>
+          {/* iPad 두 단: 코치 카드를 오른쪽으로 옮겨 두 단 높이를 맞춘다 */}
+          {isWide ? (
+            <Appear index={5}>
+              <CoachCard />
+            </Appear>
+          ) : null}
           <Appear index={5}>
             <StreakCard />
           </Appear>
           <Appear index={6}>
             <WeeklyReportCard />
           </Appear>
-          <Appear index={7}>
-            <UsageLine />
-          </Appear>
+          {isWide ? null : (
+            <Appear index={7}>
+              <UsageLine />
+            </Appear>
+          )}
         </>
       }
     >
       <NewBadgeCard />
       <Appear index={0}>{latest.data === null ? <DiagnosticCard /> : <TodayHero />}</Appear>
-      <Appear index={1}>
-        <CoachCard />
-      </Appear>
+      {isWide ? null : (
+        <Appear index={1}>
+          <CoachCard />
+        </Appear>
+      )}
       <Appear index={2}>
         <QuickActions />
       </Appear>
       {progress.data ? (
         <Appear index={3}>
           <ScoreLiftCard mastery={progress.data.mastery} />
+        </Appear>
+      ) : null}
+      {isWide ? (
+        <Appear index={7}>
+          <UsageLine />
         </Appear>
       ) : null}
     </Screen>

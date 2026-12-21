@@ -364,6 +364,7 @@ export function PracticeQuestion({
           <View className="flex-1">
             <QuestionView
               single={panel !== null}
+              alignStart={showDockedCalc}
               question={question}
               answer={answer}
               onAnswerChange={setAnswer}
@@ -393,7 +394,7 @@ export function PracticeQuestion({
         </View>
 
         <ResultPanel
-          split={isSplit && panel === null}
+          split={isSplit && panel === null && (!!question.passage || showDockedCalc)}
           phase={phase}
           correct={result?.is_correct ?? null}
           correctAnswer={correctAnswer}

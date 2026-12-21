@@ -43,6 +43,8 @@ export type QuestionTools = {
 export type QuestionReveal = { correctAnswer: string | null; selected: string; correct: boolean };
 
 type QuestionViewProps = {
+  /** 옆에 다른 패널(계산기)이 붙어 있을 때: 가운데 정렬 대신 패널 쪽에 붙여 빈 틈을 없앤다 */
+  alignStart?: boolean;
   question: QuestionContent;
   answer: string;
   onAnswerChange: (answer: string) => void;
@@ -71,6 +73,7 @@ export function QuestionView({
   footer,
   single,
   scrollToFooterKey,
+  alignStart,
 }: QuestionViewProps) {
   const { t } = useTranslation();
   const { isSplit } = useLayout();
@@ -280,7 +283,13 @@ export function QuestionView({
     <ScrollView
       ref={scrollRef}
       className="flex-1"
-      contentContainerClassName="mx-auto w-full max-w-2xl gap-6 p-5 pb-8"
+      contentContainerClassName={`w-full gap-6 pb-8 ${
+        alignStart
+          ? 'max-w-[760px] px-10 py-8'
+          : isSplit
+            ? 'mx-auto max-w-[760px] px-10 py-8'
+            : 'mx-auto max-w-2xl p-5'
+      }`}
       keyboardShouldPersistTaps="handled"
     >
       {passage}

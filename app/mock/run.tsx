@@ -433,6 +433,7 @@ export default function MockRunScreen() {
             <View className="flex-1">
               <QuestionView
                 key={current.id}
+                alignStart={isSplit && tools.includes('calculator') && calcDocked}
                 question={current}
                 answer={answers.get(current.id) ?? ''}
                 onAnswerChange={(value) =>

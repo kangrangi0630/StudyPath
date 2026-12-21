@@ -10,7 +10,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { Appear, PressScale } from '@/components/motion';
 import { Icon } from '@/components/Icon';
 import { colors, shadow } from '@/components/theme';
-import { Columns, Screen } from '@/components/Screen';
+import { Screen } from '@/components/Screen';
 import { useLayout } from '@/hooks/useLayout';
 import { CURRENT_EXAM, useUsage } from '@/features/study/api';
 import { deleteTutorSession, useTutorSessions } from '@/features/tutor/api';
@@ -27,6 +27,8 @@ export default function TutorScreen() {
   // iPad: 화면이 넓으니 스킬 목록을 처음부터 펼쳐 두 영역을 나란히 보여준다
   const { isSplit, isWide } = useLayout();
   const showSkills = picking || isSplit;
+  // 대화가 있을 때만 오른쪽 단에 둔다. 없으면 빈 단이 생기니 스킬 목록을 넓게 쓴다
+  const sideRecent = isWide && (sessions.data?.length ?? 0) > 0;
 
   const remove = (id: string) =>
     Alert.alert(t('tutor.deleteTitle'), undefined, [
@@ -106,7 +108,7 @@ export default function TutorScreen() {
   return (
     <Screen
       wide
-      aside={isWide ? recent : undefined}
+      aside={sideRecent ? recent : undefined}
       title={t('tabs.tutor')}
       subtitle={t('tutor.subtitle')}
       right={
@@ -132,7 +134,7 @@ export default function TutorScreen() {
           {t('tutor.conceptCardBody')}
         </Text>
         {showSkills ? (
-          <Columns>
+          <>
             {CURRENT_EXAM.sections.map((section) => (
               <View key={section.id} className="gap-1 rounded-2xl bg-white p-3 dark:bg-neutral-900">
                 <View className="flex-row items-center gap-2 px-1 pb-1">
@@ -145,21 +147,30 @@ export default function TutorScreen() {
                     {examName(section.id)}
                   </Text>
                 </View>
-                {SKILLS.filter((p) => p.sectionId === section.id).map((p) => (
-                  <ListRow
-                    key={p.skill.id}
-                    title={examName(p.skill.id)}
-                    onPress={() =>
-                      router.push({
-                        pathname: '/tutor/chat',
-                        params: { mode: 'concept', skillId: p.skill.id },
-                      })
-                    }
-                  />
-                ))}
+                <View className={isSplit ? 'flex-row flex-wrap' : undefined}>
+                  {SKILLS.filter((p) => p.sectionId === section.id).map((p) => (
+                    <View
+                      key={p.skill.id}
+                      style={
+                        isSplit ? { width: isWide && !sideRecent ? '33.333%' : '50%' } : undefined
+                      }
+                      className={isSplit ? 'pr-3' : undefined}
+                    >
+                      <ListRow
+                        title={examName(p.skill.id)}
+                        onPress={() =>
+                          router.push({
+                            pathname: '/tutor/chat',
+                            params: { mode: 'concept', skillId: p.skill.id },
+                          })
+                        }
+                      />
+                    </View>
+                  ))}
+                </View>
               </View>
             ))}
-          </Columns>
+          </>
         ) : (
           <Button
             variant="ai"
@@ -170,7 +181,7 @@ export default function TutorScreen() {
         )}
       </Card>
 
-      {isWide ? null : recent}
+      {sideRecent ? null : recent}
     </Screen>
   );
 }

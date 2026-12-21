@@ -36,7 +36,10 @@ export function Card({
   children,
   right,
   tone = 'default',
+  fill,
 }: {
+  /** 나란히 놓인 카드끼리 높이를 맞출 때 (남는 높이를 채운다) */
+  fill?: boolean;
   title?: string;
   /** 제목 위 작은 글씨 (예: "AI 코치") */
   eyebrow?: string;
@@ -48,7 +51,7 @@ export function Card({
   return (
     <View
       style={tone === 'muted' ? undefined : shadow}
-      className={`gap-3 rounded-3xl p-5 ${surface[tone]}`}
+      className={`gap-3 rounded-3xl p-5 ${fill ? 'grow' : ''} ${surface[tone]}`}
     >
       {tone === 'brand' ? (
         <LinearGradient

@@ -81,7 +81,7 @@ export function Columns({ children, wideOnly }: { children: ReactNode; wideOnly?
   const { isSplit, isWide } = useLayout();
   if (!(wideOnly ? isWide : isSplit)) return <>{children}</>;
   return (
-    <View className="flex-row items-start gap-4">
+    <View className={`flex-row gap-4 ${wideOnly ? 'items-stretch' : 'items-start'}`}>
       {(Array.isArray(children) ? children : [children]).map((child, i) => (
         <View key={i} className="flex-1 gap-4">
           {child}
