@@ -1,7 +1,10 @@
 import type { ChoiceId, Difficulty, SeedQuestion } from '../types';
 
+import { MORE_MATH_DRAFTS } from './sat-math-more.ts';
+import { MORE_RW_DRAFTS } from './sat-rw-more.ts';
+
 /**
- * 개발용 SAT 스타일 샘플 문제 30개 (R&W 15, Math 15).
+ * SAT 스타일 문제. 처음 30개(R&W 15, Math 15)와 추가분(sat-rw-more, sat-math-more).
  * 모두 이 프로젝트에서 직접 작성했다. 공식 시험 문제를 복제하지 않는다.
  * 지문 속 인물·작품은 실존 인물(Amelia Earhart)을 제외하고 모두 가상이다.
  *
@@ -9,7 +12,7 @@ import type { ChoiceId, Difficulty, SeedQuestion } from '../types';
  * 선택지의 m은 그 스킬의 오개념 태그 slug.
  */
 
-type Draft = {
+export type Draft = {
   key: string;
   skillId: string;
   difficulty: Difficulty;
@@ -622,4 +625,8 @@ const drafts: Draft[] = [
   },
 ];
 
-export const SAT_SEED_QUESTIONS: SeedQuestion[] = drafts.map(build);
+export const SAT_SEED_QUESTIONS: SeedQuestion[] = [
+  ...drafts,
+  ...MORE_RW_DRAFTS,
+  ...MORE_MATH_DRAFTS,
+].map(build);

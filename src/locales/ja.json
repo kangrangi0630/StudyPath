@@ -315,7 +315,8 @@
     "byQuestion": "問題ごとの結果",
     "questionN": "第{{n}}問",
     "secondTry": "2回目で正解",
-    "retryWrong": "間違えた{{count}}問を解き直す"
+    "retryWrong": "間違えた{{count}}問を解き直す",
+    "generateNew": "AIで新しい問題を作る"
   },
   "report": {
     "action": "報告",

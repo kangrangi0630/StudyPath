@@ -315,7 +315,8 @@
     "byQuestion": "Kết quả từng câu",
     "questionN": "Câu {{n}}",
     "secondTry": "Đúng ở lần thử thứ hai",
-    "retryWrong": "Làm lại {{count}} câu sai"
+    "retryWrong": "Làm lại {{count}} câu sai",
+    "generateNew": "Tạo câu hỏi mới bằng AI"
   },
   "report": {
     "action": "Báo cáo",

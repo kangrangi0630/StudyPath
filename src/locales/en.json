@@ -315,7 +315,8 @@
     "byQuestion": "Question by question",
     "questionN": "Question {{n}}",
     "secondTry": "Correct on the second try",
-    "retryWrong": "Retry {{count}} missed"
+    "retryWrong": "Retry {{count}} missed",
+    "generateNew": "Make a new question with AI"
   },
   "report": {
     "action": "Report",

@@ -130,6 +130,10 @@ export function PracticeSession({ params }: { params: SessionParams }) {
         remainingNewQuestions(usage.data),
       )}
       seen={progress.data.seen}
+      weakestSkillId={
+        [...progress.data.mastery].sort((a, b) => a[1] - b[1])[0]?.[0] ??
+        progress.pool[0]?.skillId
+      }
       limitReachedAtStart={
         params.kind !== 'review' && params.kind !== 'ids' && remainingNewQuestions(usage.data) === 0
       }
@@ -142,12 +146,14 @@ function SessionRunner({
   pool,
   initialQueue,
   seen,
+  weakestSkillId,
   limitReachedAtStart,
 }: {
   params: SessionParams;
   pool: readonly Question[];
   initialQueue: Item[];
   seen: ReadonlySet<string>;
+  weakestSkillId: string | undefined;
   limitReachedAtStart: boolean;
 }) {
   const { t } = useTranslation();
@@ -165,6 +171,36 @@ function SessionRunner({
   const exit = () => {
     void invalidate();
     router.back();
+  };
+
+  const onAiError = (e: unknown) => {
+    const code = e instanceof AiError ? e.code : 'network';
+    if (code === 'tutor_limit') {
+      Alert.alert(t('limits.tutorTitle'), t('ai.limitBody'), [
+        { text: t('common.cancel'), style: 'cancel' },
+        { text: t('paywall.upgrade'), onPress: () => router.push('/paywall') },
+      ]);
+    } else {
+      Alert.alert(t('ai.failedTitle'), t('ai.failedBody'));
+    }
+  };
+
+  /** 풀 새 문제가 다 떨어졌을 때: 집중 스킬(없으면 가장 약한 스킬)로 AI 새 문제를 만든다 */
+  const freshSkillId =
+    params.kind === 'skill' ? params.skillId : (params.skillIds?.[0] ?? weakestSkillId);
+  const generateFresh = () => {
+    if (!freshSkillId) return;
+    generate.mutate(
+      { skillId: freshSkillId },
+      {
+        onSuccess: async (id) => {
+          const fresh = await fetchQuestionPool(CURRENT_EXAM, { includeGenerated: true });
+          const question = fresh.find((q) => q.id === id);
+          if (question) setQueue([{ question, context: 'practice' }]);
+        },
+        onError: onAiError,
+      },
+    );
   };
 
   if (limitReached) {
@@ -198,7 +234,18 @@ function SessionRunner({
         <Text className="text-center text-base text-neutral-700 dark:text-neutral-300">
           {params.kind === 'review' ? t('review.nothingDue') : t('practice.noQuestions')}
         </Text>
-        <Button label={t('practice.exit')} onPress={exit} />
+        {params.kind !== 'review' && params.kind !== 'ids' && freshSkillId ? (
+          <Button
+            label={generate.isPending ? t('ai.generating') : t('practice.generateNew')}
+            disabled={generate.isPending}
+            onPress={generateFresh}
+          />
+        ) : null}
+        <Button
+          variant={params.kind === 'review' ? 'primary' : 'secondary'}
+          label={t('practice.exit')}
+          onPress={exit}
+        />
       </Centered>
     );
   }
@@ -417,17 +464,7 @@ function SessionRunner({
           ]);
           setIndex(at + 1);
         },
-        onError: (e) => {
-          const code = e instanceof AiError ? e.code : 'network';
-          if (code === 'tutor_limit') {
-            Alert.alert(t('limits.tutorTitle'), t('ai.limitBody'), [
-              { text: t('common.cancel'), style: 'cancel' },
-              { text: t('paywall.upgrade'), onPress: () => router.push('/paywall') },
-            ]);
-          } else {
-            Alert.alert(t('ai.failedTitle'), t('ai.failedBody'));
-          }
-        },
+        onError: onAiError,
       },
     );
   };

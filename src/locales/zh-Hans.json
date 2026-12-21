@@ -315,7 +315,8 @@
     "byQuestion": "逐题结果",
     "questionN": "第 {{n}} 题",
     "secondTry": "第二次答对",
-    "retryWrong": "重做 {{count}} 道错题"
+    "retryWrong": "重做 {{count}} 道错题",
+    "generateNew": "用 AI 生成新题"
   },
   "report": {
     "action": "举报",

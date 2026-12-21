@@ -295,7 +295,7 @@
     "addedToReview": "복습 목록에 넣었어요. 내일 다시 나와요.",
     "explanation": "해설",
     "unreviewedTranslation": "기계 번역 (검수 전)",
-    "noQuestions": "지금은 풀 새 문제가 없어요. 다른 스킬이나 복습을 해 보세요.",
+    "noQuestions": "이 범위의 새 문제를 모두 풀었어요. AI로 새 문제를 만들거나 복습을 해 보세요.",
     "summaryTitle": "세션 완료",
     "summary": "{{total}}문제 중 {{correct}}개 정답",
     "reviewFlagged": "저장한 {{count}}문제 다시 보기",
@@ -315,7 +315,8 @@
     "byQuestion": "문제별 결과",
     "questionN": "{{n}}번 문제",
     "secondTry": "두 번째 시도에 정답",
-    "retryWrong": "틀린 {{count}}문제 다시 풀기"
+    "retryWrong": "틀린 {{count}}문제 다시 풀기",
+    "generateNew": "AI로 새 문제 만들기"
   },
   "report": {
     "action": "신고",

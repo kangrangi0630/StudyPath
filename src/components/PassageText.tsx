@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { Text } from 'react-native';
+import { Text, View } from 'react-native';
 
 import { MathText } from '@/components/MathText';
 
@@ -34,6 +34,74 @@ function tokenStyle(token: Token) {
   };
 }
 
+export type PassageBlock = { kind: 'text'; text: string } | { kind: 'table'; rows: string[][] };
+
+/** 지문을 글 부분과 Markdown 표(`| a | b |` 줄들)로 나눈다. 구분선(`|---|`)은 버린다 */
+export function splitPassageBlocks(text: string): PassageBlock[] {
+  const blocks: PassageBlock[] = [];
+  let lines: string[] = [];
+  let rows: string[][] = [];
+  const flushText = () => {
+    const joined = lines.join('\n').trim();
+    if (joined) blocks.push({ kind: 'text', text: joined });
+    lines = [];
+  };
+  const flushTable = () => {
+    if (rows.length) blocks.push({ kind: 'table', rows });
+    rows = [];
+  };
+  for (const line of text.split('\n')) {
+    const trimmed = line.trim();
+    if (trimmed.startsWith('|') && trimmed.endsWith('|')) {
+      flushText();
+      if (/^\|[\s:|-]+\|$/.test(trimmed)) continue;
+      rows.push(
+        trimmed
+          .slice(1, -1)
+          .split('|')
+          .map((c) => c.trim()),
+      );
+    } else {
+      flushTable();
+      lines.push(line);
+    }
+  }
+  flushTable();
+  flushText();
+  return blocks;
+}
+
+/** 지문 속 표: 첫 줄은 머리글 */
+export function PassageTable({ rows, fontSize = 15 }: { rows: string[][]; fontSize?: number }) {
+  return (
+    <View
+      accessibilityRole="summary"
+      className="my-1 overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700"
+    >
+      {rows.map((row, r) => (
+        <View
+          key={r}
+          className={`flex-row ${r === 0 ? 'bg-neutral-100 dark:bg-neutral-800' : ''} ${
+            r > 0 ? 'border-t border-neutral-200 dark:border-neutral-700' : ''
+          }`}
+        >
+          {row.map((cell, c) => (
+            <Text
+              key={c}
+              className={`flex-1 px-2 py-2 text-neutral-900 dark:text-neutral-100 ${
+                c > 0 ? 'text-center' : ''
+              }`}
+              style={{ fontSize, fontWeight: r === 0 ? '700' : undefined }}
+            >
+              {stripEmphasis(cell)}
+            </Text>
+          ))}
+        </View>
+      ))}
+    </View>
+  );
+}
+
 /** 단어 토큰에서 앞뒤 문장부호를 뗀 순수 단어 */
 export function cleanWord(token: string): string {
   return token.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '').replace(/’/g, "'");
@@ -58,16 +126,34 @@ type PassageTextProps = {
  * 지문: 단어를 누르면 하이라이트, 길게 누르면 뜻 보기.
  * 수식이 있는 지문은 KaTeX로만 그린다 (하이라이트 없음).
  */
-export const PassageText = memo(function PassageText({
+export const PassageText = memo(function PassageText(props: PassageTextProps) {
+  const blocks = splitPassageBlocks(props.text);
+  if (!blocks.some((b) => b.kind === 'table')) return <PassageRun {...props} />;
+  // 글 부분마다 하이라이트 번호가 겹치지 않도록 블록 순서로 띄운다
+  return (
+    <View className="gap-3">
+      {blocks.map((block, i) =>
+        block.kind === 'table' ? (
+          <PassageTable key={i} rows={block.rows} fontSize={(props.fontSize ?? 17) - 2} />
+        ) : (
+          <PassageRun key={i} {...props} text={block.text} offset={i * 10_000} />
+        ),
+      )}
+    </View>
+  );
+});
+
+function PassageRun({
   text,
   highlights,
   onToggleHighlight,
   onWordLongPress,
   fontSize = 17,
-}: PassageTextProps) {
+  offset = 0,
+}: PassageTextProps & { offset?: number }) {
   if (text.includes('$')) return <MathText text={text} fontSize={fontSize} />;
 
-  const tokens = tokenizePassage(text);
+  const tokens = tokenizePassage(text).map((t) => ({ ...t, index: t.index + offset }));
   return (
     <Text
       className="text-neutral-900 dark:text-neutral-100"
@@ -96,4 +182,4 @@ export const PassageText = memo(function PassageText({
       )}
     </Text>
   );
-});
+}
