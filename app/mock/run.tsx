@@ -27,6 +27,7 @@ import { completeMock, startMock, submitMockModule } from '@/features/mock/api';
 import { useMockPool } from '@/features/mock/pool';
 import { CURRENT_EXAM, useAttempts, useInvalidateStudy } from '@/features/study/api';
 import { track } from '@/lib/analytics';
+import { examName } from '@/lib/examNames';
 
 const EXAM = CURRENT_EXAM;
 const EMPTY = new Set<string>();
@@ -294,7 +295,7 @@ export default function MockRunScreen() {
           <Icon name={module.sectionIndex === 0 ? 'text' : 'math'} size={28} color={colors.brand} />
         </View>
         <Text className="text-sm font-bold uppercase tracking-wider text-neutral-500">
-          {section.name}
+          {examName(section.id)}
         </Text>
         <Text
           accessibilityRole="header"
@@ -334,7 +335,7 @@ export default function MockRunScreen() {
             numberOfLines={1}
             className="text-[13px] font-bold text-neutral-700 dark:text-neutral-200"
           >
-            {section.name}
+            {examName(section.id)}
           </Text>
           <Text className="text-xs text-neutral-500">
             {t('mock.moduleTitle', { number: module.number })}

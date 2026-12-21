@@ -35,6 +35,7 @@ import {
   useUsage,
 } from '@/features/study/api';
 import { track } from '@/lib/analytics';
+import { examName } from '@/lib/examNames';
 
 export type SessionKind = 'today' | 'section' | 'skill' | 'review' | 'ids';
 
@@ -48,8 +49,6 @@ export type SessionParams = {
 };
 
 const DEFAULT_COUNT = 10;
-
-const SKILL_NAMES = new Map(listSkills(CURRENT_EXAM).map((p) => [p.skill.id, p.skill.name]));
 
 function formatDuration(ms: number) {
   const s = Math.round(ms / 1000);
@@ -441,7 +440,7 @@ function SessionRunner({
                   <View
                     key={`${o.questionId}-${i}`}
                     accessible
-                    accessibilityLabel={`${i + 1}. ${SKILL_NAMES.get(o.skillId) ?? ''}. ${
+                    accessibilityLabel={`${i + 1}. ${examName(o.skillId)}. ${
                       o.correct ? t('practice.correct') : t('practice.incorrect')
                     }`}
                     className={`min-h-[52px] flex-row items-center gap-3 py-2 ${
@@ -464,7 +463,7 @@ function SessionRunner({
                         numberOfLines={1}
                         className="text-[15px] font-semibold text-ink dark:text-white"
                       >
-                        {SKILL_NAMES.get(o.skillId) ?? t('practice.questionN', { n: i + 1 })}
+                        {examName(o.skillId)}
                       </Text>
                       {o.correct && !o.firstTryCorrect ? (
                         <Text className="text-xs text-amber-600">{t('practice.secondTry')}</Text>

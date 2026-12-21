@@ -28,6 +28,7 @@ import {
   submitDiagnosticAnswer,
 } from '@/features/diagnostic/api';
 import { track } from '@/lib/analytics';
+import { examName } from '@/lib/examNames';
 
 const EXAM = SAT;
 const SECTION_IDS = EXAM.sections.map((s) => s.id);
@@ -183,7 +184,7 @@ export default function DiagnosticRunScreen() {
           className="flex-1 text-[13px] font-bold text-neutral-700 dark:text-neutral-200"
         >
           {t('diagnostic.sectionProgress', {
-            section: section.name,
+            section: examName(section.id),
             index: sectionIndex + 1,
             sections: SECTION_IDS.length,
           })}

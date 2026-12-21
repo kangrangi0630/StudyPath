@@ -1,4 +1,3 @@
-import { listSkills } from '@exam-content/index';
 import { Stack, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
@@ -9,9 +8,7 @@ import { Appear } from '@/components/motion';
 import { colors, shadow } from '@/components/theme';
 import { useProfile } from '@/features/profile/api';
 import { useStudyPlan } from '@/features/plan/api';
-import { CURRENT_EXAM } from '@/features/study/api';
-
-const SKILL_NAMES = new Map(listSkills(CURRENT_EXAM).map((p) => [p.skill.id, p.skill.name]));
+import { examName } from '@/lib/examNames';
 
 /** 학습 계획: 남은 기간·단계, 오늘의 세트, 이번 주 집중 스킬 */
 export default function PlanScreen() {
@@ -100,7 +97,7 @@ export default function PlanScreen() {
                   <Appear key={day.date} index={Math.min(i + 2, 8)}>
                     <View
                       accessible
-                      accessibilityLabel={`${today ? t('plan.today') : label.weekday} ${t('plan.newCount', { count: day.newQuestions })}. ${day.focusSkillIds.map((id) => SKILL_NAMES.get(id) ?? id).join(', ')}`}
+                      accessibilityLabel={`${today ? t('plan.today') : label.weekday} ${t('plan.newCount', { count: day.newQuestions })}. ${day.focusSkillIds.map((id) => examName(id)).join(', ')}`}
                       className={`flex-row gap-3 py-3 ${
                         i > 0 ? 'border-t border-neutral-100 dark:border-neutral-800' : ''
                       }`}
@@ -131,7 +128,7 @@ export default function PlanScreen() {
                         </Text>
                         <View className="flex-row flex-wrap gap-1.5">
                           {day.focusSkillIds.map((id) => (
-                            <Pill key={id} tone="neutral" label={SKILL_NAMES.get(id) ?? id} />
+                            <Pill key={id} tone="neutral" label={examName(id)} />
                           ))}
                         </View>
                       </View>

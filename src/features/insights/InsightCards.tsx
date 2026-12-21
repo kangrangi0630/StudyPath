@@ -10,8 +10,9 @@ import type { SectionPacing } from '@/domain/pacing';
 import { skillPriorities } from '@/domain/priority';
 import { useMistakeReasons, usePacing } from '@/features/insights/api';
 import { CURRENT_EXAM } from '@/features/study/api';
+import { examName } from '@/lib/examNames';
 
-const sectionName = (id: string) => CURRENT_EXAM.sections.find((s) => s.id === id)?.name ?? id;
+const sectionName = (id: string) => examName(id);
 const skillName = (id: string) =>
   CURRENT_EXAM.sections.flatMap((s) => s.domains.flatMap((d) => d.skills)).find((s) => s.id === id)
     ?.name ?? id;

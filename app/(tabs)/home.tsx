@@ -1,4 +1,3 @@
-import { listSkills } from '@exam-content/index';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, Pressable, RefreshControl, Text, View } from 'react-native';
@@ -30,8 +29,7 @@ import {
   useStudyLanguage,
   useUsage,
 } from '@/features/study/api';
-
-const SKILL_NAMES = new Map(listSkills(CURRENT_EXAM).map((p) => [p.skill.id, p.skill.name]));
+import { examName } from '@/lib/examNames';
 
 export default function HomeScreen() {
   const { t } = useTranslation();
@@ -152,7 +150,7 @@ function TodayHero() {
       {today.focusSkillIds.length ? (
         <View className="flex-row flex-wrap gap-2">
           {today.focusSkillIds.map((id) => (
-            <Pill key={id} tone="onBrand" icon="bolt" label={SKILL_NAMES.get(id) ?? id} />
+            <Pill key={id} tone="onBrand" icon="bolt" label={examName(id)} />
           ))}
         </View>
       ) : null}
@@ -345,7 +343,7 @@ function QuickActions() {
           ai
           icon="sparkles"
           title={generate.isPending ? t('ai.generating') : t('ai.makeQuestion')}
-          subtitle={weakest ? SKILL_NAMES.get(weakest) : t('ai.needData')}
+          subtitle={weakest ? examName(weakest) : t('ai.needData')}
           busy={generate.isPending}
           disabled={!weakest}
           onPress={aiQuestion}

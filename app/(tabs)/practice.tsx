@@ -9,6 +9,7 @@ import { Columns, Screen } from '@/components/Screen';
 import { colors } from '@/components/theme';
 import { masteryLevel } from '@/domain/scoring';
 import { CURRENT_EXAM, remainingNewQuestions, useProgress, useUsage } from '@/features/study/api';
+import { examEnglish, examName } from '@/lib/examNames';
 
 export default function PracticeScreen() {
   const { t } = useTranslation();
@@ -64,7 +65,7 @@ export default function PracticeScreen() {
             >
               <Icon name={i === 0 ? 'text' : 'math'} size={16} color={colors.white} />
               <Text numberOfLines={1} className="text-sm font-bold text-white">
-                {section.name}
+                {examName(section.id)}
               </Text>
             </Pressable>
           ))}
@@ -80,11 +81,11 @@ export default function PracticeScreen() {
 
       <Columns>
         {CURRENT_EXAM.sections.map((section, i) => (
-          <Card key={section.id} icon={i === 0 ? 'text' : 'math'} title={section.name}>
+          <Card key={section.id} icon={i === 0 ? 'text' : 'math'} title={examName(section.id)}>
             {section.domains.map((domain) => (
               <View key={domain.id} className="gap-1">
                 <Text className="pt-2 text-xs font-bold uppercase tracking-wider text-neutral-500">
-                  {domain.name}
+                  {examName(domain.id)}
                 </Text>
                 {domain.skills.map((skill) => {
                   const mastery = progress.data?.mastery.get(skill.id);
@@ -100,18 +101,25 @@ export default function PracticeScreen() {
                     <Pressable
                       key={skill.id}
                       accessibilityRole="button"
-                      accessibilityLabel={`${skill.name}. ${level}. ${t('practice.unseen', { count: unseen, total })}`}
+                      accessibilityLabel={`${examName(skill.id)}. ${level}. ${t('practice.unseen', { count: unseen, total })}`}
                       onPress={() => start({ kind: 'skill', skillId: skill.id })}
                       className="min-h-[60px] gap-2 rounded-2xl bg-neutral-50 px-4 py-3 active:opacity-70 dark:bg-neutral-800/60"
                     >
                       <View className="flex-row items-center justify-between gap-2">
-                        <Text className="flex-1 text-[15px] font-semibold text-ink dark:text-white">
-                          {skill.name}
-                        </Text>
+                        <View className="flex-1">
+                          <Text className="text-[15px] font-semibold text-ink dark:text-white">
+                            {examName(skill.id)}
+                          </Text>
+                          {examEnglish(skill.id) ? (
+                            <Text className="text-xs text-neutral-500 dark:text-neutral-400">
+                              {examEnglish(skill.id)}
+                            </Text>
+                          ) : null}
+                        </View>
                         <Text className="text-xs font-medium text-neutral-500">{level}</Text>
                         <Icon name="chevron" size={12} color="#94A3B8" />
                       </View>
-                      <MasteryBar value={mastery} label={skill.name} />
+                      <MasteryBar value={mastery} label={examName(skill.id)} />
                       <Text className="text-xs text-neutral-500">
                         {unseen === 0
                           ? t('practice.allSeenMore')

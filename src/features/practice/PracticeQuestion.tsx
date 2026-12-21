@@ -1,4 +1,3 @@
-import { listSkills } from '@exam-content/index';
 import { useRouter } from 'expo-router';
 import { type ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -32,6 +31,7 @@ import {
   useStudyLanguage,
 } from '@/features/study/api';
 import { track } from '@/lib/analytics';
+import { examName } from '@/lib/examNames';
 
 type Phase = 'answering' | 'retry' | 'revealed';
 
@@ -42,8 +42,6 @@ export type QuestionOutcome = {
   firstTryCorrect: boolean;
   elapsedMs: number;
 };
-
-const SKILL_NAMES = new Map(listSkills(CURRENT_EXAM).map((p) => [p.skill.id, p.skill.name]));
 
 type Props = {
   question: Question;
@@ -268,7 +266,7 @@ export function PracticeQuestion({
         <View className="flex-row items-center gap-1.5 border-b border-neutral-100 px-3 pb-2 dark:border-neutral-900">
           <View
             accessible
-            accessibilityLabel={`${SKILL_NAMES.get(question.skillId) ?? ''}. ${t('practice.difficulty', { level: question.difficulty })}`}
+            accessibilityLabel={`${examName(question.skillId)}. ${t('practice.difficulty', { level: question.difficulty })}`}
             className="flex-1 flex-row items-center gap-2 overflow-hidden"
           >
             {question.generated ? (
@@ -286,7 +284,7 @@ export function PracticeQuestion({
                 numberOfLines={1}
                 className="text-[13px] font-bold text-neutral-700 dark:text-neutral-200"
               >
-                {SKILL_NAMES.get(question.skillId) ?? ''}
+                {examName(question.skillId)}
               </Text>
               <DifficultyDots level={question.difficulty} />
             </View>

@@ -1,5 +1,4 @@
 import type React from 'react';
-import { listSkills } from '@exam-content/index';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
@@ -19,9 +18,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '@/components/Button';
 import { MathText } from '@/components/MathText';
 import { type ReportTarget, ReportSheet } from '@/components/ReportSheet';
-import { CURRENT_EXAM, useQuestionPool, useStudyLanguage } from '@/features/study/api';
+import { useQuestionPool, useStudyLanguage } from '@/features/study/api';
 import { askTutor, type TutorMessage, type TutorMode, TutorError } from '@/features/tutor/api';
 import { track } from '@/lib/analytics';
+import { examName } from '@/lib/examNames';
 
 // 학생이 자주 묻는 후속 질문 (눌러서 바로 보내기)
 const QUICK_REPLIES = {
@@ -64,7 +64,7 @@ export function TutorChat({
   const studyLanguage = useStudyLanguage();
   const pool = useQuestionPool();
   const question = pool.data?.find((q) => q.id === params.questionId);
-  const skillName = listSkills(CURRENT_EXAM).find((p) => p.skill.id === params.skillId)?.skill.name;
+  const skillName = params.skillId ? examName(params.skillId) : undefined;
 
   const [language, setLanguage] = useState(studyLanguage);
   const [hintLevel, setHintLevel] = useState(() => Math.min(3, Math.max(1, initialHintLevel ?? 1)));

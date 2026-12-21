@@ -13,9 +13,9 @@ import { colors, shadow } from '@/components/theme';
 import { Screen } from '@/components/Screen';
 import { CURRENT_EXAM, useUsage } from '@/features/study/api';
 import { deleteTutorSession, useTutorSessions } from '@/features/tutor/api';
+import { examName } from '@/lib/examNames';
 
 const SKILLS = listSkills(CURRENT_EXAM);
-const SKILL_NAMES = new Map(SKILLS.map((p) => [p.skill.id, p.skill.name]));
 
 export default function TutorScreen() {
   const { t } = useTranslation();
@@ -70,13 +70,13 @@ export default function TutorScreen() {
                   color={colors.ai}
                 />
                 <Text className="text-xs font-bold uppercase tracking-wider text-ai">
-                  {section.name}
+                  {examName(section.id)}
                 </Text>
               </View>
               {SKILLS.filter((p) => p.sectionId === section.id).map((p) => (
                 <ListRow
                   key={p.skill.id}
-                  title={p.skill.name}
+                  title={examName(p.skill.id)}
                   onPress={() =>
                     router.push({
                       pathname: '/tutor/chat',
@@ -148,7 +148,7 @@ export default function TutorScreen() {
               </Text>
               {s.skill_id ? (
                 <Text numberOfLines={1} className="text-xs text-neutral-500">
-                  {SKILL_NAMES.get(s.skill_id) ?? s.skill_id}
+                  {examName(s.skill_id)}
                 </Text>
               ) : null}
             </View>

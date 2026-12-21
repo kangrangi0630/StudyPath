@@ -12,6 +12,7 @@ import { planMock } from '@/domain/mock';
 import { useMockHistory } from '@/features/mock/api';
 import { useMockPool } from '@/features/mock/pool';
 import { CURRENT_EXAM } from '@/features/study/api';
+import { examName } from '@/lib/examNames';
 
 /** 모의고사 소개: 구성·시간·규칙, 지난 결과 */
 export default function MockIntroScreen() {
@@ -68,7 +69,7 @@ export default function MockIntroScreen() {
                   </View>
                   <View className="flex-1">
                     <Text className="text-base font-semibold text-ink dark:text-white">
-                      {section.name}
+                      {examName(section.id)}
                     </Text>
                     <Text className="text-sm text-neutral-500">
                       {t('mock.sectionFormat', { questions: p.questions, minutes: p.minutes })}

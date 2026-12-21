@@ -3,8 +3,6 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, Text, View } from 'react-native';
 
-import { listSkills } from '@exam-content/index';
-
 import { Button } from '@/components/Button';
 import { Card, Pill } from '@/components/Card';
 import { EmptyState } from '@/components/EmptyState';
@@ -18,12 +16,11 @@ import { colors, shadow } from '@/components/theme';
 import { localDate } from '@/domain/dates';
 import { useSavedQuestions } from '@/features/engagement/api';
 import { dueRows, useMisconceptionGroups, useReviewQueue } from '@/features/review/api';
-import { CURRENT_EXAM, useQuestionPool, useStudyLanguage } from '@/features/study/api';
+import { useQuestionPool, useStudyLanguage } from '@/features/study/api';
 import { deleteVocab, useSyncVocab, useVocabCards } from '@/features/vocab/api';
 import { stripEmphasis } from '@/lib/emphasis';
 import { plainText, splitMath } from '@/lib/math';
-
-const SKILL_NAMES = new Map(listSkills(CURRENT_EXAM).map((p) => [p.skill.id, p.skill.name]));
+import { examName } from '@/lib/examNames';
 
 type Tab = 'today' | 'misconceptions' | 'vocab' | 'insights';
 
@@ -133,7 +130,7 @@ function TodayReview() {
                   numberOfLines={1}
                   className="flex-1 text-xs font-bold uppercase tracking-wider text-brand dark:text-indigo-300"
                 >
-                  {SKILL_NAMES.get(q.skillId) ?? ''}
+                  {examName(q.skillId)}
                 </Text>
                 <Pill
                   tone={row.correct_streak > 0 ? 'brand' : 'streak'}
@@ -207,7 +204,7 @@ function SavedQuestions() {
                 numberOfLines={1}
                 className="flex-1 text-xs font-bold uppercase tracking-wider text-brand dark:text-indigo-300"
               >
-                {SKILL_NAMES.get(q.skillId) ?? ''}
+                {examName(q.skillId)}
               </Text>
               <Pressable
                 accessibilityRole="button"
@@ -262,9 +259,7 @@ function Misconceptions() {
                   {g.label}
                 </Text>
                 {g.skillId ? (
-                  <Text className="text-xs text-neutral-500">
-                    {SKILL_NAMES.get(g.skillId) ?? ''}
-                  </Text>
+                  <Text className="text-xs text-neutral-500">{examName(g.skillId)}</Text>
                 ) : null}
               </View>
               <Pill tone="streak" label={t('review.times', { count: g.count })} />
