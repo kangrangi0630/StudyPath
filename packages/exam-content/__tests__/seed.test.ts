@@ -5,11 +5,11 @@ const skillPaths = new Map(listSkills(SAT).map((p) => [p.skill.id, p]));
 const misconceptionIds = new Set(listMisconceptions(SAT).map((m) => m.id));
 
 describe('SAT 시드 문제', () => {
-  it('203개: R&W 118, Math 85, 스킬마다 4개 이상', () => {
-    expect(SAT_SEED_QUESTIONS).toHaveLength(203);
+  it('350개: R&W 152, Math 198, 스킬마다 4개 이상', () => {
+    expect(SAT_SEED_QUESTIONS).toHaveLength(350);
     for (const skillId of skillPaths.keys()) {
       expect(SAT_SEED_QUESTIONS.filter((q) => q.skillId === skillId).length).toBeGreaterThanOrEqual(
-        3,
+        4,
       );
     }
     const bySection = SAT_SEED_QUESTIONS.reduce<Record<string, number>>((acc, q) => {
@@ -17,7 +17,20 @@ describe('SAT 시드 문제', () => {
       acc[section] = (acc[section] ?? 0) + 1;
       return acc;
     }, {});
-    expect(bySection).toEqual({ 'sat.rw': 118, 'sat.math': 85 });
+    expect(bySection).toEqual({ 'sat.rw': 152, 'sat.math': 198 });
+  });
+
+  it('실전 길이 모의고사(모듈 2개)를 채울 수 있다: R&W 54, Math 44 이상', () => {
+    const count = (section: string) =>
+      SAT_SEED_QUESTIONS.filter((q) => skillPaths.get(q.skillId)!.sectionId === section).length;
+    expect(count('sat.rw')).toBeGreaterThanOrEqual(54);
+    expect(count('sat.math')).toBeGreaterThanOrEqual(44);
+  });
+
+  it('주관식 정답과 인정 답안은 숫자 또는 분수다', () => {
+    for (const q of SAT_SEED_QUESTIONS.filter((x) => x.format === 'numeric')) {
+      for (const a of q.acceptedAnswers ?? []) expect(a).toMatch(/^-?(\d+\/\d+|\d*\.?\d+)$/);
+    }
   });
 
   it('모든 도메인에 문제가 있고, 섹션마다 난이도 1~5가 모두 있다', () => {

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
+import { SAT_SEED_QUESTIONS } from '../../packages/exam-content/seed/sat-questions.ts';
+
 import { createDb } from './helpers.mjs';
 
 test('마이그레이션과 시드가 빈 DB에 적용된다', async () => {
@@ -18,8 +20,8 @@ test('마이그레이션과 시드가 빈 DB에 적용된다', async () => {
   assert.equal(c.exams, 1);
   assert.equal(c.skills, 30);
   assert.ok(c.misconceptions >= 90);
-  assert.equal(c.questions, 30);
-  assert.equal(c.keys, 30);
+  assert.equal(c.questions, SAT_SEED_QUESTIONS.length);
+  assert.equal(c.keys, SAT_SEED_QUESTIONS.length);
   assert.ok(c.tags > 30);
 });
 

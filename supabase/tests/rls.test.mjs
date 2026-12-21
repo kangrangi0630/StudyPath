@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { before, describe, test } from 'node:test';
 
+import { SAT_SEED_QUESTIONS } from '../../packages/exam-content/seed/sat-questions.ts';
+
 import {
   asAnon,
   asService,
@@ -49,7 +51,7 @@ describe('RLS와 권한', () => {
                     values ('sat.math.algebra.linear-one-var', 1, 'draft question', 'numeric', 'draft')`);
     await asUser(db, alice, async () => {
       const { rows } = await db.query('select status from public.questions');
-      assert.equal(rows.length, 30);
+      assert.equal(rows.length, SAT_SEED_QUESTIONS.length);
       assert.ok(rows.every((r) => r.status === 'published'));
     });
   });
