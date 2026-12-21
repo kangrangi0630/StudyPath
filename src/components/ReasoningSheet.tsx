@@ -172,7 +172,7 @@ export function ReasoningSheet({
             textAlignVertical="top"
             className="min-h-[140px] rounded-2xl border border-neutral-200 bg-white p-4 text-base leading-6 text-ink dark:border-neutral-800 dark:bg-neutral-900 dark:text-white"
           />
-          <Text className="text-right text-xs text-neutral-400">
+          <Text className="text-right text-xs text-neutral-500">
             {text.length}/{MAX}
           </Text>
           {tooShort ? <Text className="text-sm text-red-600">{t('reason.tooShort')}</Text> : null}

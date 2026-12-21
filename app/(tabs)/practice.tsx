@@ -83,7 +83,7 @@ export default function PracticeScreen() {
           <Card key={section.id} icon={i === 0 ? 'text' : 'math'} title={section.name}>
             {section.domains.map((domain) => (
               <View key={domain.id} className="gap-1">
-                <Text className="pt-2 text-xs font-bold uppercase tracking-wider text-neutral-400">
+                <Text className="pt-2 text-xs font-bold uppercase tracking-wider text-neutral-500">
                   {domain.name}
                 </Text>
                 {domain.skills.map((skill) => {

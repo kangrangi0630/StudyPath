@@ -67,7 +67,7 @@ export default function SignInScreen() {
       >
         <ScrollView
           keyboardShouldPersistTaps="handled"
-          contentContainerClassName="mx-auto w-full max-w-md grow gap-6 p-5"
+          contentContainerClassName="mx-auto w-full max-w-md grow justify-center gap-6 p-5"
         >
           <Appear>
             <WelcomeHero />
@@ -119,7 +119,7 @@ export default function SignInScreen() {
           </Appear>
 
           {anySocial ? (
-            <Text className="text-center text-sm text-neutral-400">{t('common.or')}</Text>
+            <Text className="text-center text-sm text-neutral-500">{t('common.or')}</Text>
           ) : null}
 
           <View className="gap-3">

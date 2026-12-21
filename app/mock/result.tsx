@@ -124,7 +124,7 @@ export default function MockResultScreen() {
             >
               {([1, 2] as const).map((module) => (
                 <View key={module} className="gap-1">
-                  <Text className="pt-1 text-xs font-bold uppercase tracking-wider text-neutral-400">
+                  <Text className="pt-1 text-xs font-bold uppercase tracking-wider text-neutral-500">
                     {t('mock.moduleTitle', { number: module })}
                   </Text>
                   {items
@@ -187,7 +187,7 @@ function ReviewRow({
             ? t('mock.yourAnswer', { answer: item.selected, correct: item.correct_answer })
             : t('mock.noAnswer', { correct: item.correct_answer })}
         </Text>
-        <Text className="text-xs text-neutral-400">{t('mock.seconds', { seconds })}</Text>
+        <Text className="text-xs text-neutral-500">{t('mock.seconds', { seconds })}</Text>
         <Icon name={open ? 'arrowDown' : 'chevron'} size={12} color="#94A3B8" />
       </Pressable>
       {open ? (

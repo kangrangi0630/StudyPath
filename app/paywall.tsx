@@ -197,7 +197,7 @@ export default function PaywallScreen() {
                     </Text>
                     {p.kind === 'annual' ? (
                       <View className="self-start rounded-full bg-streak px-2 py-0.5">
-                        <Text className="text-[11px] font-bold text-white">
+                        <Text className="text-xs font-bold text-white">
                           {t('paywall.bestValue')}
                         </Text>
                       </View>

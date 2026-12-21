@@ -111,7 +111,7 @@ export default function PlanScreen() {
                         }`}
                       >
                         <Text
-                          className={`text-[11px] font-bold ${
+                          className={`text-xs font-bold ${
                             today ? 'text-indigo-100' : 'text-neutral-500'
                           }`}
                         >

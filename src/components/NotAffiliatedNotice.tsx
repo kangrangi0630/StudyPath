@@ -5,7 +5,7 @@ import { Text } from 'react-native';
 export function NotAffiliatedNotice() {
   const { t } = useTranslation();
   return (
-    <Text className="text-xs leading-5 text-neutral-400 dark:text-neutral-500">
+    <Text className="text-xs leading-5 text-neutral-500 dark:text-neutral-400">
       {t('legal.notAffiliated')}
     </Text>
   );

@@ -474,7 +474,7 @@ function StreakCard() {
           <View key={day.date} className="items-center gap-1.5">
             <Text
               className={`text-xs font-semibold ${
-                day.today ? 'text-streak' : 'text-neutral-400 dark:text-neutral-500'
+                day.today ? 'text-streak' : 'text-neutral-500 dark:text-neutral-400'
               }`}
             >
               {weekday(day.date)}

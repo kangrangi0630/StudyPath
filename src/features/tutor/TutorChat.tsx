@@ -280,7 +280,7 @@ export function TutorChat({
 
           {failure ? <FailureCard failure={failure} /> : null}
 
-          <Text className="text-center text-xs text-neutral-400">{t('tutor.disclaimer')}</Text>
+          <Text className="text-center text-xs text-neutral-500">{t('tutor.disclaimer')}</Text>
         </ScrollView>
 
         {mode === 'hint' && hintLevel < 3 && !busy && messages.length > 1 ? (

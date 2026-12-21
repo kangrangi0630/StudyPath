@@ -397,7 +397,7 @@ function SessionRunner({
                       value={correct}
                       className="text-3xl font-extrabold text-ink dark:text-white"
                     />
-                    <Text className="text-lg font-bold text-neutral-400"> / {total}</Text>
+                    <Text className="text-lg font-bold text-neutral-500"> / {total}</Text>
                   </View>
                 </SummaryStat>
                 <SummaryStat label={t('practice.accuracy')}>

@@ -153,7 +153,7 @@ export function BadgeTile({ badge }: { badge: Badge }) {
         <View className="gap-1">
           <GrowBar value={badge.progress / badge.goal} color={colors.streak} height={6} />
           <Text
-            className="text-[11px] font-semibold text-neutral-500"
+            className="text-xs font-semibold text-neutral-500"
             style={{ fontVariant: ['tabular-nums'] }}
           >
             {badge.progress} / {badge.goal}
@@ -217,7 +217,7 @@ export function NewBadgeCard() {
 
 export function Delta({ value, suffix = '' }: { value: number | null; suffix?: string }) {
   if (value === null || value === 0) {
-    return <Text className="text-xs font-semibold text-neutral-400">—</Text>;
+    return <Text className="text-xs font-semibold text-neutral-500">—</Text>;
   }
   const up = value > 0;
   return (
@@ -266,7 +266,7 @@ export function WeekBars({
               />
             </View>
             <Text
-              className={`text-[11px] ${
+              className={`text-xs ${
                 onBrand
                   ? today
                     ? 'font-bold text-white'

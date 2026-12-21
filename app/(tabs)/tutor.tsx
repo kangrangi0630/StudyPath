@@ -156,7 +156,7 @@ export default function TutorScreen() {
           </PressScale>
         </Appear>
       ))}
-      <Text className="text-xs text-neutral-400">{t('tutor.privacyNote')}</Text>
+      <Text className="text-xs text-neutral-500">{t('tutor.privacyNote')}</Text>
     </Screen>
   );
 }

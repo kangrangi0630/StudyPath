@@ -60,7 +60,7 @@ export function SegmentedControl<T extends string>({
             </Text>
             {option.badge ? (
               <View className="min-w-[20px] items-center rounded-full bg-streak px-1.5 py-0.5">
-                <Text className="text-[11px] font-bold text-white">{option.badge}</Text>
+                <Text className="text-xs font-bold text-white">{option.badge}</Text>
               </View>
             ) : null}
           </Pressable>
