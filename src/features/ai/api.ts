@@ -64,9 +64,38 @@ export function useRefreshCoachBrief(language: string) {
 }
 
 /**
+ * 템플릿이 없는 스킬(독해 등): 공용 문제 풀에서 안 푼 문제를 받는다 (없으면 서버가 하나 만든다).
+ * 튜터 한도를 쓰지 않는다. 풀을 쓸 수 없을 때(하루 상한 등)만 개인 AI 생성(튜터 한도 1회)으로 넘어간다.
+ */
+async function fromPool(input: {
+  questionId?: string;
+  skillId?: string;
+  difficulty?: number;
+  count?: number;
+}): Promise<string[]> {
+  if (input.skillId) {
+    try {
+      const { question_ids } = await invoke<{ question_ids: string[] }>('refill-pool', {
+        skill_id: input.skillId,
+        difficulty: input.difficulty,
+        count: input.count ?? 1,
+      });
+      if (question_ids.length) return question_ids;
+    } catch (e) {
+      if (!(e instanceof AiError)) throw e;
+    }
+  }
+  const { question_id } = await invoke<{ question_id: string }>('generate-question', {
+    question_id: input.questionId,
+    skill_id: input.skillId,
+  });
+  return [question_id];
+}
+
+/**
  * 새 문제 더 만들기 → 새 문제 id 목록.
  * 먼저 쌍둥이 문제(서버 템플릿, AI 없음, 수학 전 스킬·문법·연결어)를 만들고,
- * 그 스킬을 지원하지 않으면 AI 생성으로 넘어간다.
+ * 그 스킬을 지원하지 않으면 공용 독해 풀로 넘어간다.
  */
 export function useGenerateMore() {
   const queryClient = useQueryClient();
@@ -89,11 +118,7 @@ export function useGenerateMore() {
         ).question_ids;
       } catch (e) {
         if (!(e instanceof AiError && e.code === 'twin_unsupported')) throw e;
-        const { question_id } = await invoke<{ question_id: string }>('generate-question', {
-          question_id: input.questionId,
-          skill_id: input.skillId,
-        });
-        ids = [question_id];
+        ids = await fromPool(input);
       }
       await queryClient.invalidateQueries({ queryKey: ['questions'] });
       await queryClient.invalidateQueries({ queryKey: ['usage'] });

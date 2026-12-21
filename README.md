@@ -109,13 +109,40 @@ SQL 파일을 직접 고치지 말고 원본을 고친 뒤 `npm run db:build`를
 | `define-word`        | 단어 뜻 (작은 모델, 단어+언어 단위 공용 캐시)                                   |
 | `revenuecat-webhook` | 구독 상태 → `subscriptions` 테이블 (JWT 검증 끔, 비밀 헤더로 확인)              |
 | `delete-account`     | 계정과 모든 학습 기록 삭제                                                      |
+| `generate-similar`   | 쌍둥이 문제 (서버 템플릿, AI 없음): 수학 전 스킬·문법·전환어                    |
+| `refill-pool`        | 공용 독해 문제 풀 (AI 생성 + 독립 풀이 검증). 예약 실행과 학생 요청 둘 다       |
+| `generate-question`  | 개인 맞춤 AI 문제 (오개념 집중 등, 튜터 한도 1회)                               |
 
 ```bash
 npx supabase functions deploy tutor-chat --use-api
 npx supabase functions deploy revenuecat-webhook --use-api --no-verify-jwt
-npx supabase secrets set ANTHROPIC_API_KEY=... REVENUECAT_WEBHOOK_SECRET=...
-# 선택: CLAUDE_MODEL_SMALL (기본 claude-haiku-5-5), CLAUDE_MODEL_LARGE (기본 claude-sonnet-5-5)
+npx supabase functions deploy refill-pool --use-api
+npx supabase secrets set ANTHROPIC_API_KEY=... REVENUECAT_WEBHOOK_SECRET=... POOL_CRON_SECRET=...
+# 선택: CLAUDE_MODEL_SMALL (기본 claude-haiku-5-5), CLAUDE_MODEL_LARGE (기본 claude-sonnet-5-5),
+#       POOL_DAILY_CAP (공용 독해 풀 하루 최대 생성 수, 기본 200)
 ```
+
+### 공용 독해 문제 풀 예약 실행
+
+독해 8개 스킬 × 난이도 5칸마다, 가장 많이 푼 학생보다 15문제 이상 여유가 있게 풀을 채웁니다
+(최소 20문제, `pool_shortfall`). 10분마다 한 번, 한 번에 최대 4문제를 만듭니다. 하루 상한은 `POOL_DAILY_CAP`.
+Supabase 대시보드 › Integrations › Cron에서 pg_cron·pg_net을 켜고 SQL 편집기에서 한 번 실행합니다
+(마이그레이션에 넣지 않은 이유: 로컬 테스트 DB(PGlite)에 pg_cron이 없고, URL·비밀값이 환경마다 다름):
+
+```sql
+select cron.schedule(
+  'refill-pool', '*/10 * * * *',
+  $$ select net.http_post(
+       url := 'https://<project-ref>.supabase.co/functions/v1/refill-pool',
+       headers := jsonb_build_object('Content-Type', 'application/json',
+                                     'x-pool-secret', '<POOL_CRON_SECRET>'),
+       body := '{}'::jsonb,
+       timeout_milliseconds := 140000) $$
+);
+```
+
+예약 실행 없이도 학생이 독해 연습을 시작할 때 안 푼 문제가 없으면 서버가 그 자리에서 하나씩 만듭니다
+(한 사람 하루 40문제, 전체 하루 상한 안에서). 서로 다른 3명이 신고한 AI 문제는 자동으로 내려갑니다.
 
 요금제 한도(무료: 하루 새 문제 20개, 튜터 10회)는 DB `plan_limits` 테이블에 있고 서버가 강제합니다.
 
@@ -149,7 +176,8 @@ Sentry 소스맵 업로드가 필요하면 `@sentry/react-native` 설정 플러�
 - [ ] App Store Connect / Google Play Console 앱 생성, 구독 상품 3종(월간·3개월·연간)과 국가별 가격
 - [ ] RevenueCat: 상품 연결, `premium` entitlement, 오퍼링, 웹훅(URL: `.../functions/v1/revenuecat-webhook`, Authorization 헤더 = `REVENUECAT_WEBHOOK_SECRET`)
 - [ ] `.env`/EAS: RevenueCat 키, Sentry DSN, PostHog 키, 개인정보처리방침·이용약관 URL, 고객지원 이메일
-- [ ] Supabase secrets: `ANTHROPIC_API_KEY`, `REVENUECAT_WEBHOOK_SECRET`
+- [ ] Supabase secrets: `ANTHROPIC_API_KEY`, `REVENUECAT_WEBHOOK_SECRET`, `POOL_CRON_SECRET`
+- [ ] 공용 독해 풀 예약 실행 등록 (위 SQL), 출시 전에 한 번 수동 실행해 풀을 미리 채우기
 - [ ] Resend 도메인 인증 (모든 이메일로 로그인 코드 발송), Google/Apple 로그인 설정
 - [ ] 개인정보처리방침·이용약관 게시 (미성년자, AI 처리, 대화 요약 보관, 삭제 방법 포함)
 - [ ] App Store 개인정보 라벨 / Google 데이터 보안 양식, 연령 등급, 계정 삭제 안내

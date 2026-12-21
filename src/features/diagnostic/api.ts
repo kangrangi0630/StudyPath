@@ -23,7 +23,7 @@ type QuestionRow = {
   stem: string;
   answer_format: 'choice' | 'numeric';
   choices: { id: string; text: string }[] | null;
-  source: 'original' | 'generated' | 'twin';
+  source: 'original' | 'generated' | 'twin' | 'pool';
 };
 
 /** 시험의 공개 문항 (정답 없이). 스킬의 영역·도메인은 콘텐츠 정의에서 붙인다 */
@@ -54,7 +54,8 @@ export async function fetchQuestionPool(
         stem: row.stem,
         answerFormat: row.answer_format,
         choices: row.choices,
-        generated: row.source === 'generated',
+        // 공용 독해 풀(pool)도 AI가 만든 문제라 같은 표시를 단다
+        generated: row.source === 'generated' || row.source === 'pool',
         twin: row.source === 'twin',
       },
     ];

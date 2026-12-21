@@ -93,13 +93,13 @@ describe('planTopUp', () => {
     expect(planTopUp(pool, { ...base, focusSkillIds: ['a'], count: 3 })).toEqual([]);
   });
 
-  it('쌍둥이를 못 만드는 스킬은 AI가 허용될 때만 1개 요청한다', () => {
+  it('쌍둥이를 못 만드는 스킬은 공용 풀이 허용될 때만 풀에서 채운다', () => {
     expect(planTopUp(pool, { ...base, focusSkillIds: ['b'], count: 10 })).toEqual([]);
     expect(
-      planTopUp(pool, { ...base, focusSkillIds: ['b', 'a'], count: 10, allowAi: true }),
+      planTopUp(pool, { ...base, focusSkillIds: ['b', 'a'], count: 10, allowPool: true }),
     ).toEqual([
+      { skillId: 'b', difficulty: 3, count: 3, source: 'pool' },
       { skillId: 'a', difficulty: 2, count: 2, source: 'twin' },
-      { skillId: 'b', difficulty: 3, count: 1, source: 'ai' },
     ]);
   });
 
@@ -107,6 +107,13 @@ describe('planTopUp', () => {
     const seen = new Set(pool.map((q) => q.id));
     const plan = planTopUp(pool, { ...base, seen, focusSkillIds: ['a'], count: 20 });
     expect(plan).toEqual([{ skillId: 'a', difficulty: 2, count: 5, source: 'twin' }]);
+  });
+
+  it('공용 풀이 허용되면 집중 스킬이 없을 때 독해 스킬도 후보가 된다', () => {
+    const seen = new Set(pool.map((q) => q.id));
+    const plan = planTopUp(pool, { ...base, seen, focusSkillIds: [], count: 6, allowPool: true });
+    expect(plan.every((r) => r.source === (r.skillId === 'b' ? 'pool' : 'twin'))).toBe(true);
+    expect(plan).toHaveLength(2);
   });
 
   it('집중 스킬이 없으면 문제가 모자랄 때 약한 지원 스킬 2개로 채운다', () => {

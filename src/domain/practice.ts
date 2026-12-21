@@ -103,8 +103,8 @@ export type TopUpRequest = {
   skillId: string;
   difficulty: Difficulty;
   count: number;
-  /** twin = 서버 템플릿(무료·무제한), ai = AI 생성(템플릿 없는 스킬, 세션당 1개) */
-  source: 'twin' | 'ai';
+  /** twin = 서버 템플릿(무료·무제한), pool = 공용 독해 풀(템플릿 없는 스킬, AI가 미리 만든 문제) */
+  source: 'twin' | 'pool';
 };
 
 /** 한 번에 만드는 쌍둥이 문제 수 (서버 generate-similar 상한과 같다) */
@@ -119,8 +119,8 @@ type TopUpOptions = {
   count: number;
   /** 템플릿으로 쌍둥이 문제를 만들 수 있는 스킬인지 */
   supportsTwin: (skillId: string) => boolean;
-  /** 템플릿 없는 집중 스킬에 AI 문제를 만들어도 되는지 (세션당 1개) */
-  allowAi?: boolean;
+  /** 템플릿 없는 스킬을 공용 독해 풀로 채워도 되는지 */
+  allowPool?: boolean;
   /** 집중 스킬이 없을 때 고를 수 있는 스킬 (영역 세션이면 그 영역 스킬만) */
   candidateSkillIds: readonly string[];
 };
@@ -129,7 +129,7 @@ type TopUpOptions = {
  * 세션 시작 전에 쌍둥이 문제를 얼마나 만들지 정한다.
  * 집중 스킬마다 안 푼 문제가 몫(count ÷ 스킬 수)보다 적으면 그 스킬로 채운다.
  * 이렇게 하지 않으면 약한 스킬 문제가 바닥난 뒤 강한 스킬의 남은 문제로 흘러가 약점 연습이 끊긴다.
- * 템플릿이 없는 스킬(독해 등)은 allowAi일 때 가장 약한 하나만 AI 문제 1개로 채운다.
+ * 템플릿이 없는 스킬(독해 등)은 allowPool일 때 공용 독해 풀에서 같은 방식으로 채운다.
  */
 export function planTopUp<T extends PracticeItem>(
   pool: readonly T[],
@@ -140,7 +140,7 @@ export function planTopUp<T extends PracticeItem>(
     count,
     supportsTwin,
     candidateSkillIds,
-    allowAi = false,
+    allowPool = false,
   }: TopUpOptions,
 ): TopUpRequest[] {
   if (count <= 0) return [];
@@ -153,34 +153,19 @@ export function planTopUp<T extends PracticeItem>(
     const available = pool.filter((q) => candidates.has(q.skillId) && !seen.has(q.id)).length;
     if (available >= count) return [];
     targets = [...candidates]
-      .filter(supportsTwin)
+      .filter((id) => allowPool || supportsTwin(id))
       .sort((a, b) => masteryOf(a) - masteryOf(b) || a.localeCompare(b))
       .slice(0, 2);
   }
   if (targets.length === 0) return [];
 
   const share = Math.ceil(count / targets.length);
-  const short = targets.filter((id) => share - unseen(id) > 0);
-  const twins: TopUpRequest[] = short.filter(supportsTwin).map((skillId) => ({
-    skillId,
-    difficulty: practiceDifficulty(masteryOf(skillId)),
-    count: Math.min(TWIN_BATCH, share - unseen(skillId)),
-    source: 'twin',
-  }));
-  const aiSkill = allowAi
-    ? short
-        .filter((id) => !supportsTwin(id))
-        .sort((a, b) => masteryOf(a) - masteryOf(b) || a.localeCompare(b))[0]
-    : undefined;
-  return aiSkill
-    ? [
-        ...twins,
-        {
-          skillId: aiSkill,
-          difficulty: practiceDifficulty(masteryOf(aiSkill)),
-          count: 1,
-          source: 'ai',
-        },
-      ]
-    : twins;
+  return targets
+    .filter((id) => share - unseen(id) > 0 && (allowPool || supportsTwin(id)))
+    .map((skillId) => ({
+      skillId,
+      difficulty: practiceDifficulty(masteryOf(skillId)),
+      count: Math.min(TWIN_BATCH, share - unseen(skillId)),
+      source: supportsTwin(skillId) ? ('twin' as const) : ('pool' as const),
+    }));
 }

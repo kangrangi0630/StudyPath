@@ -129,7 +129,7 @@ export function PracticeSession({ params }: { params: SessionParams }) {
                 : (params.skillIds ?? []),
             count: remaining === null ? wanted : Math.min(wanted, remaining),
             supportsTwin: (id) => TWIN_SKILL_IDS.has(id),
-            allowAi: true,
+            allowPool: true,
             candidateSkillIds: listSkills(CURRENT_EXAM)
               .filter((p) => params.kind !== 'section' || p.sectionId === params.sectionId)
               .map((p) => p.skill.id),
@@ -142,7 +142,7 @@ export function PracticeSession({ params }: { params: SessionParams }) {
     if (!toppingUp || !requests || started.current) return;
     started.current = true;
     void (async () => {
-      // AI 요청은 generate-similar가 twin_unsupported를 돌려주면 useGenerateMore가 AI 생성으로 넘긴다
+      // 독해 스킬은 generate-similar가 twin_unsupported를 돌려주면 useGenerateMore가 공용 풀로 넘긴다
       await Promise.allSettled(
         requests.map((r) =>
           generate.mutateAsync({ skillId: r.skillId, difficulty: r.difficulty, count: r.count }),
