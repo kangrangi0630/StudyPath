@@ -31,6 +31,16 @@ export function CalculatorSheet({
   withReference?: boolean;
 }) {
   const { t } = useTranslation();
+  return (
+    <Sheet visible={visible} title={t('tools.calculatorTitle')} onClose={onClose}>
+      <CalculatorPanel withReference={withReference} />
+    </Sheet>
+  );
+}
+
+/** 계산기 본문. 휴대폰은 시트 안에, iPad는 문제 옆에 붙여 둔다 */
+export function CalculatorPanel({ withReference }: { withReference?: boolean }) {
+  const { t } = useTranslation();
   const [showFormulas, setShowFormulas] = useState(false);
   const [expr, setExpr] = useState('');
   const [result, setResult] = useState<string | null>(null);
@@ -64,7 +74,7 @@ export function CalculatorSheet({
   };
 
   return (
-    <Sheet visible={visible} title={t('tools.calculatorTitle')} onClose={onClose}>
+    <>
       <View
         accessible
         accessibilityLiveRegion="polite"
@@ -128,7 +138,7 @@ export function CalculatorSheet({
           {showFormulas ? <MathText text={FORMULAS} fontSize={15} /> : null}
         </>
       ) : null}
-    </Sheet>
+    </>
   );
 }
 

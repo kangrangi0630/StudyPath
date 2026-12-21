@@ -8,7 +8,7 @@ import { Card, Pill } from '@/components/Card';
 import { EmptyState } from '@/components/EmptyState';
 import { Icon } from '@/components/Icon';
 import { Appear, PressScale } from '@/components/motion';
-import { Screen } from '@/components/Screen';
+import { Columns, Screen } from '@/components/Screen';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { MistakeReasonsCard, PacingCard } from '@/features/insights/InsightCards';
 import { MistakePatternsCard } from '@/features/ai/MistakePatternsCard';
@@ -30,7 +30,7 @@ export default function ReviewScreen() {
   const queue = useReviewQueue();
   const dueCount = dueRows(queue.data).length;
   return (
-    <Screen title={t('tabs.review')} subtitle={t('review.subtitle')}>
+    <Screen wide title={t('tabs.review')} subtitle={t('review.subtitle')}>
       <SegmentedControl
         label={t('review.view')}
         options={[
@@ -58,7 +58,10 @@ export default function ReviewScreen() {
   );
 }
 
-const preview = (text: string) => stripEmphasis(plainText(splitMath(text))).slice(0, 110);
+const preview = (text: string) => {
+  const plain = stripEmphasis(plainText(splitMath(text)));
+  return plain.length > 110 ? `${plain.slice(0, 110).trimEnd()}…` : plain;
+};
 
 function TodayReview() {
   const { t } = useTranslation();
@@ -71,91 +74,95 @@ function TodayReview() {
   const byId = new Map((pool.data ?? []).map((q) => [q.id, q]));
 
   return (
-    <>
-      {due.length > 0 ? (
-        <Card
-          tone="brand"
-          icon="repeat"
-          eyebrow={t('review.tabToday')}
-          title={t('review.dueTitle', { count: due.length })}
-        >
-          <Text className="text-sm leading-5 text-indigo-100">{t('review.howItWorks')}</Text>
-          <Button
-            variant="inverse"
-            size="lg"
-            icon="play"
-            label={t('review.startToday')}
-            onPress={() =>
-              router.push({ pathname: '/practice/session', params: { kind: 'review' } })
+    <Columns wideOnly>
+      <>
+        {due.length > 0 ? (
+          <Card
+            tone="brand"
+            icon="repeat"
+            eyebrow={t('review.tabToday')}
+            title={t('review.dueTitle', { count: due.length })}
+          >
+            <Text className="text-sm leading-5 text-indigo-100">{t('review.howItWorks')}</Text>
+            <Button
+              variant="inverse"
+              size="lg"
+              icon="play"
+              label={t('review.startToday')}
+              onPress={() =>
+                router.push({ pathname: '/practice/session', params: { kind: 'review' } })
+              }
+            />
+          </Card>
+        ) : (
+          <EmptyState
+            icon="check"
+            tone="success"
+            title={t('review.nothingDue')}
+            body={
+              upcoming.length > 0
+                ? t('review.upcoming', { count: upcoming.length, date: upcoming[0].due_on })
+                : t('review.howItWorks')
             }
           />
-        </Card>
-      ) : (
-        <EmptyState
-          icon="check"
-          tone="success"
-          title={t('review.nothingDue')}
-          body={
-            upcoming.length > 0
-              ? t('review.upcoming', { count: upcoming.length, date: upcoming[0].due_on })
-              : t('review.howItWorks')
-          }
-        />
-      )}
-      <MistakePatternsCard />
-      {due.length > 0 ? (
-        <Text
-          accessibilityRole="header"
-          className="px-1 pt-1 text-lg font-bold text-ink dark:text-white"
-        >
-          {t('review.dueList')}
-        </Text>
-      ) : null}
-      {due.slice(0, 30).map((row, i) => {
-        const q = byId.get(row.question_id);
-        if (!q) return null;
-        return (
-          <Appear key={row.id} index={Math.min(i, 8)}>
-            <PressScale
-              accessibilityRole="button"
-              onPress={() =>
-                router.push({ pathname: '/practice/[questionId]', params: { questionId: q.id } })
-              }
-              scaleTo={0.98}
-              style={shadow}
-              className="min-h-touch gap-2 rounded-3xl bg-white p-4 dark:bg-neutral-900"
-            >
-              <View className="flex-row items-center justify-between gap-2">
-                <Text
-                  numberOfLines={1}
-                  className="flex-1 text-xs font-bold uppercase tracking-wider text-brand dark:text-indigo-300"
-                >
-                  {examName(q.skillId)}
-                </Text>
-                <Pill
-                  tone={row.correct_streak > 0 ? 'brand' : 'streak'}
-                  label={
-                    row.correct_streak > 0
-                      ? t('review.stage', { days: row.interval_days })
-                      : t('review.missed')
-                  }
-                />
-              </View>
-              <View className="flex-row items-center gap-3">
-                <Text
-                  numberOfLines={2}
-                  className="flex-1 text-[15px] leading-5 text-neutral-800 dark:text-neutral-200"
-                >
-                  {preview(q.passage ?? q.stem)}
-                </Text>
-                <Icon name="chevron" size={14} color="#94A3B8" />
-              </View>
-            </PressScale>
-          </Appear>
-        );
-      })}
-      <SavedQuestions />
-    </>
+        )}
+        {due.length > 0 ? (
+          <Text
+            accessibilityRole="header"
+            className="px-1 pt-1 text-lg font-bold text-ink dark:text-white"
+          >
+            {t('review.dueList')}
+          </Text>
+        ) : null}
+        {due.slice(0, 30).map((row, i) => {
+          const q = byId.get(row.question_id);
+          if (!q) return null;
+          return (
+            <Appear key={row.id} index={Math.min(i, 8)}>
+              <PressScale
+                accessibilityRole="button"
+                onPress={() =>
+                  router.push({ pathname: '/practice/[questionId]', params: { questionId: q.id } })
+                }
+                scaleTo={0.98}
+                style={shadow}
+                className="min-h-touch gap-2 rounded-3xl bg-white p-4 dark:bg-neutral-900"
+              >
+                <View className="flex-row items-center justify-between gap-2">
+                  <Text
+                    numberOfLines={1}
+                    className="flex-1 text-xs font-bold uppercase tracking-wider text-brand dark:text-indigo-300"
+                  >
+                    {examName(q.skillId)}
+                  </Text>
+                  <Pill
+                    tone={row.correct_streak > 0 ? 'brand' : 'streak'}
+                    label={
+                      row.correct_streak > 0
+                        ? t('review.stage', { days: row.interval_days })
+                        : t('review.missed')
+                    }
+                  />
+                </View>
+                <View className="flex-row items-center gap-3">
+                  <Text
+                    numberOfLines={2}
+                    className="flex-1 text-[15px] leading-5 text-neutral-800 dark:text-neutral-200"
+                  >
+                    {preview(q.passage ?? q.stem)}
+                  </Text>
+                  <Icon name="chevron" size={14} color="#94A3B8" />
+                </View>
+              </PressScale>
+            </Appear>
+          );
+        })}
+      </>
+      <>
+        <MistakePatternsCard />
+        <SavedQuestions />
+      </>
+    </Columns>
   );
 }
 

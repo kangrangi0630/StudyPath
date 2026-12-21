@@ -13,20 +13,34 @@ type ScreenProps = {
   refreshControl?: ReactElement<RefreshControlProps>;
   /** 넓은 화면에서 오른쪽 단에 둘 내용 (기록·상태). 좁으면 본문 아래로 이어진다 */
   aside?: ReactNode;
+  /** aside 없이도 넓은 화면에서 본문을 넓게 쓴다 (내용이 스스로 여러 단으로 나뉘는 화면) */
+  wide?: boolean;
 };
 
 /**
  * 탭 화면 공통 틀: 연한 배경 + 큰 제목 + 스크롤 본문.
  * 넓은 화면(iPad 가로·13인치 세로)에서 aside가 있으면 본문 | aside 두 단으로 펼친다.
  */
-export function Screen({ title, subtitle, right, children, refreshControl, aside }: ScreenProps) {
+export function Screen({
+  title,
+  subtitle,
+  right,
+  children,
+  refreshControl,
+  aside,
+  wide,
+}: ScreenProps) {
   const { isWide } = useLayout();
   const twoColumn = isWide && aside !== undefined;
   return (
     <SafeAreaView edges={['top', 'left', 'right']} className="flex-1 bg-canvas dark:bg-black">
       <ScrollView
         contentContainerClassName={`mx-auto w-full gap-4 pb-32 pt-3 ${
-          twoColumn ? 'max-w-6xl px-8' : isWide ? 'max-w-3xl px-8' : 'max-w-3xl px-5'
+          twoColumn || (isWide && wide)
+            ? 'max-w-6xl px-8'
+            : isWide
+              ? 'max-w-3xl px-8'
+              : 'max-w-3xl px-5'
         }`}
         refreshControl={refreshControl}
       >
@@ -63,9 +77,9 @@ export function Screen({ title, subtitle, right, children, refreshControl, aside
 }
 
 /** 넓은 화면(768pt 이상)에서는 나란히, 좁으면 위아래로 쌓는 단 */
-export function Columns({ children }: { children: ReactNode }) {
-  const { isSplit } = useLayout();
-  if (!isSplit) return <>{children}</>;
+export function Columns({ children, wideOnly }: { children: ReactNode; wideOnly?: boolean }) {
+  const { isSplit, isWide } = useLayout();
+  if (!(wideOnly ? isWide : isSplit)) return <>{children}</>;
   return (
     <View className="flex-row items-start gap-4">
       {(Array.isArray(children) ? children : [children]).map((child, i) => (

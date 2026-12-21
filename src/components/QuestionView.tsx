@@ -74,6 +74,10 @@ export function QuestionView({
 }: QuestionViewProps) {
   const { t } = useTranslation();
   const { isSplit } = useLayout();
+  // iPad: 화면이 멀리 있고 넓으니 글자를 키운다 (지문 19, 문항 18, 선택지 17)
+  const size = isSplit
+    ? { passage: 19, stem: 18, choice: 17 }
+    : { passage: 17, stem: 17, choice: 16 };
   const scrollRef = useRef<ScrollViewInstance>(null);
   const footerY = useRef(0);
   const bodyY = useRef(0);
@@ -95,19 +99,24 @@ export function QuestionView({
       {tools ? (
         <PassageText
           text={question.passage}
+          fontSize={size.passage}
           highlights={tools.highlights}
           onToggleHighlight={tools.onToggleHighlight}
           onWordLongPress={tools.onWordLongPress}
         />
       ) : (
-        <MathText text={question.passage} />
+        <MathText text={question.passage} fontSize={size.passage} />
       )}
     </View>
   ) : null;
 
   const body = (
     <View className="gap-4">
-      <MathText text={question.stem} className="font-semibold text-neutral-900 dark:text-white" />
+      <MathText
+        text={question.stem}
+        fontSize={size.stem}
+        className="font-semibold text-neutral-900 dark:text-white"
+      />
       {question.answerFormat === 'choice' && question.choices ? (
         <View accessibilityRole="radiogroup" className="gap-3">
           {question.choices.map((choice) => {
@@ -177,7 +186,7 @@ export function QuestionView({
                       )}
                     </View>
                     <View className="flex-1">
-                      <MathText text={choice.text} fontSize={16} />
+                      <MathText text={choice.text} fontSize={size.choice} />
                     </View>
                     {eliminated ? (
                       <View
@@ -251,14 +260,14 @@ export function QuestionView({
       <View className="flex-1 flex-row">
         <ScrollView
           className="flex-1 border-r border-neutral-200 dark:border-neutral-800"
-          contentContainerClassName="p-6"
+          contentContainerClassName="mx-auto w-full max-w-[680px] px-10 py-8"
         >
           {passage}
         </ScrollView>
         <ScrollView
           ref={scrollRef}
           className="flex-1"
-          contentContainerClassName="p-6"
+          contentContainerClassName="mx-auto w-full max-w-[680px] px-10 py-8"
           keyboardShouldPersistTaps="handled"
         >
           {body}

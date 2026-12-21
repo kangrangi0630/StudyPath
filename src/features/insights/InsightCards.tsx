@@ -13,9 +13,7 @@ import { CURRENT_EXAM } from '@/features/study/api';
 import { examName } from '@/lib/examNames';
 
 const sectionName = (id: string) => examName(id);
-const skillName = (id: string) =>
-  CURRENT_EXAM.sections.flatMap((s) => s.domains.flatMap((d) => d.skills)).find((s) => s.id === id)
-    ?.name ?? id;
+const skillName = (id: string) => examName(id);
 
 /** 점수 우선순위: 올리면 점수가 가장 많이 오르는 스킬 3개 */
 export function ScoreLiftCard({ mastery }: { mastery: ReadonlyMap<string, number> }) {

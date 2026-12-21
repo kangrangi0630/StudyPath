@@ -10,7 +10,8 @@ import { EmptyState } from '@/components/EmptyState';
 import { Appear, PressScale } from '@/components/motion';
 import { Icon } from '@/components/Icon';
 import { colors, shadow } from '@/components/theme';
-import { Screen } from '@/components/Screen';
+import { Columns, Screen } from '@/components/Screen';
+import { useLayout } from '@/hooks/useLayout';
 import { CURRENT_EXAM, useUsage } from '@/features/study/api';
 import { deleteTutorSession, useTutorSessions } from '@/features/tutor/api';
 import { examName } from '@/lib/examNames';
@@ -23,6 +24,9 @@ export default function TutorScreen() {
   const sessions = useTutorSessions();
   const usage = useUsage();
   const [picking, setPicking] = useState(false);
+  // iPad: 화면이 넓으니 스킬 목록을 처음부터 펼쳐 두 영역을 나란히 보여준다
+  const { isSplit, isWide } = useLayout();
+  const showSkills = picking || isSplit;
 
   const remove = (id: string) =>
     Alert.alert(t('tutor.deleteTitle'), undefined, [
@@ -34,69 +38,8 @@ export default function TutorScreen() {
       },
     ]);
 
-  return (
-    <Screen
-      title={t('tabs.tutor')}
-      subtitle={t('tutor.subtitle')}
-      right={
-        usage.data && usage.data.tutor_messages_limit !== null && usage.data.tier === 'free' ? (
-          <Pill
-            tone="ai"
-            icon="sparkles"
-            label={t('tutor.remainingShort', {
-              count: Math.max(0, usage.data.tutor_messages_limit - usage.data.tutor_messages),
-              limit: usage.data.tutor_messages_limit,
-            })}
-          />
-        ) : null
-      }
-    >
-      <Card
-        tone="ai"
-        icon="sparkles"
-        eyebrow={t('ai.tutorName')}
-        title={t('tutor.conceptCardTitle')}
-      >
-        <Text className="text-sm leading-5 text-neutral-600 dark:text-neutral-300">
-          {t('tutor.conceptCardBody')}
-        </Text>
-        {picking ? (
-          CURRENT_EXAM.sections.map((section) => (
-            <View key={section.id} className="gap-1 rounded-2xl bg-white p-3 dark:bg-neutral-900">
-              <View className="flex-row items-center gap-2 px-1 pb-1">
-                <Icon
-                  name={section.id.includes('math') ? 'math' : 'text'}
-                  size={14}
-                  color={colors.ai}
-                />
-                <Text className="text-xs font-bold uppercase tracking-wider text-ai">
-                  {examName(section.id)}
-                </Text>
-              </View>
-              {SKILLS.filter((p) => p.sectionId === section.id).map((p) => (
-                <ListRow
-                  key={p.skill.id}
-                  title={examName(p.skill.id)}
-                  onPress={() =>
-                    router.push({
-                      pathname: '/tutor/chat',
-                      params: { mode: 'concept', skillId: p.skill.id },
-                    })
-                  }
-                />
-              ))}
-            </View>
-          ))
-        ) : (
-          <Button
-            variant="ai"
-            icon="bubble"
-            label={t('tutor.pickSkill')}
-            onPress={() => setPicking(true)}
-          />
-        )}
-      </Card>
-
+  const recent = (
+    <>
       <Text
         accessibilityRole="header"
         className="px-1 pt-2 text-lg font-bold text-ink dark:text-white"
@@ -157,6 +100,77 @@ export default function TutorScreen() {
         </Appear>
       ))}
       <Text className="text-xs text-neutral-500">{t('tutor.privacyNote')}</Text>
+    </>
+  );
+
+  return (
+    <Screen
+      wide
+      aside={isWide ? recent : undefined}
+      title={t('tabs.tutor')}
+      subtitle={t('tutor.subtitle')}
+      right={
+        usage.data && usage.data.tutor_messages_limit !== null && usage.data.tier === 'free' ? (
+          <Pill
+            tone="ai"
+            icon="sparkles"
+            label={t('tutor.remainingShort', {
+              count: Math.max(0, usage.data.tutor_messages_limit - usage.data.tutor_messages),
+              limit: usage.data.tutor_messages_limit,
+            })}
+          />
+        ) : null
+      }
+    >
+      <Card
+        tone="ai"
+        icon="sparkles"
+        eyebrow={t('ai.tutorName')}
+        title={t('tutor.conceptCardTitle')}
+      >
+        <Text className="text-sm leading-5 text-neutral-600 dark:text-neutral-300">
+          {t('tutor.conceptCardBody')}
+        </Text>
+        {showSkills ? (
+          <Columns>
+            {CURRENT_EXAM.sections.map((section) => (
+              <View key={section.id} className="gap-1 rounded-2xl bg-white p-3 dark:bg-neutral-900">
+                <View className="flex-row items-center gap-2 px-1 pb-1">
+                  <Icon
+                    name={section.id.includes('math') ? 'math' : 'text'}
+                    size={14}
+                    color={colors.ai}
+                  />
+                  <Text className="text-xs font-bold uppercase tracking-wider text-ai">
+                    {examName(section.id)}
+                  </Text>
+                </View>
+                {SKILLS.filter((p) => p.sectionId === section.id).map((p) => (
+                  <ListRow
+                    key={p.skill.id}
+                    title={examName(p.skill.id)}
+                    onPress={() =>
+                      router.push({
+                        pathname: '/tutor/chat',
+                        params: { mode: 'concept', skillId: p.skill.id },
+                      })
+                    }
+                  />
+                ))}
+              </View>
+            ))}
+          </Columns>
+        ) : (
+          <Button
+            variant="ai"
+            icon="bubble"
+            label={t('tutor.pickSkill')}
+            onPress={() => setPicking(true)}
+          />
+        )}
+      </Card>
+
+      {isWide ? null : recent}
     </Screen>
   );
 }

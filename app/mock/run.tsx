@@ -6,7 +6,8 @@ import { ActivityIndicator, Alert, Pressable, ScrollView, Text, View } from 'rea
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
-import { CalculatorSheet } from '@/components/CalculatorSheet';
+import { CalculatorPanel, CalculatorSheet } from '@/components/CalculatorSheet';
+import { useLayout } from '@/hooks/useLayout';
 import { Icon, type IconName } from '@/components/Icon';
 import { haptic } from '@/components/motion';
 import { QuestionView } from '@/components/QuestionView';
@@ -72,6 +73,9 @@ export default function MockRunScreen() {
   const [now, setNow] = useState(() => Date.now());
   const [showTimer, setShowTimer] = useState(true);
   const [calcOpen, setCalcOpen] = useState(false);
+  // iPad: 계산기를 문제 왼쪽에 붙여 둔다 (실제 시험 앱처럼). 문제를 넘겨도 계산 내용이 남는다
+  const [calcDocked, setCalcDocked] = useState(true);
+  const { isSplit } = useLayout();
   const [refOpen, setRefOpen] = useState(false);
 
   const responses = useRef<DiagnosticResponse[]>([]);
@@ -367,7 +371,7 @@ export default function MockRunScreen() {
           <HeaderButton
             icon="math"
             label={t('tools.calculatorTitle')}
-            onPress={() => setCalcOpen(true)}
+            onPress={() => (isSplit ? setCalcDocked((v) => !v) : setCalcOpen(true))}
           />
         ) : null}
         {tools.includes('reference') ? (
@@ -416,26 +420,44 @@ export default function MockRunScreen() {
               </Text>
             </Pressable>
           </View>
-          <QuestionView
-            key={current.id}
-            question={current}
-            answer={answers.get(current.id) ?? ''}
-            onAnswerChange={(value) => setAnswers((prev) => new Map(prev).set(current.id, value))}
-            tools={{
-              eliminated: eliminated.get(current.id) ?? EMPTY,
-              strikeMode: false,
-              onToggleEliminate: (choiceId) =>
-                setEliminated((prev) =>
-                  new Map(prev).set(current.id, toggle(prev.get(current.id) ?? EMPTY, choiceId)),
-                ),
-              highlights: highlights.get(current.id) ?? EMPTY_NUM,
-              onToggleHighlight: (i) =>
-                setHighlights((prev) =>
-                  new Map(prev).set(current.id, toggle(prev.get(current.id) ?? EMPTY_NUM, i)),
-                ),
-              onWordLongPress: () => undefined,
-            }}
-          />
+          <View className="flex-1 flex-row">
+            {isSplit && tools.includes('calculator') && calcDocked ? (
+              <ScrollView
+                accessibilityLabel={t('tools.calculatorTitle')}
+                className="max-w-[400px] flex-[0.8] border-r border-neutral-200 dark:border-neutral-800"
+                contentContainerClassName="gap-2 p-5"
+              >
+                <CalculatorPanel />
+              </ScrollView>
+            ) : null}
+            <View className="flex-1">
+              <QuestionView
+                key={current.id}
+                question={current}
+                answer={answers.get(current.id) ?? ''}
+                onAnswerChange={(value) =>
+                  setAnswers((prev) => new Map(prev).set(current.id, value))
+                }
+                tools={{
+                  eliminated: eliminated.get(current.id) ?? EMPTY,
+                  strikeMode: false,
+                  onToggleEliminate: (choiceId) =>
+                    setEliminated((prev) =>
+                      new Map(prev).set(
+                        current.id,
+                        toggle(prev.get(current.id) ?? EMPTY, choiceId),
+                      ),
+                    ),
+                  highlights: highlights.get(current.id) ?? EMPTY_NUM,
+                  onToggleHighlight: (i) =>
+                    setHighlights((prev) =>
+                      new Map(prev).set(current.id, toggle(prev.get(current.id) ?? EMPTY_NUM, i)),
+                    ),
+                  onWordLongPress: () => undefined,
+                }}
+              />
+            </View>
+          </View>
           <BottomBar>
             <Button
               variant="secondary"

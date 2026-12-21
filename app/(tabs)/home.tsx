@@ -279,12 +279,12 @@ function CoachCard() {
         <Text className="text-sm leading-5 text-neutral-700 dark:text-neutral-200">{data.tip}</Text>
       </View>
       <Text className="text-sm text-neutral-600 dark:text-neutral-300">
-        <Text className="font-bold">{data.focus_skill_name}</Text> · {data.focus_reason}
+        <Text className="font-bold">{examName(data.focus_skill_id)}</Text> · {data.focus_reason}
       </Text>
       <Button
         variant="ai"
         icon="bolt"
-        label={t('ai.practiceFocus', { skill: data.focus_skill_name })}
+        label={t('ai.practiceFocus', { skill: examName(data.focus_skill_id) })}
         onPress={() =>
           router.push({
             pathname: '/practice/session',

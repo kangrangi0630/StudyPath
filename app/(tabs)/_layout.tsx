@@ -11,7 +11,7 @@ export default function TabsLayout() {
   const due = dueRows(review.data).length;
   useReminderSync();
   return (
-    <NativeTabs tintColor={colors.brand} badgeBackgroundColor={colors.streak}>
+    <NativeTabs sidebarAdaptable tintColor={colors.brand} badgeBackgroundColor={colors.streak}>
       <NativeTabs.Trigger name="home">
         <NativeTabs.Trigger.Label>{t('tabs.home')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="house" md="home" />

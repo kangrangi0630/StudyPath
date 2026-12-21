@@ -11,6 +11,7 @@ import { colors } from '@/components/theme';
 import { type MistakePattern, useGenerateQuestion, useMistakePatterns } from '@/features/ai/api';
 import { useStudyLanguage } from '@/features/study/api';
 import { track } from '@/lib/analytics';
+import { examName } from '@/lib/examNames';
 
 /** 반복되는 오답 패턴 + 패턴 맞춤 연습 (그 오개념과 연결된 문제 + AI 새 문제 1개) */
 export function MistakePatternsCard() {
@@ -98,7 +99,7 @@ function PatternRow({ pattern }: { pattern: MistakePattern }) {
             {note?.title ?? pattern.label}
           </Text>
           <View className="flex-row flex-wrap gap-1.5">
-            <Pill tone="neutral" label={pattern.skill_name} />
+            <Pill tone="neutral" label={examName(pattern.skill_id)} />
             <Pill tone="streak" label={t('patterns.count', { count: pattern.count })} />
           </View>
         </View>

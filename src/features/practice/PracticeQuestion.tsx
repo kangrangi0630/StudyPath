@@ -1,11 +1,11 @@
 import { useRouter } from 'expo-router';
 import { type ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
-import { CalculatorSheet } from '@/components/CalculatorSheet';
+import { CalculatorPanel, CalculatorSheet } from '@/components/CalculatorSheet';
 import { Pill } from '@/components/Card';
 import { Icon, type IconName } from '@/components/Icon';
 import { MathText } from '@/components/MathText';
@@ -98,6 +98,8 @@ export function PracticeQuestion({
   const [guideOpen, setGuideOpen] = useState(false);
   const [reasonOpen, setReasonOpen] = useState(false);
   const [calcOpen, setCalcOpen] = useState(false);
+  // iPad: 수학 문제는 계산기를 문제 왼쪽에 붙여 둔다 (실제 시험 앱처럼). 버튼으로 접고 펼친다
+  const [calcDocked, setCalcDocked] = useState(true);
   const hasCalculator =
     CURRENT_EXAM.sections.find((s) => s.id === question.sectionId)?.tools?.includes('calculator') ??
     false;
@@ -109,6 +111,8 @@ export function PracticeQuestion({
     key: number;
   } | null>(null);
   const { isSplit } = useLayout();
+  const dockable = isSplit && hasCalculator && !question.passage;
+  const showDockedCalc = dockable && calcDocked && panel === null;
   const [startedAt] = useState(() => Date.now());
   const [now, setNow] = useState(startedAt);
 
@@ -263,7 +267,11 @@ export function PracticeQuestion({
     <View className="flex-1 flex-row">
       <View className="flex-1">
         {/* 도구 막대: 스킬·난이도 · 타이머 · 선지 지우기 · 나중에 보기 */}
-        <View className="flex-row items-center gap-1.5 border-b border-neutral-100 px-3 pb-2 dark:border-neutral-900">
+        <View
+          className={`flex-row items-center gap-1.5 border-b border-neutral-100 pb-2 dark:border-neutral-900 ${
+            isSplit ? 'px-6' : 'px-3'
+          }`}
+        >
           <View
             accessible
             accessibilityLabel={`${examName(question.skillId)}. ${t('practice.difficulty', { level: question.difficulty })}`}
@@ -282,7 +290,9 @@ export function PracticeQuestion({
             <View className="shrink gap-0.5">
               <Text
                 numberOfLines={1}
-                className="text-[13px] font-bold text-neutral-700 dark:text-neutral-200"
+                className={`font-bold text-neutral-700 dark:text-neutral-200 ${
+                  isSplit ? 'text-base' : 'text-[13px]'
+                }`}
               >
                 {examName(question.skillId)}
               </Text>
@@ -317,8 +327,8 @@ export function PracticeQuestion({
             <ToolButton
               icon="math"
               label={t('tools.calculatorTitle')}
-              active={calcOpen}
-              onPress={() => setCalcOpen(true)}
+              active={showDockedCalc || calcOpen}
+              onPress={() => (dockable ? setCalcDocked((v) => !v) : setCalcOpen(true))}
             />
           ) : null}
           {question.answerFormat === 'choice' && !revealed ? (
@@ -341,31 +351,49 @@ export function PracticeQuestion({
           />
         </View>
 
-        <QuestionView
-          single={panel !== null}
-          question={question}
-          answer={answer}
-          onAnswerChange={setAnswer}
-          disabled={submitting || revealed}
-          tools={{
-            eliminated,
-            strikeMode,
-            onToggleEliminate: (id) => setEliminated((prev) => toggleIn(prev, id)),
-            highlights,
-            onToggleHighlight: (i) => setHighlights((prev) => toggleIn(prev, i)),
-            onWordLongPress: (word, sentence) =>
-              setLookup({ word, sentence, questionId: question.id }),
-          }}
-          reveal={
-            revealed && result
-              ? { correctAnswer, selected: answer || firstAnswer || '', correct: result.is_correct }
-              : null
-          }
-          footer={footer}
-          scrollToFooterKey={revealKey}
-        />
+        <View className="flex-1 flex-row">
+          {showDockedCalc ? (
+            <ScrollView
+              accessibilityLabel={t('tools.calculatorTitle')}
+              className="max-w-[400px] flex-[0.8] border-r border-neutral-200 dark:border-neutral-800"
+              contentContainerClassName="gap-2 p-5"
+            >
+              <CalculatorPanel withReference />
+            </ScrollView>
+          ) : null}
+          <View className="flex-1">
+            <QuestionView
+              single={panel !== null}
+              question={question}
+              answer={answer}
+              onAnswerChange={setAnswer}
+              disabled={submitting || revealed}
+              tools={{
+                eliminated,
+                strikeMode,
+                onToggleEliminate: (id) => setEliminated((prev) => toggleIn(prev, id)),
+                highlights,
+                onToggleHighlight: (i) => setHighlights((prev) => toggleIn(prev, i)),
+                onWordLongPress: (word, sentence) =>
+                  setLookup({ word, sentence, questionId: question.id }),
+              }}
+              reveal={
+                revealed && result
+                  ? {
+                      correctAnswer,
+                      selected: answer || firstAnswer || '',
+                      correct: result.is_correct,
+                    }
+                  : null
+              }
+              footer={footer}
+              scrollToFooterKey={revealKey}
+            />
+          </View>
+        </View>
 
         <ResultPanel
+          split={isSplit && panel === null}
           phase={phase}
           correct={result?.is_correct ?? null}
           correctAnswer={correctAnswer}
@@ -526,12 +554,15 @@ function DifficultyDots({ level }: { level: number }) {
  * 색으로 바뀌어 스크롤하지 않아도 결과가 보인다.
  */
 function ResultPanel({
+  split,
   phase,
   correct,
   correctAnswer,
   showAnswer,
   children,
 }: {
+  /** iPad: 결과 문구는 왼쪽, 버튼은 오른쪽 단 폭으로 한 줄에 둔다 (화면 전체로 늘어진 버튼 대신) */
+  split?: boolean;
   phase: Phase;
   correct: boolean | null;
   correctAnswer: string | null;
@@ -556,54 +587,62 @@ function ResultPanel({
   return (
     <View
       style={{ paddingBottom: Math.max(insets.bottom, 12) }}
-      className={`gap-3 px-4 pt-3 ${
+      className={`gap-3 pt-3 ${split ? 'flex-row items-center px-6' : 'px-4'} ${
         tone
           ? surface[tone]
           : 'border-t border-neutral-100 bg-white dark:border-neutral-900 dark:bg-neutral-950'
       }`}
     >
       {tone ? (
-        <Feedback feedback={tone === 'correct' ? 'correct' : 'wrong'}>
-          <View accessibilityLiveRegion="polite" accessible className="flex-row items-center gap-3">
-            <PopIn>
-              <View
-                className="h-10 w-10 items-center justify-center rounded-full"
-                style={{ backgroundColor: disc[tone] }}
-              >
-                <Icon
-                  name={tone === 'correct' ? 'check' : tone === 'wrong' ? 'close' : 'refresh'}
-                  size={tone === 'correct' ? 22 : 18}
-                  color={colors.white}
-                />
+        <View className={split ? 'flex-1' : undefined}>
+          <Feedback feedback={tone === 'correct' ? 'correct' : 'wrong'}>
+            <View
+              accessibilityLiveRegion="polite"
+              accessible
+              className="flex-row items-center gap-3"
+            >
+              <PopIn>
+                <View
+                  className="h-10 w-10 items-center justify-center rounded-full"
+                  style={{ backgroundColor: disc[tone] }}
+                >
+                  <Icon
+                    name={tone === 'correct' ? 'check' : tone === 'wrong' ? 'close' : 'refresh'}
+                    size={tone === 'correct' ? 22 : 18}
+                    color={colors.white}
+                  />
+                </View>
+              </PopIn>
+              <View className="flex-1 gap-0.5">
+                <Text className={`text-lg font-extrabold ${ink[tone]}`}>
+                  {tone === 'correct'
+                    ? t('practice.correct')
+                    : tone === 'wrong'
+                      ? t('practice.incorrect')
+                      : t('practice.tryAgain')}
+                </Text>
+                <Text className={`text-sm ${ink[tone]}`}>
+                  {tone === 'retry'
+                    ? t('practice.tryAgainBody')
+                    : tone === 'wrong'
+                      ? [
+                          showAnswer && correctAnswer
+                            ? t('practice.correctAnswerIs', { answer: correctAnswer })
+                            : null,
+                          t('practice.addedToReview'),
+                        ]
+                          .filter(Boolean)
+                          .join(' · ')
+                      : t('practice.seeExplanation')}
+                </Text>
               </View>
-            </PopIn>
-            <View className="flex-1 gap-0.5">
-              <Text className={`text-lg font-extrabold ${ink[tone]}`}>
-                {tone === 'correct'
-                  ? t('practice.correct')
-                  : tone === 'wrong'
-                    ? t('practice.incorrect')
-                    : t('practice.tryAgain')}
-              </Text>
-              <Text className={`text-sm ${ink[tone]}`}>
-                {tone === 'retry'
-                  ? t('practice.tryAgainBody')
-                  : tone === 'wrong'
-                    ? [
-                        showAnswer && correctAnswer
-                          ? t('practice.correctAnswerIs', { answer: correctAnswer })
-                          : null,
-                        t('practice.addedToReview'),
-                      ]
-                        .filter(Boolean)
-                        .join(' · ')
-                    : t('practice.seeExplanation')}
-              </Text>
             </View>
-          </View>
-        </Feedback>
+          </Feedback>
+        </View>
+      ) : split ? (
+        <View className="flex-1" />
       ) : null}
-      {children}
+      {split ? <View className="w-[46%] max-w-[560px] gap-3">{children}</View> : children}
     </View>
   );
 }

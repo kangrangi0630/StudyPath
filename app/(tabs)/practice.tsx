@@ -25,6 +25,7 @@ export default function PracticeScreen() {
 
   return (
     <Screen
+      wide
       title={t('tabs.practice')}
       subtitle={t('practice.subtitle')}
       right={
@@ -41,43 +42,45 @@ export default function PracticeScreen() {
     >
       {progress.isLoading ? <ActivityIndicator accessibilityLabel={t('common.loading')} /> : null}
 
-      <Card
-        tone="brand"
-        icon="bolt"
-        eyebrow={t('practice.quickTitle')}
-        title={t('practice.quickMixed')}
-      >
-        <Text className="text-sm leading-5 text-indigo-100">{t('practice.quickBody')}</Text>
-        <Button
-          variant="inverse"
-          size="lg"
-          icon="play"
-          label={t('practice.start')}
-          onPress={() => start({ kind: 'today' })}
-        />
-        <View className="flex-row gap-2">
-          {CURRENT_EXAM.sections.map((section, i) => (
-            <Pressable
-              key={section.id}
-              accessibilityRole="button"
-              onPress={() => start({ kind: 'section', sectionId: section.id })}
-              className="min-h-[48px] flex-1 flex-row items-center justify-center gap-2 rounded-2xl bg-white/15 px-3 active:bg-white/25"
-            >
-              <Icon name={i === 0 ? 'text' : 'math'} size={16} color={colors.white} />
-              <Text numberOfLines={1} className="text-sm font-bold text-white">
-                {examName(section.id)}
-              </Text>
-            </Pressable>
-          ))}
-        </View>
-      </Card>
+      <Columns wideOnly>
+        <Card
+          tone="brand"
+          icon="bolt"
+          eyebrow={t('practice.quickTitle')}
+          title={t('practice.quickMixed')}
+        >
+          <Text className="text-sm leading-5 text-indigo-100">{t('practice.quickBody')}</Text>
+          <Button
+            variant="inverse"
+            size="lg"
+            icon="play"
+            label={t('practice.start')}
+            onPress={() => start({ kind: 'today' })}
+          />
+          <View className="flex-row gap-2">
+            {CURRENT_EXAM.sections.map((section, i) => (
+              <Pressable
+                key={section.id}
+                accessibilityRole="button"
+                onPress={() => start({ kind: 'section', sectionId: section.id })}
+                className="min-h-[48px] flex-1 flex-row items-center justify-center gap-2 rounded-2xl bg-white/15 px-3 active:bg-white/25"
+              >
+                <Icon name={i === 0 ? 'text' : 'math'} size={16} color={colors.white} />
+                <Text numberOfLines={1} className="text-sm font-bold text-white">
+                  {examName(section.id)}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+        </Card>
 
-      <Card icon="timer" eyebrow={t('mock.cardEyebrow')} title={t('mock.title')}>
-        <Text className="text-sm leading-5 text-neutral-600 dark:text-neutral-300">
-          {t('mock.cardBody')}
-        </Text>
-        <Button icon="play" label={t('mock.cardAction')} onPress={() => router.push('/mock')} />
-      </Card>
+        <Card icon="timer" eyebrow={t('mock.cardEyebrow')} title={t('mock.title')}>
+          <Text className="text-sm leading-5 text-neutral-600 dark:text-neutral-300">
+            {t('mock.cardBody')}
+          </Text>
+          <Button icon="play" label={t('mock.cardAction')} onPress={() => router.push('/mock')} />
+        </Card>
+      </Columns>
 
       <Columns>
         {CURRENT_EXAM.sections.map((section, i) => (
