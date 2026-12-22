@@ -324,7 +324,7 @@
     "summary": "{{total}}問中{{correct}}問正解",
     "reviewFlagged": "保存した{{count}}問を見直す",
     "remainingShort": "残り {{count}}/{{limit}}",
-    "quickBody": "弱いスキルを中心に、両方の分野から選びます。",
+    "quickBody": "弱いスキルを中心に、すべての分野から選びます。",
     "start": "始める",
     "summaryGreat": "すばらしい！",
     "summaryGood": "いい調子です",

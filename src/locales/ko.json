@@ -324,7 +324,7 @@
     "summary": "{{total}}문제 중 {{correct}}개 정답",
     "reviewFlagged": "저장한 {{count}}문제 다시 보기",
     "remainingShort": "{{count}}/{{limit}} 남음",
-    "quickBody": "약한 스킬 위주로 두 영역을 섞어 골라 드려요.",
+    "quickBody": "약한 스킬 위주로 여러 영역을 섞어 골라 드려요.",
     "start": "시작하기",
     "summaryGreat": "훌륭해요!",
     "summaryGood": "잘하고 있어요",

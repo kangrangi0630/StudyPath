@@ -324,7 +324,7 @@
     "summary": "Đúng {{correct}}/{{total}} câu",
     "reviewFlagged": "Xem lại {{count}} câu đã lưu",
     "remainingShort": "Còn {{count}}/{{limit}}",
-    "quickBody": "Câu hỏi chọn theo kỹ năng yếu nhất, trộn cả hai phần.",
+    "quickBody": "Câu hỏi chọn theo kỹ năng yếu nhất, trộn các phần thi.",
     "start": "Bắt đầu",
     "summaryGreat": "Tuyệt vời!",
     "summaryGood": "Tiến bộ tốt",

@@ -324,7 +324,7 @@
     "summary": "{{correct}} of {{total}} correct",
     "reviewFlagged": "Revisit {{count}} saved",
     "remainingShort": "{{count}}/{{limit}} left",
-    "quickBody": "Questions picked for your weakest skills, mixing both sections.",
+    "quickBody": "Questions picked for your weakest skills, mixed across all sections.",
     "start": "Start",
     "summaryGreat": "Great work!",
     "summaryGood": "Nice progress",

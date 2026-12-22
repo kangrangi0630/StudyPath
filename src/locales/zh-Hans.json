@@ -324,7 +324,7 @@
     "summary": "{{total}} 题中答对 {{correct}} 题",
     "reviewFlagged": "重做已收藏的 {{count}} 道题",
     "remainingShort": "剩 {{count}}/{{limit}}",
-    "quickBody": "优先选择你的薄弱技能，并混合两个部分。",
+    "quickBody": "优先选择你的薄弱技能，并混合各个部分。",
     "start": "开始",
     "summaryGreat": "太棒了！",
     "summaryGood": "进步不错",
