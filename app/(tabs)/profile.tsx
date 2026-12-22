@@ -17,7 +17,6 @@ import {
   BADGE_ICONS,
   Delta,
   LevelCard,
-  MiniStat,
   ReminderCard,
   WeekBars,
 } from '@/features/engagement/components';
@@ -222,7 +221,7 @@ export default function ProfileScreen() {
       <WeekSection />
       <ReminderCard />
       <Section title={t('profile.language')} caption={t('profile.languageBody')}>
-        <View className="rounded-2xl bg-white p-4 dark:bg-neutral-900">
+        <View className="rounded-[28px] bg-white p-5 dark:bg-neutral-900">
           <LanguagePicker />
         </View>
       </Section>
@@ -241,23 +240,37 @@ function WeekSection() {
       title={t('weekly.title')}
       action={{ label: t('achievements.seeAll'), onPress: () => router.push('/report') }}
     >
-      <View className="gap-4 rounded-2xl bg-white p-4 dark:bg-neutral-900">
-        <View className="flex-row gap-2">
-          <MiniStat
-            value={String(report.thisWeek.answered)}
-            label={t('weekly.answered')}
-            delta={<Delta value={report.deltas.answered} />}
-          />
-          <MiniStat
-            value={report.thisWeek.accuracy === null ? '—' : `${report.thisWeek.accuracy}%`}
-            label={t('practice.accuracy')}
-            delta={<Delta value={report.deltas.accuracy} suffix="%p" />}
-          />
-          <MiniStat
-            value={t('profile.minutes', { count: report.thisWeek.minutes })}
-            label={t('weekly.time')}
-            delta={<Delta value={report.deltas.minutes} />}
-          />
+      <View className="gap-5 rounded-[28px] bg-white p-6 dark:bg-neutral-900">
+        {/* 상자 안의 상자 대신 숫자 세 개를 가는 선으로 나눈다 */}
+        <View className="flex-row">
+          {[
+            {
+              value: String(report.thisWeek.answered),
+              label: t('weekly.answered'),
+              delta: <Delta value={report.deltas.answered} />,
+            },
+            {
+              value: report.thisWeek.accuracy === null ? '—' : `${report.thisWeek.accuracy}%`,
+              label: t('practice.accuracy'),
+              delta: <Delta value={report.deltas.accuracy} suffix="%p" />,
+            },
+            {
+              value: t('profile.minutes', { count: report.thisWeek.minutes }),
+              label: t('weekly.time'),
+              delta: <Delta value={report.deltas.minutes} />,
+            },
+          ].map((m, i) => (
+            <View
+              key={m.label}
+              accessible
+              accessibilityLabel={`${m.label} ${m.value}`}
+              className={`flex-1 gap-0.5 ${i > 0 ? 'border-l border-neutral-100 pl-4 dark:border-neutral-800' : ''}`}
+            >
+              <Text className="text-2xl font-extrabold text-ink dark:text-white">{m.value}</Text>
+              <Text className="text-xs font-semibold text-neutral-500">{m.label}</Text>
+              {m.delta}
+            </View>
+          ))}
         </View>
         <WeekBars report={report} height={48} />
       </View>
@@ -276,7 +289,7 @@ function BadgeGrid() {
       title={t('achievements.title')}
       action={{ label: t('achievements.seeAll'), onPress: () => router.push('/achievements') }}
     >
-      <View className="flex-row flex-wrap rounded-2xl bg-white p-2 dark:bg-neutral-900">
+      <View className="flex-row flex-wrap rounded-[28px] bg-white p-3 dark:bg-neutral-900">
         {data.badges.map((b) => (
           <View
             key={b.id}

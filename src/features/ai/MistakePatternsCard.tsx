@@ -21,14 +21,14 @@ export function MistakePatternsCard() {
 
   if (patterns.isLoading) {
     return (
-      <Card tone="ai" icon="sparkles" eyebrow={t('patterns.eyebrow')} title={t('patterns.title')}>
+      <Card icon="sparkles" eyebrow={t('patterns.eyebrow')} title={t('patterns.title')}>
         <ActivityIndicator color={colors.ai} accessibilityLabel={t('common.loading')} />
       </Card>
     );
   }
   if (patterns.isError) {
     return (
-      <Card tone="ai" icon="sparkles" eyebrow={t('patterns.eyebrow')} title={t('patterns.title')}>
+      <Card icon="sparkles" eyebrow={t('patterns.eyebrow')} title={t('patterns.title')}>
         <Text className="text-sm text-neutral-600 dark:text-neutral-300">
           {t('patterns.failed')}
         </Text>
@@ -43,7 +43,7 @@ export function MistakePatternsCard() {
   }
   const list = patterns.data ?? [];
   return (
-    <Card tone="ai" icon="sparkles" eyebrow={t('patterns.eyebrow')} title={t('patterns.title')}>
+    <Card icon="sparkles" eyebrow={t('patterns.eyebrow')} title={t('patterns.title')}>
       {list.length === 0 ? (
         <Text className="text-sm leading-5 text-neutral-600 dark:text-neutral-300">
           {t('patterns.empty')}
@@ -89,7 +89,7 @@ function PatternRow({ pattern }: { pattern: MistakePattern }) {
   };
 
   return (
-    <View className="gap-3 rounded-2xl bg-white p-4 dark:bg-neutral-900">
+    <View className="gap-3 border-t border-neutral-100 pt-4 dark:border-neutral-800">
       <View className="flex-row items-start gap-3">
         <View className="h-9 w-9 items-center justify-center rounded-xl bg-rose-50 dark:bg-rose-950">
           <Icon name="warning" size={17} color={colors.danger} />
