@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { FunctionsHttpError } from '@supabase/supabase-js';
 
 import { useAuthStore } from '@/features/auth/store';
+import { useExam } from '@/features/study/api';
 import { supabase } from '@/lib/supabase';
 
 export type CoachBrief = {
@@ -41,9 +42,10 @@ async function invoke<T>(name: string, body: Record<string, unknown>): Promise<T
 
 /** 오늘의 AI 코치 브리핑 (서버가 하루 1번 만들어 캐시). 기록이 적으면 null */
 export function useCoachBrief(language: string) {
+  const exam = useExam();
   const userId = useAuthStore((s) => s.session?.user.id);
   return useQuery({
-    queryKey: ['coach-brief', userId, language],
+    queryKey: ['coach-brief', userId, exam.id, language],
     enabled: Boolean(userId),
     staleTime: 60 * 60_000,
     retry: false,
@@ -54,12 +56,14 @@ export function useCoachBrief(language: string) {
 
 export function useRefreshCoachBrief(language: string) {
   const queryClient = useQueryClient();
+  const exam = useExam();
   const userId = useAuthStore((s) => s.session?.user.id);
   return useMutation({
     mutationFn: async () =>
       (await invoke<{ brief: CoachBrief | null }>('coach-brief', { language, refresh: true }))
         .brief,
-    onSuccess: (brief) => queryClient.setQueryData(['coach-brief', userId, language], brief),
+    onSuccess: (brief) =>
+      queryClient.setQueryData(['coach-brief', userId, exam.id, language], brief),
   });
 }
 
@@ -214,9 +218,10 @@ export type MistakePattern = {
 
 /** 최근 30일 반복되는 오답 패턴 (횟수는 서버가 DB에서 계산, 설명만 AI) */
 export function useMistakePatterns(language: string) {
+  const exam = useExam();
   const userId = useAuthStore((s) => s.session?.user.id);
   return useQuery({
-    queryKey: ['mistake-patterns', userId, language],
+    queryKey: ['mistake-patterns', userId, exam.id, language],
     enabled: Boolean(userId),
     staleTime: 10 * 60_000,
     retry: false,

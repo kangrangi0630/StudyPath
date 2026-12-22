@@ -1,4 +1,4 @@
-import { examById, SAT } from '@exam-content/index';
+import { examById } from '@exam-content/index';
 import type { ExamDef } from '@exam-content/types';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
@@ -12,9 +12,6 @@ import { useSettingsStore } from '@/features/settings/store';
 import { type DiagnosticQuestion, fetchQuestionPool } from '@/features/diagnostic/api';
 import { fetchAllRows } from '@/lib/paging';
 import { supabase } from '@/lib/supabase';
-
-/** @deprecated 새 화면은 useExam()을 쓴다. 홈·연습·튜터 탭 개편이 끝나면 지운다 */
-export const CURRENT_EXAM: ExamDef = SAT;
 
 /** 학생이 고른 시험 (프로필 target_exam_id). 아직 없으면 SAT */
 export function useExam(): ExamDef {

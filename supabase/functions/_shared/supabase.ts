@@ -28,3 +28,13 @@ export async function hasStudyAccess(admin: SupabaseClient, userId: string): Pro
     .maybeSingle();
   return data?.guardian_consent === 'not_required' || data?.guardian_consent === 'granted';
 }
+
+/** 학생이 지금 준비하는 시험 (아직 고르지 않았으면 SAT). 스킬·오개념 id는 모두 `<시험 id>.`로 시작한다 */
+export async function targetExam(admin: SupabaseClient, userId: string): Promise<string> {
+  const { data } = await admin
+    .from('profiles')
+    .select('target_exam_id')
+    .eq('id', userId)
+    .maybeSingle();
+  return (data?.target_exam_id as string | null) ?? 'sat';
+}

@@ -12,17 +12,16 @@ import { colors } from '@/components/theme';
 import { Screen } from '@/components/Screen';
 import { Panel, PanelRow, Section } from '@/components/Section';
 import { useLayout } from '@/hooks/useLayout';
-import { CURRENT_EXAM, useUsage } from '@/features/study/api';
+import { useExam, useUsage } from '@/features/study/api';
 import { deleteTutorSession, useTutorSessions } from '@/features/tutor/api';
 import { examEnglish, examName } from '@/lib/examNames';
-
-const SKILLS = listSkills(CURRENT_EXAM);
 
 export default function TutorScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const sessions = useTutorSessions();
   const usage = useUsage();
+  const exam = useExam();
   const [picking, setPicking] = useState(false);
   // iPad: 화면이 넓으니 스킬 목록을 처음부터 펼쳐 두 영역을 나란히 보여준다
   const { isSplit, isWide } = useLayout();
@@ -118,7 +117,7 @@ export default function TutorScreen() {
       }
     >
       {showSkills ? (
-        CURRENT_EXAM.sections.map((section, i) => (
+        exam.sections.map((section, i) => (
           <Section
             key={section.id}
             title={
@@ -129,19 +128,21 @@ export default function TutorScreen() {
             caption={i === 0 ? t('tutor.conceptCardBody') : undefined}
           >
             <Panel columns={isSplit && !sideRecent ? 2 : 1}>
-              {SKILLS.filter((p) => p.sectionId === section.id).map((p) => (
-                <PanelRow
-                  key={p.skill.id}
-                  title={examName(p.skill.id)}
-                  subtitle={examEnglish(p.skill.id)}
-                  onPress={() =>
-                    router.push({
-                      pathname: '/tutor/chat',
-                      params: { mode: 'concept', skillId: p.skill.id },
-                    })
-                  }
-                />
-              ))}
+              {listSkills(exam)
+                .filter((p) => p.sectionId === section.id)
+                .map((p) => (
+                  <PanelRow
+                    key={p.skill.id}
+                    title={examName(p.skill.id)}
+                    subtitle={examEnglish(p.skill.id)}
+                    onPress={() =>
+                      router.push({
+                        pathname: '/tutor/chat',
+                        params: { mode: 'concept', skillId: p.skill.id },
+                      })
+                    }
+                  />
+                ))}
             </Panel>
           </Section>
         ))
