@@ -1,8 +1,8 @@
 import type { Draft } from './sat-questions';
 
 /**
- * 생성된 SAT 스타일 수학 문제 (scripts/gen-math-seed.mjs). 정답과 오답 선택지는 스크립트가 계산했다.
- * 직접 작성, 공식 문제 아님. 수정은 스크립트에서 하고 다시 생성한다.
+ * SAT 스타일 수학 문제. 처음에는 스크립트로 만들었고, 다시 풀어 본 뒤 겹치는 문제와 난이도를 손으로 고쳤다.
+ * 이제 이 파일이 원본이다. 직접 작성, 공식 문제 아님.
  */
 export const GEN_MATH_DRAFTS: Draft[] = [
   {
@@ -18,7 +18,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
     ],
     answer: 'B',
     explanation:
-      'Distribute first: $2x + 10 = x + 17$. Collect the $x$ terms on one side and the constants on the other: $x = 7$, so $x = 7$. Multiplying only the $x$ term by 2 is a common slip.',
+      'Distribute first: $2x + 10 = x + 17$. Collect the $x$ terms on one side and the constants on the other: $x = 7$. Multiplying only the $x$ term by 2 is a common slip.',
   },
   {
     key: 'sat-math-202',
@@ -53,7 +53,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-204',
     skillId: 'sat.math.algebra.linear-one-var',
-    difficulty: 4,
+    difficulty: 3,
     stem: '$$7(x + 2) = 3x + 34$$\n\nIf $x$ is the solution to the equation above, what is the value of $4x - 5$?',
     choices: [
       ['A', '$15$'],
@@ -68,7 +68,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-205',
     skillId: 'sat.math.algebra.linear-one-var',
-    difficulty: 5,
+    difficulty: 3,
     stem: '$$\\frac{2x - 3}{4} = \\frac{x + 5}{3}$$\n\nWhat is the solution to the equation above?',
     answer: '14.5',
     explanation:
@@ -78,11 +78,11 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-206',
     skillId: 'sat.math.algebra.linear-one-var',
-    difficulty: 5,
+    difficulty: 3,
     stem: '$$\\frac{3x + 1}{5} = \\frac{x - 2}{2}$$\n\nWhat is the solution to the equation above?',
     answer: '-12',
     explanation:
-      'Multiply both sides by $10$ to clear the fractions: $2(3x + 1) = 5(x - 2)$, so $6x + 2 = 5x - 10$. Then $x = -12$ and $x = -12$. Forgetting to multiply the constant terms by the denominators is the usual slip.',
+      'Multiply both sides by $10$ to clear the fractions: $2(3x + 1) = 5(x - 2)$, so $6x + 2 = 5x - 10$. Subtracting $5x$ and $2$ from both sides gives $x = -12$. Forgetting to multiply the constant terms by the denominators is the usual slip.',
     acceptedAnswers: [],
   },
   {
@@ -126,7 +126,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-210',
     skillId: 'sat.math.algebra.linear-functions',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'A water tank holds 450 gallons. A pump removes water at a constant rate of 90 gallons per hour. The function $V(t) = 450 - 90t$ gives the volume, in gallons, after $t$ hours. How many **minutes** does it take the pump to empty the tank?',
     choices: [
       ['A', '$5$', 'rate-units'],
@@ -141,7 +141,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-211',
     skillId: 'sat.math.algebra.linear-functions',
-    difficulty: 5,
+    difficulty: 3,
     stem: 'For the linear function $h$, $h(3) = 14$ and $h(7) = 30$. What is the value of $h(12)$?',
     answer: '50',
     explanation:
@@ -150,7 +150,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-212',
     skillId: 'sat.math.algebra.linear-functions',
-    difficulty: 5,
+    difficulty: 3,
     stem: 'For the linear function $h$, $h(-2) = 19$ and $h(6) = -5$. What is the value of $h(10)$?',
     answer: '-17',
     explanation:
@@ -162,7 +162,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
     difficulty: 1,
     stem: '$$3x + 2y = 24$$\n\nIn the equation above, if $x = 4$, what is the value of $y$?',
     choices: [
-      ['A', '$5.3333$', 'substitution-error'],
+      ['A', '$\\frac{16}{3}$', 'substitution-error'],
       ['B', '$18$'],
       ['C', '$6$'],
       ['D', '$12$'],
@@ -203,15 +203,15 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-216',
     skillId: 'sat.math.algebra.linear-two-var',
-    difficulty: 4,
-    stem: 'A school spends \\$200 on $x$ adult tickets at \\$12 each and $y$ student tickets at \\$8 each, so $12x + 8y = 200$. If the school buys 10 adult tickets, how many student tickets does it buy?',
-    answer: '10',
-    explanation: 'Substitute $x = 10$: $12(10) + 8y = 200$, so $8y = 80$ and $y = 10$.',
+    difficulty: 2,
+    stem: 'A school spends \\$200 on $x$ adult tickets at \\$12 each and $y$ student tickets at \\$8 each, so $12x + 8y = 200$. If the school buys 12 adult tickets, how many student tickets does it buy?',
+    answer: '7',
+    explanation: 'Substitute $x = 12$: $12(12) + 8y = 200$, so $8y = 56$ and $y = 7$.',
   },
   {
     key: 'sat-math-217',
     skillId: 'sat.math.algebra.linear-two-var',
-    difficulty: 5,
+    difficulty: 4,
     stem: 'The equation $6x + 4y = k$, where $k$ is a constant, relates $x$ and $y$. If $x$ increases by 5, by how much does $y$ decrease?',
     answer: '7.5',
     explanation:
@@ -221,7 +221,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-218',
     skillId: 'sat.math.algebra.linear-two-var',
-    difficulty: 5,
+    difficulty: 4,
     stem: 'The equation $8x + 10y = k$, where $k$ is a constant, relates $x$ and $y$. If $x$ increases by 3, by how much does $y$ decrease?',
     answer: '2.4',
     explanation:
@@ -276,7 +276,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-222',
     skillId: 'sat.math.algebra.systems',
-    difficulty: 4,
+    difficulty: 3,
     stem: '$$4x + 3y = 6$$\n$$2x + 5y = -4$$\n\nIf $(x, y)$ is the solution to the system of equations above, what is the value of $x - y$?',
     choices: [
       ['A', '$5$'],
@@ -291,7 +291,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-223',
     skillId: 'sat.math.algebra.systems',
-    difficulty: 5,
+    difficulty: 4,
     stem: '$$kx + 3y = 4$$\n$$6x + 5y = 7$$\n\nIn the system of equations above, $k$ is a constant. If the system has no solution, what is the value of $k$?',
     answer: '3.6',
     explanation:
@@ -301,7 +301,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-224',
     skillId: 'sat.math.algebra.systems',
-    difficulty: 5,
+    difficulty: 4,
     stem: '$$kx + 5y = 2$$\n$$4x + 9y = 7$$\n\nIn the system of equations above, $k$ is a constant. If the system has no solution, what is the value of $k$?',
     answer: '2.2222',
     explanation:
@@ -315,7 +315,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
     stem: 'Which of the following is equivalent to $3x + 5 > 20$?',
     choices: [
       ['A', '$x < 5$', 'flip-sign'],
-      ['B', '$x > 8.3333$'],
+      ['B', '$x > \\frac{25}{3}$'],
       ['C', '$x \\ge 5$', 'boundary-inclusion'],
       ['D', '$x > 5$'],
     ],
@@ -356,7 +356,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-228',
     skillId: 'sat.math.algebra.inequalities',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'A rental company charges a \\$40 fee plus \\$18 per day to rent a kayak. Mina can spend at most \\$310. What is the greatest number of whole days she can rent the kayak?',
     choices: [
       ['A', '$16$', 'boundary-inclusion'],
@@ -371,7 +371,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-229',
     skillId: 'sat.math.algebra.inequalities',
-    difficulty: 5,
+    difficulty: 3,
     stem: 'What is the least integer value of $x$ that satisfies $2x + 9 \\le 5x - 6$?',
     answer: '5',
     explanation:
@@ -380,7 +380,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-230',
     skillId: 'sat.math.algebra.inequalities',
-    difficulty: 5,
+    difficulty: 3,
     stem: 'What is the least integer value of $x$ that satisfies $3x + 14 \\le 7x - 10$?',
     answer: '6',
     explanation:
@@ -434,7 +434,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-234',
     skillId: 'sat.math.advanced.nonlinear-functions',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'The value of an investment, in dollars, $t$ years after it was made is modeled by $V(t) = 800(0.85)^t$. Which statement best describes how the value changes?',
     choices: [
       ['A', 'It increases by 15% each year.', 'growth-vs-decay'],
@@ -449,7 +449,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-235',
     skillId: 'sat.math.advanced.nonlinear-functions',
-    difficulty: 5,
+    difficulty: 4,
     stem: 'The function $f$ is defined by $f(x) = -2(x + 1)(x - 7)$. What is the maximum value of $f(x)$?',
     answer: '32',
     explanation:
@@ -458,7 +458,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-236',
     skillId: 'sat.math.advanced.nonlinear-functions',
-    difficulty: 5,
+    difficulty: 4,
     stem: 'The function $f$ is defined by $f(x) = 3(x - 2)(x - 10)$. What is the minimum value of $f(x)$?',
     answer: '-48',
     explanation:
@@ -468,16 +468,16 @@ export const GEN_MATH_DRAFTS: Draft[] = [
     key: 'sat-math-237',
     skillId: 'sat.math.advanced.nonlinear-equations',
     difficulty: 1,
-    stem: 'What are all the solutions to $x^2 = 6x$?',
+    stem: 'What are all the solutions to $x^2 = 49$?',
     choices: [
-      ['A', '$0 \\text{ and } 6$'],
-      ['B', '$6 \\text{ only}$', 'loses-root'],
-      ['C', '$0 \\text{ only}$'],
-      ['D', '$-6 \\text{ and } 6$'],
+      ['A', '$7$ only', 'loses-root'],
+      ['B', '$-7$ and $7$'],
+      ['C', '$49$ only'],
+      ['D', '$-49$ and $49$'],
     ],
-    answer: 'A',
+    answer: 'B',
     explanation:
-      'Move everything to one side and factor: $x^2 - 6x = 0$, so $x(x - 6) = 0$ and $x = 0$ or $x = 6$. Dividing both sides by $x$ throws away the solution $x = 0$.',
+      'Both $7^2 = 49$ and $(-7)^2 = 49$, so the solutions are $x = 7$ and $x = -7$. Taking only the positive square root loses a solution.',
   },
   {
     key: 'sat-math-238',
@@ -491,7 +491,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-239',
     skillId: 'sat.math.advanced.nonlinear-equations',
-    difficulty: 3,
+    difficulty: 2,
     stem: '$$x^2 - 5x - 36 = 0$$\n\nWhat is the positive solution to the equation above?',
     answer: '9',
     explanation:
@@ -515,7 +515,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-241',
     skillId: 'sat.math.advanced.nonlinear-equations',
-    difficulty: 5,
+    difficulty: 4,
     stem: 'What is the sum of the solutions to $3x^2 - 12x + 7 = 0$?',
     answer: '4',
     explanation:
@@ -525,11 +525,11 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-242',
     skillId: 'sat.math.advanced.nonlinear-equations',
-    difficulty: 5,
+    difficulty: 4,
     stem: 'What is the sum of the solutions to $2x^2 + 9x - 5 = 0$?',
     answer: '-4.5',
     explanation:
-      'For $ax^2 + bx + c = 0$, the sum of the solutions is $-\\frac{b}{a}$. Here that is $-\\frac{9}{2} = -\\frac{9}{2}$. (The discriminant $121$ is positive, so there are two real solutions.)',
+      'For $ax^2 + bx + c = 0$, the sum of the solutions is $-\\frac{b}{a}$. Here that is $-\\frac{9}{2} = -4.5$. (The discriminant $121$ is positive, so there are two real solutions.)',
     acceptedAnswers: ['-9/2'],
   },
   {
@@ -580,7 +580,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-246',
     skillId: 'sat.math.advanced.equivalent-expressions',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'If $(5x - 3)^2 = px^2 + qx + r$ for all values of $x$, where $p$, $q$, and $r$ are constants, what is the value of $q$?',
     answer: '-30',
     explanation:
@@ -589,7 +589,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-247',
     skillId: 'sat.math.advanced.equivalent-expressions',
-    difficulty: 5,
+    difficulty: 4,
     stem: 'The expression $2x^2 + 7x + 3$ can be written as $(x + m)(2x + k)$, where $m$ and $k$ are integers. What is the value of $k$?',
     answer: '1',
     explanation:
@@ -598,7 +598,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-248',
     skillId: 'sat.math.advanced.equivalent-expressions',
-    difficulty: 5,
+    difficulty: 4,
     stem: 'The expression $3x^2 - 10x + 8$ can be written as $(x + m)(3x + k)$, where $m$ and $k$ are integers. What is the value of $k$?',
     answer: '-4',
     explanation:
@@ -647,7 +647,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-252',
     skillId: 'sat.math.psda.ratios-rates',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'Working at the same constant rate, 6 identical printers can print a batch of flyers in 15 minutes. How many minutes would 9 of these printers take to print the same batch?',
     choices: [
       ['A', '$22.5$', 'inverted-ratio'],
@@ -662,7 +662,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-253',
     skillId: 'sat.math.psda.ratios-rates',
-    difficulty: 5,
+    difficulty: 4,
     stem: 'For positive numbers $x$, $y$, and $z$, the ratio of $x$ to $y$ is 2 to 3, and the ratio of $y$ to $z$ is 4 to 5. What is the value of $\\frac{x}{z}$?',
     answer: '0.5333',
     explanation:
@@ -672,7 +672,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-254',
     skillId: 'sat.math.psda.ratios-rates',
-    difficulty: 5,
+    difficulty: 4,
     stem: 'For positive numbers $x$, $y$, and $z$, the ratio of $x$ to $y$ is 3 to 4, and the ratio of $y$ to $z$ is 2 to 7. What is the value of $\\frac{x}{z}$?',
     answer: '0.2143',
     explanation:
@@ -713,10 +713,10 @@ export const GEN_MATH_DRAFTS: Draft[] = [
     key: 'sat-math-257',
     skillId: 'sat.math.psda.percentages',
     difficulty: 3,
-    stem: 'After a 30% discount, a pair of shoes costs \\$63. What was the original price, in dollars?',
-    answer: '90',
+    stem: 'After a 15% discount, a pair of shoes costs \\$68. What was the original price, in dollars?',
+    answer: '80',
     explanation:
-      'The sale price is 70% of the original: $0.70p = 63$, so $p = 63 \\div 0.70 = 90$. Adding 30% of \\$63 back uses the wrong base.',
+      'The sale price is 85% of the original: $0.85p = 68$, so $p = 68 \\div 0.85 = 80$. Adding 15% of \\$68 back uses the wrong base.',
   },
   {
     key: 'sat-math-258',
@@ -736,7 +736,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-259',
     skillId: 'sat.math.psda.percentages',
-    difficulty: 5,
+    difficulty: 3,
     stem: 'A population increased by 10% in one year and then by 10% the next year. By what percent did the population increase over the two years? (Enter your answer as a number without the percent sign.)',
     answer: '21',
     explanation:
@@ -745,7 +745,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-260',
     skillId: 'sat.math.psda.percentages',
-    difficulty: 5,
+    difficulty: 3,
     stem: 'A population increased by 20% in one year and then by 5% the next year. By what percent did the population increase over the two years? (Enter your answer as a number without the percent sign.)',
     answer: '26',
     explanation:
@@ -793,7 +793,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-264',
     skillId: 'sat.math.psda.one-var-data',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'Class A has 20 students with a mean test score of 78. Class B has 30 students with a mean test score of 88. What is the mean test score of all 50 students combined?',
     answer: '84',
     explanation:
@@ -802,7 +802,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-265',
     skillId: 'sat.math.psda.one-var-data',
-    difficulty: 5,
+    difficulty: 3,
     stem: 'A data set of 8 numbers has a mean of 15. When one more number, $x$, is added, the mean of the 9 numbers is 17. What is the value of $x$?',
     answer: '33',
     explanation:
@@ -811,7 +811,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-266',
     skillId: 'sat.math.psda.one-var-data',
-    difficulty: 5,
+    difficulty: 3,
     stem: 'A data set of 10 numbers has a mean of 72. When one more number, $x$, is added, the mean of the 11 numbers is 75. What is the value of $x$?',
     answer: '105',
     explanation:
@@ -873,7 +873,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
     key: 'sat-math-270',
     skillId: 'sat.math.psda.two-var-data',
     difficulty: 4,
-    stem: 'For a group of used cars, the line of best fit $y = -0.8x + 96$ models the price $y$, in hundreds of dollars, of a car that is $x$ thousand miles driven. Which is the best interpretation of -0.8?',
+    stem: 'For a group of used cars, the line of best fit $y = -0.8x + 96$ models the price $y$, in hundreds of dollars, of a car that has been driven $x$ thousand miles. Which is the best interpretation of $-0.8$?',
     choices: [
       ['A', 'For each additional 1,000 miles, the predicted price decreases by \\$0.80.'],
       ['B', 'For each additional 1,000 miles, the predicted price decreases by \\$80.'],
@@ -891,7 +891,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-271',
     skillId: 'sat.math.psda.two-var-data',
-    difficulty: 5,
+    difficulty: 2,
     stem: 'A line of best fit passes through the points $(2, 30)$ and $(10, 70)$. What $y$-value does the line predict when $x = 6$?',
     answer: '50',
     explanation:
@@ -900,7 +900,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-272',
     skillId: 'sat.math.psda.two-var-data',
-    difficulty: 5,
+    difficulty: 3,
     stem: 'A line of best fit passes through the points $(5, 110)$ and $(15, 80)$. What $y$-value does the line predict when $x = 11$?',
     answer: '92',
     explanation:
@@ -954,7 +954,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-276',
     skillId: 'sat.math.psda.probability',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'In a group of 80 people, 36 like tea, 28 like coffee, and 12 like both. If one person is chosen at random, what is the probability that the person likes tea or coffee? (Enter a fraction or decimal.)',
     answer: '0.65',
     explanation:
@@ -964,7 +964,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-277',
     skillId: 'sat.math.psda.probability',
-    difficulty: 5,
+    difficulty: 4,
     stem: 'A box holds 4 red cards and 6 black cards. Two cards are drawn at random without replacement. What is the probability that both cards are red? (Enter a fraction.)',
     answer: '0.1333',
     explanation:
@@ -974,7 +974,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-278',
     skillId: 'sat.math.psda.probability',
-    difficulty: 5,
+    difficulty: 4,
     stem: 'A box holds 3 red cards and 5 black cards. Two cards are drawn at random without replacement. What is the probability that both cards are red? (Enter a fraction.)',
     answer: '0.1071',
     explanation:
@@ -1016,28 +1016,32 @@ export const GEN_MATH_DRAFTS: Draft[] = [
     key: 'sat-math-281',
     skillId: 'sat.math.psda.inference',
     difficulty: 3,
-    stem: 'A random sample of voters in a city showed that 41% support a new park, with a margin of error of 4 percentage points. Which conclusion is most appropriate?',
+    stem: 'A random sample of students at a university slept a mean of 7.1 hours per night, with a margin of error of 0.3 hour. Which conclusion is most appropriate?',
     choices: [
-      ['A', 'Exactly 41% of all voters in the city support the park.', 'margin-as-certainty'],
+      [
+        'A',
+        'Every student at the university sleeps between 6.8 and 7.4 hours per night.',
+        'margin-as-certainty',
+      ],
       [
         'B',
-        'The true percent of all voters in the city who support the park is plausibly between 37% and 45%.',
+        'The mean nightly sleep of all students at the university is plausibly between 6.8 and 7.4 hours.',
       ],
       [
         'C',
-        'Between 37% and 45% of all voters in the country support the park.',
+        'The mean nightly sleep of all university students in the country is plausibly between 6.8 and 7.4 hours.',
         'generalizes-beyond-population',
       ],
-      ['D', "It is impossible that fewer than 37% of the city's voters support the park."],
+      ['D', 'The mean nightly sleep of all students at the university is exactly 7.1 hours.'],
     ],
     answer: 'B',
     explanation:
-      "A margin of error gives a range of plausible values for the population proportion: $41 \\pm 4$, or 37% to 45%. It is not a guarantee, and the result only applies to the population that was sampled (this city's voters).",
+      'A margin of error gives plausible values for the population mean: $7.1 \\pm 0.3$, or 6.8 to 7.4 hours. It describes the mean, not each student, and it applies only to the population that was sampled (this university).',
   },
   {
     key: 'sat-math-282',
     skillId: 'sat.math.psda.inference',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'Two researchers each survey a random sample from the same population of adults about their sleep. Researcher A surveys 150 adults and Researcher B surveys 900 adults. Which statement is most likely true?',
     choices: [
       ['A', "Researcher A's estimate has a smaller margin of error.", 'sample-size-effect'],
@@ -1056,7 +1060,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-283',
     skillId: 'sat.math.psda.inference',
-    difficulty: 5,
+    difficulty: 3,
     stem: 'A website asked its visitors to vote in an online poll about a new phone. Of the 3,000 visitors who voted, 72% said they would buy the phone. Which statement about this result is most accurate?',
     choices: [
       [
@@ -1162,7 +1166,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-287',
     skillId: 'sat.math.psda.statistical-claims',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'A gym asked its members to choose either a morning or an evening workout plan. After three months, members on the morning plan had lost more weight on average. Which statement is most accurate?',
     choices: [
       [
@@ -1189,7 +1193,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-288',
     skillId: 'sat.math.psda.statistical-claims',
-    difficulty: 5,
+    difficulty: 4,
     stem: 'Researchers recruited 80 volunteers from a running club and randomly assigned them to use either a new shoe or a standard shoe. The new-shoe group ran faster on average, and the difference was statistically significant. Which conclusion is most appropriate?',
     choices: [
       ['A', 'The new shoe likely caused faster times for runners similar to these club members.'],
@@ -1212,7 +1216,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-289',
     skillId: 'sat.math.psda.statistical-claims',
-    difficulty: 5,
+    difficulty: 3,
     stem: 'A random sample of 1,000 adults in a country was surveyed. Adults who reported reading every day were also more likely to report low stress. Which statement is most accurate?',
     choices: [
       [
@@ -1258,16 +1262,16 @@ export const GEN_MATH_DRAFTS: Draft[] = [
     key: 'sat-math-291',
     skillId: 'sat.math.geometry.area-volume',
     difficulty: 2,
-    stem: 'A cylinder has a diameter of 6 inches and a height of 10 inches. What is its volume, in cubic inches?',
+    stem: 'A cylindrical can has a diameter of 8 inches and a height of 5 inches. What is its volume, in cubic inches?',
     choices: [
-      ['A', '$90\\pi$'],
-      ['B', '$360\\pi$', 'radius-diameter'],
-      ['C', '$60\\pi$', 'wrong-formula'],
-      ['D', '$30\\pi$'],
+      ['A', '$80\\pi$'],
+      ['B', '$320\\pi$', 'radius-diameter'],
+      ['C', '$40\\pi$', 'wrong-formula'],
+      ['D', '$20\\pi$'],
     ],
     answer: 'A',
     explanation:
-      'The radius is half the diameter, $r = 3$. Volume $= \\pi r^2 h = \\pi(3)^2(10) = 90\\pi$.',
+      'The radius is half the diameter, $r = 4$. Volume $= \\pi r^2 h = \\pi(4)^2(5) = 80\\pi$.',
   },
   {
     key: 'sat-math-292',
@@ -1287,7 +1291,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-293',
     skillId: 'sat.math.geometry.area-volume',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'A cube has a total surface area of 96 square meters. What is the volume of the cube, in cubic meters?',
     answer: '64',
     explanation:
@@ -1296,7 +1300,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-294',
     skillId: 'sat.math.geometry.area-volume',
-    difficulty: 5,
+    difficulty: 3,
     stem: 'A right circular cone has a radius of 3 and a height of 8. The volume of the cone is $k\\pi$. What is the value of $k$?',
     answer: '24',
     explanation:
@@ -1306,7 +1310,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-295',
     skillId: 'sat.math.geometry.area-volume',
-    difficulty: 5,
+    difficulty: 3,
     stem: 'A right circular cone has a radius of 6 and a height of 5. The volume of the cone is $k\\pi$. What is the value of $k$?',
     answer: '60',
     explanation:
@@ -1317,16 +1321,16 @@ export const GEN_MATH_DRAFTS: Draft[] = [
     key: 'sat-math-296',
     skillId: 'sat.math.geometry.lines-angles-triangles',
     difficulty: 1,
-    stem: 'Two angles of a triangle measure $48^\\circ$ and $67^\\circ$. What is the measure of the third angle?',
+    stem: 'In a right triangle, one of the acute angles measures $35^\\circ$. What is the measure of the other acute angle?',
     choices: [
-      ['A', '$245^\\circ$', 'triangle-sum'],
-      ['B', '$65^\\circ$'],
-      ['C', '$115^\\circ$'],
-      ['D', '$71^\\circ$'],
+      ['A', '$145^\\circ$', 'triangle-sum'],
+      ['B', '$55^\\circ$'],
+      ['C', '$65^\\circ$'],
+      ['D', '$35^\\circ$'],
     ],
     answer: 'B',
     explanation:
-      'The angles of a triangle add to $180^\\circ$: $180 - 48 - 67 = 65$. The third angle is $65^\\circ$.',
+      'The angles of a triangle add to $180^\\circ$, and one of them is $90^\\circ$. So the other acute angle is $180 - 90 - 35 = 55$ degrees.',
   },
   {
     key: 'sat-math-297',
@@ -1355,7 +1359,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-299',
     skillId: 'sat.math.geometry.lines-angles-triangles',
-    difficulty: 4,
+    difficulty: 2,
     stem: 'In isosceles triangle $PQR$, $PQ = PR$ and the measure of angle $P$ is $44^\\circ$. What is the measure of angle $Q$?',
     choices: [
       ['A', '$68^\\circ$'],
@@ -1370,7 +1374,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-300',
     skillId: 'sat.math.geometry.lines-angles-triangles',
-    difficulty: 5,
+    difficulty: 4,
     stem: 'In triangle $ABC$, point $D$ is on $\\overline{AB}$ and point $E$ is on $\\overline{AC}$ so that $\\overline{DE}$ is parallel to $\\overline{BC}$. If $AD = 4$, $DB = 6$, and $DE = 9$, what is the length of $\\overline{BC}$?',
     answer: '22.5',
     explanation:
@@ -1380,7 +1384,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-301',
     skillId: 'sat.math.geometry.lines-angles-triangles',
-    difficulty: 5,
+    difficulty: 4,
     stem: 'In triangle $ABC$, point $D$ is on $\\overline{AB}$ and point $E$ is on $\\overline{AC}$ so that $\\overline{DE}$ is parallel to $\\overline{BC}$. If $AD = 5$, $DB = 8$, and $DE = 12$, what is the length of $\\overline{BC}$?',
     answer: '31.2',
     explanation:
@@ -1435,7 +1439,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-305',
     skillId: 'sat.math.geometry.right-triangles-trig',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'In a $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle, the hypotenuse has length 14. What is the length of the side opposite the $30^\\circ$ angle?',
     answer: '7',
     explanation:
@@ -1444,7 +1448,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-306',
     skillId: 'sat.math.geometry.right-triangles-trig',
-    difficulty: 5,
+    difficulty: 4,
     stem: 'An isosceles right triangle has a hypotenuse of length $8\\sqrt{2}$. What is the area of the triangle?',
     answer: '32',
     explanation:
@@ -1454,7 +1458,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-307',
     skillId: 'sat.math.geometry.right-triangles-trig',
-    difficulty: 5,
+    difficulty: 4,
     stem: 'An isosceles right triangle has a hypotenuse of length $11\\sqrt{2}$. What is the area of the triangle?',
     answer: '60.5',
     explanation:
@@ -1480,16 +1484,16 @@ export const GEN_MATH_DRAFTS: Draft[] = [
     key: 'sat-math-309',
     skillId: 'sat.math.geometry.circles',
     difficulty: 2,
-    stem: 'A circle has a radius of 9. What is the length of an arc with a central angle of $80^\\circ$?',
+    stem: 'A circle has a radius of 12. What is the length of an arc with a central angle of $45^\\circ$?',
     choices: [
       ['A', '$18\\pi$', 'arc-vs-sector'],
-      ['B', '$2\\pi$', 'radius-squared'],
-      ['C', '$4\\pi$'],
-      ['D', '$8\\pi$'],
+      ['B', '$\\frac{3}{2}\\pi$'],
+      ['C', '$3\\pi$'],
+      ['D', '$24\\pi$'],
     ],
     answer: 'C',
     explanation:
-      "Arc length is a fraction of the circumference: $\\frac{80}{360} \\times 2\\pi(9) = 4\\pi$. $18\\pi$ is the sector's area.",
+      "Arc length is a fraction of the circumference: $\\frac{45}{360} \\times 2\\pi(12) = 3\\pi$. $18\\pi$ is the sector's area, and $24\\pi$ is the whole circumference.",
   },
   {
     key: 'sat-math-310',
@@ -1512,7 +1516,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-312',
     skillId: 'sat.math.geometry.circles',
-    difficulty: 5,
+    difficulty: 4,
     stem: 'In a circle, an arc with a central angle of $40^\\circ$ has a length of $6\\pi$. What is the radius of the circle?',
     answer: '27',
     explanation:
@@ -1521,7 +1525,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-313',
     skillId: 'sat.math.geometry.circles',
-    difficulty: 5,
+    difficulty: 4,
     stem: 'In a circle, an arc with a central angle of $72^\\circ$ has a length of $4\\pi$. What is the radius of the circle?',
     answer: '10',
     explanation:

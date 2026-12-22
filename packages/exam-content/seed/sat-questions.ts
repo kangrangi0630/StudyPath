@@ -1,5 +1,6 @@
 import type { ChoiceId, Difficulty, SeedQuestion } from '../types';
 
+import { BANK } from './bank/index.ts';
 import { GEN_MATH_DRAFTS } from './sat-math-gen.ts';
 import { MORE_MATH_DRAFTS } from './sat-math-more.ts';
 import { CONVENTIONS_RW_DRAFTS } from './sat-rw-conventions.ts';
@@ -8,7 +9,7 @@ import { READING_RW_DRAFTS } from './sat-rw-reading.ts';
 
 /**
  * SAT 스타일 문제. 처음 30개(R&W 15, Math 15)와 추가분(sat-rw-more, sat-rw-reading, sat-rw-conventions,
- * sat-math-more, sat-math-gen).
+ * sat-math-more, sat-math-gen, bank/).
  * 모두 이 프로젝트에서 직접 작성했다. 공식 시험 문제를 복제하지 않는다.
  * 지문 속 인물·작품은 실존 인물(Amelia Earhart)을 제외하고 모두 가상이다.
  *
@@ -447,7 +448,7 @@ const drafts: Draft[] = [
   {
     key: 'sat-math-004',
     skillId: 'sat.math.algebra.systems',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'In the system of equations below, what is the value of $y$?\n\n$x + 2y = 11$\n\n$3x - 2y = 1$',
     choices: [
       ['A', '$3$', 'solves-one-variable-only'],
@@ -509,7 +510,7 @@ const drafts: Draft[] = [
   {
     key: 'sat-math-008',
     skillId: 'sat.math.advanced.nonlinear-equations',
-    difficulty: 5,
+    difficulty: 4,
     stem: 'What is the solution to the equation $\\sqrt{x + 7} = x - 5$?',
     answer: '9',
     explanation:
@@ -550,7 +551,7 @@ const drafts: Draft[] = [
   {
     key: 'sat-math-011',
     skillId: 'sat.math.psda.probability',
-    difficulty: 4,
+    difficulty: 3,
     passage: [
       'A survey of 200 students recorded whether each student plays a sport and whether each student plays a musical instrument.',
       '',
@@ -621,7 +622,7 @@ const drafts: Draft[] = [
   {
     key: 'sat-math-015',
     skillId: 'sat.math.geometry.circles',
-    difficulty: 5,
+    difficulty: 4,
     stem: 'The equation $x^2 + y^2 - 6x + 8y = 0$ defines a circle in the $xy$-plane. What is the radius of the circle?',
     answer: '5',
     explanation:
@@ -636,4 +637,5 @@ export const SAT_SEED_QUESTIONS: SeedQuestion[] = [
   ...CONVENTIONS_RW_DRAFTS,
   ...MORE_MATH_DRAFTS,
   ...GEN_MATH_DRAFTS,
+  ...BANK.drafts,
 ].map(build);

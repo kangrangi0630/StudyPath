@@ -1,3 +1,4 @@
+import { BANK } from '../bank/index.ts';
 import { KO_CONVENTIONS } from './ko-conventions.ts';
 import { KO_CRAFT } from './ko-craft.ts';
 import { KO_EXPRESSION } from './ko-expression.ts';
@@ -10,4 +11,5 @@ export const GUIDES_KO = {
   ...parseGuides(KO_EXPRESSION),
   ...parseGuides(KO_CRAFT),
   ...parseGuides(KO_INFO),
+  ...BANK.guides,
 };

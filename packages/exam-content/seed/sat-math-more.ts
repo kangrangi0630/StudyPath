@@ -53,7 +53,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-104',
     skillId: 'sat.math.algebra.linear-one-var',
-    difficulty: 4,
+    difficulty: 3,
     stem: '$$6(x - 5) = 2x + 6$$\n\nIf $x$ is the solution to the equation above, what is the value of $2x - 1$?',
     explanation:
       'Distribute first: $6x - 30 = 2x + 6$. Subtract $2x$ from both sides and add $30$: $4x = 36$, so $x = 9$. The question asks for $2x - 1 = 2(9) - 1 = 17$, not $x$ itself. A common slip is multiplying only the $x$ term by the outside factor.',
@@ -98,7 +98,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-107',
     skillId: 'sat.math.algebra.linear-functions',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'For the linear function $f$, $f(-2) = 3$ and $f(6) = 23$. What is the value of $f(10)$?',
     explanation:
       'The slope is $\\frac{23 - 3}{6 - (-2)} = \\frac{5}{2}$. Using $f(-2) = 3$: $b = 3 - (\\frac{5}{2})(-2) = 8$, so $f(x) = \\frac{5}{2}x + 8$. Then $f(10) = \\frac{5}{2}(10) + 8 = 33$.',
@@ -173,7 +173,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-112',
     skillId: 'sat.math.algebra.linear-two-var',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'The graph of the line $5x - 2y = 30$ in the $xy$-plane crosses the $y$-axis at the point $(0, b)$. What is the value of $b$?',
     explanation:
       'On the $y$-axis, $x = 0$. Substitute: $5(0) - 2y = 30$, so $-2y = 30$ and $y = -15$. Setting $y = 0$ instead gives the $x$-intercept, $x = 6$.',
@@ -191,7 +191,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
     difficulty: 2,
     stem: '$$x + y = 10$$\n$$x - y = 4$$\n\nIf $(x, y)$ is the solution to the system of equations above, what is the value of $x$?',
     explanation:
-      'Solve the system: the solution is $x = 7$ and $y = 3$ (check: 1(7) + 1(3) = 10 and 1(7) - 1(3) = 4).  Stopping after finding just one variable, or adding equations when you need to subtract them, leads to the wrong choices.',
+      'Solve the system: the solution is $x = 7$ and $y = 3$ (check: $7 + 3 = 10$ and $7 - 3 = 4$). Stopping after finding just one variable, or adding equations when you need to subtract them, leads to the wrong choices.',
     choices: [
       ['A', '$3$', 'solves-one-variable-only'],
       ['B', '$7$'],
@@ -218,7 +218,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-115',
     skillId: 'sat.math.algebra.systems',
-    difficulty: 4,
+    difficulty: 3,
     stem: '$$3x + 2y = 4$$\n$$5x - 4y = 14$$\n\nIf $(x, y)$ is the solution to the system of equations above, what is the value of $x - y$?',
     explanation:
       'Solve the system: the solution is $x = 2$ and $y = -1$ (check: 3(2) + 2(-1) = 4 and 5(2) - 4(-1) = 14). So $x - y = 3$. Stopping after finding just one variable, or adding equations when you need to subtract them, leads to the wrong choices.',
@@ -233,7 +233,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-116',
     skillId: 'sat.math.algebra.systems',
-    difficulty: 5,
+    difficulty: 4,
     stem: '$$3x + ky = 12$$\n$$6x + 10y = 7$$\n\nIn the system of equations above, $k$ is a constant. For what value of $k$ does the system have no solution?',
     explanation:
       'A linear system has no solution when the lines are parallel: the $x$ and $y$ coefficients are proportional but the constants are not. Doubling the first equation gives $6x + 2ky = 24$. For this to be parallel to $6x + 10y = 7$, we need $2k = 10$, so $k = 5$. The constants 24 and 7 differ, so the lines never meet.',
@@ -293,7 +293,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-120',
     skillId: 'sat.math.algebra.inequalities',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'A delivery van can carry at most 1,500 kilograms. The driver weighs 80 kilograms, and each box weighs 24 kilograms. Which inequality represents the number of boxes, $b$, the van can carry with the driver on board?',
     explanation:
       'The total weight is the driver plus all the boxes, $80 + 24b$, and it can be at most (less than or equal to) 1,500. "At most" means $\\le$, not $<$ or $\\ge$.',
@@ -323,7 +323,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-122',
     skillId: 'sat.math.advanced.nonlinear-functions',
-    difficulty: 3,
+    difficulty: 2,
     stem: 'The function $f$ is defined by $f(x) = 2(x + 3)^2 - 7$. In the $xy$-plane, what are the coordinates of the vertex of the graph of $y = f(x)$?',
     explanation:
       'In vertex form $a(x - h)^2 + k$ the vertex is $(h, k)$. Here $x + 3 = x - (-3)$, so $h = -3$ and $k = -7$. Reading the $+3$ directly as $h$ gives the sign error $(3, -7)$.',
@@ -353,7 +353,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-124',
     skillId: 'sat.math.advanced.nonlinear-functions',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'A population of bacteria starts at 2,000 and grows by 10% every hour. To the nearest whole number, what is the population after 2 hours?',
     explanation:
       'Growing by 10% means multiplying by $1.1$ each hour: $2000(1 + 0.1)^2 \\approx 2420.00$, which rounds to $2420$. Adding 10% of the original amount each hour (simple growth) gives $2400$ instead.',
@@ -399,21 +399,21 @@ export const MORE_MATH_DRAFTS: Draft[] = [
     key: 'sat-math-127',
     skillId: 'sat.math.advanced.nonlinear-equations',
     difficulty: 4,
-    stem: '$$\\sqrt{x + 7} = x - 5$$\n\nWhat is the solution to the equation above?',
-    explanation:
-      'Square both sides: $x + 7 = x^2 - 10x + 25$, so $x^2 - 11x + 18 = 0$ and $(x - 2)(x - 9) = 0$. Check both: $x = 9$ gives $\\sqrt{16} = 4 = 9 - 5$ ✓. $x = 2$ gives $\\sqrt{9} = 3$ but $2 - 5 = -3$ ✗, so 2 is extraneous. Squaring can create solutions that do not work in the original equation.',
+    stem: '$$\\sqrt{2x + 3} = x - 6$$\n\nWhat are all the solutions to the equation above?',
     choices: [
-      ['A', '$2$'],
-      ['B', '$2$ and $9$', 'extraneous-root'],
-      ['C', '$-9$'],
-      ['D', '$9$'],
+      ['A', '$3$ only'],
+      ['B', '$3$ and $11$', 'extraneous-root'],
+      ['C', '$-11$ only'],
+      ['D', '$11$ only'],
     ],
     answer: 'D',
+    explanation:
+      'Square both sides: $2x + 3 = x^2 - 12x + 36$, so $x^2 - 14x + 33 = 0$ and $(x - 3)(x - 11) = 0$. Check both: $x = 11$ gives $\\sqrt{25} = 5 = 11 - 6$ ✓. $x = 3$ gives $\\sqrt{9} = 3$ but $3 - 6 = -3$ ✗, so 3 is extraneous. Squaring can create solutions that do not work in the original equation.',
   },
   {
     key: 'sat-math-128',
     skillId: 'sat.math.advanced.nonlinear-equations',
-    difficulty: 5,
+    difficulty: 4,
     stem: '$$x^2 - 6x + c = 0$$\n\nIn the equation above, $c$ is a constant. If the equation has exactly one real solution, what is the value of $c$?',
     explanation:
       'A quadratic has exactly one real solution when its discriminant is zero: $(-6)^2 - 4(1)(c) = 0$, so $36 - 4c = 0$ and $c = 9$. Then $x^2 - 6x + 9 = (x - 3)^2$, which has the single solution $x = 3$.',
@@ -425,7 +425,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
     difficulty: 2,
     stem: 'Which expression is equivalent to $(2x + 3)(x + 5)$?',
     explanation:
-      'Multiply each term: $2x \\cdot 1x = 2x^2$, outer + inner $= 10x + (3)x = 13x$, and last $= 3(5) = 15$. Skipping the outer and inner products drops the middle $x$ term.',
+      'Multiply each term: $2x \\cdot x = 2x^2$, outer + inner $= 10x + 3x = 13x$, and last $= 3(5) = 15$. Skipping the outer and inner products drops the middle $x$ term.',
     choices: [
       ['A', '$2x^2 + 13x + 15$'],
       ['B', '$2x^2 + 15$', 'foil-missing-term'],
@@ -467,7 +467,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-132',
     skillId: 'sat.math.advanced.equivalent-expressions',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'The expression $4x^2 - 25$ can be written as $(ax + b)(ax - b)$, where $a$ and $b$ are positive constants. What is the value of $a + b$?',
     explanation:
       '$4x^2 - 25$ is a difference of squares: $(2x)^2 - 5^2 = (2x + 5)(2x - 5)$. So $a = 2$, $b = 5$, and $a + b = 7$.',
@@ -492,16 +492,16 @@ export const MORE_MATH_DRAFTS: Draft[] = [
     key: 'sat-math-134',
     skillId: 'sat.math.psda.ratios-rates',
     difficulty: 1,
-    stem: 'A recipe uses 3 cups of flour for every 2 cups of sugar. How many cups of flour are needed if 8 cups of sugar are used?',
-    explanation:
-      'The ratio flour : sugar is $3 : 2$. Sugar goes from 2 to 8, a factor of 4, so flour goes from 3 to $3 \\times 4 = 12$. Using the ratio upside down gives $\\frac{2}{3} \\times 8 \\approx 5.3$.',
+    stem: 'A granola recipe uses 5 cups of oats for every 2 cups of nuts. How many cups of oats are needed if 6 cups of nuts are used?',
     choices: [
-      ['A', '$12$'],
-      ['B', '$\\frac{16}{3}$', 'inverted-ratio'],
+      ['A', '$15$'],
+      ['B', '$\\frac{12}{5}$', 'inverted-ratio'],
       ['C', '$9$'],
-      ['D', '$20$', 'part-vs-whole'],
+      ['D', '$30$'],
     ],
     answer: 'A',
+    explanation:
+      'The ratio oats : nuts is $5 : 2$. Nuts go from 2 to 6, a factor of 3, so oats go from 5 to $5 \\times 3 = 15$. Using the ratio upside down gives $\\frac{2}{5} \\times 6 = 2.4$.',
   },
   {
     key: 'sat-math-135',
@@ -521,7 +521,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-136',
     skillId: 'sat.math.psda.ratios-rates',
-    difficulty: 4,
+    difficulty: 2,
     stem: 'A printer prints 45 pages in 2.5 minutes. At this rate, how many minutes will it take to print 162 pages?',
     explanation: 'The rate is $45 / 2.5 = 18$ pages per minute. Time $= 162 / 18 = 9$ minutes.',
     answer: '9',
@@ -544,17 +544,17 @@ export const MORE_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-138',
     skillId: 'sat.math.psda.percentages',
-    difficulty: 4,
-    stem: 'A store raises the price of a lamp by 20%, then later lowers the new price by 20%. The final price is what percent of the original price?',
-    explanation:
-      'Multiply the factors: $1.20 \\times 0.80 = 0.96$, so the final price is 96% of the original. The 20% decrease is taken from the higher price, so the changes do not cancel out.',
+    difficulty: 3,
+    stem: 'A store raises the price of a lamp by 30%, then later lowers the new price by 10%. The final price is what percent of the original price?',
     choices: [
-      ['A', '$100$', 'successive-percents-add'],
-      ['B', '$80$'],
-      ['C', '$104$', 'percent-of-wrong-base'],
-      ['D', '$96$'],
+      ['A', '120%', 'successive-percents-add'],
+      ['B', '140%'],
+      ['C', '127%', 'percent-of-wrong-base'],
+      ['D', '117%'],
     ],
     answer: 'D',
+    explanation:
+      'Multiply the factors: $1.30 \\times 0.90 = 1.17$, so the final price is 117% of the original. The 10% decrease is taken from the higher price, so the two percents cannot simply be added to get 120%.',
   },
   {
     key: 'sat-math-139',
@@ -574,7 +574,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-140',
     skillId: 'sat.math.psda.percentages',
-    difficulty: 5,
+    difficulty: 4,
     stem: 'In 2023, 40% of the 2,500 members of a club were students. In 2024 the club had 3,000 members, and 35% were students. By what percent did the number of student members increase from 2023 to 2024?',
     explanation:
       'Students in 2023: $0.40 \\times 2500 = 1000$. In 2024: $0.35 \\times 3000 = 1050$. Percent increase $= \\frac{1050 - 1000}{1000} \\times 100 = 5$. Note that the share of students fell by 5 percentage points even though the number of students rose by 5 percent.',
@@ -613,7 +613,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-143',
     skillId: 'sat.math.psda.one-var-data',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'The mean of 8 test scores is 75. When a ninth score is added, the mean of all 9 scores becomes 77. What is the ninth score?',
     explanation:
       'The total of the first 8 scores is $8 \\times 75 = 600$. The total of all 9 is $9 \\times 77 = 693$. The ninth score is $693 - 600 = 93$.',
@@ -651,26 +651,26 @@ export const MORE_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-146',
     skillId: 'sat.math.psda.two-var-data',
-    difficulty: 3,
-    stem: 'In a study of 40 cities, cities with more ice cream shops also had more swimming pools. Which conclusion is best supported?',
-    explanation:
-      'The data show an association, not a cause. Both could be driven by something else (such as warm weather or population), so the study cannot show that shops cause pools.',
+    difficulty: 2,
+    stem: 'In a study of 40 towns, towns with more public libraries also tended to have more bookstores. Which conclusion is best supported?',
     choices: [
       [
         'A',
-        'Building ice cream shops causes cities to build swimming pools.',
+        'Opening a library causes bookstores to open in the same town.',
         'correlation-causation',
       ],
-      ['B', 'Every city with an ice cream shop has a swimming pool.'],
-      ['C', 'A city with 100 ice cream shops will have about 100 swimming pools.', 'extrapolation'],
-      ['D', 'Cities with more ice cream shops tend to have more swimming pools.'],
+      ['B', 'Every town with a library has a bookstore.'],
+      ['C', 'A town with 100 libraries would have about 100 bookstores.', 'extrapolation'],
+      ['D', 'In the study, towns with more libraries were more likely to have more bookstores.'],
     ],
     answer: 'D',
+    explanation:
+      'The data show an association, not a cause. Both numbers could be larger simply because a town has more people, so the study cannot show that libraries cause bookstores to open.',
   },
   {
     key: 'sat-math-147',
     skillId: 'sat.math.psda.two-var-data',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'A line of best fit predicts that a car with an engine size of 2.0 liters gets 31 miles per gallon. The actual car with that engine size gets 28 miles per gallon. What is the residual for this car (actual minus predicted)?',
     explanation:
       'Residual $=$ actual $-$ predicted $= 28 - 31 = -3$. A negative residual means the point lies below the line.',
@@ -702,7 +702,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-149',
     skillId: 'sat.math.psda.probability',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'If a student is chosen at random from all 120 students, what is the probability that the student is in 10th grade or plays an instrument?',
     explanation:
       'Add the 10th graders (60) and the instrument players (45), then subtract the 18 counted twice: $60 + 45 - 18 = 87$. So $P = \\frac{87}{120}$. Forgetting to subtract the overlap gives $\\frac{105}{120}$.',
@@ -753,7 +753,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-152',
     skillId: 'sat.math.psda.inference',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'Two random samples were taken from the same population to estimate the mean height of a type of tree. Sample A had 50 trees and Sample B had 500 trees. Which statement is most likely true?',
     explanation:
       'Larger random samples give more precise estimates, so the margin of error shrinks as the sample size grows. The sample means themselves can differ either way.',
@@ -783,7 +783,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-154',
     skillId: 'sat.math.psda.inference',
-    difficulty: 5,
+    difficulty: 3,
     stem: 'Researchers want to estimate the proportion of adults in a large city who use public libraries. They survey a random sample of 100 adults and get a margin of error of about 10 percentage points. Which change would most likely reduce the margin of error?',
     explanation:
       'Margins of error shrink as random samples get larger (roughly in proportion to $\\frac{1}{\\sqrt{n}}$, so 9 times the sample gives about one-third the margin). Surveying only library visitors would bias the sample, and a smaller sample would increase the margin.',
@@ -821,7 +821,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-156',
     skillId: 'sat.math.psda.statistical-claims',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'A survey of people who chose to attend a free fitness class found that those who attended more classes reported less stress. Which conclusion is best supported?',
     explanation:
       'No one was randomly assigned to attend more or fewer classes, so the study cannot show the classes caused lower stress (less-stressed people may simply attend more). The participants chose to attend, so the results may not apply to everyone.',
@@ -870,7 +870,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-158',
     skillId: 'sat.math.psda.statistical-claims',
-    difficulty: 5,
+    difficulty: 3,
     stem: 'A national survey randomly selected 2,000 adults. Those who reported eating more vegetables also reported better sleep. Which conclusion is best supported?',
     explanation:
       'Random selection lets the association be generalized to adults in the country. But no one was assigned how many vegetables to eat, so the survey cannot show that vegetables cause better sleep.',
@@ -908,7 +908,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-160',
     skillId: 'sat.math.geometry.area-volume',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'Two similar triangles have corresponding sides in the ratio $2 : 5$. If the area of the smaller triangle is 12 square units, what is the area of the larger triangle?',
     explanation:
       'Areas of similar figures scale by the square of the side ratio: $\\left(\\frac{5}{2}\\right)^2 = \\frac{25}{4}$. So the area is $12 \\times \\frac{25}{4} = 75$. Scaling by $\\frac{5}{2}$ only gives 30.',
@@ -960,7 +960,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-164',
     skillId: 'sat.math.geometry.lines-angles-triangles',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'Triangle $ABC$ is similar to triangle $DEF$, with $A$ corresponding to $D$, $B$ to $E$, and $C$ to $F$. If $AB = 6$, $BC = 9$, and $DE = 10$, what is the length of $EF$?',
     explanation:
       'Corresponding sides are proportional: $\\frac{EF}{BC} = \\frac{DE}{AB} = \\frac{10}{6}$. So $EF = 9 \\times \\frac{10}{6} = 15$. Matching $EF$ with $AB$ instead of $BC$ gives $\\frac{20}{3}$.',
@@ -1004,7 +1004,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-167',
     skillId: 'sat.math.geometry.right-triangles-trig',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'A ladder 20 feet long leans against a wall and makes an angle of $60^\\circ$ with the ground. How high up the wall, in feet, does the ladder reach?',
     explanation:
       'The ladder is the hypotenuse, and the height is opposite the $60^\\circ$ angle: $h = 20 \\sin 60^\\circ = 20 \\cdot \\frac{\\sqrt{3}}{2} = 10\\sqrt{3}$. Using cosine gives the distance along the ground, 10.',
@@ -1049,7 +1049,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
   {
     key: 'sat-math-170',
     skillId: 'sat.math.geometry.circles',
-    difficulty: 4,
+    difficulty: 3,
     stem: 'A circle has a circumference of $14\\pi$. What is the area of the circle?',
     explanation:
       '$C = 2\\pi r = 14\\pi$, so $r = 7$. Area $= \\pi r^2 = 49\\pi$. Using $r = 14$ (the diameter) gives $196\\pi$.',
