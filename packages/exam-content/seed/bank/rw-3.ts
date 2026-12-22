@@ -1,4 +1,4 @@
-/** 글의 구조와 목적 15문항, 두 지문 비교(cross-text) 14문항. 형식은 parse.ts 참고 */
+/** 글의 구조와 목적(structure-purpose) 15문항. 형식은 parse.ts 참고 */
 export const RW_3 = String.raw`
 @sat-rw-446 craft.structure-purpose 1
 > Do not throw away your old jeans. / They can be cut into strips / and woven into a strong rug. / They can also be used / to patch other clothes / or to make a bag. / With a little time, / one pair of jeans can become three useful things.

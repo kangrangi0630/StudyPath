@@ -8,6 +8,11 @@ import { mergeBanks, parseBank } from './parse.ts';
 import { RW_1 } from './rw-1.ts';
 import { RW_2 } from './rw-2.ts';
 import { RW_3 } from './rw-3.ts';
+import { RW_4 } from './rw-4.ts';
+import { RW_5 } from './rw-5.ts';
+import { RW_6 } from './rw-6.ts';
+import { RW_7 } from './rw-7.ts';
+import { RW_8 } from './rw-8.ts';
 
 /** 2026-12-22부터 늘린 SAT 문제. 직접 작성, 공식 문제 아님, 검수 전 */
 export const BANK = mergeBanks([
@@ -20,4 +25,9 @@ export const BANK = mergeBanks([
   parseBank('rw', RW_1),
   parseBank('rw', RW_2),
   parseBank('rw', RW_3),
+  parseBank('rw', RW_4),
+  parseBank('rw', RW_5),
+  parseBank('rw', RW_6),
+  parseBank('rw', RW_7),
+  parseBank('rw', RW_8),
 ]);
