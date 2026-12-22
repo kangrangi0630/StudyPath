@@ -7,12 +7,13 @@ import { Button } from '@/components/Button';
 import { Card, Pill } from '@/components/Card';
 import { EmptyState } from '@/components/EmptyState';
 import { Icon } from '@/components/Icon';
-import { Appear, PressScale } from '@/components/motion';
 import { Columns, Screen } from '@/components/Screen';
+import { Panel, PanelRow, Section } from '@/components/Section';
+import { useLayout } from '@/hooks/useLayout';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { MistakeReasonsCard, PacingCard } from '@/features/insights/InsightCards';
 import { MistakePatternsCard } from '@/features/ai/MistakePatternsCard';
-import { colors, shadow } from '@/components/theme';
+import { colors } from '@/components/theme';
 import { localDate } from '@/domain/dates';
 import { useSavedQuestions } from '@/features/engagement/api';
 import { dueRows, useMisconceptionGroups, useReviewQueue } from '@/features/review/api';
@@ -49,10 +50,10 @@ export default function ReviewScreen() {
       ) : tab === 'vocab' ? (
         <VocabList />
       ) : (
-        <>
+        <Columns wideOnly>
           <PacingCard />
           <MistakeReasonsCard />
-        </>
+        </Columns>
       )}
     </Screen>
   );
@@ -72,6 +73,7 @@ function TodayReview() {
   const due = dueRows(queue.data, today);
   const upcoming = (queue.data ?? []).filter((r) => r.due_on > today);
   const byId = new Map((pool.data ?? []).map((q) => [q.id, q]));
+  const { isSplit, isWide } = useLayout();
 
   return (
     <Columns wideOnly>
@@ -83,16 +85,24 @@ function TodayReview() {
             eyebrow={t('review.tabToday')}
             title={t('review.dueTitle', { count: due.length })}
           >
-            <Text className="text-sm leading-5 text-indigo-100">{t('review.howItWorks')}</Text>
-            <Button
-              variant="inverse"
-              size="lg"
-              icon="play"
-              label={t('review.startToday')}
-              onPress={() =>
-                router.push({ pathname: '/practice/session', params: { kind: 'review' } })
-              }
-            />
+            <View className={isSplit && !isWide ? 'flex-row items-center gap-6' : 'gap-3'}>
+              <Text
+                className={`text-[15px] leading-6 text-indigo-100 ${isSplit && !isWide ? 'flex-1' : ''}`}
+              >
+                {t('review.howItWorks')}
+              </Text>
+              <View className={isSplit && !isWide ? 'w-64' : undefined}>
+                <Button
+                  variant="inverse"
+                  size="lg"
+                  icon="play"
+                  label={t('review.startToday')}
+                  onPress={() =>
+                    router.push({ pathname: '/practice/session', params: { kind: 'review' } })
+                  }
+                />
+              </View>
+            </View>
           </Card>
         ) : (
           <EmptyState
@@ -107,56 +117,38 @@ function TodayReview() {
           />
         )}
         {due.length > 0 ? (
-          <Text
-            accessibilityRole="header"
-            className="px-1 pt-1 text-lg font-bold text-ink dark:text-white"
-          >
-            {t('review.dueList')}
-          </Text>
-        ) : null}
-        {due.slice(0, 30).map((row, i) => {
-          const q = byId.get(row.question_id);
-          if (!q) return null;
-          return (
-            <Appear key={row.id} index={Math.min(i, 8)}>
-              <PressScale
-                accessibilityRole="button"
-                onPress={() =>
-                  router.push({ pathname: '/practice/[questionId]', params: { questionId: q.id } })
-                }
-                scaleTo={0.98}
-                style={shadow}
-                className="min-h-touch gap-2 rounded-3xl bg-white p-4 dark:bg-neutral-900"
-              >
-                <View className="flex-row items-center justify-between gap-2">
-                  <Text
-                    numberOfLines={1}
-                    className="flex-1 text-xs font-bold uppercase tracking-wider text-brand dark:text-indigo-300"
-                  >
-                    {examName(q.skillId)}
-                  </Text>
-                  <Pill
-                    tone={row.correct_streak > 0 ? 'brand' : 'streak'}
-                    label={
-                      row.correct_streak > 0
-                        ? t('review.stage', { days: row.interval_days })
-                        : t('review.missed')
+          <Section title={t('review.dueList')}>
+            <Panel>
+              {due.slice(0, 30).map((row) => {
+                const q = byId.get(row.question_id);
+                if (!q) return null;
+                return (
+                  <PanelRow
+                    key={row.id}
+                    title={examName(q.skillId)}
+                    subtitle={preview(q.passage ?? q.stem)}
+                    right={
+                      <Pill
+                        tone={row.correct_streak > 0 ? 'brand' : 'streak'}
+                        label={
+                          row.correct_streak > 0
+                            ? t('review.stage', { days: row.interval_days })
+                            : t('review.missed')
+                        }
+                      />
+                    }
+                    onPress={() =>
+                      router.push({
+                        pathname: '/practice/[questionId]',
+                        params: { questionId: q.id },
+                      })
                     }
                   />
-                </View>
-                <View className="flex-row items-center gap-3">
-                  <Text
-                    numberOfLines={2}
-                    className="flex-1 text-[15px] leading-5 text-neutral-800 dark:text-neutral-200"
-                  >
-                    {preview(q.passage ?? q.stem)}
-                  </Text>
-                  <Icon name="chevron" size={14} color="#94A3B8" />
-                </View>
-              </PressScale>
-            </Appear>
-          );
-        })}
+                );
+              })}
+            </Panel>
+          </Section>
+        ) : null}
       </>
       <>
         <MistakePatternsCard />
@@ -176,62 +168,41 @@ function SavedQuestions() {
   const items = saved.map((id) => byId.get(id)).filter((q) => q !== undefined);
   if (items.length === 0) return null;
   return (
-    <>
-      <View className="flex-row items-center justify-between px-1 pt-1">
-        <Text accessibilityRole="header" className="text-lg font-bold text-ink dark:text-white">
-          {t('saved.title', { count: items.length })}
-        </Text>
-        <Pressable
-          accessibilityRole="button"
-          onPress={() =>
-            router.push({
-              pathname: '/practice/session',
-              params: { kind: 'ids', ids: items.map((q) => q.id).join(',') },
-            })
-          }
-          className="min-h-touch flex-row items-center gap-1"
-        >
-          <Icon name="play" size={12} color={colors.brand} />
-          <Text className="text-sm font-semibold text-brand">{t('saved.practiceAll')}</Text>
-        </Pressable>
-      </View>
-      {items.slice(0, 50).map((q, i) => (
-        <Appear key={q.id} index={Math.min(i, 8)}>
-          <PressScale
-            accessibilityRole="button"
-            onPress={() =>
-              router.push({ pathname: '/practice/[questionId]', params: { questionId: q.id } })
-            }
-            scaleTo={0.98}
-            style={shadow}
-            className="min-h-touch gap-2 rounded-3xl bg-white p-4 dark:bg-neutral-900"
-          >
-            <View className="flex-row items-center justify-between gap-2">
-              <Text
-                numberOfLines={1}
-                className="flex-1 text-xs font-bold uppercase tracking-wider text-brand dark:text-indigo-300"
-              >
-                {examName(q.skillId)}
-              </Text>
+    <Section
+      title={t('saved.title', { count: items.length })}
+      action={{
+        label: t('saved.practiceAll'),
+        onPress: () =>
+          router.push({
+            pathname: '/practice/session',
+            params: { kind: 'ids', ids: items.map((q) => q.id).join(',') },
+          }),
+      }}
+    >
+      <Panel>
+        {items.slice(0, 50).map((q) => (
+          <PanelRow
+            key={q.id}
+            title={examName(q.skillId)}
+            subtitle={preview(q.passage ?? q.stem)}
+            right={
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel={t('saved.remove')}
                 hitSlop={12}
                 onPress={() => toggle(q.id)}
+                className="min-h-touch min-w-touch items-center justify-center"
               >
                 <Icon name="bookmark" size={16} color={colors.brand} />
               </Pressable>
-            </View>
-            <Text
-              numberOfLines={2}
-              className="text-[15px] leading-5 text-neutral-800 dark:text-neutral-200"
-            >
-              {preview(q.passage ?? q.stem)}
-            </Text>
-          </PressScale>
-        </Appear>
-      ))}
-    </>
+            }
+            onPress={() =>
+              router.push({ pathname: '/practice/[questionId]', params: { questionId: q.id } })
+            }
+          />
+        ))}
+      </Panel>
+    </Section>
   );
 }
 
@@ -239,6 +210,7 @@ function Misconceptions() {
   const { t } = useTranslation();
   const router = useRouter();
   const groups = useMisconceptionGroups();
+  const { isSplit } = useLayout();
   if (groups.data && groups.data.length === 0) {
     return (
       <EmptyState
@@ -250,56 +222,46 @@ function Misconceptions() {
     );
   }
   return (
-    <>
-      <Text className="text-sm text-neutral-600 dark:text-neutral-400">
-        {t('review.misconceptionsBody')}
-      </Text>
-      {(groups.data ?? []).map((g, i) => (
-        <Appear key={g.misconceptionId} index={Math.min(i, 8)}>
-          <Card>
-            <View className="flex-row items-start gap-3">
-              <View className="h-10 w-10 items-center justify-center rounded-2xl bg-rose-50 dark:bg-rose-950">
-                <Icon name="warning" size={18} color={colors.danger} />
-              </View>
-              <View className="flex-1 gap-0.5">
-                <Text className="text-base font-bold leading-6 text-ink dark:text-white">
-                  {g.label}
-                </Text>
-                {g.skillId ? (
-                  <Text className="text-xs text-neutral-500">{examName(g.skillId)}</Text>
-                ) : null}
-              </View>
-              <Pill tone="streak" label={t('review.times', { count: g.count })} />
-            </View>
-            {g.questionIds.length > 0 ? (
-              <Button
-                variant="secondary"
-                icon="repeat"
-                label={t('review.practiceGroup', { count: g.questionIds.length })}
-                onPress={() =>
-                  router.push({
-                    pathname: '/practice/session',
-                    params: { kind: 'ids', ids: g.questionIds.join(',') },
-                  })
-                }
-              />
-            ) : null}
-            {g.skillId ? (
-              <Button
-                variant="link"
-                label={t('review.askConcept')}
-                onPress={() =>
-                  router.push({
-                    pathname: '/tutor/chat',
-                    params: { mode: 'concept', skillId: g.skillId },
-                  })
-                }
-              />
-            ) : null}
-          </Card>
-        </Appear>
-      ))}
-    </>
+    <Section title={t('review.tabMisconceptions')} caption={t('review.misconceptionsBody')}>
+      <Panel columns={isSplit ? 2 : 1}>
+        {(groups.data ?? []).map((g) => (
+          <PanelRow
+            key={g.misconceptionId}
+            icon="warning"
+            iconColor={colors.danger}
+            title={g.label}
+            subtitle={g.skillId ? examName(g.skillId) : null}
+            accessibilityLabel={`${g.label}. ${t('review.practiceGroup', { count: g.questionIds.length })}`}
+            right={<Pill tone="streak" label={t('review.times', { count: g.count })} />}
+            below={
+              g.skillId ? (
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() =>
+                    router.push({
+                      pathname: '/tutor/chat',
+                      params: { mode: 'concept', skillId: g.skillId! },
+                    })
+                  }
+                  className="min-h-touch justify-center self-start active:opacity-60"
+                >
+                  <Text className="text-sm font-semibold text-brand dark:text-indigo-300">
+                    {t('review.askConcept')}
+                  </Text>
+                </Pressable>
+              ) : null
+            }
+            disabled={g.questionIds.length === 0}
+            onPress={() =>
+              router.push({
+                pathname: '/practice/session',
+                params: { kind: 'ids', ids: g.questionIds.join(',') },
+              })
+            }
+          />
+        ))}
+      </Panel>
+    </Section>
   );
 }
 
@@ -310,6 +272,7 @@ function VocabList() {
   const sync = useSyncVocab();
   const language = useStudyLanguage();
   const today = localDate();
+  const { isSplit } = useLayout();
 
   useFocusEffect(
     useCallback(() => {
@@ -349,28 +312,33 @@ function VocabList() {
       {cards.data?.length === 0 ? (
         <EmptyState icon="book" title={t('vocab.emptyTitle')} body={t('vocab.emptyBody')} />
       ) : null}
-      {(cards.data ?? []).map((c) => (
-        <Pressable
-          key={c.id}
-          accessibilityRole="button"
-          accessibilityHint={t('vocab.longPressDelete')}
-          onLongPress={() => remove(c.id, c.word)}
-          style={shadow}
-          className="min-h-touch gap-1 rounded-3xl bg-white p-4 active:opacity-80 dark:bg-neutral-900"
-        >
-          <View className="flex-row items-center justify-between gap-2">
-            <Text className="text-lg font-bold text-ink dark:text-white">{c.word}</Text>
-            {c.due_on <= today ? (
-              <Pill tone="streak" label={t('vocab.dueNow')} />
-            ) : (
-              <Text className="text-xs text-neutral-500">{c.due_on}</Text>
-            )}
-          </View>
-          {c.definition ? (
-            <Text className="text-sm text-neutral-600 dark:text-neutral-400">{c.definition}</Text>
-          ) : null}
-        </Pressable>
-      ))}
+      {cards.data && cards.data.length > 0 ? (
+        <Panel columns={isSplit ? 2 : 1}>
+          {cards.data.map((c) => (
+            <Pressable
+              key={c.id}
+              accessibilityRole="button"
+              accessibilityHint={t('vocab.longPressDelete')}
+              onLongPress={() => remove(c.id, c.word)}
+              className="min-h-[56px] gap-0.5 px-4 py-3 active:bg-neutral-50 dark:active:bg-neutral-800"
+            >
+              <View className="flex-row items-center justify-between gap-2">
+                <Text className="text-base font-bold text-ink dark:text-white">{c.word}</Text>
+                {c.due_on <= today ? (
+                  <Pill tone="streak" label={t('vocab.dueNow')} />
+                ) : (
+                  <Text className="text-xs text-neutral-500">{c.due_on}</Text>
+                )}
+              </View>
+              {c.definition ? (
+                <Text className="text-sm text-neutral-600 dark:text-neutral-400">
+                  {c.definition}
+                </Text>
+              ) : null}
+            </Pressable>
+          ))}
+        </Panel>
+      ) : null}
     </>
   );
 }

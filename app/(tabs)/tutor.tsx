@@ -2,19 +2,19 @@ import { listSkills } from '@exam-content/index';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Text, View } from 'react-native';
+import { Alert, Pressable, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
-import { Card, ListRow, Pill } from '@/components/Card';
+import { Card, Pill } from '@/components/Card';
 import { EmptyState } from '@/components/EmptyState';
-import { Appear, PressScale } from '@/components/motion';
 import { Icon } from '@/components/Icon';
-import { colors, shadow } from '@/components/theme';
+import { colors } from '@/components/theme';
 import { Screen } from '@/components/Screen';
+import { Panel, PanelRow, Section } from '@/components/Section';
 import { useLayout } from '@/hooks/useLayout';
 import { CURRENT_EXAM, useUsage } from '@/features/study/api';
 import { deleteTutorSession, useTutorSessions } from '@/features/tutor/api';
-import { examName } from '@/lib/examNames';
+import { examEnglish, examName } from '@/lib/examNames';
 
 const SKILLS = listSkills(CURRENT_EXAM);
 
@@ -40,14 +40,9 @@ export default function TutorScreen() {
       },
     ]);
 
+  const list = sessions.data ?? [];
   const recent = (
-    <>
-      <Text
-        accessibilityRole="header"
-        className="px-1 pt-2 text-lg font-bold text-ink dark:text-white"
-      >
-        {t('tutor.recent')}
-      </Text>
+    <Section title={t('tutor.recent')} caption={t('tutor.privacyNote')}>
       {sessions.data?.length === 0 ? (
         <EmptyState
           icon="bubble"
@@ -55,54 +50,52 @@ export default function TutorScreen() {
           title={t('tutor.noSessions')}
           body={t('tutor.noSessionsBody')}
         />
-      ) : null}
-      {(sessions.data ?? []).map((s, i) => (
-        <Appear key={s.id} index={Math.min(i, 8)}>
-          <PressScale
-            scaleTo={0.98}
-            accessibilityRole="button"
-            accessibilityHint={t('tutor.longPressDelete')}
-            onLongPress={() => remove(s.id)}
-            onPress={() =>
-              router.push({
-                pathname: '/tutor/chat',
-                params: s.question_id
-                  ? { mode: s.mode === 'concept' ? 'hint' : s.mode, questionId: s.question_id }
-                  : { mode: 'concept', skillId: s.skill_id ?? '' },
-              })
-            }
-            style={shadow}
-            className="min-h-touch flex-row items-center gap-3 rounded-3xl bg-white p-4 dark:bg-neutral-900"
-          >
-            <View className="h-11 w-11 items-center justify-center rounded-2xl bg-ai-soft dark:bg-violet-950">
+      ) : (
+        <Panel>
+          {list.map((s) => (
+            <Pressable
+              key={s.id}
+              accessibilityRole="button"
+              accessibilityHint={t('tutor.longPressDelete')}
+              onLongPress={() => remove(s.id)}
+              onPress={() =>
+                router.push({
+                  pathname: '/tutor/chat',
+                  params: s.question_id
+                    ? { mode: s.mode === 'concept' ? 'hint' : s.mode, questionId: s.question_id }
+                    : { mode: 'concept', skillId: s.skill_id ?? '' },
+                })
+              }
+              className="min-h-[56px] flex-row items-center gap-3 px-4 py-3 active:bg-neutral-50 dark:active:bg-neutral-800"
+            >
               <Icon
                 name={s.mode === 'concept' ? 'lightbulb' : s.mode === 'hint' ? 'wand' : 'bubble'}
-                size={19}
+                size={17}
                 color={colors.ai}
               />
-            </View>
-            <View className="flex-1 gap-1">
-              <View className="flex-row items-center justify-between gap-2">
-                <Text className="text-xs font-bold uppercase tracking-wider text-ai">
-                  {t(`tutor.mode.${s.mode}`)}
+              <View className="flex-1 gap-0.5">
+                <Text
+                  numberOfLines={2}
+                  className="text-[15px] font-medium text-ink dark:text-white"
+                >
+                  {s.summary ?? ''}
                 </Text>
-                <Text className="text-xs text-neutral-500">{s.updated_at.slice(0, 10)}</Text>
-              </View>
-              <Text numberOfLines={2} className="text-base font-medium text-ink dark:text-white">
-                {s.summary ?? ''}
-              </Text>
-              {s.skill_id ? (
                 <Text numberOfLines={1} className="text-xs text-neutral-500">
-                  {examName(s.skill_id)}
+                  {[
+                    t(`tutor.mode.${s.mode}`),
+                    s.skill_id ? examName(s.skill_id) : null,
+                    s.updated_at.slice(0, 10),
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
                 </Text>
-              ) : null}
-            </View>
-            <Icon name="chevron" size={14} color="#94A3B8" />
-          </PressScale>
-        </Appear>
-      ))}
-      <Text className="text-xs text-neutral-500">{t('tutor.privacyNote')}</Text>
-    </>
+              </View>
+              <Icon name="chevron" size={13} color="#94A3B8" />
+            </Pressable>
+          ))}
+        </Panel>
+      )}
+    </Section>
   );
 
   return (
@@ -124,62 +117,52 @@ export default function TutorScreen() {
         ) : null
       }
     >
-      <Card
-        tone="ai"
-        icon="sparkles"
-        eyebrow={t('ai.tutorName')}
-        title={t('tutor.conceptCardTitle')}
-      >
-        <Text className="text-sm leading-5 text-neutral-600 dark:text-neutral-300">
-          {t('tutor.conceptCardBody')}
-        </Text>
-        {showSkills ? (
-          <>
-            {CURRENT_EXAM.sections.map((section) => (
-              <View key={section.id} className="gap-1 rounded-2xl bg-white p-3 dark:bg-neutral-900">
-                <View className="flex-row items-center gap-2 px-1 pb-1">
-                  <Icon
-                    name={section.id.includes('math') ? 'math' : 'text'}
-                    size={14}
-                    color={colors.ai}
-                  />
-                  <Text className="text-xs font-bold uppercase tracking-wider text-ai">
-                    {examName(section.id)}
-                  </Text>
-                </View>
-                <View className={isSplit ? 'flex-row flex-wrap' : undefined}>
-                  {SKILLS.filter((p) => p.sectionId === section.id).map((p) => (
-                    <View
-                      key={p.skill.id}
-                      style={
-                        isSplit ? { width: isWide && !sideRecent ? '33.333%' : '50%' } : undefined
-                      }
-                      className={isSplit ? 'pr-3' : undefined}
-                    >
-                      <ListRow
-                        title={examName(p.skill.id)}
-                        onPress={() =>
-                          router.push({
-                            pathname: '/tutor/chat',
-                            params: { mode: 'concept', skillId: p.skill.id },
-                          })
-                        }
-                      />
-                    </View>
-                  ))}
-                </View>
-              </View>
-            ))}
-          </>
-        ) : (
+      {showSkills ? (
+        CURRENT_EXAM.sections.map((section, i) => (
+          <Section
+            key={section.id}
+            title={
+              i === 0
+                ? `${t('tutor.conceptCardTitle')} · ${examName(section.id)}`
+                : examName(section.id)
+            }
+            caption={i === 0 ? t('tutor.conceptCardBody') : undefined}
+          >
+            <Panel columns={isSplit && !sideRecent ? 2 : 1}>
+              {SKILLS.filter((p) => p.sectionId === section.id).map((p) => (
+                <PanelRow
+                  key={p.skill.id}
+                  title={examName(p.skill.id)}
+                  subtitle={examEnglish(p.skill.id)}
+                  onPress={() =>
+                    router.push({
+                      pathname: '/tutor/chat',
+                      params: { mode: 'concept', skillId: p.skill.id },
+                    })
+                  }
+                />
+              ))}
+            </Panel>
+          </Section>
+        ))
+      ) : (
+        <Card
+          tone="ai"
+          icon="sparkles"
+          eyebrow={t('ai.tutorName')}
+          title={t('tutor.conceptCardTitle')}
+        >
+          <Text className="text-sm leading-5 text-neutral-600 dark:text-neutral-300">
+            {t('tutor.conceptCardBody')}
+          </Text>
           <Button
             variant="ai"
             icon="bubble"
             label={t('tutor.pickSkill')}
             onPress={() => setPicking(true)}
           />
-        )}
-      </Card>
+        </Card>
+      )}
 
       {sideRecent ? null : recent}
     </Screen>

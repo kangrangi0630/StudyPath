@@ -4,6 +4,7 @@ import { Pressable, Text, View } from 'react-native';
 
 import { Card, MasteryBar, Pill } from '@/components/Card';
 import { Icon } from '@/components/Icon';
+import { Panel, PanelRow, Section } from '@/components/Section';
 import { colors } from '@/components/theme';
 import { summarizeMistakes } from '@/domain/mistakes';
 import type { SectionPacing } from '@/domain/pacing';
@@ -51,6 +52,42 @@ export function ScoreLiftCard({ mastery }: { mastery: ReadonlyMap<string, number
       ))}
       <Text className="text-xs text-neutral-500">{t('insights.liftNote')}</Text>
     </Card>
+  );
+}
+
+/** 점수 우선순위를 홈의 구역(제목 + 목록 판)으로 */
+export function ScoreLiftSection({ mastery }: { mastery: ReadonlyMap<string, number> }) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const top = skillPriorities(CURRENT_EXAM.sections, mastery, { limit: 3 });
+  if (top.length === 0) return null;
+  return (
+    <Section title={t('insights.liftTitle')} caption={t('insights.liftBody')}>
+      <Panel>
+        {top.map((p, i) => (
+          <PanelRow
+            key={p.skillId}
+            leading={
+              <Text className="w-5 text-center text-base font-extrabold text-brand dark:text-indigo-300">
+                {i + 1}
+              </Text>
+            }
+            title={skillName(p.skillId)}
+            accessibilityLabel={`${skillName(p.skillId)}. ${t('insights.liftGain', { points: p.gain })}`}
+            below={
+              <MasteryBar value={p.measured ? p.mastery : undefined} label={skillName(p.skillId)} />
+            }
+            right={<Pill tone="brand" label={t('insights.liftGain', { points: p.gain })} />}
+            onPress={() =>
+              router.push({
+                pathname: '/practice/session',
+                params: { kind: 'skill', skillId: p.skillId },
+              })
+            }
+          />
+        ))}
+      </Panel>
+    </Section>
   );
 }
 

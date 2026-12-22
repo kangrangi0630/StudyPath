@@ -38,7 +38,8 @@
     "goalScore": "Target score",
     "goalDaily": "Per day",
     "minutes": "{{count}} min",
-    "languageBody": "Explanations and the tutor use this language. Questions stay in English."
+    "languageBody": "Explanations and the tutor use this language. Questions stay in English.",
+    "goalDate": "Test date"
   },
   "legal": {
     "notAffiliated": "SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this app."
@@ -240,7 +241,9 @@
     "weekLabel": "Studied {{count}} of the last 7 days",
     "toTarget": "{{points}} points to your goal",
     "targetReached": "You have reached your goal range",
-    "trendNeedsMore": "Keep practicing — your weekly trend appears after next week."
+    "trendNeedsMore": "Keep practicing — your weekly trend appears after next week.",
+    "streakTitle": "Streak",
+    "thisWeek": "This week"
   },
   "limits": {
     "questionsTitle": "You've used today's free questions",
@@ -332,7 +335,12 @@
     "generateNew": "Make more questions",
     "makingMore": "Making new questions for you…",
     "twinBadge": "Twin",
-    "allSeenMore": "All done · tap for new twin questions"
+    "allSeenMore": "All done · tap for new twin questions",
+    "otherWays": "Other ways to practice",
+    "sectionOnly": "{{section}} only",
+    "sectionOnlyBody": "10 questions from your weaker skills in this section",
+    "reviewBody": "Questions you missed, back on schedule",
+    "skillsCaption": "Pick a skill to practice just that one."
   },
   "report": {
     "action": "Report",
@@ -717,7 +725,8 @@
     "headlineSharper": "Accuracy up {{points}} points from last week",
     "headlineSteady": "Steady week — keep the rhythm going",
     "share": "Share my week",
-    "shareText": "My StudyPath week: {{answered}} questions, {{accuracy}}% accuracy, {{minutes}} min, {{streak}}-day streak, level {{level}}."
+    "shareText": "My StudyPath week: {{answered}} questions, {{accuracy}}% accuracy, {{minutes}} min, {{streak}}-day streak, level {{level}}.",
+    "answeredCount": "{{count}} answered"
   },
   "reminder": {
     "title": "Study reminders",

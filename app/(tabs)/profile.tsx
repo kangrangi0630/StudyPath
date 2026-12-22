@@ -2,16 +2,16 @@ import * as WebBrowser from 'expo-web-browser';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Linking, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Linking, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
-import { Card, ListRow, Stat } from '@/components/Card';
 import { Icon, type IconName } from '@/components/Icon';
-import { colors, shadow } from '@/components/theme';
+import { colors } from '@/components/theme';
 import { daysBetween, localDate } from '@/domain/dates';
 import { LanguagePicker } from '@/components/LanguagePicker';
 import { NotAffiliatedNotice } from '@/components/NotAffiliatedNotice';
 import { Screen } from '@/components/Screen';
+import { Panel, PanelRow, Section } from '@/components/Section';
 import { LevelCard, ReminderCard } from '@/features/engagement/components';
 import { deleteAccount, signOutEverywhere } from '@/features/account/api';
 import { useAuthStore } from '@/features/auth/store';
@@ -78,6 +78,9 @@ export default function ProfileScreen() {
     ? Math.round((responses.filter((r) => r.correct).length / responses.length) * 100)
     : null;
   const daysLeft = p?.test_date ? daysBetween(localDate(), p.test_date) : null;
+  const value = (v: string) => (
+    <Text className="text-[15px] font-semibold text-neutral-700 dark:text-neutral-200">{v}</Text>
+  );
   return (
     <Screen
       title={t('tabs.profile')}
@@ -85,35 +88,32 @@ export default function ProfileScreen() {
         <>
           <ReminderCard />
 
-          <Card icon="gear" title={t('profile.language')}>
-            <Text className="text-sm text-neutral-500 dark:text-neutral-400">
-              {t('profile.languageBody')}
-            </Text>
-            <LanguagePicker />
-          </Card>
+          <Section title={t('profile.language')} caption={t('profile.languageBody')}>
+            <View className="rounded-2xl bg-white p-4 dark:bg-neutral-900">
+              <LanguagePicker />
+            </View>
+          </Section>
 
-          <Card icon="book" title={t('profile.about')}>
-            <View>
+          <Section title={t('profile.about')}>
+            <Panel>
               <LinkRow icon="lock" label={t('profile.privacy')} url={PRIVACY_URL} />
               <LinkRow icon="doc" label={t('profile.terms')} url={TERMS_URL} />
               {SUPPORT_EMAIL ? (
-                <ListRow
+                <PanelRow
                   icon="envelope"
                   title={t('profile.support')}
                   onPress={() => void Linking.openURL(`mailto:${SUPPORT_EMAIL}`)}
                 />
               ) : null}
-            </View>
+              <PanelRow
+                icon="signOut"
+                iconColor={colors.muted}
+                title={t('common.signOut')}
+                onPress={() => void signOutEverywhere()}
+              />
+            </Panel>
             <NotAffiliatedNotice />
-          </Card>
-
-          <View style={shadow} className="rounded-3xl bg-white px-5 py-1 dark:bg-neutral-900">
-            <ListRow
-              icon="signOut"
-              title={t('common.signOut')}
-              onPress={() => void signOutEverywhere()}
-            />
-          </View>
+          </Section>
           <Button
             variant="link"
             label={t('account.delete')}
@@ -123,101 +123,100 @@ export default function ProfileScreen() {
         </>
       }
     >
-      {/* 머리: 이니셜 아바타 · 이름 · 이메일 · 학습 요약 */}
-      <View style={shadow} className="gap-4 rounded-3xl bg-white p-5 dark:bg-neutral-900">
-        <View className="flex-row items-center gap-4">
-          <View className="h-16 w-16 items-center justify-center rounded-full bg-brand">
-            <Text className="text-2xl font-extrabold text-white">
-              {name.slice(0, 1).toUpperCase()}
-            </Text>
-          </View>
-          <View className="flex-1 gap-0.5">
-            <Text numberOfLines={1} className="text-xl font-extrabold text-ink dark:text-white">
+      {/* 머리: 이니셜 아바타 · 이름 · 이메일 · 학습 요약 한 줄 */}
+      <View className="flex-row items-center gap-4 px-1">
+        <View className="h-16 w-16 items-center justify-center rounded-full bg-brand">
+          <Text className="text-2xl font-extrabold text-white">
+            {name.slice(0, 1).toUpperCase()}
+          </Text>
+        </View>
+        <View className="flex-1 gap-0.5">
+          <View className="flex-row items-center gap-2">
+            <Text
+              numberOfLines={1}
+              className="shrink text-xl font-extrabold text-ink dark:text-white"
+            >
               {name}
             </Text>
-            {email ? (
-              <Text numberOfLines={1} className="text-sm text-neutral-500 dark:text-neutral-400">
-                {email}
-              </Text>
-            ) : null}
+            {premium ? <Icon name="crown" size={16} color={colors.ai} /> : null}
           </View>
-          {premium ? (
-            <View className="h-9 w-9 items-center justify-center rounded-full bg-ai-soft dark:bg-violet-950">
-              <Icon name="crown" size={17} color={colors.ai} />
-            </View>
+          {email ? (
+            <Text numberOfLines={1} className="text-sm text-neutral-500 dark:text-neutral-400">
+              {email}
+            </Text>
           ) : null}
-        </View>
-        <View className="flex-row gap-2">
-          <Stat value={streak.data?.current ?? 0} label={t('profile.statStreak')} />
-          <Stat value={responses.length} label={t('profile.statSolved')} />
-          <Stat value={accuracy === null ? '—' : `${accuracy}%`} label={t('practice.accuracy')} />
+          <Text className="text-sm font-medium text-neutral-600 dark:text-neutral-300">
+            {[
+              `${t('profile.statStreak')} ${streak.data?.current ?? 0}`,
+              `${t('profile.statSolved')} ${responses.length}`,
+              accuracy === null ? null : `${t('practice.accuracy')} ${accuracy}%`,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+          </Text>
         </View>
       </View>
 
       <LevelCard />
 
-      <Card icon="crown" tone={premium ? 'ai' : 'default'} title={t('profile.planTitle')}>
-        <Text className="text-base text-neutral-800 dark:text-neutral-200">
-          {premium
-            ? t('profile.premium', { date: usage.data?.expires_at?.slice(0, 10) ?? '—' })
-            : t('profile.free')}
-        </Text>
-        {premium ? (
-          purchasesEnabled ? (
-            <Button
-              variant="secondary"
-              label={t('profile.manage')}
-              onPress={() => void manageSubscriptions()}
-            />
-          ) : null
-        ) : (
-          <Button
-            icon="sparkles"
-            label={t('paywall.upgrade')}
-            onPress={() => router.push('/paywall')}
-          />
-        )}
-        {purchasesEnabled ? (
-          <Button
-            variant="link"
-            label={t('paywall.restore')}
-            onPress={() => void restore()}
-            loading={busy === 'restore'}
-          />
-        ) : null}
-      </Card>
-
-      <Card
-        icon="target"
+      <Section
         title={t('profile.goalsTitle')}
-        right={
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => router.push('/settings/goals')}
-            className="min-h-touch justify-center"
-          >
-            <Text className="text-sm font-semibold text-brand">{t('profile.edit')}</Text>
-          </Pressable>
-        }
+        action={{ label: t('profile.edit'), onPress: () => router.push('/settings/goals') }}
       >
-        <View className="flex-row gap-2">
-          <GoalTile
+        <Panel>
+          <PanelRow
             icon="target"
-            value={String(p?.target_score ?? '—')}
-            label={t('profile.goalScore')}
+            title={t('profile.goalScore')}
+            right={value(String(p?.target_score ?? '—'))}
+            onPress={() => router.push('/settings/goals')}
           />
-          <GoalTile
+          <PanelRow
             icon="calendar"
-            value={daysLeft === null ? '—' : daysLeft > 0 ? `D-${daysLeft}` : 'D-day'}
-            label={p?.test_date ?? t('onboarding.testDateUnknown')}
+            title={t('profile.goalDate')}
+            subtitle={p?.test_date ?? t('onboarding.testDateUnknown')}
+            right={value(daysLeft === null ? '—' : daysLeft > 0 ? `D-${daysLeft}` : 'D-day')}
+            onPress={() => router.push('/settings/goals')}
           />
-          <GoalTile
+          <PanelRow
             icon="clock"
-            value={t('profile.minutes', { count: p?.daily_minutes ?? 30 })}
-            label={t('profile.goalDaily')}
+            title={t('profile.goalDaily')}
+            right={value(t('profile.minutes', { count: p?.daily_minutes ?? 30 }))}
+            onPress={() => router.push('/settings/goals')}
           />
-        </View>
-      </Card>
+        </Panel>
+      </Section>
+
+      <Section title={t('profile.planTitle')}>
+        <Panel>
+          <PanelRow
+            icon={premium ? 'crown' : 'sparkles'}
+            iconColor={colors.ai}
+            title={
+              premium
+                ? t('profile.premium', { date: usage.data?.expires_at?.slice(0, 10) ?? '—' })
+                : t('profile.free')
+            }
+            subtitle={premium ? null : t('paywall.upgrade')}
+            onPress={
+              premium
+                ? purchasesEnabled
+                  ? () => void manageSubscriptions()
+                  : undefined
+                : () => router.push('/paywall')
+            }
+          />
+          {purchasesEnabled ? (
+            <PanelRow
+              icon="refresh"
+              iconColor={colors.muted}
+              title={t('paywall.restore')}
+              right={busy === 'restore' ? <ActivityIndicator /> : null}
+              disabled={busy === 'restore'}
+              onPress={() => void restore()}
+            />
+          ) : null}
+        </Panel>
+      </Section>
     </Screen>
   );
 }
@@ -225,30 +224,12 @@ export default function ProfileScreen() {
 function LinkRow({ icon, label, url }: { icon: IconName; label: string; url: string }) {
   const { t } = useTranslation();
   return (
-    <ListRow
+    <PanelRow
       icon={icon}
       title={label}
       subtitle={url ? undefined : t('profile.comingSoon')}
       disabled={!url}
       onPress={() => void WebBrowser.openBrowserAsync(url)}
     />
-  );
-}
-
-function GoalTile({ icon, value, label }: { icon: IconName; value: string; label: string }) {
-  return (
-    <View
-      accessible
-      accessibilityLabel={`${label} ${value}`}
-      className="flex-1 gap-1.5 rounded-2xl bg-neutral-50 p-3 dark:bg-neutral-800"
-    >
-      <Icon name={icon} size={16} color={colors.brand} />
-      <Text numberOfLines={1} className="text-lg font-extrabold text-ink dark:text-white">
-        {value}
-      </Text>
-      <Text numberOfLines={1} className="text-xs text-neutral-500 dark:text-neutral-400">
-        {label}
-      </Text>
-    </View>
   );
 }

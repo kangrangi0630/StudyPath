@@ -38,7 +38,8 @@
     "goalScore": "Điểm mục tiêu",
     "goalDaily": "Mỗi ngày",
     "minutes": "{{count}} phút",
-    "languageBody": "Lời giải và gia sư dùng ngôn ngữ này. Đề bài giữ nguyên tiếng Anh."
+    "languageBody": "Lời giải và gia sư dùng ngôn ngữ này. Đề bài giữ nguyên tiếng Anh.",
+    "goalDate": "Ngày thi"
   },
   "legal": {
     "notAffiliated": "SAT® là nhãn hiệu đã đăng ký của College Board. College Board không liên kết và không xác nhận ứng dụng này."
@@ -240,7 +241,9 @@
     "weekLabel": "Đã học {{count}}/7 ngày gần đây",
     "toTarget": "Còn {{points}} điểm nữa đến mục tiêu",
     "targetReached": "Bạn đã đạt điểm mục tiêu",
-    "trendNeedsMore": "Luyện đến tuần sau để xem xu hướng điểm theo tuần."
+    "trendNeedsMore": "Luyện đến tuần sau để xem xu hướng điểm theo tuần.",
+    "streakTitle": "Chuỗi ngày học",
+    "thisWeek": "Tuần này"
   },
   "limits": {
     "questionsTitle": "Bạn đã dùng hết câu miễn phí hôm nay",
@@ -332,7 +335,12 @@
     "generateNew": "Tạo thêm câu hỏi",
     "makingMore": "Đang tạo câu hỏi mới…",
     "twinBadge": "Song sinh",
-    "allSeenMore": "Đã làm hết · chạm để tạo câu hỏi song sinh mới"
+    "allSeenMore": "Đã làm hết · chạm để tạo câu hỏi song sinh mới",
+    "otherWays": "Cách luyện khác",
+    "sectionOnly": "Chỉ {{section}}",
+    "sectionOnlyBody": "10 câu, tập trung vào kỹ năng còn yếu trong phần này",
+    "reviewBody": "Làm lại câu sai theo lịch ôn",
+    "skillsCaption": "Chọn một kỹ năng để chỉ luyện kỹ năng đó."
   },
   "report": {
     "action": "Báo cáo",
@@ -717,7 +725,8 @@
     "headlineSharper": "Độ chính xác tăng {{points}} điểm so với tuần trước",
     "headlineSteady": "Một tuần đều đặn — giữ nhịp nhé",
     "share": "Chia sẻ tuần của tôi",
-    "shareText": "Tuần StudyPath của tôi: {{answered}} câu, chính xác {{accuracy}}%, {{minutes}} phút, chuỗi {{streak}} ngày, cấp {{level}}."
+    "shareText": "Tuần StudyPath của tôi: {{answered}} câu, chính xác {{accuracy}}%, {{minutes}} phút, chuỗi {{streak}} ngày, cấp {{level}}.",
+    "answeredCount": "{{count}} câu"
   },
   "reminder": {
     "title": "Nhắc học",

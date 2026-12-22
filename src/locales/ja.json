@@ -38,7 +38,8 @@
     "goalScore": "目標スコア",
     "goalDaily": "1日あたり",
     "minutes": "{{count}}分",
-    "languageBody": "解説とチューターはこの言語で説明します。問題は英語のままです。"
+    "languageBody": "解説とチューターはこの言語で説明します。問題は英語のままです。",
+    "goalDate": "試験日"
   },
   "legal": {
     "notAffiliated": "SAT® は College Board の登録商標です。College Board は本アプリと提携しておらず、本アプリを推奨するものではありません。"
@@ -240,7 +241,9 @@
     "weekLabel": "直近7日間のうち{{count}}日学習",
     "toTarget": "目標まであと{{points}}点",
     "targetReached": "目標スコアに到達しました",
-    "trendNeedsMore": "来週まで続けると、週ごとのスコア推移が見られます。"
+    "trendNeedsMore": "来週まで続けると、週ごとのスコア推移が見られます。",
+    "streakTitle": "連続学習",
+    "thisWeek": "今週"
   },
   "limits": {
     "questionsTitle": "今日の無料問題を使い切りました",
@@ -332,7 +335,12 @@
     "generateNew": "問題をもっと作る",
     "makingMore": "新しい問題を作成中…",
     "twinBadge": "類題",
-    "allSeenMore": "すべて解きました · タップで類題を作成"
+    "allSeenMore": "すべて解きました · タップで類題を作成",
+    "otherWays": "ほかの練習方法",
+    "sectionOnly": "{{section}}だけ",
+    "sectionOnlyBody": "この分野の苦手なスキルを中心に10問",
+    "reviewBody": "間違えた問題を決まった日にもう一度",
+    "skillsCaption": "スキルを選ぶと、そのスキルだけを集中して練習します。"
   },
   "report": {
     "action": "報告",
@@ -717,7 +725,8 @@
     "headlineSharper": "正答率が先週より{{points}}ポイント上がりました",
     "headlineSteady": "安定した1週間。このリズムを続けよう",
     "share": "今週をシェア",
-    "shareText": "今週の StudyPath：{{answered}}問、正答率{{accuracy}}%、{{minutes}}分、{{streak}}日連続、レベル{{level}}"
+    "shareText": "今週の StudyPath：{{answered}}問、正答率{{accuracy}}%、{{minutes}}分、{{streak}}日連続、レベル{{level}}",
+    "answeredCount": "{{count}}問"
   },
   "reminder": {
     "title": "学習リマインダー",

@@ -38,7 +38,8 @@
     "goalScore": "目标分数",
     "goalDaily": "每天",
     "minutes": "{{count}} 分钟",
-    "languageBody": "解析和导师会使用该语言，题目保持英文原文。"
+    "languageBody": "解析和导师会使用该语言，题目保持英文原文。",
+    "goalDate": "考试日期"
   },
   "legal": {
     "notAffiliated": "SAT® 是 College Board 的注册商标，College Board 与本应用无关联，也不为其背书。"
@@ -240,7 +241,9 @@
     "weekLabel": "最近 7 天中学习了 {{count}} 天",
     "toTarget": "距离目标还差 {{points}} 分",
     "targetReached": "已达到目标分数",
-    "trendNeedsMore": "坚持到下周，就能看到每周分数趋势。"
+    "trendNeedsMore": "坚持到下周，就能看到每周分数趋势。",
+    "streakTitle": "连续学习",
+    "thisWeek": "本周"
   },
   "limits": {
     "questionsTitle": "今天的免费题目已用完",
@@ -332,7 +335,12 @@
     "generateNew": "生成更多题目",
     "makingMore": "正在为你生成新题目…",
     "twinBadge": "变式题",
-    "allSeenMore": "已全部完成 · 点击生成新的变式题"
+    "allSeenMore": "已全部完成 · 点击生成新的变式题",
+    "otherWays": "其他练习方式",
+    "sectionOnly": "只练{{section}}",
+    "sectionOnlyBody": "本部分以薄弱技能为主的 10 道题",
+    "reviewBody": "按计划重做做错的题",
+    "skillsCaption": "选择一个技能，只练这一项。"
   },
   "report": {
     "action": "举报",
@@ -717,7 +725,8 @@
     "headlineSharper": "正确率比上周提高了 {{points}} 个百分点",
     "headlineSteady": "稳定的一周，保持节奏",
     "share": "分享本周",
-    "shareText": "我的 StudyPath 本周：{{answered}} 道题，正确率 {{accuracy}}%，{{minutes}} 分钟，连续 {{streak}} 天，等级 {{level}}。"
+    "shareText": "我的 StudyPath 本周：{{answered}} 道题，正确率 {{accuracy}}%，{{minutes}} 分钟，连续 {{streak}} 天，等级 {{level}}。",
+    "answeredCount": "{{count}} 题"
   },
   "reminder": {
     "title": "学习提醒",
