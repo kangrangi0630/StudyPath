@@ -107,13 +107,14 @@ export default function DiagnosticRunScreen() {
   const answered = responses ?? setup.data.responses;
   const current = nextQuestion(exam, pool, answered);
 
-  const finish = async () => {
+  // 방금 낸 답은 아직 answered에 없으므로 마지막 문항 뒤에는 새 목록을 직접 받는다
+  const finish = async (done: DiagnosticResponse[] = answered) => {
     setFinishing(true);
     setError(null);
     try {
-      const result = buildDiagnosticResult(answered, exam.sections, exam.score);
+      const result = buildDiagnosticResult(done, exam.sections, exam.score);
       await completeDiagnostic(sessionId, result);
-      track('diagnostic_completed', { estimate: result.total.estimate, answered: answered.length });
+      track('diagnostic_completed', { estimate: result.total.estimate, answered: done.length });
       // 'run' 쿼리는 다시 부르면 새 세션을 열므로 제외한다
       await queryClient.invalidateQueries({
         queryKey: ['diagnostic'],
@@ -141,7 +142,7 @@ export default function DiagnosticRunScreen() {
       all = await fetchSessionResponses(sessionId, pool);
     }
     setResponses(all);
-    if (!nextQuestion(exam, pool, all)) await finish();
+    if (!nextQuestion(exam, pool, all)) await finish(all);
   };
 
   // 모든 문항을 풀었지만 완료 처리 전에 앱이 닫힌 경우
