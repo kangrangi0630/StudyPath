@@ -243,7 +243,9 @@
     "targetReached": "已达到目标分数",
     "trendNeedsMore": "坚持到下周，就能看到每周分数趋势。",
     "streakTitle": "连续学习",
-    "thisWeek": "本周"
+    "thisWeek": "本周",
+    "masteryTitle": "各领域的技能水平",
+    "masteryBody": "你练习过的技能的平均水平。点击一个领域，练习其最弱的技能。"
   },
   "limits": {
     "questionsTitle": "今天的免费题目已用完",
@@ -377,7 +379,15 @@
     "stage": "间隔 {{days}} 天",
     "missed": "做错的题",
     "noMisconceptionsTitle": "还没有错题模式",
-    "tabInsights": "我的分析"
+    "tabInsights": "我的分析",
+    "upcomingTitle": "即将复习",
+    "questionsCount": "{{count}}道题",
+    "topMistakes": "你最常犯的错误",
+    "vocabDue": "今天需要复习的{{count}}个单词",
+    "vocabNone": "今天没有需要复习的单词",
+    "bySkillTitle": "按技能看错题",
+    "bySkillBody": "你的复习列表中的问题，按技能分类。点击一个技能，可以只重新做这些题目。",
+    "bySkillDue": "今天复习 {{count}} 题"
   },
   "tutor": {
     "subtitle": "提示、讲解与概念答疑",

@@ -56,10 +56,16 @@ export function ScoreLiftCard({ mastery }: { mastery: ReadonlyMap<string, number
 }
 
 /** 점수 우선순위를 홈의 구역(제목 + 목록 판)으로 */
-export function ScoreLiftSection({ mastery }: { mastery: ReadonlyMap<string, number> }) {
+export function ScoreLiftSection({
+  mastery,
+  limit = 3,
+}: {
+  mastery: ReadonlyMap<string, number>;
+  limit?: number;
+}) {
   const { t } = useTranslation();
   const router = useRouter();
-  const top = skillPriorities(CURRENT_EXAM.sections, mastery, { limit: 3 });
+  const top = skillPriorities(CURRENT_EXAM.sections, mastery, { limit });
   if (top.length === 0) return null;
   return (
     <Section title={t('insights.liftTitle')} caption={t('insights.liftBody')}>

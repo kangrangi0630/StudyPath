@@ -1,6 +1,8 @@
 import { Children, isValidElement, type ReactNode } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
+import { useLayout } from '@/hooks/useLayout';
+
 import { Icon, type IconName } from './Icon';
 import { colors } from './theme';
 
@@ -108,8 +110,11 @@ export function PanelRow({
   accessibilityLabel?: string;
   disabled?: boolean;
 }) {
+  const { isSplit } = useLayout();
   const body = (
-    <View className="min-h-[56px] flex-row items-center gap-3 px-4 py-3">
+    <View
+      className={`flex-row items-center gap-3 px-4 ${isSplit ? 'min-h-[64px] py-3.5' : 'min-h-[56px] py-3'}`}
+    >
       {leading}
       {icon ? (
         <View
@@ -121,9 +126,15 @@ export function PanelRow({
       ) : null}
       <View className="flex-1 gap-1">
         <View className="gap-0.5">
-          <Text className="text-[15px] font-semibold text-ink dark:text-white">{title}</Text>
+          <Text
+            className={`font-semibold text-ink dark:text-white ${isSplit ? 'text-base' : 'text-[15px]'}`}
+          >
+            {title}
+          </Text>
           {subtitle ? (
-            <Text className="text-xs leading-4 text-neutral-500 dark:text-neutral-400">
+            <Text
+              className={`text-neutral-500 dark:text-neutral-400 ${isSplit ? 'text-[13px] leading-5' : 'text-xs leading-4'}`}
+            >
               {subtitle}
             </Text>
           ) : null}

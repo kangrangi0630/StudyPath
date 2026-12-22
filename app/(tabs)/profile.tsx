@@ -12,7 +12,15 @@ import { LanguagePicker } from '@/components/LanguagePicker';
 import { NotAffiliatedNotice } from '@/components/NotAffiliatedNotice';
 import { Screen } from '@/components/Screen';
 import { Panel, PanelRow, Section } from '@/components/Section';
-import { LevelCard, ReminderCard } from '@/features/engagement/components';
+import { useAchievements, useWeeklyReport } from '@/features/engagement/api';
+import {
+  BADGE_ICONS,
+  Delta,
+  LevelCard,
+  MiniStat,
+  ReminderCard,
+  WeekBars,
+} from '@/features/engagement/components';
 import { deleteAccount, signOutEverywhere } from '@/features/account/api';
 import { useAuthStore } from '@/features/auth/store';
 import { useProfile } from '@/features/profile/api';
@@ -86,13 +94,8 @@ export default function ProfileScreen() {
       title={t('tabs.profile')}
       aside={
         <>
-          <ReminderCard />
-
-          <Section title={t('profile.language')} caption={t('profile.languageBody')}>
-            <View className="rounded-2xl bg-white p-4 dark:bg-neutral-900">
-              <LanguagePicker />
-            </View>
-          </Section>
+          <LevelCard />
+          <BadgeGrid />
 
           <Section title={t('profile.about')}>
             <Panel>
@@ -157,8 +160,6 @@ export default function ProfileScreen() {
         </View>
       </View>
 
-      <LevelCard />
-
       <Section
         title={t('profile.goalsTitle')}
         action={{ label: t('profile.edit'), onPress: () => router.push('/settings/goals') }}
@@ -217,7 +218,103 @@ export default function ProfileScreen() {
           ) : null}
         </Panel>
       </Section>
+
+      <WeekSection />
+      <ReminderCard />
+      <Section title={t('profile.language')} caption={t('profile.languageBody')}>
+        <View className="rounded-2xl bg-white p-4 dark:bg-neutral-900">
+          <LanguagePicker />
+        </View>
+      </Section>
     </Screen>
+  );
+}
+
+/** 이번 주 기록: 문제 수 · 정답률 · 공부 시간 + 요일 막대. 누르면 주간 리포트 */
+function WeekSection() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const report = useWeeklyReport();
+  if (!report) return null;
+  return (
+    <Section
+      title={t('weekly.title')}
+      action={{ label: t('achievements.seeAll'), onPress: () => router.push('/report') }}
+    >
+      <View className="gap-4 rounded-2xl bg-white p-4 dark:bg-neutral-900">
+        <View className="flex-row gap-2">
+          <MiniStat
+            value={String(report.thisWeek.answered)}
+            label={t('weekly.answered')}
+            delta={<Delta value={report.deltas.answered} />}
+          />
+          <MiniStat
+            value={report.thisWeek.accuracy === null ? '—' : `${report.thisWeek.accuracy}%`}
+            label={t('practice.accuracy')}
+            delta={<Delta value={report.deltas.accuracy} suffix="%p" />}
+          />
+          <MiniStat
+            value={t('profile.minutes', { count: report.thisWeek.minutes })}
+            label={t('weekly.time')}
+            delta={<Delta value={report.deltas.minutes} />}
+          />
+        </View>
+        <WeekBars report={report} height={48} />
+      </View>
+    </Section>
+  );
+}
+
+/** 배지: 딴 것은 색, 못 딴 것은 회색 + 진행도. 3개씩 한 줄 */
+function BadgeGrid() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const data = useAchievements();
+  if (!data) return null;
+  return (
+    <Section
+      title={t('achievements.title')}
+      action={{ label: t('achievements.seeAll'), onPress: () => router.push('/achievements') }}
+    >
+      <View className="flex-row flex-wrap rounded-2xl bg-white p-2 dark:bg-neutral-900">
+        {data.badges.map((b) => (
+          <View
+            key={b.id}
+            accessible
+            accessibilityLabel={`${t(`badges.${b.id}.name`)}, ${
+              b.earned ? t('achievements.earned') : `${b.progress}/${b.goal}`
+            }`}
+            style={{ width: '33.333%' }}
+            className="items-center gap-1.5 px-1 py-3"
+          >
+            <View
+              className={`h-11 w-11 items-center justify-center rounded-full ${
+                b.earned ? 'bg-orange-50 dark:bg-orange-950' : 'bg-neutral-100 dark:bg-neutral-800'
+              }`}
+            >
+              <Icon
+                name={b.earned ? BADGE_ICONS[b.id] : 'lock'}
+                size={19}
+                color={b.earned ? colors.streak : colors.muted}
+              />
+            </View>
+            <Text
+              numberOfLines={1}
+              className={`text-center text-xs font-semibold ${
+                b.earned ? 'text-ink dark:text-white' : 'text-neutral-500'
+              }`}
+            >
+              {t(`badges.${b.id}.name`)}
+            </Text>
+            {b.earned ? null : (
+              <Text className="text-xs text-neutral-400" style={{ fontVariant: ['tabular-nums'] }}>
+                {b.progress}/{b.goal}
+              </Text>
+            )}
+          </View>
+        ))}
+      </View>
+    </Section>
   );
 }
 

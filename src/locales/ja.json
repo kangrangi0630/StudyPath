@@ -243,7 +243,9 @@
     "targetReached": "目標スコアに到達しました",
     "trendNeedsMore": "来週まで続けると、週ごとのスコア推移が見られます。",
     "streakTitle": "連続学習",
-    "thisWeek": "今週"
+    "thisWeek": "今週",
+    "masteryTitle": "分野ごとの実力",
+    "masteryBody": "練習したスキルの平均です。分野をタップすると、いちばん苦手なスキルを練習します。"
   },
   "limits": {
     "questionsTitle": "今日の無料問題を使い切りました",
@@ -377,7 +379,15 @@
     "stage": "{{days}}日間隔",
     "missed": "間違えた問題",
     "noMisconceptionsTitle": "まだ誤答パターンはありません",
-    "tabInsights": "分析"
+    "tabInsights": "分析",
+    "upcomingTitle": "これからの復習",
+    "questionsCount": "{{count}}問",
+    "topMistakes": "よく間違える問題",
+    "vocabDue": "今日復習する単語 {{count}}語",
+    "vocabNone": "今日復習する単語はありません",
+    "bySkillTitle": "スキル別の間違い",
+    "bySkillBody": "復習リストの問題をスキルごとにまとめました。タップするとそのスキルの問題だけを解き直します。",
+    "bySkillDue": "今日の復習 {{count}}問"
   },
   "tutor": {
     "subtitle": "ヒント・解説・概念の質問",

@@ -4,12 +4,14 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, Pressable, RefreshControl, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
-import { Card, Pill } from '@/components/Card';
+import { Card, MasteryBar, Pill } from '@/components/Card';
 import { Appear, GrowBar } from '@/components/motion';
 import { Icon } from '@/components/Icon';
 import { LessonSheet } from '@/components/LessonSheet';
 import { Columns, Screen } from '@/components/Screen';
 import { useLayout } from '@/hooks/useLayout';
+import { localDate } from '@/domain/dates';
+import { masteryLevel } from '@/domain/scoring';
 import { Panel, PanelRow, Section } from '@/components/Section';
 import { useWeeklyReport } from '@/features/engagement/api';
 import { NewBadgeCard } from '@/features/engagement/components';
@@ -43,6 +45,7 @@ export default function HomeScreen() {
   const profile = useProfile();
   const streak = useStreak();
   const name = profile.data?.display_name;
+  const { isSplit } = useLayout();
 
   // 구성: ① 오늘 할 일(가장 크게) ② 내 상태 한 줄 요약 ③ 바로 시작·점수 올릴 곳 | AI 코치
   return (
@@ -75,6 +78,7 @@ export default function HomeScreen() {
       <Appear index={1}>
         <StatusStrip />
       </Appear>
+      {/* iPad 세로도 화면이 길어 두 단을 끝까지 채운다: 왼쪽 = 할 수 있는 것, 오른쪽 = 코치·이번 주 계획 */}
       <Columns>
         <>
           <Appear index={2}>
@@ -82,7 +86,7 @@ export default function HomeScreen() {
           </Appear>
           {progress.data ? (
             <Appear index={3}>
-              <ScoreLiftSection mastery={progress.data.mastery} />
+              <ScoreLiftSection mastery={progress.data.mastery} limit={isSplit ? 5 : 3} />
             </Appear>
           ) : null}
         </>
@@ -90,9 +94,17 @@ export default function HomeScreen() {
           <Appear index={4}>
             <CoachSection />
           </Appear>
+          <Appear index={5}>
+            <WeekPlanSection />
+          </Appear>
           <UsageLine />
         </>
       </Columns>
+      {progress.data ? (
+        <Appear index={6}>
+          <DomainMasterySection mastery={progress.data.mastery} />
+        </Appear>
+      ) : null}
     </Screen>
   );
 }
@@ -509,6 +521,119 @@ function StatusStrip() {
         </Pressable>
       ) : null}
     </View>
+  );
+}
+
+/** 영역별 실력: 도메인마다 숙련도 평균. 누르면 그 도메인에서 가장 약한 스킬 연습 */
+function DomainMasterySection({ mastery }: { mastery: ReadonlyMap<string, number> }) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { isSplit } = useLayout();
+  const exam = CURRENT_EXAM;
+
+  const rows = exam.sections.flatMap((section) =>
+    section.domains.map((domain) => {
+      const skillMasteryValues = domain.skills
+        .map((skill) => mastery.get(skill.id))
+        .filter((val): val is number => val !== undefined);
+
+      const value =
+        skillMasteryValues.length > 0
+          ? skillMasteryValues.reduce((sum, val) => sum + val, 0) / skillMasteryValues.length
+          : undefined;
+
+      const level =
+        value === undefined
+          ? t('practice.notMeasured')
+          : t(`diagnostic.level.${masteryLevel(value)}`);
+
+      const tone =
+        value === undefined
+          ? 'text-neutral-500 dark:text-neutral-400'
+          : value >= 0.7
+            ? 'text-emerald-600 dark:text-emerald-400'
+            : value < 0.45
+              ? 'text-rose-600 dark:text-rose-400'
+              : 'text-amber-600 dark:text-amber-400';
+
+      const onPress = () => {
+        const lowestSkill = domain.skills.reduce((lowest, skill) => {
+          const masteryValue = mastery.get(skill.id) ?? 0.5;
+          const currentMastery = mastery.get(lowest.id) ?? 0.5;
+          return masteryValue < currentMastery ? skill : lowest;
+        }, domain.skills[0]);
+
+        router.push({
+          pathname: '/practice/session',
+          params: { kind: 'skill', skillId: lowestSkill.id },
+        });
+      };
+
+      return (
+        <PanelRow
+          key={domain.id}
+          title={examName(domain.id)}
+          subtitle={examName(section.id)}
+          below={<MasteryBar value={value} label={examName(domain.id)} />}
+          right={<Text className={`text-xs font-semibold ${tone}`}>{level}</Text>}
+          onPress={onPress}
+          accessibilityLabel={`${examName(domain.id)}. ${level}`}
+        />
+      );
+    }),
+  );
+
+  return (
+    <Section title={t('home.masteryTitle')} caption={t('home.masteryBody')}>
+      <Panel columns={isSplit ? 2 : 1}>{rows}</Panel>
+    </Section>
+  );
+}
+
+/** 이번 주 계획: 요일마다 집중 스킬과 새 문제 수. 누르면 전체 계획 */
+function WeekPlanSection() {
+  const { t, i18n } = useTranslation();
+  const router = useRouter();
+  const { plan } = useStudyPlan();
+  if (!plan || plan.week.length === 0) return null;
+  const today = localDate();
+  const dayLabel = (iso: string) => {
+    if (iso === today) return t('plan.today');
+    const [y, m, d] = iso.split('-').map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString(i18n.language, {
+      weekday: 'short',
+      month: 'numeric',
+      day: 'numeric',
+    });
+  };
+  return (
+    <Section
+      title={t('plan.week')}
+      action={{ label: t('home.seePlan'), onPress: () => router.push('/plan') }}
+    >
+      <Panel>
+        {plan.week.map((day) => (
+          <PanelRow
+            key={day.date}
+            leading={
+              <Text
+                className={`w-24 text-sm font-bold ${
+                  day.date === today ? 'text-brand dark:text-indigo-300' : 'text-neutral-500'
+                }`}
+              >
+                {dayLabel(day.date)}
+              </Text>
+            }
+            title={day.focusSkillIds.map((id) => examName(id)).join(', ') || '—'}
+            right={
+              <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+                {t('plan.newCount', { count: day.newQuestions })}
+              </Text>
+            }
+          />
+        ))}
+      </Panel>
+    </Section>
   );
 }
 

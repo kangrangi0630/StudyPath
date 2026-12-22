@@ -243,7 +243,9 @@
     "targetReached": "목표 점수에 도달했어요",
     "trendNeedsMore": "다음 주까지 풀면 주간 점수 추세가 보여요.",
     "streakTitle": "연속 학습",
-    "thisWeek": "이번 주"
+    "thisWeek": "이번 주",
+    "masteryTitle": "영역별 실력",
+    "masteryBody": "연습한 스킬의 평균이에요. 영역을 누르면 그중 가장 약한 스킬을 연습해요."
   },
   "limits": {
     "questionsTitle": "오늘의 무료 문제를 모두 풀었어요",
@@ -377,7 +379,15 @@
     "stage": "{{days}}일 간격",
     "missed": "틀린 문제",
     "noMisconceptionsTitle": "아직 오답 패턴이 없어요",
-    "tabInsights": "내 분석"
+    "tabInsights": "내 분석",
+    "upcomingTitle": "다가오는 복습",
+    "questionsCount": "{{count}}문제",
+    "topMistakes": "자주 걸리는 실수",
+    "vocabDue": "오늘 볼 단어 {{count}}개",
+    "vocabNone": "오늘 복습할 단어가 없어요",
+    "bySkillTitle": "스킬별 오답",
+    "bySkillBody": "복습 목록의 문제를 스킬별로 모았어요. 누르면 그 스킬 문제만 다시 풀어요.",
+    "bySkillDue": "오늘 복습 {{count}}개"
   },
   "tutor": {
     "subtitle": "힌트, 해설, 개념 질문",

@@ -243,7 +243,9 @@
     "targetReached": "You have reached your goal range",
     "trendNeedsMore": "Keep practicing — your weekly trend appears after next week.",
     "streakTitle": "Streak",
-    "thisWeek": "This week"
+    "thisWeek": "This week",
+    "masteryTitle": "Skill level by area",
+    "masteryBody": "Average of the skills you've practiced. Tap an area to practice its weakest skill."
   },
   "limits": {
     "questionsTitle": "You've used today's free questions",
@@ -377,7 +379,15 @@
     "stage": "{{days}}-day review",
     "missed": "Missed",
     "noMisconceptionsTitle": "No patterns yet",
-    "tabInsights": "My analysis"
+    "tabInsights": "My analysis",
+    "upcomingTitle": "Upcoming reviews",
+    "questionsCount": "{{count}} questions",
+    "topMistakes": "Your most common mistakes",
+    "vocabDue": "{{count}} words to review today",
+    "vocabNone": "No words due today",
+    "bySkillTitle": "Mistakes by skill",
+    "bySkillBody": "Questions in your review list, grouped by skill. Tap one to redo just those.",
+    "bySkillDue": "{{count}} due today"
   },
   "tutor": {
     "subtitle": "Hints, explanations and concept help",

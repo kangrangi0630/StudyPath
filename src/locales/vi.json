@@ -243,7 +243,9 @@
     "targetReached": "Bạn đã đạt điểm mục tiêu",
     "trendNeedsMore": "Luyện đến tuần sau để xem xu hướng điểm theo tuần.",
     "streakTitle": "Chuỗi ngày học",
-    "thisWeek": "Tuần này"
+    "thisWeek": "Tuần này",
+    "masteryTitle": "Mức độ kỹ năng theo lĩnh vực",
+    "masteryBody": "Mức trung bình của các kỹ năng bạn đã luyện tập. Nhấn vào một lĩnh vực để luyện tập kỹ năng yếu nhất của nó."
   },
   "limits": {
     "questionsTitle": "Bạn đã dùng hết câu miễn phí hôm nay",
@@ -377,7 +379,15 @@
     "stage": "Ôn sau {{days}} ngày",
     "missed": "Câu làm sai",
     "noMisconceptionsTitle": "Chưa có mẫu lỗi nào",
-    "tabInsights": "Phân tích"
+    "tabInsights": "Phân tích",
+    "upcomingTitle": "Lịch ôn sắp tới",
+    "questionsCount": "{{count}} câu hỏi",
+    "topMistakes": "Lỗi bạn thường mắc phải",
+    "vocabDue": "Có {{count}} từ cần ôn tập hôm nay",
+    "vocabNone": "Không có từ nào cần ôn tập hôm nay",
+    "bySkillTitle": "Lỗi theo kỹ năng",
+    "bySkillBody": "Các câu hỏi trong danh sách xem lại của bạn được phân nhóm theo kỹ năng. Nhấn vào một kỹ năng để làm lại những câu hỏi đó.",
+    "bySkillDue": "{{count}} câu cần ôn hôm nay"
   },
   "tutor": {
     "subtitle": "Gợi ý, giải thích và hỏi khái niệm",

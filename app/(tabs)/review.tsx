@@ -44,7 +44,7 @@ export default function ReviewScreen() {
         onChange={setTab}
       />
       {tab === 'today' ? (
-        <TodayReview />
+        <TodayReview onSeeMisconceptions={() => setTab('misconceptions')} />
       ) : tab === 'misconceptions' ? (
         <Misconceptions />
       ) : tab === 'vocab' ? (
@@ -64,7 +64,7 @@ const preview = (text: string) => {
   return plain.length > 110 ? `${plain.slice(0, 110).trimEnd()}…` : plain;
 };
 
-function TodayReview() {
+function TodayReview({ onSeeMisconceptions }: { onSeeMisconceptions: () => void }) {
   const { t } = useTranslation();
   const router = useRouter();
   const queue = useReviewQueue();
@@ -149,12 +149,174 @@ function TodayReview() {
             </Panel>
           </Section>
         ) : null}
+        <ReviewBySkill
+          rows={queue.data ?? []}
+          skillOf={(id) => byId.get(id)?.skillId}
+          today={today}
+        />
       </>
       <>
         <MistakePatternsCard />
+        <TopMisconceptions onSeeAll={onSeeMisconceptions} />
+        <VocabDueRow />
         <SavedQuestions />
+        <UpcomingSection rows={upcoming} />
       </>
     </Columns>
+  );
+}
+
+/** 복습 목록을 스킬별로: 어디서 많이 틀렸는지 한눈에, 누르면 그 스킬 문제만 */
+function ReviewBySkill({
+  rows,
+  skillOf,
+  today,
+}: {
+  rows: { question_id: string; due_on: string }[];
+  skillOf: (questionId: string) => string | undefined;
+  today: string;
+}) {
+  const { t } = useTranslation();
+  const { push } = useRouter();
+
+  const groups = new Map<string, { ids: string[]; due: number }>();
+
+  for (const row of rows) {
+    const skillId = skillOf(row.question_id);
+    if (!skillId) continue;
+
+    if (!groups.has(skillId)) {
+      groups.set(skillId, { ids: [], due: 0 });
+    }
+
+    const group = groups.get(skillId)!;
+    group.ids.push(row.question_id);
+    if (row.due_on <= today) {
+      group.due += 1;
+    }
+  }
+
+  const sortedGroups = Array.from(groups.entries())
+    .map(([skillId, { ids, due }]) => ({ skillId, ids, due }))
+    .sort((a, b) => b.ids.length - a.ids.length)
+    .slice(0, 6);
+
+  if (sortedGroups.length === 0) return null;
+
+  return (
+    <Section title={t('review.bySkillTitle')} caption={t('review.bySkillBody')}>
+      <Panel>
+        {sortedGroups.map(({ skillId, ids, due }) => (
+          <PanelRow
+            key={skillId}
+            title={examName(skillId)}
+            subtitle={due > 0 ? t('review.bySkillDue', { count: due }) : null}
+            right={
+              <Text className="text-sm font-semibold text-neutral-600 dark:text-neutral-300">
+                {t('review.questionsCount', { count: ids.length })}
+              </Text>
+            }
+            onPress={() =>
+              push({ pathname: '/practice/session', params: { kind: 'ids', ids: ids.join(',') } })
+            }
+          />
+        ))}
+      </Panel>
+    </Section>
+  );
+}
+
+/** 다가오는 복습: 날짜별 문제 수 (가까운 7일치) */
+function UpcomingSection({ rows }: { rows: { due_on: string }[] }) {
+  const { t, i18n } = useTranslation();
+  if (rows.length === 0) return null;
+  const byDate = new Map<string, number>();
+  for (const r of rows) byDate.set(r.due_on, (byDate.get(r.due_on) ?? 0) + 1);
+  const dates = [...byDate.keys()].sort().slice(0, 7);
+  const label = (iso: string) => {
+    const [y, m, d] = iso.split('-').map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString(i18n.language, {
+      month: 'long',
+      day: 'numeric',
+      weekday: 'short',
+    });
+  };
+  return (
+    <Section title={t('review.upcomingTitle')}>
+      <Panel>
+        {dates.map((d) => (
+          <PanelRow
+            key={d}
+            icon="calendar"
+            iconColor={colors.muted}
+            title={label(d)}
+            right={
+              <Text className="text-sm font-semibold text-neutral-600 dark:text-neutral-300">
+                {t('review.questionsCount', { count: byDate.get(d) })}
+              </Text>
+            }
+          />
+        ))}
+      </Panel>
+    </Section>
+  );
+}
+
+/** 오늘 탭 오른쪽: 가장 자주 걸린 오개념 3개 (전체는 오개념별 탭) */
+function TopMisconceptions({ onSeeAll }: { onSeeAll: () => void }) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const groups = useMisconceptionGroups();
+  const top = (groups.data ?? []).slice(0, 3);
+  if (top.length === 0) return null;
+  return (
+    <Section
+      title={t('review.topMistakes')}
+      action={{ label: t('achievements.seeAll'), onPress: onSeeAll }}
+    >
+      <Panel>
+        {top.map((g) => (
+          <PanelRow
+            key={g.misconceptionId}
+            icon="warning"
+            iconColor={colors.danger}
+            title={g.label}
+            subtitle={g.skillId ? examName(g.skillId) : null}
+            right={<Pill tone="streak" label={t('review.times', { count: g.count })} />}
+            disabled={g.questionIds.length === 0}
+            onPress={() =>
+              router.push({
+                pathname: '/practice/session',
+                params: { kind: 'ids', ids: g.questionIds.join(',') },
+              })
+            }
+          />
+        ))}
+      </Panel>
+    </Section>
+  );
+}
+
+/** 오늘 볼 단어 카드 한 줄 */
+function VocabDueRow() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const cards = useVocabCards();
+  const today = localDate();
+  if (!cards.data || cards.data.length === 0) return null;
+  const due = cards.data.filter((c) => c.due_on <= today).length;
+  return (
+    <Section title={t('review.tabVocab')}>
+      <Panel>
+        <PanelRow
+          icon="cards"
+          title={due > 0 ? t('review.vocabDue', { count: due }) : t('review.vocabNone')}
+          subtitle={t('vocab.title', { count: cards.data.length })}
+          disabled={due === 0}
+          onPress={() => router.push('/vocab/cards')}
+        />
+      </Panel>
+    </Section>
   );
 }
 
