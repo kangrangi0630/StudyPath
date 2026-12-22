@@ -1,157 +1,286 @@
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Button } from '@/components/Button';
-import { Card, MasteryBar, Pill } from '@/components/Card';
-import { Screen } from '@/components/Screen';
-import { Panel, PanelRow, Section } from '@/components/Section';
+import { Icon, type IconName } from '@/components/Icon';
+import { GrowBar, PressScale } from '@/components/motion';
+import { colors, sectionColor } from '@/components/theme';
 import { planMock } from '@/domain/mock';
-import { useLayout } from '@/hooks/useLayout';
 import { masteryLevel } from '@/domain/scoring';
-import { CURRENT_EXAM, remainingNewQuestions, useProgress, useUsage } from '@/features/study/api';
+import { remainingNewQuestions, useExam, useProgress, useUsage } from '@/features/study/api';
+import { useLayout } from '@/hooks/useLayout';
 import { examEnglish, examName } from '@/lib/examNames';
 
+const card = 'rounded-[28px] bg-white dark:bg-neutral-900';
+
+/**
+ * 문제 풀이 = "어떻게 연습할지 고르기".
+ * ① 큰 시작 카드 두 개(맞춤 연습 · 모의고사) ② 다른 방법 한 줄 ③ 영역 색으로 나뉜 스킬 타일
+ */
 export default function PracticeScreen() {
   const { t } = useTranslation();
-  const { isSplit } = useLayout();
+  const { isSplit, isWide } = useLayout();
   const router = useRouter();
+  const exam = useExam();
   const progress = useProgress();
   const usage = useUsage();
   const remaining = remainingNewQuestions(usage.data);
   const pool = progress.pool ?? [];
   const seen = progress.data?.seen ?? new Set<string>();
-  const mockPlan = pool.length > 0 ? planMock(CURRENT_EXAM.sections, pool) : null;
-
+  const sectionIds = exam.sections.map((s) => s.id);
+  const mockPlan = pool.length > 0 ? planMock(exam.sections, pool, exam.mockStages) : null;
   const start = (params: Record<string, string>) =>
     router.push({ pathname: '/practice/session', params });
+  const tileWidth = isWide ? '33.333%' : isSplit ? '50%' : '100%';
 
   return (
-    <Screen
-      wide
-      title={t('tabs.practice')}
-      subtitle={t('practice.subtitle')}
-      right={
-        usage.data && remaining !== null ? (
-          <Pill
-            icon="bolt"
-            label={t('practice.remainingShort', {
-              count: remaining,
-              limit: usage.data.new_questions_limit,
-            })}
-          />
-        ) : null
-      }
-    >
-      {progress.isLoading ? <ActivityIndicator accessibilityLabel={t('common.loading')} /> : null}
-
-      {/* ① 가장 많이 쓰는 시작 버튼 하나를 크게 */}
-      <Card
-        tone="brand"
-        icon="bolt"
-        eyebrow={t('practice.quickTitle')}
-        title={t('practice.quickMixed')}
+    <SafeAreaView edges={['top', 'left', 'right']} className="flex-1 bg-canvas dark:bg-black">
+      <ScrollView
+        contentContainerClassName={`mx-auto w-full gap-5 pb-32 pt-4 ${
+          isWide ? 'max-w-6xl px-10' : isSplit ? 'px-8' : 'max-w-3xl px-5'
+        }`}
       >
-        <View className={isSplit ? 'flex-row items-center gap-6' : 'gap-3'}>
-          <Text className={`text-[15px] leading-6 text-indigo-100 ${isSplit ? 'flex-1' : ''}`}>
-            {t('practice.quickBody')}
-          </Text>
-          <View className={isSplit ? 'w-72' : undefined}>
-            <Button
-              variant="inverse"
-              size="lg"
-              icon="play"
-              label={t('practice.start')}
-              onPress={() => start({ kind: 'today' })}
-            />
+        <View className="flex-row items-end justify-between gap-4">
+          <View className="flex-1 gap-1">
+            <Text className="text-[15px] font-semibold text-neutral-500">
+              {t('practice.subtitle')}
+            </Text>
+            <Text
+              accessibilityRole="header"
+              className="text-[34px] font-extrabold tracking-tight text-ink dark:text-white"
+            >
+              {t('tabs.practice')}
+            </Text>
           </View>
+          {usage.data && remaining !== null ? (
+            <View className="min-h-touch flex-row items-center gap-2 rounded-full bg-white px-4 dark:bg-neutral-900">
+              <Icon name="bolt" size={14} color={colors.brand} />
+              <Text className="text-sm font-bold text-ink dark:text-white">
+                {t('practice.remainingShort', {
+                  count: remaining,
+                  limit: usage.data.new_questions_limit,
+                })}
+              </Text>
+            </View>
+          ) : null}
         </View>
-      </Card>
 
-      {/* ② 다른 연습 방법은 한 판의 목록으로 */}
-      <Section title={t('practice.otherWays')}>
-        <Panel columns={isSplit ? 2 : 1}>
-          {CURRENT_EXAM.sections.map((section, i) => (
-            <PanelRow
-              key={section.id}
-              icon={i === 0 ? 'text' : 'math'}
-              title={t('practice.sectionOnly', { section: examName(section.id) })}
-              subtitle={t('practice.sectionOnlyBody')}
-              onPress={() => start({ kind: 'section', sectionId: section.id })}
-            />
-          ))}
-          <PanelRow
+        {progress.isLoading ? <ActivityIndicator accessibilityLabel={t('common.loading')} /> : null}
+
+        {/* ① 큰 시작 카드 두 개 */}
+        <View className={isSplit ? 'flex-row gap-4' : 'gap-4'}>
+          <BigStart
+            primary
+            icon="bolt"
+            eyebrow={t('practice.quickTitle')}
+            title={t('practice.quickMixed')}
+            body={t('practice.quickBody')}
+            onPress={() => start({ kind: 'today' })}
+          />
+          <BigStart
             icon="timer"
-            title={t('mock.title')}
-            subtitle={
+            eyebrow={t('mock.cardEyebrow')}
+            title={exam.mockStages === 1 ? t('mock.titleLinear') : t('mock.title')}
+            body={
               mockPlan
                 ? mockPlan
                     .map(
                       (p) =>
-                        `${examName(p.sectionId)} ${t('profile.minutes', { count: p.minutes * 2 })}`,
+                        `${examName(p.sectionId)} ${t('profile.minutes', {
+                          count: p.minutes * exam.mockStages,
+                        })}`,
                     )
                     .join(' · ')
                 : t('mock.cardEyebrow')
             }
             onPress={() => router.push('/mock')}
           />
-          <PanelRow
+        </View>
+
+        {/* ② 다른 방법: 영역만 · 복습 (알약 버튼 한 줄) */}
+        <View className="flex-row flex-wrap gap-2">
+          {exam.sections.map((section) => (
+            <Chip
+              key={section.id}
+              icon={section.icon as IconName}
+              tint={sectionColor(section.id, sectionIds)}
+              label={t('practice.sectionOnly', { section: examName(section.id) })}
+              onPress={() => start({ kind: 'section', sectionId: section.id })}
+            />
+          ))}
+          <Chip
             icon="repeat"
-            title={t('review.startToday')}
-            subtitle={t('practice.reviewBody')}
+            tint={colors.streak}
+            label={t('review.startToday')}
             onPress={() => router.push('/(tabs)/review')}
           />
-        </Panel>
-      </Section>
+        </View>
 
-      {/* ③ 스킬별: 영역마다 제목 하나 + 목록 판 하나 (iPad는 두 단) */}
-      {CURRENT_EXAM.sections.map((section) => (
-        <Section
-          key={section.id}
-          title={examName(section.id)}
-          caption={t('practice.skillsCaption')}
+        {/* ③ 스킬: 영역마다 제목(색) + 타일 격자 */}
+        {exam.sections.map((section) => {
+          const tint = sectionColor(section.id, sectionIds);
+          return (
+            <View key={section.id} className="gap-3">
+              <View className="flex-row items-center gap-2 px-1 pt-2">
+                <View className="h-3 w-3 rounded-full" style={{ backgroundColor: tint }} />
+                <Text
+                  accessibilityRole="header"
+                  className="text-[22px] font-extrabold text-ink dark:text-white"
+                >
+                  {examName(section.id)}
+                </Text>
+              </View>
+              <View className="-m-1.5 flex-row flex-wrap">
+                {section.domains.flatMap((domain) =>
+                  domain.skills.map((skill) => {
+                    const mastery = progress.data?.mastery.get(skill.id);
+                    const total = pool.filter((q) => q.skillId === skill.id).length;
+                    const unseen = pool.filter(
+                      (q) => q.skillId === skill.id && !seen.has(q.id),
+                    ).length;
+                    const level =
+                      mastery === undefined
+                        ? t('practice.notMeasured')
+                        : t(`diagnostic.level.${masteryLevel(mastery)}`);
+                    const english = examEnglish(skill.id);
+                    return (
+                      <View key={skill.id} style={{ width: tileWidth }} className="p-1.5">
+                        <PressScale
+                          accessibilityRole="button"
+                          accessibilityLabel={`${examName(skill.id)}. ${examName(domain.id)}. ${level}. ${t('practice.unseen', { count: unseen, total })}`}
+                          onPress={() => start({ kind: 'skill', skillId: skill.id })}
+                          scaleTo={0.97}
+                          className={`${card} min-h-[132px] justify-between gap-3 p-5`}
+                        >
+                          <View className="gap-1">
+                            <Text
+                              numberOfLines={1}
+                              className="text-xs font-bold"
+                              style={{ color: tint }}
+                            >
+                              {examName(domain.id)}
+                            </Text>
+                            <Text
+                              numberOfLines={2}
+                              className="text-[17px] font-bold leading-6 text-ink dark:text-white"
+                            >
+                              {examName(skill.id)}
+                            </Text>
+                            {english ? (
+                              <Text numberOfLines={1} className="text-xs text-neutral-500">
+                                {english}
+                              </Text>
+                            ) : null}
+                          </View>
+                          <View className="gap-1.5">
+                            <GrowBar value={mastery ?? 0} color={tint} height={6} />
+                            <View className="flex-row justify-between">
+                              <Text className="text-xs font-semibold text-neutral-500">
+                                {level}
+                              </Text>
+                              <Text className="text-xs text-neutral-500">
+                                {t('practice.unseen', { count: unseen, total })}
+                              </Text>
+                            </View>
+                          </View>
+                        </PressScale>
+                      </View>
+                    );
+                  }),
+                )}
+              </View>
+            </View>
+          );
+        })}
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+/** 큰 시작 카드: 주 카드는 브랜드 색, 보조 카드는 흰색 */
+function BigStart({
+  primary,
+  icon,
+  eyebrow,
+  title,
+  body,
+  onPress,
+}: {
+  primary?: boolean;
+  icon: IconName;
+  eyebrow: string;
+  title: string;
+  body: string;
+  onPress: () => void;
+}) {
+  const { isSplit } = useLayout();
+  return (
+    <PressScale
+      accessibilityRole="button"
+      accessibilityLabel={`${title}. ${body}`}
+      onPress={onPress}
+      scaleTo={0.98}
+      style={isSplit ? { flex: 1 } : undefined}
+      className={`min-h-[176px] justify-between gap-6 rounded-[28px] p-6 ${
+        primary ? 'bg-brand' : 'bg-white dark:bg-neutral-900'
+      }`}
+    >
+      <View className="flex-row items-start justify-between">
+        <View className="flex-1 gap-1">
+          <Text className={`text-sm font-bold ${primary ? 'text-indigo-200' : 'text-brand'}`}>
+            {eyebrow}
+          </Text>
+          <Text
+            className={`text-[26px] font-extrabold tracking-tight ${
+              primary ? 'text-white' : 'text-ink dark:text-white'
+            }`}
+          >
+            {title}
+          </Text>
+        </View>
+        <View
+          className={`h-12 w-12 items-center justify-center rounded-full ${
+            primary ? 'bg-white' : 'bg-brand'
+          }`}
         >
-          <Panel columns={isSplit ? 2 : 1}>
-            {section.domains.flatMap((domain) =>
-              domain.skills.map((skill) => {
-                const mastery = progress.data?.mastery.get(skill.id);
-                const total = pool.filter((q) => q.skillId === skill.id).length;
-                const unseen = pool.filter((q) => q.skillId === skill.id && !seen.has(q.id)).length;
-                const level =
-                  mastery === undefined
-                    ? t('practice.notMeasured')
-                    : t(`diagnostic.level.${masteryLevel(mastery)}`);
-                const tone =
-                  mastery === undefined
-                    ? 'text-neutral-500 dark:text-neutral-400'
-                    : mastery >= 0.7
-                      ? 'text-emerald-600 dark:text-emerald-400'
-                      : mastery < 0.45
-                        ? 'text-rose-600 dark:text-rose-400'
-                        : 'text-amber-600 dark:text-amber-400';
-                return (
-                  <PanelRow
-                    key={skill.id}
-                    title={examName(skill.id)}
-                    subtitle={[
-                      examEnglish(skill.id),
-                      unseen === 0
-                        ? t('practice.allSeenMore')
-                        : t('practice.unseen', { count: unseen, total }),
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
-                    accessibilityLabel={`${examName(skill.id)}. ${examName(domain.id)}. ${level}. ${t('practice.unseen', { count: unseen, total })}`}
-                    below={<MasteryBar value={mastery} label={examName(skill.id)} />}
-                    right={<Text className={`text-xs font-semibold ${tone}`}>{level}</Text>}
-                    onPress={() => start({ kind: 'skill', skillId: skill.id })}
-                  />
-                );
-              }),
-            )}
-          </Panel>
-        </Section>
-      ))}
-    </Screen>
+          <Icon
+            name={primary ? 'play' : icon}
+            size={20}
+            color={primary ? colors.brand : colors.white}
+          />
+        </View>
+      </View>
+      <Text
+        className={`text-[15px] leading-6 ${
+          primary ? 'text-indigo-100' : 'text-neutral-600 dark:text-neutral-300'
+        }`}
+      >
+        {body}
+      </Text>
+    </PressScale>
+  );
+}
+
+function Chip({
+  icon,
+  tint,
+  label,
+  onPress,
+}: {
+  icon: IconName;
+  tint: string;
+  label: string;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      className="min-h-[48px] flex-row items-center gap-2 rounded-full bg-white px-5 active:opacity-70 dark:bg-neutral-900"
+    >
+      <Icon name={icon} size={16} color={tint} />
+      <Text className="text-[15px] font-semibold text-ink dark:text-white">{label}</Text>
+    </Pressable>
   );
 }

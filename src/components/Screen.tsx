@@ -35,11 +35,11 @@ export function Screen({
   return (
     <SafeAreaView edges={['top', 'left', 'right']} className="flex-1 bg-canvas dark:bg-black">
       <ScrollView
-        contentContainerClassName={`mx-auto w-full gap-4 pb-32 pt-3 ${
+        contentContainerClassName={`mx-auto w-full gap-5 pb-32 pt-4 ${
           twoColumn || (isWide && wide)
-            ? 'max-w-6xl px-8'
+            ? 'max-w-6xl px-10'
             : isWide
-              ? 'max-w-3xl px-8'
+              ? 'max-w-3xl px-10'
               : 'max-w-3xl px-5'
         }`}
         refreshControl={refreshControl}
@@ -47,13 +47,13 @@ export function Screen({
         <View className="flex-row items-end justify-between gap-3 pb-1">
           <View className="flex-1 gap-1">
             {subtitle ? (
-              <Text className="text-sm font-semibold text-neutral-500 dark:text-neutral-400">
+              <Text className="text-[15px] font-semibold text-neutral-500 dark:text-neutral-400">
                 {subtitle}
               </Text>
             ) : null}
             <Text
               accessibilityRole="header"
-              className="text-[32px] font-extrabold tracking-tight text-ink dark:text-white"
+              className="text-[34px] font-extrabold tracking-tight text-ink dark:text-white"
             >
               {title}
             </Text>
@@ -61,9 +61,9 @@ export function Screen({
           {right}
         </View>
         {twoColumn ? (
-          <View className="flex-row items-start gap-6">
-            <View className="flex-[3] gap-4">{children}</View>
-            <View className="flex-[2] gap-4">{aside}</View>
+          <View className="flex-row items-start gap-5">
+            <View className="flex-1 gap-5">{children}</View>
+            <View className="flex-1 gap-5">{aside}</View>
           </View>
         ) : (
           <>

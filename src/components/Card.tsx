@@ -1,10 +1,9 @@
 import type { ReactNode } from 'react';
-import { LinearGradient } from 'expo-linear-gradient';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import { Icon, type IconName } from './Icon';
 import { CountUp, GrowBar, PressScale } from './motion';
-import { colors, shadow } from './theme';
+import { colors } from './theme';
 
 type Tone = 'default' | 'brand' | 'ai' | 'muted';
 
@@ -49,18 +48,7 @@ export function Card({
   tone?: Tone;
 }) {
   return (
-    <View
-      style={tone === 'muted' ? undefined : shadow}
-      className={`gap-3 rounded-3xl p-5 ${fill ? 'grow' : ''} ${surface[tone]}`}
-    >
-      {tone === 'brand' ? (
-        <LinearGradient
-          colors={[colors.brand, '#6D28D9']}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={[StyleSheet.absoluteFill, { borderRadius: 24 }]}
-        />
-      ) : null}
+    <View className={`gap-4 rounded-[28px] p-6 ${fill ? 'grow' : ''} ${surface[tone]}`}>
       {title || eyebrow ? (
         <View className="flex-row items-center gap-3">
           {icon ? (
@@ -79,7 +67,7 @@ export function Card({
           <View className="flex-1">
             {eyebrow ? (
               <Text
-                className={`text-xs font-bold uppercase tracking-wider ${
+                className={`text-sm font-bold ${
                   tone === 'brand'
                     ? 'text-indigo-200'
                     : tone === 'ai'
@@ -91,7 +79,10 @@ export function Card({
               </Text>
             ) : null}
             {title ? (
-              <Text accessibilityRole="header" className={`text-lg font-bold ${titleColor[tone]}`}>
+              <Text
+                accessibilityRole="header"
+                className={`text-xl font-extrabold ${titleColor[tone]}`}
+              >
                 {title}
               </Text>
             ) : null}

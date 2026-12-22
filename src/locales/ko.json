@@ -245,7 +245,12 @@
     "streakTitle": "연속 학습",
     "thisWeek": "이번 주",
     "masteryTitle": "영역별 실력",
-    "masteryBody": "연습한 스킬의 평균이에요. 영역을 누르면 그중 가장 약한 스킬을 연습해요."
+    "masteryBody": "연습한 스킬의 평균이에요. 영역을 누르면 그중 가장 약한 스킬을 연습해요.",
+    "todayProgress": "오늘 {{total}}개 중 {{done}}개 완료",
+    "nextUp": "다음 할 일",
+    "nextReviewBody": "전에 틀린 문제가 다시 왔어요. 한 번 더 풀면 확실히 내 것이 돼요.",
+    "nextNewBody": "가장 약한 스킬에서 고른 새 문제예요.",
+    "nextVocabBody": "저장한 단어 중 오늘 복습할 단어예요."
   },
   "limits": {
     "questionsTitle": "오늘의 무료 문제를 모두 풀었어요",

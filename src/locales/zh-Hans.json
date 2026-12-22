@@ -245,7 +245,12 @@
     "streakTitle": "连续学习",
     "thisWeek": "本周",
     "masteryTitle": "各领域的技能水平",
-    "masteryBody": "你练习过的技能的平均水平。点击一个领域，练习其最弱的技能。"
+    "masteryBody": "你练习过的技能的平均水平。点击一个领域，练习其最弱的技能。",
+    "todayProgress": "今天已完成 {{done}}/{{total}}",
+    "nextUp": "接下来",
+    "nextReviewBody": "之前错过的题目又回来了。再做一遍，彻底掌握它们。",
+    "nextNewBody": "从你最薄弱的技能中挑选的新题目。",
+    "nextVocabBody": "你之前保存的词汇，今天需要复习了。"
   },
   "limits": {
     "questionsTitle": "今天的免费题目已用完",

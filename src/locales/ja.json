@@ -245,7 +245,12 @@
     "streakTitle": "連続学習",
     "thisWeek": "今週",
     "masteryTitle": "分野ごとの実力",
-    "masteryBody": "練習したスキルの平均です。分野をタップすると、いちばん苦手なスキルを練習します。"
+    "masteryBody": "練習したスキルの平均です。分野をタップすると、いちばん苦手なスキルを練習します。",
+    "todayProgress": "今日 {{total}}個中 {{done}}個完了",
+    "nextUp": "次にやること",
+    "nextReviewBody": "以前間違えた問題が戻ってきました。もう一度解いて、しっかり覚えてください。",
+    "nextNewBody": "いちばん苦手なスキルから選んだ新しい問題です。",
+    "nextVocabBody": "保存した単語のうち、今日復習する単語です。"
   },
   "limits": {
     "questionsTitle": "今日の無料問題を使い切りました",

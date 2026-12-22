@@ -24,10 +24,13 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <View className="gap-2.5">
+    <View className="gap-3">
       <View className="flex-row items-center justify-between gap-3 px-1">
         <View className="flex-1 gap-0.5">
-          <Text accessibilityRole="header" className="text-lg font-bold text-ink dark:text-white">
+          <Text
+            accessibilityRole="header"
+            className="text-[22px] font-extrabold text-ink dark:text-white"
+          >
             {title}
           </Text>
           {caption ? (
@@ -72,7 +75,7 @@ function withDividers(items: ReactNode[]) {
 export function Panel({ children, columns = 1 }: { children: ReactNode; columns?: 1 | 2 }) {
   const items = Children.toArray(children).filter(Boolean);
   if (items.length === 0) return null;
-  const surface = 'overflow-hidden rounded-2xl bg-white dark:bg-neutral-900';
+  const surface = 'overflow-hidden rounded-[28px] bg-white dark:bg-neutral-900';
   if (columns === 1) return <View className={surface}>{withDividers(items)}</View>;
   const half = Math.ceil(items.length / 2);
   return (

@@ -245,7 +245,12 @@
     "streakTitle": "Chuỗi ngày học",
     "thisWeek": "Tuần này",
     "masteryTitle": "Mức độ kỹ năng theo lĩnh vực",
-    "masteryBody": "Mức trung bình của các kỹ năng bạn đã luyện tập. Nhấn vào một lĩnh vực để luyện tập kỹ năng yếu nhất của nó."
+    "masteryBody": "Mức trung bình của các kỹ năng bạn đã luyện tập. Nhấn vào một lĩnh vực để luyện tập kỹ năng yếu nhất của nó.",
+    "todayProgress": "Hôm nay đã xong {{done}}/{{total}}",
+    "nextUp": "Tiếp theo",
+    "nextReviewBody": "Các câu bạn làm sai đã quay lại. Làm lại để nhớ chắc hơn.",
+    "nextNewBody": "Những câu hỏi mới được chọn từ kỹ năng yếu nhất của bạn.",
+    "nextVocabBody": "Những từ bạn đã lưu lại, cần ôn tập hôm nay."
   },
   "limits": {
     "questionsTitle": "Bạn đã dùng hết câu miễn phí hôm nay",

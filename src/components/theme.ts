@@ -9,7 +9,9 @@ export const colors = {
   aiSoft: '#F4EEFF',
   ink: '#0F172A',
   muted: '#64748B',
-  canvas: '#F4F5FA',
+  canvas: '#F2F2F7',
+  /** 수학 영역 색 */
+  math: '#0D9488',
   streak: '#F97316',
   success: '#16A34A',
   danger: '#E11D48',
@@ -27,3 +29,12 @@ export const shadow: ViewStyle = Platform.select({
   },
   default: { elevation: 2 },
 }) as ViewStyle;
+
+/** 영역마다 고유한 색: 화면 어디서나 같은 영역은 같은 색 (영역 순서대로) */
+export const SECTION_COLORS = [colors.brand, colors.math, '#DB2777', '#D97706'] as const;
+
+/** 영역 색: 시험의 영역 목록에서 몇 번째인지로 정한다 */
+export function sectionColor(sectionId: string, sectionIds: readonly string[]): string {
+  const i = sectionIds.indexOf(sectionId);
+  return SECTION_COLORS[i < 0 ? 0 : i % SECTION_COLORS.length];
+}

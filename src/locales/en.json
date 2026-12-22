@@ -245,7 +245,12 @@
     "streakTitle": "Streak",
     "thisWeek": "This week",
     "masteryTitle": "Skill level by area",
-    "masteryBody": "Average of the skills you've practiced. Tap an area to practice its weakest skill."
+    "masteryBody": "Average of the skills you've practiced. Tap an area to practice its weakest skill.",
+    "todayProgress": "{{done}} of {{total}} done today",
+    "nextUp": "Next up",
+    "nextReviewBody": "Questions you missed are back. Solve them again to lock them in.",
+    "nextNewBody": "New questions picked from your weakest skills.",
+    "nextVocabBody": "Words you saved, due for review today."
   },
   "limits": {
     "questionsTitle": "You've used today's free questions",
