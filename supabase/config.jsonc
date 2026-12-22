@@ -286,11 +286,11 @@
       // 앱은 6자리 코드로 로그인하므로 메일에 {{ .Token }}을 넣는다
       "template": {
         "confirmation": {
-          "subject": "StudyPath sign-in code / 로그인 코드",
+          "subject": "Study On sign-in code / 로그인 코드",
           "content_path": "./supabase/templates/otp.html"
         },
         "magic_link": {
-          "subject": "StudyPath sign-in code / 로그인 코드",
+          "subject": "Study On sign-in code / 로그인 코드",
           "content_path": "./supabase/templates/otp.html"
         }
       },

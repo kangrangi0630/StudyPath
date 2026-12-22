@@ -58,7 +58,7 @@
     "retry": "もう一度"
   },
   "auth": {
-    "title": "StudyPath へようこそ",
+    "title": "Study On へようこそ",
     "subtitle": "ログインすると、学習記録がすべての端末に保存されます。",
     "emailLabel": "メールアドレス",
     "emailPlaceholder": "you@example.com",
@@ -254,7 +254,7 @@
     "tutorBody": "無料プランは1日{{limit}}件までチューターに質問できます。プレミアムなら無制限です。"
   },
   "paywall": {
-    "title": "StudyPath プレミアム",
+    "title": "Study On プレミアム",
     "upgrade": "プレミアムにアップグレード",
     "benefits": {
       "tutor": "AIチューターのヒント・解説が無制限",
@@ -735,7 +735,7 @@
     "headlineSharper": "正答率が先週より{{points}}ポイント上がりました",
     "headlineSteady": "安定した1週間。このリズムを続けよう",
     "share": "今週をシェア",
-    "shareText": "今週の StudyPath：{{answered}}問、正答率{{accuracy}}%、{{minutes}}分、{{streak}}日連続、レベル{{level}}",
+    "shareText": "今週の Study On：{{answered}}問、正答率{{accuracy}}%、{{minutes}}分、{{streak}}日連続、レベル{{level}}",
     "answeredCount": "{{count}}問"
   },
   "reminder": {
@@ -743,7 +743,7 @@
     "time": "通知の時刻",
     "body": "選んだ時刻にそっとお知らせします。すでに学習した日はスキップし、連続記録が途切れそうなときは事前に知らせます。",
     "deniedTitle": "通知がオフです",
-    "deniedBody": "設定で StudyPath の通知を許可するとリマインダーを受け取れます。",
+    "deniedBody": "設定で Study On の通知を許可するとリマインダーを受け取れます。",
     "openSettings": "設定を開く",
     "streakTitle": "{{count}}日連続の記録を守ろう 🔥",
     "streakBody": "今日は5分で十分です。",

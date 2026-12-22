@@ -22,29 +22,29 @@ const COOLDOWN_MS = 2 * 60 * 1000;
 type Lang = 'en' | 'ko' | 'zh-Hans' | 'ja' | 'vi';
 const MAIL: Record<Lang, { subject: string; body: (link: string) => string }> = {
   en: {
-    subject: 'Please approve your child’s StudyPath account',
+    subject: 'Please approve your child’s Study On account',
     body: (link) =>
-      `Hello,\n\nA student entered this email address as their parent or guardian while signing up for StudyPath, an SAT study app with an AI tutor. Because of the student’s age, we need a parent or guardian to approve the account before they can start studying.\n\nReview and approve or decline here (the link works for 7 days):\n${link}\n\nWhat we collect: email, birth date, country, and study activity. For tutor conversations we keep only a short summary, not the messages themselves. You can ask us to delete the account at any time.\n\nIf you do not know this student, you can ignore this email.\n\nStudyPath`,
+      `Hello,\n\nA student entered this email address as their parent or guardian while signing up for Study On, an SAT study app with an AI tutor. Because of the student’s age, we need a parent or guardian to approve the account before they can start studying.\n\nReview and approve or decline here (the link works for 7 days):\n${link}\n\nWhat we collect: email, birth date, country, and study activity. For tutor conversations we keep only a short summary, not the messages themselves. You can ask us to delete the account at any time.\n\nIf you do not know this student, you can ignore this email.\n\nStudy On`,
   },
   ko: {
-    subject: '자녀의 StudyPath 계정 이용에 동의해 주세요',
+    subject: '자녀의 Study On 계정 이용에 동의해 주세요',
     body: (link) =>
-      `안녕하세요.\n\nAI 튜터 SAT 학습 앱 StudyPath에 가입하는 학생이 이 이메일을 보호자 연락처로 입력했습니다. 학생의 나이 때문에 학습을 시작하려면 보호자의 동의가 필요합니다.\n\n아래 링크에서 동의하거나 거절할 수 있습니다 (7일 동안 유효):\n${link}\n\n수집하는 정보: 이메일, 생년월일, 거주 국가, 학습 기록. 튜터 대화는 내용이 아닌 짧은 요약만 보관합니다. 언제든 계정 삭제를 요청할 수 있습니다.\n\n모르는 학생이라면 이 메일을 무시하셔도 됩니다.\n\nStudyPath 드림`,
+      `안녕하세요.\n\nAI 튜터 SAT 학습 앱 Study On에 가입하는 학생이 이 이메일을 보호자 연락처로 입력했습니다. 학생의 나이 때문에 학습을 시작하려면 보호자의 동의가 필요합니다.\n\n아래 링크에서 동의하거나 거절할 수 있습니다 (7일 동안 유효):\n${link}\n\n수집하는 정보: 이메일, 생년월일, 거주 국가, 학습 기록. 튜터 대화는 내용이 아닌 짧은 요약만 보관합니다. 언제든 계정 삭제를 요청할 수 있습니다.\n\n모르는 학생이라면 이 메일을 무시하셔도 됩니다.\n\nStudy On 드림`,
   },
   'zh-Hans': {
-    subject: '请同意您孩子使用 StudyPath 账户',
+    subject: '请同意您孩子使用 Study On 账户',
     body: (link) =>
-      `您好：\n\n一名学生在注册 StudyPath（带 AI 辅导的 SAT 学习应用）时，将此邮箱填写为家长或监护人的联系方式。由于该学生的年龄，开始学习前需要家长或监护人的同意。\n\n请通过以下链接同意或拒绝（7 天内有效）：\n${link}\n\n我们收集的信息：邮箱、出生日期、所在国家、学习记录。辅导对话只保存简短摘要，不保存对话内容。您可以随时要求删除账户。\n\n如果您不认识这名学生，可以忽略此邮件。\n\nStudyPath`,
+      `您好：\n\n一名学生在注册 Study On（带 AI 辅导的 SAT 学习应用）时，将此邮箱填写为家长或监护人的联系方式。由于该学生的年龄，开始学习前需要家长或监护人的同意。\n\n请通过以下链接同意或拒绝（7 天内有效）：\n${link}\n\n我们收集的信息：邮箱、出生日期、所在国家、学习记录。辅导对话只保存简短摘要，不保存对话内容。您可以随时要求删除账户。\n\n如果您不认识这名学生，可以忽略此邮件。\n\nStudy On`,
   },
   ja: {
-    subject: 'お子さまの StudyPath アカウントへの同意のお願い',
+    subject: 'お子さまの Study On アカウントへの同意のお願い',
     body: (link) =>
-      `こんにちは。\n\nAI チューター付き SAT 学習アプリ StudyPath に登録した生徒が、このメールアドレスを保護者の連絡先として入力しました。生徒の年齢のため、学習を始めるには保護者の同意が必要です。\n\n次のリンクから同意または拒否できます（7 日間有効）:\n${link}\n\n収集する情報: メールアドレス、生年月日、居住国、学習記録。チューターとの会話は内容ではなく短い要約のみ保存します。アカウントの削除はいつでも依頼できます。\n\nお心当たりがない場合は、このメールを無視してください。\n\nStudyPath`,
+      `こんにちは。\n\nAI チューター付き SAT 学習アプリ Study On に登録した生徒が、このメールアドレスを保護者の連絡先として入力しました。生徒の年齢のため、学習を始めるには保護者の同意が必要です。\n\n次のリンクから同意または拒否できます（7 日間有効）:\n${link}\n\n収集する情報: メールアドレス、生年月日、居住国、学習記録。チューターとの会話は内容ではなく短い要約のみ保存します。アカウントの削除はいつでも依頼できます。\n\nお心当たりがない場合は、このメールを無視してください。\n\nStudy On`,
   },
   vi: {
-    subject: 'Vui lòng đồng ý cho con bạn sử dụng tài khoản StudyPath',
+    subject: 'Vui lòng đồng ý cho con bạn sử dụng tài khoản Study On',
     body: (link) =>
-      `Xin chào,\n\nMột học sinh đã nhập địa chỉ email này làm liên hệ của phụ huynh hoặc người giám hộ khi đăng ký StudyPath, ứng dụng ôn thi SAT có gia sư AI. Do độ tuổi của học sinh, cần có sự đồng ý của phụ huynh hoặc người giám hộ trước khi bắt đầu học.\n\nĐồng ý hoặc từ chối tại đây (liên kết có hiệu lực 7 ngày):\n${link}\n\nThông tin chúng tôi thu thập: email, ngày sinh, quốc gia, và quá trình học. Với các cuộc trò chuyện với gia sư, chúng tôi chỉ lưu một bản tóm tắt ngắn, không lưu nội dung. Bạn có thể yêu cầu xóa tài khoản bất cứ lúc nào.\n\nNếu bạn không biết học sinh này, hãy bỏ qua email này.\n\nStudyPath`,
+      `Xin chào,\n\nMột học sinh đã nhập địa chỉ email này làm liên hệ của phụ huynh hoặc người giám hộ khi đăng ký Study On, ứng dụng ôn thi SAT có gia sư AI. Do độ tuổi của học sinh, cần có sự đồng ý của phụ huynh hoặc người giám hộ trước khi bắt đầu học.\n\nĐồng ý hoặc từ chối tại đây (liên kết có hiệu lực 7 ngày):\n${link}\n\nThông tin chúng tôi thu thập: email, ngày sinh, quốc gia, và quá trình học. Với các cuộc trò chuyện với gia sư, chúng tôi chỉ lưu một bản tóm tắt ngắn, không lưu nội dung. Bạn có thể yêu cầu xóa tài khoản bất cứ lúc nào.\n\nNếu bạn không biết học sinh này, hãy bỏ qua email này.\n\nStudy On`,
   },
 };
 const isLang = (v: unknown): v is Lang => typeof v === 'string' && v in MAIL;

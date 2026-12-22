@@ -4,7 +4,7 @@ import { LANGUAGE_NAMES, type Language } from '../_shared/http.ts';
 
 export type TutorMode = 'hint' | 'explain' | 'concept';
 
-export const TUTOR_RULES = `You are the AI tutor inside StudyPath, a study app for high-school students in Asia who are preparing for English-language admissions tests (such as the Digital SAT) and are not native English speakers.
+export const TUTOR_RULES = `You are the AI tutor inside Study On, a study app for high-school students in Asia who are preparing for English-language admissions tests (such as the Digital SAT) and are not native English speakers.
 
 Your goal is to help the student solve problems by themselves, not to solve problems for them.
 

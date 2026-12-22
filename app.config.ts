@@ -12,7 +12,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
 
   const result: ExpoConfig = {
     ...config,
-    name: config.name ?? 'StudyPath',
+    name: config.name ?? 'Study On',
     slug: config.slug ?? 'studypath',
     ios: { ...config.ios, bundleIdentifier, usesAppleSignIn: appleSignIn },
     plugins: (config.plugins ?? []).filter(

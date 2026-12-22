@@ -1,4 +1,4 @@
-# CLAUDE.md — StudyPath (가칭) 글로벌 AI 튜터 학습 앱
+# CLAUDE.md — Study On (가칭) 글로벌 AI 튜터 학습 앱
 
 이 파일은 프로젝트 루트에 두고 Claude Code가 매 세션 읽는 규칙서입니다.
 

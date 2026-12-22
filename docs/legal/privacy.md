@@ -1,4 +1,4 @@
-# StudyPath Privacy Policy
+# Study On Privacy Policy
 
 > **DRAFT — have a lawyer review this before publishing.** Replace every `[[…]]` placeholder.
 > This draft was written from what the app's code actually collects as of 2026-12-21. If you add a
@@ -6,7 +6,7 @@
 
 _Last updated: [[DATE]]_
 
-StudyPath ("we", "us") is an AI-assisted study app for admissions tests such as the Digital SAT.
+Study On ("we", "us") is an AI-assisted study app for admissions tests such as the Digital SAT.
 This policy explains what we collect, why, who processes it, and the choices you have.
 
 Operator: [[LEGAL NAME / COMPANY]], [[ADDRESS]]. Contact: [[SUPPORT EMAIL]].
@@ -64,7 +64,7 @@ AI output can be wrong. Correct answers are always checked against our own answe
 
 ## 5. Children and teenagers
 
-StudyPath is designed for high-school students. If you are younger than the age of digital consent in
+Study On is designed for high-school students. If you are younger than the age of digital consent in
 your country (for example under 14 in Korea, under 16 in parts of the EU, under 13 in the US), we ask for
 a parent or guardian's email and do not unlock the app until they confirm. A guardian may contact us
 at [[SUPPORT EMAIL]] to review or delete their child's data.
@@ -88,5 +88,5 @@ We will post changes here and update the date above. If a change is significant,
 ## 9. Trademarks
 
 SAT® is a trademark registered by the College Board, which is not affiliated with, and does not
-endorse, this app. TOEFL® is a trademark of ETS. StudyPath's questions are original and are not
+endorse, this app. TOEFL® is a trademark of ETS. Study On's questions are original and are not
 official test questions.

@@ -58,7 +58,7 @@
     "retry": "重试"
   },
   "auth": {
-    "title": "欢迎使用 StudyPath",
+    "title": "欢迎使用 Study On",
     "subtitle": "登录后，学习记录会在所有设备上同步。",
     "emailLabel": "邮箱",
     "emailPlaceholder": "you@example.com",
@@ -254,7 +254,7 @@
     "tutorBody": "免费版每天可向辅导老师提问 {{limit}} 次。升级高级版即可无限使用。"
   },
   "paywall": {
-    "title": "StudyPath 高级版",
+    "title": "Study On 高级版",
     "upgrade": "升级到高级版",
     "benefits": {
       "tutor": "无限次 AI 辅导提示与讲解",
@@ -735,7 +735,7 @@
     "headlineSharper": "正确率比上周提高了 {{points}} 个百分点",
     "headlineSteady": "稳定的一周，保持节奏",
     "share": "分享本周",
-    "shareText": "我的 StudyPath 本周：{{answered}} 道题，正确率 {{accuracy}}%，{{minutes}} 分钟，连续 {{streak}} 天，等级 {{level}}。",
+    "shareText": "我的 Study On 本周：{{answered}} 道题，正确率 {{accuracy}}%，{{minutes}} 分钟，连续 {{streak}} 天，等级 {{level}}。",
     "answeredCount": "{{count}} 题"
   },
   "reminder": {
@@ -743,7 +743,7 @@
     "time": "提醒时间",
     "body": "在你选定的时间轻声提醒。已经学习过的日子会跳过，连续记录快中断时会提前提醒。",
     "deniedTitle": "通知已关闭",
-    "deniedBody": "请在设置中允许 StudyPath 发送通知以接收提醒。",
+    "deniedBody": "请在设置中允许 Study On 发送通知以接收提醒。",
     "openSettings": "打开设置",
     "streakTitle": "保持 {{count}} 天连续记录 🔥",
     "streakBody": "今天 5 分钟就够了。",

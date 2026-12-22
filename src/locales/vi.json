@@ -58,7 +58,7 @@
     "retry": "Thử lại"
   },
   "auth": {
-    "title": "Chào mừng đến với StudyPath",
+    "title": "Chào mừng đến với Study On",
     "subtitle": "Đăng nhập để lưu tiến độ học trên mọi thiết bị.",
     "emailLabel": "Email",
     "emailPlaceholder": "you@example.com",
@@ -254,7 +254,7 @@
     "tutorBody": "Gói miễn phí có {{limit}} tin nhắn gia sư mỗi ngày. Nâng cấp Premium để hỏi không giới hạn."
   },
   "paywall": {
-    "title": "StudyPath Premium",
+    "title": "Study On Premium",
     "upgrade": "Nâng cấp Premium",
     "benefits": {
       "tutor": "Gợi ý và giải thích của gia sư AI không giới hạn",
@@ -735,7 +735,7 @@
     "headlineSharper": "Độ chính xác tăng {{points}} điểm so với tuần trước",
     "headlineSteady": "Một tuần đều đặn — giữ nhịp nhé",
     "share": "Chia sẻ tuần của tôi",
-    "shareText": "Tuần StudyPath của tôi: {{answered}} câu, chính xác {{accuracy}}%, {{minutes}} phút, chuỗi {{streak}} ngày, cấp {{level}}.",
+    "shareText": "Tuần Study On của tôi: {{answered}} câu, chính xác {{accuracy}}%, {{minutes}} phút, chuỗi {{streak}} ngày, cấp {{level}}.",
     "answeredCount": "{{count}} câu"
   },
   "reminder": {
@@ -743,7 +743,7 @@
     "time": "Giờ nhắc",
     "body": "Nhắc nhẹ vào giờ bạn chọn. Bỏ qua những ngày bạn đã học và báo trước khi chuỗi ngày học sắp bị đứt.",
     "deniedTitle": "Thông báo đang tắt",
-    "deniedBody": "Hãy cho phép StudyPath gửi thông báo trong Cài đặt để nhận lời nhắc.",
+    "deniedBody": "Hãy cho phép Study On gửi thông báo trong Cài đặt để nhận lời nhắc.",
     "openSettings": "Mở Cài đặt",
     "streakTitle": "Giữ chuỗi {{count}} ngày 🔥",
     "streakBody": "Hôm nay chỉ cần 5 phút là đủ.",

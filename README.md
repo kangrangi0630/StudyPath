@@ -1,4 +1,4 @@
-# StudyPath (가칭)
+# Study On (가칭)
 
 유학 준비생을 위한 AI 튜터 학습 앱. iPhone · iPad · Android를 하나의 코드베이스(Expo)로 만듭니다.
 제품·코드 규칙은 [CLAUDE.md](CLAUDE.md)에 있습니다.
@@ -122,7 +122,7 @@ npx supabase functions deploy refill-pool --use-api
 npx supabase functions deploy translate-explanation --use-api
 npx supabase functions deploy guardian-consent --use-api --no-verify-jwt
 npx supabase secrets set ANTHROPIC_API_KEY=... REVENUECAT_WEBHOOK_SECRET=... POOL_CRON_SECRET=... \
-  RESEND_API_KEY=... GUARDIAN_FROM_EMAIL='StudyPath <noreply@your-domain>' \
+  RESEND_API_KEY=... GUARDIAN_FROM_EMAIL='Study On <noreply@your-domain>' \
   GUARDIAN_CONSENT_PAGE_URL=https://your-domain/guardian-consent.html
 # 선택: CLAUDE_MODEL_SMALL (기본 claude-haiku-5-5), CLAUDE_MODEL_LARGE (기본 claude-sonnet-5-5),
 #       POOL_DAILY_CAP (공용 독해 풀 하루 최대 생성 수, 기본 200)

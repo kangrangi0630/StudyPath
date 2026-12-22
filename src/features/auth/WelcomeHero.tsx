@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { Image, Text, View } from 'react-native';
 import Animated, {
   FadeInRight,
   FadeOutLeft,
@@ -36,13 +36,21 @@ export function WelcomeHero() {
         <View className="flex-row items-center gap-3">
           <Animated.View entering={ZoomIn.springify().damping(12)}>
             <Pulse amount={1.06} period={2400}>
-              <View className="h-12 w-12 items-center justify-center rounded-2xl bg-white">
-                <Icon name="sparkles" size={24} color={colors.brand} />
-              </View>
+              <Image
+                source={require('@/assets/images/logo.png')}
+                accessible={false}
+                style={{
+                  width: 48,
+                  height: 48,
+                  borderRadius: 12,
+                  borderWidth: 1.5,
+                  borderColor: 'rgba(255,255,255,0.7)',
+                }}
+              />
             </Pulse>
           </Animated.View>
           <View>
-            <Text className="text-xl font-extrabold text-white">StudyPath</Text>
+            <Text className="text-xl font-extrabold text-white">Study On</Text>
             <Text className="text-xs font-semibold text-indigo-100">{t('welcome.tag')}</Text>
           </View>
         </View>

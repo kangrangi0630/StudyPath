@@ -58,7 +58,7 @@
     "retry": "Try again"
   },
   "auth": {
-    "title": "Welcome to StudyPath",
+    "title": "Welcome to Study On",
     "subtitle": "Sign in to save your progress across devices.",
     "emailLabel": "Email",
     "emailPlaceholder": "you@example.com",
@@ -254,7 +254,7 @@
     "tutorBody": "The free plan includes {{limit}} tutor messages a day. Upgrade to Premium for unlimited tutoring."
   },
   "paywall": {
-    "title": "StudyPath Premium",
+    "title": "Study On Premium",
     "upgrade": "Upgrade to Premium",
     "benefits": {
       "tutor": "Unlimited AI tutor hints and explanations",
@@ -735,7 +735,7 @@
     "headlineSharper": "Accuracy up {{points}} points from last week",
     "headlineSteady": "Steady week — keep the rhythm going",
     "share": "Share my week",
-    "shareText": "My StudyPath week: {{answered}} questions, {{accuracy}}% accuracy, {{minutes}} min, {{streak}}-day streak, level {{level}}.",
+    "shareText": "My Study On week: {{answered}} questions, {{accuracy}}% accuracy, {{minutes}} min, {{streak}}-day streak, level {{level}}.",
     "answeredCount": "{{count}} answered"
   },
   "reminder": {
@@ -743,7 +743,7 @@
     "time": "Remind me at",
     "body": "A gentle nudge at your chosen time. It skips days you have already studied and warns you before a streak breaks.",
     "deniedTitle": "Notifications are off",
-    "deniedBody": "Allow notifications for StudyPath in Settings to get reminders.",
+    "deniedBody": "Allow notifications for Study On in Settings to get reminders.",
     "openSettings": "Open Settings",
     "streakTitle": "Keep your {{count}}-day streak 🔥",
     "streakBody": "Five minutes is enough to keep it alive today.",

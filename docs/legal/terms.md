@@ -1,20 +1,20 @@
-# StudyPath Terms of Use
+# Study On Terms of Use
 
 > **DRAFT — have a lawyer review this before publishing.** Replace every `[[…]]` placeholder.
 
 _Last updated: [[DATE]]_
 
 These terms are an agreement between you and [[LEGAL NAME / COMPANY]] ("we") about your use of the
-StudyPath app. If you are under the age of majority where you live, a parent or guardian must agree to
+Study On app. If you are under the age of majority where you live, a parent or guardian must agree to
 these terms for you.
 
 ## 1. The service
 
-StudyPath offers practice questions, diagnostics, review scheduling, vocabulary study and an AI tutor
+Study On offers practice questions, diagnostics, review scheduling, vocabulary study and an AI tutor
 for admissions tests. Predicted scores are estimates based on your practice and are **not** official
 scores or a guarantee of any result.
 
-StudyPath is not affiliated with or endorsed by the College Board, ETS or any test owner. SAT® is a
+Study On is not affiliated with or endorsed by the College Board, ETS or any test owner. SAT® is a
 trademark registered by the College Board. TOEFL® is a trademark of ETS.
 
 ## 2. Your account
@@ -35,7 +35,7 @@ information about your date of birth and country, because we use it to decide wh
 
 ## 4. Acceptable use
 
-Use StudyPath for your own learning. Do not:
+Use Study On for your own learning. Do not:
 - try to get around daily limits, access other users' data, or disrupt the service;
 - copy, scrape or resell our questions or explanations;
 - use the AI tutor to produce work you submit as your own (for example, essays) — it gives feedback, not finished work;
