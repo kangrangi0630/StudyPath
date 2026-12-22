@@ -2,11 +2,11 @@ import { listeningMode } from '@exam-content/index';
 import { useRouter } from 'expo-router';
 import { type ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
-import { CalculatorPanel, CalculatorSheet } from '@/components/CalculatorSheet';
+import { CalculatorDock, CalculatorSheet } from '@/features/calculator/CalculatorSheet';
 import { Pill } from '@/components/Card';
 import { ExplanationBody } from '@/components/ExplanationBody';
 import { Icon, type IconName } from '@/components/Icon';
@@ -429,15 +429,7 @@ export function PracticeQuestion({
         </View>
 
         <View className="flex-1 flex-row">
-          {showDockedCalc ? (
-            <ScrollView
-              accessibilityLabel={t('tools.calculatorTitle')}
-              className="max-w-[400px] flex-[0.8] border-r border-neutral-200 dark:border-neutral-800"
-              contentContainerClassName="gap-2 p-5"
-            >
-              <CalculatorPanel withReference={hasReference} />
-            </ScrollView>
-          ) : null}
+          {showDockedCalc ? <CalculatorDock withReference={hasReference} /> : null}
           <View className="flex-1">
             <QuestionView
               single={sideOpen}

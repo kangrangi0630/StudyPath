@@ -8,19 +8,27 @@ type SheetProps = {
   title: string;
   onClose: () => void;
   children: ReactNode;
+  /**
+   * 안에서 끌어야 하는 내용(그래프)일 때: 시트가 스크롤하지 않고, 아래로 끌어도 닫히지 않게
+   * 화면 전체로 띄운다
+   */
+  fixed?: boolean;
 };
 
 /** 아래에서 올라오는 시트 (iOS pageSheet) */
-export function Sheet({ visible, title, onClose, children }: SheetProps) {
+export function Sheet({ visible, title, onClose, children, fixed }: SheetProps) {
   const { t } = useTranslation();
   return (
     <Modal
       visible={visible}
       animationType="slide"
-      presentationStyle="pageSheet"
+      presentationStyle={fixed ? 'fullScreen' : 'pageSheet'}
       onRequestClose={onClose}
     >
-      <SafeAreaView edges={['bottom']} className="flex-1 bg-white dark:bg-neutral-950">
+      <SafeAreaView
+        edges={fixed ? ['top', 'bottom'] : ['bottom']}
+        className="flex-1 bg-white dark:bg-neutral-950"
+      >
         <View className="flex-row items-center justify-between border-b border-neutral-200 px-5 py-2 dark:border-neutral-800">
           <Text
             accessibilityRole="header"
@@ -36,9 +44,13 @@ export function Sheet({ visible, title, onClose, children }: SheetProps) {
             <Text className="text-base font-semibold text-brand">{t('common.close')}</Text>
           </Pressable>
         </View>
-        <ScrollView contentContainerClassName="gap-4 p-5" keyboardShouldPersistTaps="handled">
-          {children}
-        </ScrollView>
+        {fixed ? (
+          <View className="flex-1 px-3 py-2">{children}</View>
+        ) : (
+          <ScrollView contentContainerClassName="gap-4 p-5" keyboardShouldPersistTaps="handled">
+            {children}
+          </ScrollView>
+        )}
       </SafeAreaView>
     </Modal>
   );

@@ -631,10 +631,49 @@
   "tools": {
     "calculatorTitle": "電卓",
     "calculatorError": "式を確認してください",
-    "calculatorNote": "sin・cos・tanは度（°）で計算します。",
     "backspace": "1文字消す",
     "referenceTitle": "公式集",
     "referenceBody": "本番と同じく、数学の解答中に参照できる公式です。"
+  },
+  "graph": {
+    "tabBasic": "計算",
+    "tabGraph": "グラフ",
+    "angleDeg": "sin、cos、tan は度（°）で計算します。",
+    "angleRad": "sin、cos、tan はラジアンで計算します。",
+    "angleHint": "度とラジアンを切り替えます",
+    "canvasLabel": "グラフ",
+    "addLine": "式を追加",
+    "removeLine": "式{{number}}を削除",
+    "lineLabel": "式{{number}}",
+    "done": "グラフを見る",
+    "zoomIn": "拡大",
+    "zoomOut": "縮小",
+    "resetView": "最初の位置に戻す",
+    "missing": "{{name}} の値がありません",
+    "start": "y = 2x + 1 や x^2 + y^2 = 25 のように式を入力しましょう。交点と切片がここに出ます。",
+    "noPoints": "今の範囲には交点も切片もありません。縮小してみましょう。",
+    "same": "式{{a}}と式{{b}}は同じグラフです。解は無数にあります。",
+    "tableEmpty": "y = 2x + 1 のように式を入力すると表が出ます。",
+    "tableUp": "小さい x の値",
+    "tableDown": "大きい x の値",
+    "tableStep": "間隔 {{step}}",
+    "undefinedAt": "x = {{x}} では値がありません",
+    "apply": "適用",
+    "fit": "高さを合わせる",
+    "mode": {
+      "points": "主な点",
+      "table": "表",
+      "window": "範囲"
+    },
+    "kind": {
+      "x-intercept": "x切片",
+      "y-intercept": "y切片",
+      "min": "最小値",
+      "max": "最大値",
+      "intersection": "交点"
+    },
+    "from": "最小の {{axis}}",
+    "to": "最大の {{axis}}"
   },
   "insights": {
     "whyWrong": "なぜ間違えましたか？",

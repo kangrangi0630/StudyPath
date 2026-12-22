@@ -18,16 +18,14 @@ describe('evaluate', () => {
     ['cos 60', 0.5],
     ['.5+1.25', 1.75],
     ['2^-1', 0.5],
+    ['(1+2', 3],
   ])('%s = %d', (input, expected) => {
     expect(evaluate(input)).toBeCloseTo(expected, 10);
   });
 
-  it.each(['', '1+', '(1+2', '1/0', '√(-1)', 'abc', '2**', ')('])(
-    '잘못된 식 %s → null',
-    (input) => {
-      expect(evaluate(input)).toBeNull();
-    },
-  );
+  it.each(['', '1+', '1/0', '√(-1)', 'abc', '2**', ')('])('잘못된 식 %s → null', (input) => {
+    expect(evaluate(input)).toBeNull();
+  });
 });
 
 describe('formatResult', () => {

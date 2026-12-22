@@ -631,10 +631,49 @@
   "tools": {
     "calculatorTitle": "계산기",
     "calculatorError": "식을 확인하세요",
-    "calculatorNote": "sin, cos, tan은 도(°) 단위예요.",
     "backspace": "지우기",
     "referenceTitle": "공식 참고표",
     "referenceBody": "실전처럼 수학 풀이 중에 볼 수 있는 공식이에요."
+  },
+  "graph": {
+    "tabBasic": "계산",
+    "tabGraph": "그래프",
+    "angleDeg": "sin, cos, tan은 도(°) 단위예요.",
+    "angleRad": "sin, cos, tan은 라디안 단위예요.",
+    "angleHint": "도와 라디안을 바꿔요",
+    "canvasLabel": "그래프",
+    "addLine": "식 추가",
+    "removeLine": "{{number}}번 식 지우기",
+    "lineLabel": "{{number}}번 식",
+    "done": "그래프 보기",
+    "zoomIn": "확대",
+    "zoomOut": "축소",
+    "resetView": "처음 위치로",
+    "missing": "{{name}} 값이 없어요",
+    "start": "y = 2x + 1이나 x^2 + y^2 = 25처럼 식을 적어 보세요. 교점과 절편이 여기에 나와요.",
+    "noPoints": "지금 보이는 범위에는 교점이나 절편이 없어요. 축소해 보세요.",
+    "same": "{{a}}번과 {{b}}번은 같은 그래프예요. 해가 무수히 많아요.",
+    "tableEmpty": "y = 2x + 1처럼 식을 적으면 표가 나와요.",
+    "tableUp": "더 작은 x 값",
+    "tableDown": "더 큰 x 값",
+    "tableStep": "간격 {{step}}",
+    "undefinedAt": "x = {{x}}에서는 값이 없어요",
+    "apply": "적용",
+    "fit": "높이 맞추기",
+    "mode": {
+      "points": "주요 점",
+      "table": "표",
+      "window": "범위"
+    },
+    "kind": {
+      "x-intercept": "x절편",
+      "y-intercept": "y절편",
+      "min": "최솟값",
+      "max": "최댓값",
+      "intersection": "교점"
+    },
+    "from": "가장 작은 {{axis}}",
+    "to": "가장 큰 {{axis}}"
   },
   "insights": {
     "whyWrong": "왜 틀렸나요?",

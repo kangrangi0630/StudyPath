@@ -631,10 +631,49 @@
   "tools": {
     "calculatorTitle": "Máy tính",
     "calculatorError": "Kiểm tra lại biểu thức",
-    "calculatorNote": "sin, cos, tan dùng đơn vị độ (°).",
     "backspace": "Xóa",
     "referenceTitle": "Bảng công thức",
     "referenceBody": "Các công thức bạn được xem khi làm Toán, như ngày thi."
+  },
+  "graph": {
+    "tabBasic": "Tính",
+    "tabGraph": "Đồ thị",
+    "angleDeg": "sin, cos và tan dùng độ (°).",
+    "angleRad": "sin, cos và tan dùng radian.",
+    "angleHint": "Chuyển giữa độ và radian",
+    "canvasLabel": "Đồ thị",
+    "addLine": "Thêm phương trình",
+    "removeLine": "Xóa phương trình {{number}}",
+    "lineLabel": "Phương trình {{number}}",
+    "done": "Xem đồ thị",
+    "zoomIn": "Phóng to",
+    "zoomOut": "Thu nhỏ",
+    "resetView": "Về vị trí ban đầu",
+    "missing": "{{name}} chưa có giá trị",
+    "start": "Nhập phương trình như y = 2x + 1 hoặc x^2 + y^2 = 25. Giao điểm và điểm cắt trục hiện ở đây.",
+    "noPoints": "Không có giao điểm hay điểm cắt trục trong khung nhìn này. Hãy thử thu nhỏ.",
+    "same": "Đồ thị {{a}} và {{b}} trùng nhau: có vô số nghiệm.",
+    "tableEmpty": "Nhập phương trình như y = 2x + 1 để xem bảng.",
+    "tableUp": "Giá trị x nhỏ hơn",
+    "tableDown": "Giá trị x lớn hơn",
+    "tableStep": "Bước {{step}}",
+    "undefinedAt": "Không xác định tại x = {{x}}",
+    "apply": "Áp dụng",
+    "fit": "Vừa chiều cao",
+    "mode": {
+      "points": "Điểm chính",
+      "table": "Bảng",
+      "window": "Phạm vi"
+    },
+    "kind": {
+      "x-intercept": "Cắt trục x",
+      "y-intercept": "Cắt trục y",
+      "min": "Nhỏ nhất",
+      "max": "Lớn nhất",
+      "intersection": "Giao điểm"
+    },
+    "from": "{{axis}} nhỏ nhất",
+    "to": "{{axis}} lớn nhất"
   },
   "insights": {
     "whyWrong": "Vì sao bạn sai?",

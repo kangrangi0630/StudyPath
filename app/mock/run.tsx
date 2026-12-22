@@ -8,7 +8,7 @@ import { ActivityIndicator, Alert, Pressable, ScrollView, Text, View } from 'rea
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
-import { CalculatorPanel, CalculatorSheet } from '@/components/CalculatorSheet';
+import { CalculatorDock, CalculatorSheet } from '@/features/calculator/CalculatorSheet';
 import { useLayout } from '@/hooks/useLayout';
 import { Icon, type IconName } from '@/components/Icon';
 import { haptic } from '@/components/motion';
@@ -435,15 +435,7 @@ export default function MockRunScreen() {
             </Pressable>
           </View>
           <View className="flex-1 flex-row">
-            {isSplit && tools.includes('calculator') && calcDocked ? (
-              <ScrollView
-                accessibilityLabel={t('tools.calculatorTitle')}
-                className="max-w-[400px] flex-[0.8] border-r border-neutral-200 dark:border-neutral-800"
-                contentContainerClassName="gap-2 p-5"
-              >
-                <CalculatorPanel />
-              </ScrollView>
-            ) : null}
+            {isSplit && tools.includes('calculator') && calcDocked ? <CalculatorDock /> : null}
             <View className="flex-1">
               <QuestionView
                 key={current.id}

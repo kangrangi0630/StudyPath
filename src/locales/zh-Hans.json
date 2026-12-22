@@ -631,10 +631,49 @@
   "tools": {
     "calculatorTitle": "计算器",
     "calculatorError": "请检查算式",
-    "calculatorNote": "sin、cos、tan 使用角度制（°）。",
     "backspace": "删除",
     "referenceTitle": "公式参考表",
     "referenceBody": "和考试当天一样，数学答题时可以查看的公式。"
+  },
+  "graph": {
+    "tabBasic": "计算",
+    "tabGraph": "图像",
+    "angleDeg": "sin、cos、tan 使用角度制（°）。",
+    "angleRad": "sin、cos、tan 使用弧度制。",
+    "angleHint": "在角度和弧度之间切换",
+    "canvasLabel": "图像",
+    "addLine": "添加方程",
+    "removeLine": "删除第 {{number}} 个方程",
+    "lineLabel": "第 {{number}} 个方程",
+    "done": "查看图像",
+    "zoomIn": "放大",
+    "zoomOut": "缩小",
+    "resetView": "回到初始位置",
+    "missing": "{{name}} 没有值",
+    "start": "输入方程，例如 y = 2x + 1 或 x^2 + y^2 = 25。交点和截距会显示在这里。",
+    "noPoints": "当前范围内没有交点或截距。试试缩小。",
+    "same": "第 {{a}} 个和第 {{b}} 个图像相同：有无数个解。",
+    "tableEmpty": "输入 y = 2x + 1 这样的方程即可查看数值表。",
+    "tableUp": "更小的 x 值",
+    "tableDown": "更大的 x 值",
+    "tableStep": "间隔 {{step}}",
+    "undefinedAt": "在 x = {{x}} 处无定义",
+    "apply": "应用",
+    "fit": "适应高度",
+    "mode": {
+      "points": "关键点",
+      "table": "数值表",
+      "window": "范围"
+    },
+    "kind": {
+      "x-intercept": "x 截距",
+      "y-intercept": "y 截距",
+      "min": "最小值",
+      "max": "最大值",
+      "intersection": "交点"
+    },
+    "from": "最小的 {{axis}}",
+    "to": "最大的 {{axis}}"
   },
   "insights": {
     "whyWrong": "为什么做错了？",

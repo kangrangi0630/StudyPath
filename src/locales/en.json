@@ -631,10 +631,49 @@
   "tools": {
     "calculatorTitle": "Calculator",
     "calculatorError": "Check the expression",
-    "calculatorNote": "sin, cos and tan use degrees.",
     "backspace": "Delete last",
     "referenceTitle": "Reference formulas",
     "referenceBody": "Formulas you can look up during Math, like on test day."
+  },
+  "graph": {
+    "tabBasic": "Calculate",
+    "tabGraph": "Graph",
+    "angleDeg": "sin, cos and tan use degrees.",
+    "angleRad": "sin, cos and tan use radians.",
+    "angleHint": "Switches between degrees and radians",
+    "canvasLabel": "Graph",
+    "addLine": "Add an equation",
+    "removeLine": "Remove equation {{number}}",
+    "lineLabel": "Equation {{number}}",
+    "done": "Show graph",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "resetView": "Back to the starting view",
+    "missing": "What is {{name}}?",
+    "start": "Type an equation such as y = 2x + 1 or x^2 + y^2 = 25. Intersections and intercepts appear here.",
+    "noPoints": "No intersections or intercepts in this view. Try zooming out.",
+    "same": "Graphs {{a}} and {{b}} are the same: infinitely many solutions.",
+    "tableEmpty": "Type an equation such as y = 2x + 1 to see its table.",
+    "tableUp": "Smaller x values",
+    "tableDown": "Larger x values",
+    "tableStep": "Step {{step}}",
+    "undefinedAt": "Undefined at x = {{x}}",
+    "apply": "Apply",
+    "fit": "Fit height",
+    "mode": {
+      "points": "Key points",
+      "table": "Table",
+      "window": "Range"
+    },
+    "kind": {
+      "x-intercept": "x-intercept",
+      "y-intercept": "y-intercept",
+      "min": "Minimum",
+      "max": "Maximum",
+      "intersection": "Intersection"
+    },
+    "from": "Smallest {{axis}}",
+    "to": "Largest {{axis}}"
   },
   "insights": {
     "whyWrong": "Why did you miss it?",

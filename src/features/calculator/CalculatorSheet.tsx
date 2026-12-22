@@ -1,12 +1,16 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 
-import { MathText } from './MathText';
-import { haptic } from './motion';
-import { FORMULAS } from './ReferenceSheet';
-import { Sheet } from './Sheet';
+import { GraphPanel } from './GraphPanel';
+import { useInstantPress } from './keypad';
+import { type CalculatorTab, useCalculatorStore } from './store';
 
+import { MathText } from '@/components/MathText';
+import { haptic } from '@/components/motion';
+import { FORMULAS } from '@/components/ReferenceSheet';
+import { SegmentedControl } from '@/components/SegmentedControl';
+import { Sheet } from '@/components/Sheet';
 import { evaluate, formatResult } from '@/domain/calc';
 
 const KEYS: readonly (readonly string[])[] = [
@@ -18,7 +22,7 @@ const KEYS: readonly (readonly string[])[] = [
 ];
 
 /**
- * 시험용 계산기 (사칙연산·거듭제곱·√·삼각함수[도]). 식은 앱 안에서 직접 계산한다.
+ * 시험용 계산기 (기본 계산 + 그래프). 식은 앱 안에서 직접 계산한다.
  * withReference면 아래에 공식 참고표를 접어서 붙인다 (연습 화면용).
  */
 export function CalculatorSheet({
@@ -32,25 +36,83 @@ export function CalculatorSheet({
 }) {
   const { t } = useTranslation();
   return (
-    <Sheet visible={visible} title={t('tools.calculatorTitle')} onClose={onClose}>
+    <Sheet fixed visible={visible} title={t('tools.calculatorTitle')} onClose={onClose}>
       <CalculatorPanel withReference={withReference} />
     </Sheet>
   );
 }
 
-/** 계산기 본문. 휴대폰은 시트 안에, iPad는 문제 옆에 붙여 둔다 */
-export function CalculatorPanel({ withReference }: { withReference?: boolean }) {
+/** iPad: 문제 옆에 붙여 두는 계산기 */
+export function CalculatorDock({ withReference }: { withReference?: boolean }) {
+  const { t } = useTranslation();
+  const graph = useCalculatorStore((s) => s.tab === 'graph');
+  return (
+    <View
+      accessibilityLabel={t('tools.calculatorTitle')}
+      className={`flex-[0.8] border-r border-neutral-200 p-4 dark:border-neutral-800 ${
+        graph ? 'max-w-[460px]' : 'max-w-[400px]'
+      }`}
+    >
+      <CalculatorPanel withReference={withReference} />
+    </View>
+  );
+}
+
+/** 계산기 본문: 기본 계산과 그래프를 오간다. 높이가 정해진 자리에 넣는다 */
+function CalculatorPanel({ withReference }: { withReference?: boolean }) {
+  const { t } = useTranslation();
+  const tab = useCalculatorStore((s) => s.tab);
+  const angle = useCalculatorStore((s) => s.angle);
+  const set = useCalculatorStore((s) => s.set);
+  return (
+    <View className="flex-1 gap-2">
+      <View className="flex-row items-center gap-2">
+        <View className="flex-1">
+          <SegmentedControl<CalculatorTab>
+            label={t('tools.calculatorTitle')}
+            value={tab}
+            onChange={(next) => set({ tab: next })}
+            options={[
+              { value: 'basic', label: t('graph.tabBasic') },
+              { value: 'graph', label: t('graph.tabGraph') },
+            ]}
+          />
+        </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t(angle === 'deg' ? 'graph.angleDeg' : 'graph.angleRad')}
+          accessibilityHint={t('graph.angleHint')}
+          onPress={() => {
+            haptic.select();
+            set({ angle: angle === 'deg' ? 'rad' : 'deg', result: null });
+          }}
+          className="min-h-touch min-w-[56px] items-center justify-center rounded-2xl border border-neutral-300 px-2 active:opacity-60 dark:border-neutral-700"
+        >
+          <Text className="text-sm font-bold text-ink dark:text-white">
+            {angle === 'deg' ? 'DEG' : 'RAD'}
+          </Text>
+        </Pressable>
+      </View>
+      {tab === 'graph' ? <GraphPanel /> : <BasicCalculator withReference={withReference} />}
+    </View>
+  );
+}
+
+function BasicCalculator({ withReference }: { withReference?: boolean }) {
   const { t } = useTranslation();
   const [showFormulas, setShowFormulas] = useState(false);
-  const [expr, setExpr] = useState('');
-  const [result, setResult] = useState<string | null>(null);
+  const { expr, result, angle, set } = useCalculatorStore();
   const [error, setError] = useState(false);
+  const setExpr = (next: string) => set({ expr: next });
+  const setResult = (next: string | null) => set({ result: next });
 
   const press = (key: string) => {
+    // 빠르게 누르면 다시 그리기 전에 다음 키가 온다: 늘 최신 값을 읽는다
+    const { expr, result, angle } = useCalculatorStore.getState();
     haptic.select();
     setError(false);
     if (key === '=') {
-      const value = evaluate(expr);
+      const value = evaluate(expr, angle);
       if (value === null) {
         setError(true);
         return;
@@ -70,7 +132,7 @@ export function CalculatorPanel({ withReference }: { withReference?: boolean }) 
       setResult(null);
       return;
     }
-    setExpr((e) => e + (/^(sin|cos|tan|√)$/.test(key) ? `${key}(` : key));
+    setExpr(expr + (/^(sin|cos|tan|√)$/.test(key) ? `${key}(` : key));
   };
 
   return (
@@ -107,7 +169,7 @@ export function CalculatorPanel({ withReference }: { withReference?: boolean }) 
           accessibilityLabel={t('tools.backspace')}
           onPress={() => {
             setResult(null);
-            setExpr((e) => e.replace(/(sin\(|cos\(|tan\(|√\(|.)$/u, ''));
+            setExpr(useCalculatorStore.getState().expr.replace(/(sin\(|cos\(|tan\(|√\(|.)$/u, ''));
           }}
           tone="muted"
         />
@@ -124,7 +186,9 @@ export function CalculatorPanel({ withReference }: { withReference?: boolean }) 
           ))}
         </View>
       ))}
-      <Text className="text-xs text-neutral-500">{t('tools.calculatorNote')}</Text>
+      <Text className="text-xs text-neutral-500">
+        {t(angle === 'deg' ? 'graph.angleDeg' : 'graph.angleRad')}
+      </Text>
       {withReference ? (
         <>
           <Pressable
@@ -135,7 +199,11 @@ export function CalculatorPanel({ withReference }: { withReference?: boolean }) 
           >
             <Text className="text-base font-semibold text-brand">{t('tools.referenceTitle')}</Text>
           </Pressable>
-          {showFormulas ? <MathText text={FORMULAS} fontSize={15} /> : null}
+          {showFormulas ? (
+            <ScrollView className="flex-1">
+              <MathText text={FORMULAS} fontSize={15} />
+            </ScrollView>
+          ) : null}
         </>
       ) : null}
     </>
@@ -153,6 +221,7 @@ function CalcKey({
   tone: 'default' | 'muted' | 'brand';
   accessibilityLabel?: string;
 }) {
+  const instant = useInstantPress(onPress);
   const bg = {
     default: 'bg-white border border-neutral-200 dark:bg-neutral-800 dark:border-neutral-700',
     muted: 'bg-neutral-100 dark:bg-neutral-900',
@@ -162,7 +231,7 @@ function CalcKey({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
-      onPress={onPress}
+      {...instant}
       className={`min-h-[52px] flex-1 items-center justify-center rounded-2xl active:opacity-60 ${bg}`}
     >
       <Text
