@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { type ReactNode, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -19,6 +19,7 @@ import { NewBadgeCard } from '@/features/engagement/components';
 import { OutboxCard } from '@/features/offline/OutboxCard';
 import { useMockPool } from '@/features/mock/pool';
 import { useStudyPlan } from '@/features/plan/api';
+import { todayHref } from '@/features/plan/start';
 import { useProfile } from '@/features/profile/api';
 import {
   practisedOn,
@@ -31,7 +32,6 @@ import {
   useUsage,
 } from '@/features/study/api';
 import { useLayout } from '@/hooks/useLayout';
-import type { ExamDef } from '@exam-content/types';
 import { examName } from '@/lib/examNames';
 import { AI_ENABLED } from '@/lib/features';
 
@@ -75,16 +75,13 @@ export default function HomeScreen() {
       >
         <Header date={today} title={name ? t('home.greetingName', { name }) : t('home.greeting')} />
         <OutboxCard />
-        <NewBadgeCard />
         <Appear index={0}>{latest.data === null ? <DiagnosticCard /> : <TodayCard />}</Appear>
+        <NewBadgeCard />
         <Appear index={1}>
           <Metrics />
         </Appear>
         <Appear index={2}>
           <CoachLine />
-        </Appear>
-        <Appear index={3}>
-          <WeekStrip />
         </Appear>
         {progress.data?.estimate ? (
           <Appear index={3}>
@@ -172,11 +169,7 @@ function TodayCard() {
       label: t('home.statReview'),
       done: done.reviewQuestions,
       total: done.reviewQuestions + left.reviewQuestions,
-      onPress: () =>
-        router.push({
-          pathname: '/practice/session',
-          params: { kind: 'review', count: String(left.reviewQuestions) },
-        }),
+      onPress: () => router.push(todayHref('review', left)),
     },
     {
       key: 'new',
@@ -184,15 +177,7 @@ function TodayCard() {
       label: t('home.statNew'),
       done: done.newQuestions,
       total: done.newQuestions + left.newQuestions,
-      onPress: () =>
-        router.push({
-          pathname: '/practice/session',
-          params: {
-            kind: 'today',
-            skillIds: left.focusSkillIds.join(','),
-            count: String(left.newQuestions),
-          },
-        }),
+      onPress: () => router.push(todayHref('new', left)),
     },
     {
       key: 'vocab',
@@ -200,7 +185,7 @@ function TodayCard() {
       label: t('home.statWords'),
       done: 0,
       total: left.vocabCards,
-      onPress: () => router.push('/vocab/cards'),
+      onPress: () => router.push(todayHref('vocab', left)),
     },
   ];
   const tasks = all.filter((task) => task.total > 0);
@@ -217,7 +202,8 @@ function TodayCard() {
 
   return (
     <View className={`${card} overflow-hidden`}>
-      <View className={isSplit ? 'flex-row' : undefined}>
+      {/* 휴대폰에서는 '다음 할 일'이 맨 위로 온다 */}
+      <View className={isSplit ? 'flex-row' : 'flex-col-reverse'}>
         {/* 왼쪽: 제목 · 진행 막대 · 할 일 목록 */}
         <View className={`gap-5 p-6 ${isSplit ? 'flex-1' : ''}`}>
           <View className="flex-row items-start justify-between gap-3">
@@ -383,6 +369,8 @@ type Metric = {
   tint: string;
   label: string;
   value: string;
+  /** 값 아래 작은 글씨 (휴대폰에서도 보인다) */
+  tag?: string;
   note: string;
   onPress?: () => void;
 };
@@ -411,6 +399,7 @@ function Metrics() {
       tint: colors.brand,
       label: t('home.scoreTitle'),
       value: `${estimate.total.low}–${estimate.total.high}`,
+      tag: t('home.approx'),
       note:
         target && mid !== null
           ? target > mid
@@ -480,6 +469,7 @@ function Metrics() {
             >
               {m.value}
             </Text>
+            {m.tag ? <Text className="text-xs text-neutral-500">{m.tag}</Text> : null}
           </Pressable>
         ))}
       </View>
@@ -514,119 +504,11 @@ function Metrics() {
             {m.value}
           </Text>
           <Text numberOfLines={1} className="text-sm text-neutral-500">
-            {m.note}
+            {m.tag ? `${m.tag} · ${m.note}` : m.note}
           </Text>
         </Pressable>
       ))}
     </View>
-  );
-}
-
-/** 이번 주 계획: 7일을 가로 한 줄로. 오늘은 색으로 강조 */
-function WeekStrip() {
-  const exam = useExam();
-  const { t, i18n } = useTranslation();
-  const router = useRouter();
-  const { plan } = useStudyPlan();
-  const { isSplit } = useLayout();
-  if (!plan || plan.week.length === 0) return null;
-  const today = localDate();
-  const parts = (iso: string) => {
-    const [y, m, d] = iso.split('-').map(Number);
-    const date = new Date(y, m - 1, d);
-    return {
-      weekday: date.toLocaleDateString(i18n.language, { weekday: 'short' }),
-      day: String(d),
-    };
-  };
-  return (
-    <View className="gap-3">
-      <View className="flex-row items-end justify-between px-1">
-        <Text
-          accessibilityRole="header"
-          className="text-[22px] font-extrabold text-ink dark:text-white"
-        >
-          {t('plan.week')}
-        </Text>
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => router.push('/plan')}
-          className="min-h-touch flex-row items-center gap-1 active:opacity-60"
-        >
-          <Text className="text-sm font-semibold text-brand dark:text-indigo-300">
-            {t('home.seePlan')}
-          </Text>
-          <Icon name="chevron" size={12} color={colors.brand} />
-        </Pressable>
-      </View>
-      <Row split={isSplit}>
-        {plan.week.map((day) => {
-          const isToday = day.date === today;
-          const p = parts(day.date);
-          return (
-            <View
-              key={day.date}
-              accessible
-              accessibilityLabel={`${p.weekday} ${p.day}. ${day.focusSkillIds.map((id) => examName(id)).join(', ')}. ${t('plan.newCount', { count: day.newQuestions })}`}
-              className={`gap-2 overflow-hidden rounded-3xl p-4 ${isSplit ? 'flex-1' : 'w-36'} ${
-                isToday ? '' : 'bg-white dark:bg-neutral-900'
-              }`}
-            >
-              {isToday ? <BrandFill /> : null}
-              <Text className={`text-xs font-bold ${isToday ? 'text-accent' : 'text-neutral-500'}`}>
-                {isToday ? t('plan.today') : p.weekday}
-              </Text>
-              <Text
-                className={`text-2xl font-extrabold ${isToday ? 'text-white' : 'text-ink dark:text-white'}`}
-              >
-                {p.day}
-              </Text>
-              <View className="gap-1.5">
-                {day.focusSkillIds.slice(0, 2).map((id) => (
-                  <View key={id} className="flex-row items-start gap-1.5">
-                    <View
-                      className="mt-1 h-2 w-2 rounded-full"
-                      style={{
-                        backgroundColor: isToday
-                          ? colors.white
-                          : sectionColor(
-                              sectionOf(exam, id),
-                              exam.sections.map((x) => x.id),
-                            ),
-                      }}
-                    />
-                    <Text
-                      numberOfLines={2}
-                      className={`flex-1 text-xs leading-4 ${isToday ? 'text-indigo-50' : 'text-neutral-600 dark:text-neutral-300'}`}
-                    >
-                      {examName(id)}
-                    </Text>
-                  </View>
-                ))}
-              </View>
-            </View>
-          );
-        })}
-      </Row>
-    </View>
-  );
-}
-
-/** iPad는 한 줄에 나란히, 휴대폰은 옆으로 넘겨 보기 */
-function Row({ split, children }: { split: boolean; children: ReactNode }) {
-  if (split) return <View className="flex-row gap-3">{children}</View>;
-  return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="gap-3">
-      {children}
-    </ScrollView>
-  );
-}
-
-/** 스킬이 속한 영역 */
-function sectionOf(exam: ExamDef, skillId: string) {
-  return (
-    exam.sections.find((s) => s.domains.some((d) => d.skills.some((k) => k.id === skillId)))?.id ??
-    ''
   );
 }
 
@@ -685,8 +567,9 @@ function SkillMap() {
   const estimate = progress.data?.estimate;
   const mastery = progress.data?.mastery ?? new Map<string, number>();
   if (!estimate) return null;
-  const lift = new Map(
-    skillPriorities(exam.sections, mastery, { limit: 3 }).map((p) => [p.skillId, p.gain]),
+  // 오를 점수는 약속하지 않고, 먼저 연습할 곳만 표시한다
+  const first = new Set(
+    skillPriorities(exam.sections, mastery, { limit: 3 }).map((p) => p.skillId),
   );
 
   return (
@@ -741,7 +624,7 @@ function SkillMap() {
                 const weakest = [...domain.skills].sort(
                   (a, b) => (mastery.get(a.id) ?? 0.5) - (mastery.get(b.id) ?? 0.5),
                 )[0];
-                const gain = domain.skills.reduce((g, s) => g + (lift.get(s.id) ?? 0), 0);
+                const practiceFirst = domain.skills.some((s) => first.has(s.id));
                 const pct = avg === undefined ? null : Math.round(avg * 100);
                 return (
                   <Pressable
@@ -760,10 +643,10 @@ function SkillMap() {
                       <Text className="flex-1 text-base font-semibold text-ink dark:text-white">
                         {examName(domain.id)}
                       </Text>
-                      {gain > 0 ? (
+                      {practiceFirst ? (
                         <View className="rounded-full bg-brand-soft px-2 py-0.5 dark:bg-indigo-950">
                           <Text className="text-xs font-bold text-brand dark:text-indigo-300">
-                            {t('insights.liftGain', { points: gain })}
+                            {t('insights.liftFirst')}
                           </Text>
                         </View>
                       ) : null}

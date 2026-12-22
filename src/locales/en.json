@@ -164,6 +164,7 @@
     "sectionScores": "By section",
     "correctOf": "{{correct}} of {{attempts}} correct",
     "domains": "Strengths and weaknesses",
+    "domainsNote": "Based on both how many you got right and how hard the questions were.",
     "level": {
       "strong": "Strong",
       "developing": "Developing",
@@ -188,7 +189,7 @@
     "daysLeft": "{{count}} days left · target {{score}}",
     "noTestDate": "No test date yet. Add one to get a countdown plan.",
     "editGoals": "Edit goals",
-    "howItWorks": "The plan picks skills that are worth the most points and still have room to grow, alternates sections, and gives each skill a few days of rest. It fits review and new questions into your daily time and updates as you practice.",
+    "howItWorks": "The plan picks skills that appear often on the test and that you have not mastered yet, alternates sections, and gives each skill a few days of rest. It fits review and new questions into your daily time and updates as you practice.",
     "phase": {
       "foundation": "Build the foundation",
       "practice": "Targeted practice",
@@ -240,7 +241,7 @@
     "firstStep": "First step",
     "weekLabel": "Studied {{count}} of the last 7 days",
     "toTarget": "{{points}} points to your goal",
-    "targetReached": "You have reached your goal range",
+    "targetReached": "Your estimate has reached your goal",
     "trendNeedsMore": "Keep practicing — your weekly trend appears after next week.",
     "streakTitle": "Streak",
     "thisWeek": "This week",
@@ -248,10 +249,11 @@
     "masteryBody": "Average of the skills you've practiced. Tap an area to practice its weakest skill.",
     "todayProgress": "{{done}} of {{total}} done today",
     "nextUp": "Next up",
-    "nextReviewBody": "Questions you missed are back. Solve them again to lock them in.",
+    "nextReviewBody": "Questions you missed are back. Time to try them again.",
     "nextNewBody": "New questions picked from your weakest skills.",
     "nextVocabBody": "Words you saved, due for review today.",
-    "mockToday": "Take a mock test today"
+    "mockToday": "Take a mock test today",
+    "approx": "Approximate"
   },
   "limits": {
     "questionsTitle": "You've used today's free questions",
@@ -342,8 +344,8 @@
     "retryWrong": "Retry {{count}} missed",
     "generateNew": "Make more questions",
     "makingMore": "Making new questions for you…",
-    "twinBadge": "Twin",
-    "allSeenMore": "All done · tap for new twin questions",
+    "twinBadge": "Similar question",
+    "allSeenMore": "All done · tap for similar new questions",
     "otherWays": "Other ways to practice",
     "sectionOnly": "{{section}} only",
     "sectionOnlyBody": "10 questions from your weaker skills in this section",
@@ -584,7 +586,7 @@
     "start": "Start mock test",
     "approximate": "Estimated score (approximate). Not an official score.",
     "historyTitle": "Past mock tests",
-    "historyScore": "{{score}} ({{low}}–{{high}})",
+    "historyScore": "{{low}}–{{high}} (approximate)",
     "preparing": "Preparing your test…",
     "scoring": "Scoring your test…",
     "startFailed": "Could not start the test. Check your connection and try again.",
@@ -613,7 +615,6 @@
     "unansweredTitle": "Some questions are unanswered",
     "unansweredBody": "{{count}} questions have no answer and will count as wrong. Submit anyway?",
     "resultTitle": "Estimated score",
-    "range": "Likely range {{low}}–{{high}}",
     "correctOf": "{{correct}}/{{total}} correct",
     "routeHarder": "Harder module 2",
     "routeEasier": "Easier module 2",
@@ -741,11 +742,7 @@
       "slow": "You are slower than test pace ({{slow}} questions took 1.5× or more). Practice moving on and coming back to hard ones.",
       "rushed": "{{rushed}} misses came from answering very fast. Slow down slightly and re-read the question before submitting."
     },
-    "liftEyebrow": "Score lift",
-    "liftTitle": "Where your next points are",
-    "liftBody": "Skills ranked by how many points you could gain, based on how often they appear on the test and your current mastery.",
-    "liftGain": "up to +{{points}}",
-    "liftNote": "Approximate. Tap a skill to practice it."
+    "liftFirst": "Practice first"
   },
   "achievements": {
     "title": "Achievements",
@@ -885,7 +882,7 @@
     "learnTab": "Concepts",
     "learnSubtitle": "A 2–3 minute lesson for every skill",
     "learnFirst": "Read this first",
-    "learnFirstBody": "This is where you can gain the most right now. Read the lesson, then practice it.",
+    "learnFirstBody": "This skill counts a lot on the test and is still weak for you. Read the lesson, then practice it.",
     "readConcept": "Read the lesson",
     "hintTitle": "Hints",
     "hintNote": "These hints show how to approach this type of question. They never give away the answer.",
@@ -894,7 +891,7 @@
     "englishOnly": "This explanation is only available in English for now.",
     "wordNoMeaning": "We don’t have a meaning for this word yet. Save it to review it with this sentence.",
     "cardNoMeaning": "No meaning for this word yet. Try to recall it from the sentence.",
-    "noQuestions": "You have done every new question here. Try another skill or review.",
+    "noQuestions": "There are no new questions to show here right now. Try another skill or review.",
     "makeFailedTitle": "Couldn’t make new questions",
     "makeFailedBody": "Check your internet connection and try again.",
     "usage": "Free plan today: {{questions}}/{{questionLimit}} new questions",

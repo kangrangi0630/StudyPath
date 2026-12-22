@@ -164,6 +164,9 @@ export default function DiagnosticResultScreen() {
           >
             {t('diagnostic.domains')}
           </Text>
+          <Text className="-mt-2 px-1 text-sm text-neutral-600 dark:text-neutral-400">
+            {t('diagnostic.domainsNote')}
+          </Text>
           <View style={shadow} className="rounded-3xl bg-white px-5 py-1 dark:bg-neutral-900">
             {domainOrder.map((domainId, i) => {
               const summary = domains.get(domainId);

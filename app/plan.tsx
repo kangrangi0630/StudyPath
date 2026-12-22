@@ -1,14 +1,22 @@
 import { Stack, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Card, Pill, Stat } from '@/components/Card';
+import { Icon } from '@/components/Icon';
 import { Appear } from '@/components/motion';
 import { colors, shadow } from '@/components/theme';
 import { useProfile } from '@/features/profile/api';
 import { useStudyPlan } from '@/features/plan/api';
+import { nextTask, todayHref } from '@/features/plan/start';
 import { examName } from '@/lib/examNames';
+
+const START_LABEL = {
+  review: 'home.startReview',
+  new: 'home.startNew',
+  vocab: 'home.startVocab',
+} as const;
 
 /** 학습 계획: 남은 기간·단계, 오늘의 세트, 이번 주 집중 스킬 */
 export default function PlanScreen() {
@@ -16,6 +24,7 @@ export default function PlanScreen() {
   const router = useRouter();
   const profile = useProfile();
   const { plan, isLoading } = useStudyPlan();
+  const next = plan ? nextTask(plan.today) : null;
 
   const dayLabel = (date: string) => {
     const d = new Date(`${date}T12:00:00`);
@@ -61,12 +70,16 @@ export default function PlanScreen() {
                 <Text className="text-[15px] leading-6 text-indigo-50">
                   {t(`plan.phaseBody.${plan.phase}`)}
                 </Text>
-                <Button
-                  variant="inverse"
-                  icon="gear"
-                  label={t('plan.editGoals')}
+                <Pressable
+                  accessibilityRole="button"
                   onPress={() => router.push('/settings/goals')}
-                />
+                  className="min-h-touch flex-row items-center gap-1.5 self-start active:opacity-60"
+                >
+                  <Icon name="gear" size={14} color="#FFFFFF" />
+                  <Text className="text-[15px] font-semibold text-white underline">
+                    {t('plan.editGoals')}
+                  </Text>
+                </Pressable>
               </Card>
             </Appear>
 
@@ -80,6 +93,14 @@ export default function PlanScreen() {
                 <Text className="text-sm text-neutral-500 dark:text-neutral-400">
                   {t('home.todayMinutes', { minutes: plan.today.estimatedMinutes })}
                 </Text>
+                {next ? (
+                  <Button
+                    size="lg"
+                    icon="play"
+                    label={t(START_LABEL[next.task], { count: next.count })}
+                    onPress={() => router.push(todayHref(next.task, plan.today))}
+                  />
+                ) : null}
               </Card>
             </Appear>
 

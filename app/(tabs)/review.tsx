@@ -21,8 +21,7 @@ import { dueRows, useMisconceptionGroups, useReviewQueue } from '@/features/revi
 import { useQuestionPool, useStudyLanguage } from '@/features/study/api';
 import { deleteVocab, useSyncVocab, useVocabCards } from '@/features/vocab/api';
 import { WordDeckCard } from '@/features/vocab/deck';
-import { stripEmphasis } from '@/lib/emphasis';
-import { plainText, splitMath } from '@/lib/math';
+import { questionPreview } from '@/lib/preview';
 import { examName } from '@/lib/examNames';
 import { AI_ENABLED } from '@/lib/features';
 import { misconceptionName } from '@/lib/misconceptionNames';
@@ -62,11 +61,6 @@ export default function ReviewScreen() {
     </Screen>
   );
 }
-
-const preview = (text: string) => {
-  const plain = stripEmphasis(plainText(splitMath(text)));
-  return plain.length > 110 ? `${plain.slice(0, 110).trimEnd()}…` : plain;
-};
 
 function TodayReview({ onSeeMisconceptions }: { onSeeMisconceptions: () => void }) {
   const { t } = useTranslation();
@@ -130,7 +124,7 @@ function TodayReview({ onSeeMisconceptions }: { onSeeMisconceptions: () => void 
                   <PanelRow
                     key={row.id}
                     title={examName(q.skillId)}
-                    subtitle={preview(q.passage ?? q.stem)}
+                    subtitle={questionPreview(q)}
                     right={
                       <Pill
                         tone={row.correct_streak > 0 ? 'brand' : 'streak'}
@@ -350,7 +344,7 @@ function SavedQuestions() {
           <PanelRow
             key={q.id}
             title={examName(q.skillId)}
-            subtitle={preview(q.passage ?? q.stem)}
+            subtitle={questionPreview(q)}
             right={
               <Pressable
                 accessibilityRole="button"

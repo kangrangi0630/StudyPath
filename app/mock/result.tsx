@@ -73,9 +73,17 @@ export default function MockResultScreen() {
           title={t('mock.resultTitle')}
         >
           <View className="items-center gap-1 py-2">
-            <CountUp value={result.total.estimate} className="text-6xl font-extrabold text-white" />
+            <View
+              accessible
+              accessibilityLabel={t('diagnostic.rangeA11y', result.total)}
+              className="flex-row items-baseline"
+            >
+              <CountUp value={result.total.low} className="text-5xl font-extrabold text-white" />
+              <Text className="text-5xl font-extrabold text-white">–</Text>
+              <CountUp value={result.total.high} className="text-5xl font-extrabold text-white" />
+            </View>
             <Text className="text-base text-indigo-100">
-              {t('mock.range', { low: result.total.low, high: result.total.high })}
+              {t('home.approx')} · {t('diagnostic.midpoint', { score: result.total.estimate })}
             </Text>
           </View>
           <View className="flex-row gap-2">
@@ -84,7 +92,13 @@ export default function MockResultScreen() {
                 <Text numberOfLines={1} className="text-xs font-bold text-indigo-100">
                   {examName(s.sectionId)}
                 </Text>
-                <Text className="text-2xl font-extrabold text-white">{s.score.estimate}</Text>
+                <Text
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  className="text-2xl font-extrabold text-white"
+                >
+                  {s.score.low}–{s.score.high}
+                </Text>
                 <Text className="text-xs text-indigo-100">
                   {t('mock.correctOf', { correct: s.correct, total: s.attempts })}
                 </Text>

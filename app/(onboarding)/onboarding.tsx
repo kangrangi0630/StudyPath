@@ -14,6 +14,7 @@ import { GrowBar, haptic, PopIn } from '@/components/motion';
 import { colors } from '@/components/theme';
 import { TextField } from '@/components/TextField';
 import { signOut } from '@/features/auth/api';
+import { addDays } from '@/domain/dates';
 import { localToday } from '@/features/auth/validation';
 import {
   DAILY_MINUTE_OPTIONS,
@@ -65,6 +66,10 @@ export default function OnboardingScreen() {
     const saved = profile.data?.native_language;
     return saved && isAppLanguage(saved) ? saved : uiLanguage;
   });
+  // 예시 날짜는 늘 앞날이어야 한다 (석 달쯤 뒤)
+  const exampleDate = addDays(localToday(), 90)
+    .split('-')
+    .map((n) => String(Number(n)));
   const [minutes, setMinutes] = useState<number>(30);
   const [error, setError] = useState<string | null>(null);
 
@@ -180,7 +185,7 @@ export default function OnboardingScreen() {
                     label={t('age.year')}
                     value={year}
                     onChangeText={setYear}
-                    placeholder={localToday().slice(0, 4)}
+                    placeholder={exampleDate[0]}
                     keyboardType="number-pad"
                     maxLength={4}
                   />
@@ -190,7 +195,7 @@ export default function OnboardingScreen() {
                     label={t('age.month')}
                     value={month}
                     onChangeText={setMonth}
-                    placeholder="3"
+                    placeholder={exampleDate[1]}
                     keyboardType="number-pad"
                     maxLength={2}
                   />
@@ -200,7 +205,7 @@ export default function OnboardingScreen() {
                     label={t('age.day')}
                     value={day}
                     onChangeText={setDay}
-                    placeholder="14"
+                    placeholder={exampleDate[2]}
                     keyboardType="number-pad"
                     maxLength={2}
                   />

@@ -1,4 +1,5 @@
-import { Redirect } from 'expo-router';
+import { router, useIsFocused } from 'expo-router';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Text, View } from 'react-native';
 
@@ -21,7 +22,14 @@ export default function Index() {
     onboarded: profile.data ? profile.data.onboarding_completed_at !== null : null,
   });
 
-  if (route !== 'loading') return <Redirect href={route} />;
+  // 나이 확인을 마친 순간처럼 화면 묶음이 막 바뀔 때는 <Redirect>가 새 묶음이 열리기 전에 실행돼
+  // 빈 화면에 멈춘다. 한 박자 뒤에 옮긴다.
+  const focused = useIsFocused();
+  useEffect(() => {
+    if (route === 'loading' || !focused) return;
+    const id = setTimeout(() => router.replace(route), 0);
+    return () => clearTimeout(id);
+  }, [route, focused]);
 
   return (
     <View className="flex-1 items-center justify-center gap-4 bg-white p-6 dark:bg-neutral-950">

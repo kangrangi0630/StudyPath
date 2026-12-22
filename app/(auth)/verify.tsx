@@ -21,8 +21,8 @@ export default function VerifyScreen() {
   const [pending, setPending] = useState<'verify' | 'resend' | null>(null);
   const { style: shakeStyle, shake } = useShake();
 
-  const onVerify = async () => {
-    const token = normalizeOtp(code);
+  const onVerify = async (typed = code) => {
+    const token = normalizeOtp(typed);
     if (!token) {
       setError(t('auth.invalidCode'));
       shake();
@@ -86,7 +86,12 @@ export default function VerifyScreen() {
                 <TextField
                   label={t('auth.codeLabel')}
                   value={code}
-                  onChangeText={setCode}
+                  autoFocus
+                  onChangeText={(value) => {
+                    setCode(value);
+                    // 6자리를 다 넣으면 버튼을 누르지 않아도 확인한다
+                    if (normalizeOtp(value) && pending === null) void onVerify(value);
+                  }}
                   keyboardType="number-pad"
                   autoComplete="one-time-code"
                   textContentType="oneTimeCode"

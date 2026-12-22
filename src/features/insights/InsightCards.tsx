@@ -1,104 +1,16 @@
-import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Pressable, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
-import { Card, MasteryBar, Pill } from '@/components/Card';
+import { Card, Pill } from '@/components/Card';
 import { Icon } from '@/components/Icon';
-import { Panel, PanelRow, Section } from '@/components/Section';
 import { colors } from '@/components/theme';
 import { summarizeMistakes } from '@/domain/mistakes';
 import type { SectionPacing } from '@/domain/pacing';
-import { skillPriorities } from '@/domain/priority';
 import { useMistakeReasons, usePacing } from '@/features/insights/api';
-import { useExam } from '@/features/study/api';
 import { examName } from '@/lib/examNames';
 import { AI_ENABLED } from '@/lib/features';
 
 const sectionName = (id: string) => examName(id);
-const skillName = (id: string) => examName(id);
-
-/** 점수 우선순위: 올리면 점수가 가장 많이 오르는 스킬 3개 */
-export function ScoreLiftCard({ mastery }: { mastery: ReadonlyMap<string, number> }) {
-  const { t } = useTranslation();
-  const router = useRouter();
-  const exam = useExam();
-  const top = skillPriorities(exam.sections, mastery, { limit: 3, rule: exam.score });
-  if (top.length === 0) return null;
-  return (
-    <Card icon="target" eyebrow={t('insights.liftEyebrow')} title={t('insights.liftTitle')}>
-      <Text className="text-sm leading-5 text-neutral-600 dark:text-neutral-300">
-        {t('insights.liftBody')}
-      </Text>
-      {top.map((p, i) => (
-        <Pressable
-          key={p.skillId}
-          accessibilityRole="button"
-          accessibilityLabel={`${skillName(p.skillId)}. ${t('insights.liftGain', { points: p.gain })}`}
-          onPress={() =>
-            router.push({
-              pathname: '/practice/session',
-              params: { kind: 'skill', skillId: p.skillId },
-            })
-          }
-          className="min-h-[64px] gap-2 rounded-2xl bg-neutral-50 px-4 py-3 active:opacity-70 dark:bg-neutral-800/60"
-        >
-          <View className="flex-row items-center gap-2">
-            <Text className="w-5 text-base font-extrabold text-brand">{i + 1}</Text>
-            <Text className="flex-1 text-[15px] font-semibold text-ink dark:text-white">
-              {skillName(p.skillId)}
-            </Text>
-            <Pill tone="brand" label={t('insights.liftGain', { points: p.gain })} />
-          </View>
-          <MasteryBar value={p.measured ? p.mastery : undefined} label={skillName(p.skillId)} />
-        </Pressable>
-      ))}
-      <Text className="text-xs text-neutral-500">{t('insights.liftNote')}</Text>
-    </Card>
-  );
-}
-
-/** 점수 우선순위를 홈의 구역(제목 + 목록 판)으로 */
-export function ScoreLiftSection({
-  mastery,
-  limit = 3,
-}: {
-  mastery: ReadonlyMap<string, number>;
-  limit?: number;
-}) {
-  const { t } = useTranslation();
-  const router = useRouter();
-  const exam = useExam();
-  const top = skillPriorities(exam.sections, mastery, { limit, rule: exam.score });
-  if (top.length === 0) return null;
-  return (
-    <Section title={t('insights.liftTitle')} caption={t('insights.liftBody')}>
-      <Panel>
-        {top.map((p, i) => (
-          <PanelRow
-            key={p.skillId}
-            leading={
-              <Text className="w-5 text-center text-base font-extrabold text-brand dark:text-indigo-300">
-                {i + 1}
-              </Text>
-            }
-            title={skillName(p.skillId)}
-            accessibilityLabel={`${skillName(p.skillId)}. ${t('insights.liftGain', { points: p.gain })}`}
-            below={
-              <MasteryBar value={p.measured ? p.mastery : undefined} label={skillName(p.skillId)} />
-            }
-            right={<Pill tone="brand" label={t('insights.liftGain', { points: p.gain })} />}
-            onPress={() =>
-              router.push({
-                pathname: '/practice/session',
-                params: { kind: 'skill', skillId: p.skillId },
-              })
-            }
-          />
-        ))}
-      </Panel>
-    </Section>
-  );
-}
 
 /** 시간 관리: 영역별 평균 풀이 시간 vs 실전 페이스 */
 export function PacingCard({ pacing }: { pacing?: SectionPacing[] }) {

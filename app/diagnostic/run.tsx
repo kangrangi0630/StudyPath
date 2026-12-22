@@ -9,6 +9,8 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
+import { CalculatorDock, CalculatorSheet } from '@/features/calculator/CalculatorSheet';
+import { useLayout } from '@/hooks/useLayout';
 import { QuestionView } from '@/components/QuestionView';
 import { SessionHeader } from '@/components/SessionHeader';
 import { colors } from '@/components/theme';
@@ -29,7 +31,7 @@ import {
   startDiagnostic,
   submitDiagnosticAnswer,
 } from '@/features/diagnostic/api';
-import { useExam } from '@/features/study/api';
+import { useExam, useInvalidateStudy } from '@/features/study/api';
 import { track } from '@/lib/analytics';
 import { examName } from '@/lib/examNames';
 
@@ -76,6 +78,7 @@ export default function DiagnosticRunScreen() {
 
   // 이 화면에서 새로 푼 응답 (서버 기록과 다시 맞추면 바뀜)
   const [responses, setResponses] = useState<DiagnosticResponse[] | null>(null);
+  const invalidateStudy = useInvalidateStudy();
   const [finishing, setFinishing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -119,6 +122,8 @@ export default function DiagnosticRunScreen() {
     try {
       const result = buildDiagnosticResult(done, exam.sections, exam.score);
       await completeDiagnostic(sessionId, result);
+      // 홈의 예상 점수와 계획에 마지막 답까지 들어가게 한다
+      await invalidateStudy();
       track('diagnostic_completed', { estimate: result.total.estimate, answered: done.length });
       // 'run' 쿼리는 다시 부르면 새 세션을 열므로 제외한다
       await queryClient.invalidateQueries({
@@ -176,7 +181,10 @@ export default function DiagnosticRunScreen() {
   return (
     <SafeAreaView edges={['top']} className="flex-1 bg-white dark:bg-neutral-950">
       <SessionHeader
-        onClose={() => router.replace('/home')}
+        onClose={() => {
+          void invalidateStudy();
+          router.replace('/home');
+        }}
         closeLabel={t('diagnostic.exit')}
         progress={answered.length / Math.max(1, totalItems)}
         current={answered.length + 1}
@@ -226,6 +234,12 @@ function QuestionStep({
   const [played, setPlayed] = useState(false);
   const listening = listeningMode(useExam(), question);
   const insets = useSafeAreaInsets();
+  const { isSplit } = useLayout();
+  // 실제 시험처럼 수학에서는 계산기와 공식표를 쓸 수 있다
+  const tools = useExam().sections.find((s) => s.id === question.sectionId)?.tools ?? [];
+  const hasCalculator = tools.includes('calculator');
+  const hasReference = tools.includes('reference');
+  const [calcOpen, setCalcOpen] = useState(false);
 
   const submit = async () => {
     if (!answer.trim() || submitting) return;
@@ -239,13 +253,28 @@ function QuestionStep({
 
   return (
     <>
-      <QuestionView
-        question={question}
-        answer={answer}
-        onAnswerChange={setAnswer}
-        disabled={submitting}
-        listening={listening && { ...listening, once: { played, onPlayed: () => setPlayed(true) } }}
-      />
+      <View className="flex-1 flex-row">
+        {hasCalculator && isSplit ? <CalculatorDock withReference={hasReference} /> : null}
+        <View className="flex-1">
+          <QuestionView
+            question={question}
+            answer={answer}
+            onAnswerChange={setAnswer}
+            disabled={submitting}
+            alignStart={hasCalculator && isSplit}
+            listening={
+              listening && { ...listening, once: { played, onPlayed: () => setPlayed(true) } }
+            }
+          />
+        </View>
+      </View>
+      {hasCalculator && !isSplit ? (
+        <CalculatorSheet
+          visible={calcOpen}
+          onClose={() => setCalcOpen(false)}
+          withReference={hasReference}
+        />
+      ) : null}
       <View
         style={{ paddingBottom: Math.max(insets.bottom, 12) }}
         className="gap-2 border-t border-neutral-100 px-4 pt-3 dark:border-neutral-900"
@@ -254,6 +283,14 @@ function QuestionStep({
           <Text accessibilityLiveRegion="polite" className="text-sm text-red-600">
             {error}
           </Text>
+        ) : null}
+        {hasCalculator && !isSplit ? (
+          <Button
+            variant="secondary"
+            icon="math"
+            label={t('tools.calculatorTitle')}
+            onPress={() => setCalcOpen(true)}
+          />
         ) : null}
         <Button
           size="lg"

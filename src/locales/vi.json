@@ -164,6 +164,7 @@
     "sectionScores": "Theo từng phần",
     "correctOf": "Đúng {{correct}}/{{attempts}} câu",
     "domains": "Điểm mạnh và điểm yếu",
+    "domainsNote": "Dựa trên cả số câu đúng và độ khó của câu hỏi.",
     "level": {
       "strong": "Mạnh",
       "developing": "Khá",
@@ -188,7 +189,7 @@
     "daysLeft": "Còn {{count}} ngày · mục tiêu {{score}}",
     "noTestDate": "Chưa có ngày thi. Thêm ngày thi để có kế hoạch đếm ngược.",
     "editGoals": "Sửa mục tiêu",
-    "howItWorks": "Kế hoạch ưu tiên các kỹ năng có nhiều điểm và còn có thể tiến bộ, luân phiên hai phần thi và cho mỗi kỹ năng nghỉ vài ngày. Kế hoạch chia thời gian mỗi ngày cho ôn tập và câu hỏi mới, và cập nhật khi bạn luyện tập.",
+    "howItWorks": "Kế hoạch ưu tiên các kỹ năng hay xuất hiện trong đề mà bạn chưa thành thạo, luân phiên hai phần thi và cho mỗi kỹ năng nghỉ vài ngày. Kế hoạch chia thời gian mỗi ngày cho ôn tập và câu hỏi mới, và cập nhật khi bạn luyện tập.",
     "phase": {
       "foundation": "Xây nền tảng",
       "practice": "Luyện tập trọng tâm",
@@ -240,7 +241,7 @@
     "firstStep": "Bước đầu tiên",
     "weekLabel": "Đã học {{count}}/7 ngày gần đây",
     "toTarget": "Còn {{points}} điểm nữa đến mục tiêu",
-    "targetReached": "Bạn đã đạt điểm mục tiêu",
+    "targetReached": "Điểm dự kiến đã chạm mục tiêu",
     "trendNeedsMore": "Luyện đến tuần sau để xem xu hướng điểm theo tuần.",
     "streakTitle": "Chuỗi ngày học",
     "thisWeek": "Tuần này",
@@ -248,10 +249,11 @@
     "masteryBody": "Mức trung bình của các kỹ năng bạn đã luyện tập. Nhấn vào một lĩnh vực để luyện tập kỹ năng yếu nhất của nó.",
     "todayProgress": "Hôm nay đã xong {{done}}/{{total}}",
     "nextUp": "Tiếp theo",
-    "nextReviewBody": "Các câu bạn làm sai đã quay lại. Làm lại để nhớ chắc hơn.",
+    "nextReviewBody": "Các câu bạn từng làm sai đã quay lại. Đến lúc thử lại rồi.",
     "nextNewBody": "Những câu hỏi mới được chọn từ kỹ năng yếu nhất của bạn.",
     "nextVocabBody": "Những từ bạn đã lưu lại, cần ôn tập hôm nay.",
-    "mockToday": "Hôm nay làm bài thi thử"
+    "mockToday": "Hôm nay làm bài thi thử",
+    "approx": "Gần đúng"
   },
   "limits": {
     "questionsTitle": "Bạn đã dùng hết câu miễn phí hôm nay",
@@ -342,8 +344,8 @@
     "retryWrong": "Làm lại {{count}} câu sai",
     "generateNew": "Tạo thêm câu hỏi",
     "makingMore": "Đang tạo câu hỏi mới…",
-    "twinBadge": "Song sinh",
-    "allSeenMore": "Đã làm hết · chạm để tạo câu hỏi song sinh mới",
+    "twinBadge": "Câu tương tự",
+    "allSeenMore": "Đã làm hết · chạm để tạo câu tương tự mới",
     "otherWays": "Cách luyện khác",
     "sectionOnly": "Chỉ {{section}}",
     "sectionOnlyBody": "10 câu, tập trung vào kỹ năng còn yếu trong phần này",
@@ -584,7 +586,7 @@
     "start": "Bắt đầu thi thử",
     "approximate": "Điểm ước tính (gần đúng), không phải điểm chính thức.",
     "historyTitle": "Các bài thi thử trước",
-    "historyScore": "{{score}} điểm ({{low}}–{{high}})",
+    "historyScore": "{{low}}–{{high}} điểm (gần đúng)",
     "preparing": "Đang chuẩn bị bài thi…",
     "scoring": "Đang chấm điểm…",
     "startFailed": "Không thể bắt đầu bài thi. Hãy kiểm tra kết nối và thử lại.",
@@ -613,7 +615,6 @@
     "unansweredTitle": "Còn câu chưa trả lời",
     "unansweredBody": "{{count}} câu chưa có đáp án và sẽ tính là sai. Vẫn nộp?",
     "resultTitle": "Điểm ước tính",
-    "range": "Khoảng dự kiến {{low}}–{{high}}",
     "correctOf": "Đúng {{correct}}/{{total}}",
     "routeHarder": "Mô-đun 2 khó hơn",
     "routeEasier": "Mô-đun 2 dễ hơn",
@@ -741,11 +742,7 @@
       "slow": "Bạn chậm hơn nhịp thi ({{slow}} câu mất từ 1,5 lần trở lên). Hãy tập bỏ qua câu khó rồi quay lại sau.",
       "rushed": "{{rushed}} câu sai do làm quá nhanh. Hãy chậm lại một chút và đọc lại đề trước khi nộp."
     },
-    "liftEyebrow": "Ưu tiên tăng điểm",
-    "liftTitle": "Điểm tiếp theo nằm ở đây",
-    "liftBody": "Các kỹ năng xếp theo số điểm có thể tăng, dựa trên tần suất xuất hiện trong đề và mức thành thạo hiện tại.",
-    "liftGain": "tối đa +{{points}}",
-    "liftNote": "Ước tính. Chạm vào kỹ năng để luyện tập."
+    "liftFirst": "Luyện trước"
   },
   "achievements": {
     "title": "Thành tích",
@@ -885,7 +882,7 @@
     "learnTab": "Khái niệm",
     "learnSubtitle": "Bài học 2–3 phút cho mỗi kỹ năng",
     "learnFirst": "Đọc bài này trước",
-    "learnFirstBody": "Đây là kỹ năng giúp bạn tăng điểm nhiều nhất lúc này. Đọc xong hãy luyện tập ngay.",
+    "learnFirstBody": "Kỹ năng này chiếm tỉ trọng lớn trong bài thi và bạn còn yếu. Đọc xong hãy luyện tập ngay.",
     "readConcept": "Đọc bài học",
     "hintTitle": "Gợi ý",
     "hintNote": "Đây là cách làm dạng câu hỏi này. Gợi ý không tiết lộ đáp án.",
@@ -894,7 +891,7 @@
     "englishOnly": "Lời giải này hiện chỉ có tiếng Anh.",
     "wordNoMeaning": "Từ này chưa có nghĩa. Lưu lại để ôn cùng câu này.",
     "cardNoMeaning": "Từ này chưa có nghĩa. Hãy thử nhớ nghĩa qua câu văn.",
-    "noQuestions": "Bạn đã làm hết câu mới ở đây. Hãy thử kỹ năng khác hoặc ôn tập.",
+    "noQuestions": "Hiện không có câu mới ở đây. Hãy thử kỹ năng khác hoặc ôn tập.",
     "makeFailedTitle": "Không tạo được câu hỏi mới",
     "makeFailedBody": "Hãy kiểm tra kết nối mạng rồi thử lại.",
     "usage": "Gói miễn phí hôm nay: {{questions}}/{{questionLimit}} câu mới",

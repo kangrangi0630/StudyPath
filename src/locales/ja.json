@@ -164,6 +164,7 @@
     "sectionScores": "セクション別",
     "correctOf": "{{attempts}}問中{{correct}}問正解",
     "domains": "得意・苦手",
+    "domainsNote": "正解数と問題の難しさを合わせて判定しています。",
     "level": {
       "strong": "得意",
       "developing": "標準",
@@ -188,7 +189,7 @@
     "daysLeft": "試験まで{{count}}日 · 目標{{score}}点",
     "noTestDate": "試験日が未設定です。設定すると逆算した計画を作ります。",
     "editGoals": "目標を編集",
-    "howItWorks": "計画は、配点が大きくまだ伸びるスキルを優先し、セクションを交互に出し、一度練習したスキルは数日休ませます。1日の学習時間の中で復習と新しい問題を配分し、練習するほど更新されます。",
+    "howItWorks": "計画は、試験によく出てまだ身についていないスキルを優先し、セクションを交互に出し、一度練習したスキルは数日休ませます。1日の学習時間の中で復習と新しい問題を配分し、練習するほど更新されます。",
     "phase": {
       "foundation": "基礎固め",
       "practice": "集中練習",
@@ -240,7 +241,7 @@
     "firstStep": "最初のステップ",
     "weekLabel": "直近7日間のうち{{count}}日学習",
     "toTarget": "目標まであと{{points}}点",
-    "targetReached": "目標スコアに到達しました",
+    "targetReached": "予想スコアが目標に届きました",
     "trendNeedsMore": "来週まで続けると、週ごとのスコア推移が見られます。",
     "streakTitle": "連続学習",
     "thisWeek": "今週",
@@ -248,10 +249,11 @@
     "masteryBody": "練習したスキルの平均です。分野をタップすると、いちばん苦手なスキルを練習します。",
     "todayProgress": "今日 {{total}}個中 {{done}}個完了",
     "nextUp": "次にやること",
-    "nextReviewBody": "以前間違えた問題が戻ってきました。もう一度解いて、しっかり覚えてください。",
+    "nextReviewBody": "以前間違えた問題です。もう一度解いてみる時期です。",
     "nextNewBody": "いちばん苦手なスキルから選んだ新しい問題です。",
     "nextVocabBody": "保存した単語のうち、今日復習する単語です。",
-    "mockToday": "今日は模擬試験を受ける"
+    "mockToday": "今日は模擬試験を受ける",
+    "approx": "概算"
   },
   "limits": {
     "questionsTitle": "今日の無料問題を使い切りました",
@@ -584,7 +586,7 @@
     "start": "模試を始める",
     "approximate": "予想スコア（概算）です。公式スコアではありません。",
     "historyTitle": "過去の模試",
-    "historyScore": "{{score}}点（{{low}}–{{high}}）",
+    "historyScore": "{{low}}–{{high}}点（概算）",
     "preparing": "模試を準備しています…",
     "scoring": "採点しています…",
     "startFailed": "模試を開始できませんでした。接続を確認して再度お試しください。",
@@ -613,7 +615,6 @@
     "unansweredTitle": "未解答の問題があります",
     "unansweredBody": "{{count}}問が未解答で不正解になります。提出しますか？",
     "resultTitle": "予想スコア",
-    "range": "予想範囲 {{low}}–{{high}}",
     "correctOf": "{{total}}問中{{correct}}問正解",
     "routeHarder": "難しいモジュール2",
     "routeEasier": "易しいモジュール2",
@@ -741,11 +742,7 @@
       "slow": "本番より遅めです（{{slow}}問が1.5倍以上）。難問はマークして先に進み、後で戻る練習をしましょう。",
       "rushed": "とても速く解いて間違えた問題が{{rushed}}問あります。少しペースを落とし、提出前に問題を読み直しましょう。"
     },
-    "liftEyebrow": "スコアアップ優先度",
-    "liftTitle": "次に伸ばせる点数はここ",
-    "liftBody": "出題比率と現在の習熟度から、伸ばしたときに最も点数が上がる順に並べています。",
-    "liftGain": "最大+{{points}}点",
-    "liftNote": "概算です。スキルをタップすると練習できます。"
+    "liftFirst": "先に練習"
   },
   "achievements": {
     "title": "実績",
@@ -885,7 +882,7 @@
     "learnTab": "考え方",
     "learnSubtitle": "スキルごとに2〜3分で読める要点",
     "learnFirst": "まずこれを読もう",
-    "learnFirstBody": "今いちばん点数を伸ばせるスキルです。読んだらすぐに練習しましょう。",
+    "learnFirstBody": "テストでの比重が大きく、まだ弱いスキルです。読んだらすぐに練習しましょう。",
     "readConcept": "解説を読む",
     "hintTitle": "ヒント",
     "hintNote": "このタイプの問題の解き方です。答えは表示しません。",
@@ -894,7 +891,7 @@
     "englishOnly": "この解説は今のところ英語のみです。",
     "wordNoMeaning": "この単語の意味はまだ用意されていません。保存すると、この文と一緒に復習できます。",
     "cardNoMeaning": "まだ意味がない単語です。文から意味を思い出してみましょう。",
-    "noQuestions": "この範囲の新しい問題はすべて解きました。他のスキルか復習をどうぞ。",
+    "noQuestions": "今ここで出せる新しい問題はありません。他のスキルか復習をどうぞ。",
     "makeFailedTitle": "新しい問題を作れませんでした",
     "makeFailedBody": "インターネット接続を確認して、もう一度お試しください。",
     "usage": "無料プラン今日：新しい問題 {{questions}}/{{questionLimit}}",

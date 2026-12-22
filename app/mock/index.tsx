@@ -219,7 +219,6 @@ export default function MockIntroScreen() {
                 key={h.id}
                 icon="doc"
                 title={t('mock.historyScore', {
-                  score: h.result.total.estimate,
                   low: h.result.total.low,
                   high: h.result.total.high,
                 })}
