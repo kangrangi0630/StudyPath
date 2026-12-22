@@ -1198,7 +1198,378 @@ Dahl recorded the same sonata in 1961, 1978, and 1999. The first version is the 
   ('e23cf5d9-2122-5169-ae93-8fe62d9ce098', 'sat.rw.info.evidence-textual', 5, 'For years, the short plays of Milo Hart were thought to be comedies. Scholar Ghada Nasr argues that audiences in Hart''s own time understood them as political criticism, even though the plays never mention the government.', 'Which finding, if true, would most directly support Nasr''s argument?', 'choice', '[{"id":"A","text":"Hart wrote to a friend that he hoped his plays would make people laugh."},{"id":"B","text":"Modern directors often stage Hart''s plays with costumes that look like military uniforms."},{"id":"C","text":"Newspaper letters from Hart''s time compare the foolish king in one play to the minister then in power."},{"id":"D","text":"Hart''s plays were performed in the same theater as several serious political dramas."}]'::jsonb, 'published', 'original'),
   ('199f7165-614d-538d-972b-3450f9241488', 'sat.rw.info.evidence-textual', 2, 'Gardener Elsa Winn claims that planting mint next to cabbage keeps white butterflies away from the cabbage.', 'Which observation, if true, would best support Winn''s claim?', 'choice', '[{"id":"A","text":"Mint grows quickly in the same soil that cabbage needs."},{"id":"B","text":"White butterflies visit cabbage more often in warm weather."},{"id":"C","text":"Rows of cabbage next to mint had as many butterflies as other rows."},{"id":"D","text":"Rows of cabbage next to mint had far fewer butterflies than other rows."}]'::jsonb, 'published', 'original'),
   ('43f21159-2cf8-5365-bf19-af534d34105a', 'sat.rw.info.evidence-textual', 4, 'Astronomer Ruben Sato suggests that a dim patch seen on the planet Kora is a cloud and not a feature of the ground.', 'Which observation, if true, would most directly support Sato''s suggestion?', 'choice', '[{"id":"A","text":"The dim patch is about the size of a small ocean."},{"id":"B","text":"The dim patch moved a third of the way around the planet in ten days, while nearby mountains stayed in place."},{"id":"C","text":"The dim patch has been seen in the same place in every photograph for forty years."},{"id":"D","text":"Clouds have been observed on several other planets."}]'::jsonb, 'published', 'original'),
-  ('09c3ff00-d5d9-5a75-ae82-d3d21fee16fc', 'sat.rw.info.evidence-textual', 5, 'Sociologist Ingrid Moe studied two groups of volunteers. She argues that people who are thanked in public volunteer again more often than people who are thanked in private, but only if they already felt that they belonged to the group.', 'Which finding, if true, would most strongly support Moe''s argument?', 'choice', '[{"id":"A","text":"Both long-time members and newcomers returned more often after being thanked in public."},{"id":"B","text":"Long-time members volunteered more hours than newcomers did."},{"id":"C","text":"Newcomers returned more often after being thanked in public than long-time members did."},{"id":"D","text":"Public thanks brought back more long-time members than private thanks did, but made no difference among newcomers."}]'::jsonb, 'published', 'original')
+  ('09c3ff00-d5d9-5a75-ae82-d3d21fee16fc', 'sat.rw.info.evidence-textual', 5, 'Sociologist Ingrid Moe studied two groups of volunteers. She argues that people who are thanked in public volunteer again more often than people who are thanked in private, but only if they already felt that they belonged to the group.', 'Which finding, if true, would most strongly support Moe''s argument?', 'choice', '[{"id":"A","text":"Both long-time members and newcomers returned more often after being thanked in public."},{"id":"B","text":"Long-time members volunteered more hours than newcomers did."},{"id":"C","text":"Newcomers returned more often after being thanked in public than long-time members did."},{"id":"D","text":"Public thanks brought back more long-time members than private thanks did, but made no difference among newcomers."}]'::jsonb, 'published', 'original'),
+  ('dc27990c-42cb-5d8e-bb61-799b1cf03f48', 'sat.rw.info.evidence-quantitative', 4, '| Bridge | Length (meters) | Year completed | Cost (millions of dollars) |
+|---|---|---|---|
+| Alder | 420 | 1998 | 36 |
+| Birch | 650 | 2004 | 41 |
+| Cedar | 510 | 2011 | 58 |
+| Dogwood | 640 | 2019 | 77 |
+
+A student is writing about bridge construction in one region. The student claims that a bridge''s length alone does not determine its cost. For example, ______', 'Which choice most effectively uses data from the table to complete the example?', 'choice', '[{"id":"A","text":"the Dogwood Bridge, completed in 2019, cost \\$77 million."},{"id":"B","text":"the Cedar Bridge is shorter than the Birch Bridge but cost \\$17 million more."},{"id":"C","text":"the Alder Bridge is the shortest of the four and also cost the least."},{"id":"D","text":"the Birch Bridge is longer than the Dogwood Bridge and cost more."}]'::jsonb, 'published', 'original'),
+  ('f221cd65-79c9-5e89-a7b7-b50d3c0f86b0', 'sat.rw.info.evidence-quantitative', 5, '| Type of seed | Sprouted in light (%) | Sprouted in darkness (%) |
+|---|---|---|
+| Lettuce | 88 | 21 |
+| Onion | 34 | 79 |
+| Radish | 91 | 90 |
+| Poppy | 62 | 15 |
+
+Botanist Hae Lim tested how light affects the sprouting of four types of seeds. Some gardeners believe that all seeds sprout better in darkness, since they are normally buried. Lim''s results challenge this belief but do not show that light is always helpful: ______', 'Which choice most effectively uses data from the table to complete the statement?', 'choice', '[{"id":"A","text":"radish seeds sprouted at nearly the same rate in light and in darkness."},{"id":"B","text":"lettuce and poppy seeds both sprouted better in light than in darkness."},{"id":"C","text":"lettuce seeds sprouted far better in light, while onion seeds sprouted far better in darkness."},{"id":"D","text":"onion seeds sprouted better in light, while poppy seeds sprouted better in darkness."}]'::jsonb, 'published', 'original'),
+  ('bab35042-4f9b-56a2-9e9f-4e9e05cc7414', 'sat.rw.info.evidence-quantitative', 3, '| Museum | Visitors in 2018 | Visitors in 2023 |
+|---|---|---|
+| Art | 90,000 | 84,000 |
+| History | 40,000 | 52,000 |
+| Science | 75,000 | 75,500 |
+| Maritime | 22,000 | 21,000 |
+
+The city of Larkin made admission to one of its museums free in 2019. A city official claims that free admission greatly increased attendance at that museum while attendance at the others stayed about the same or fell. If the official is right, the museum with free admission must be ______', 'Which choice most effectively uses data from the table to complete the statement?', 'choice', '[{"id":"A","text":"the Art Museum, which had the most visitors in 2023."},{"id":"B","text":"the History Museum, whose attendance rose by 12,000."},{"id":"C","text":"the Science Museum, whose attendance rose by 500."},{"id":"D","text":"the Maritime Museum, whose attendance rose by 1,000."}]'::jsonb, 'published', 'original'),
+  ('a38a4caf-d1d1-5362-be74-c98a49243e1f', 'sat.rw.info.evidence-quantitative', 4, '| Alloy | Strength before heating | Strength after heating to 500°C |
+|---|---|---|
+| M1 | 420 | 390 |
+| M2 | 610 | 280 |
+| M3 | 350 | 345 |
+| M4 | 540 | 410 |
+
+Engineers are choosing a metal alloy for the inside of an engine, where temperatures reach 500°C. They need the alloy that will be strongest at that temperature. One engineer suggested M2 because it was the strongest in an ordinary test, but the data suggest that M4 is the better choice, since ______', 'Which choice most effectively uses data from the table to complete the statement?', 'choice', '[{"id":"A","text":"M4 lost less strength when heated than any other alloy did."},{"id":"B","text":"M2 had a strength of 610 before heating, while M4 had a strength of 540."},{"id":"C","text":"M4 was stronger before heating than M1 and M3 were."},{"id":"D","text":"after heating, M4 had a strength of 410, while M2 had a strength of only 280."}]'::jsonb, 'published', 'original'),
+  ('1a463335-c10b-5125-9c3c-c09f5db1eb19', 'sat.rw.info.evidence-quantitative', 5, '| Age group | Heard the news story (%) | Of those, believed it (%) |
+|---|---|---|
+| 18–29 | 80 | 25 |
+| 30–49 | 60 | 40 |
+| 50–64 | 40 | 60 |
+| 65 and over | 30 | 70 |
+
+Researchers asked adults about a false news story. A journalist wrote that older adults were the group most likely to be fooled by the story. The researchers replied that this is true only among people who had heard it. Among all adults, they noted, the share who both heard and believed the story was about the same in every group: for instance, ______', 'Which choice most effectively uses data from the table to complete the example?', 'choice', '[{"id":"A","text":"it was 20 percent among adults aged 18–29 and 21 percent among adults 65 and over."},{"id":"B","text":"it was 25 percent among adults aged 18–29 and 70 percent among adults 65 and over."},{"id":"C","text":"it was 80 percent among adults aged 18–29 and 30 percent among adults 65 and over."},{"id":"D","text":"it was 40 percent among adults aged 30–49 and 60 percent among adults aged 50–64."}]'::jsonb, 'published', 'original'),
+  ('8efd0749-7535-5e1a-a8f4-72e46be294eb', 'sat.rw.info.evidence-quantitative', 3, '| Route | Distance (km) | Travel time by bus (min) | Travel time by tram (min) |
+|---|---|---|---|
+| Airport | 18 | 55 | 40 |
+| Harbor | 6 | 20 | 18 |
+| Stadium | 9 | 25 | 30 |
+| University | 12 | 42 | 28 |
+
+A travel guide states that trams in the city of Pavo are usually faster than buses. The guide should note, however, that there is one exception: ______', 'Which choice most effectively uses data from the table to complete the statement?', 'choice', '[{"id":"A","text":"the trip to the harbor takes only 2 minutes less by tram."},{"id":"B","text":"the airport is farther away than the stadium is."},{"id":"C","text":"the trip to the stadium takes 25 minutes by bus but 30 minutes by tram."},{"id":"D","text":"the trip to the university takes 42 minutes by tram."}]'::jsonb, 'published', 'original'),
+  ('c31952e3-1d15-56a2-a17c-98b6d05c6815', 'sat.rw.info.evidence-quantitative', 4, '| Year | Eagles'' nests | Nests with chicks | Average chicks per nest with chicks |
+|---|---|---|---|
+| 2005 | 20 | 16 | 1.5 |
+| 2010 | 32 | 24 | 1.5 |
+| 2015 | 48 | 24 | 1.5 |
+| 2020 | 60 | 24 | 1.4 |
+
+The number of eagles'' nests around Lake Corran tripled between 2005 and 2020. Biologist Meg Alford warns that this growth hides a problem. Since 2010, she says, more nests have not meant more young eagles, because ______', 'Which choice most effectively uses data from the table to complete the statement?', 'choice', '[{"id":"A","text":"there were 20 nests in 2005 but 60 nests in 2020."},{"id":"B","text":"the average number of chicks per nest with chicks rose after 2010."},{"id":"C","text":"the number of nests with chicks grew from 16 in 2005 to 24 in 2010."},{"id":"D","text":"the number of nests with chicks stayed at 24 even as the total number of nests grew."}]'::jsonb, 'published', 'original'),
+  ('e9a06bc5-cb7d-5733-9e61-64e85b15bb67', 'sat.rw.info.evidence-quantitative', 1, '| Drink | Sugar per cup (grams) |
+|---|---|
+| Apple juice | 24 |
+| Cola | 27 |
+| Milk | 12 |
+| Iced tea | 20 |
+
+A student is comparing the sugar in four drinks. The student writes that apple juice is not a low-sugar choice: it has ______', 'Which choice most effectively uses data from the table to complete the statement?', 'choice', '[{"id":"A","text":"more sugar per cup than iced tea and almost as much as cola."},{"id":"B","text":"less sugar per cup than cola does."},{"id":"C","text":"the same amount of sugar per cup as milk."},{"id":"D","text":"more sugar per cup than any other drink."}]'::jsonb, 'published', 'original'),
+  ('98bab1ed-d49c-5cc8-95f3-d6c4f15c0cb1', 'sat.rw.info.evidence-quantitative', 5, '| Group | Average score before | Average score after |
+|---|---|---|
+| New lessons, practiced at home | 60 | 78 |
+| New lessons, no practice at home | 61 | 67 |
+| Old lessons, practiced at home | 59 | 75 |
+| Old lessons, no practice at home | 60 | 65 |
+
+A language school tested a new set of lessons. Because students who took the new lessons and practiced at home improved the most, the school''s director credited the lessons. A teacher disagreed, arguing that practice at home mattered much more than the lessons did. The data support the teacher: ______', 'Which choice most effectively uses data from the table to complete the statement?', 'choice', '[{"id":"A","text":"students who took the new lessons and practiced at home gained 18 points."},{"id":"B","text":"students who took the new lessons gained more than those who took the old lessons, whether or not they practiced."},{"id":"C","text":"with either set of lessons, students who practiced gained at least 11 points more than those who did not, while changing the lessons made a difference of only 1 or 2 points."},{"id":"D","text":"students who took the old lessons and practiced at home had the highest score after the test."}]'::jsonb, 'published', 'original'),
+  ('2087ecdf-432f-52ec-8e4c-c7dd4200bb7b', 'sat.rw.info.evidence-quantitative', 2, '| Month | Rain (mm) | Umbrellas sold |
+|---|---|---|
+| March | 40 | 110 |
+| April | 85 | 240 |
+| May | 60 | 170 |
+| June | 15 | 30 |
+
+A shop owner in Verrin noticed that umbrella sales seem to depend on the weather. The data support this idea: sales were highest in April, ______', 'Which choice most effectively uses data from the table to complete the statement?', 'choice', '[{"id":"A","text":"when 85 umbrellas were sold."},{"id":"B","text":"and lowest in March."},{"id":"C","text":"when the shop sold 70 more umbrellas than it did in May."},{"id":"D","text":"the month with the most rain, and lowest in June, the month with the least."}]'::jsonb, 'published', 'original'),
+  ('b4f871d2-d33a-55be-a7d5-32e008b4a5b8', 'sat.rw.info.evidence-quantitative', 4, '| Country | Forest cover, 1990 (%) | Forest cover, 2020 (%) |
+|---|---|---|
+| Arda | 60 | 48 |
+| Belmor | 20 | 26 |
+| Cassa | 45 | 44 |
+| Dunn | 12 | 18 |
+
+In a report on four countries, an environmental group states that the countries with the least forest in 1990 are the ones that have gained forest since. The data in the table support this statement: ______', 'Which choice most effectively uses data from the table to complete the statement?', 'choice', '[{"id":"A","text":"forest cover rose in Belmor and Dunn, which had the lowest percentages in 1990, and fell in Arda and Cassa."},{"id":"B","text":"Arda still had more forest cover in 2020 than any other country did."},{"id":"C","text":"forest cover rose by 6 percentage points in both Belmor and Dunn."},{"id":"D","text":"forest cover rose in Dunn and Cassa, which had the lowest percentages in 1990."}]'::jsonb, 'published', 'original'),
+  ('77c860c6-0ec6-522f-adaa-41486d9759e2', 'sat.rw.info.evidence-quantitative', 5, '| Clinic | Patients | Average wait (min) | Patients who left before being seen (%) |
+|---|---|---|---|
+| North | 200 | 35 | 4 |
+| South | 900 | 35 | 11 |
+| East | 210 | 60 | 12 |
+| West | 880 | 62 | 21 |
+
+A health department wanted to know why some patients leave clinics before they are seen. One report blamed long waits alone. An analyst replied that the size of the clinic also matters, even when waiting times are nearly equal. To support this point, the analyst noted that ______', 'Which choice most effectively uses data from the table to complete the statement?', 'choice', '[{"id":"A","text":"patients waited 35 minutes at North but 60 minutes at East."},{"id":"B","text":"a larger share of patients left West than left North."},{"id":"C","text":"more patients left East than left South, although East is smaller."},{"id":"D","text":"North and South had the same average wait, but the share of patients who left was much higher at South, the larger clinic."}]'::jsonb, 'published', 'original'),
+  ('cad8dfe6-1298-52e7-a06a-c9fa13c66b4b', 'sat.rw.info.evidence-quantitative', 3, '| Paint | Years until fading, indoors | Years until fading, outdoors |
+|---|---|---|
+| Lumen | 25 | 4 |
+| Oro | 18 | 9 |
+| Vesper | 21 | 7 |
+
+An artist wants to paint a mural on the outside wall of a school and hopes it will keep its color as long as possible. Based on the table, the artist should choose Oro, which ______', 'Which choice most effectively uses data from the table to complete the statement?', 'choice', '[{"id":"A","text":"lasts 18 years indoors before it begins to fade."},{"id":"B","text":"lasts longer outdoors than the other two paints do."},{"id":"C","text":"lasts longer indoors than the other two paints do."},{"id":"D","text":"lasts twice as long outdoors as it does indoors."}]'::jsonb, 'published', 'original'),
+  ('7a5c5e05-9f6e-5a11-a069-3134d1576f96', 'sat.rw.info.evidence-quantitative', 4, '| Decade | New words from science | New words from sports | New words from cooking |
+|---|---|---|---|
+| 1950s | 310 | 90 | 40 |
+| 1970s | 340 | 120 | 85 |
+| 1990s | 520 | 130 | 170 |
+| 2010s | 760 | 125 | 330 |
+
+Linguist Olga Prin counted new words added to a dictionary in four decades. She concludes that although science has always supplied the most new words, cooking is the field whose contribution has grown the fastest. Her conclusion is supported by the fact that ______', 'Which choice most effectively uses data from the table to complete the statement?', 'choice', '[{"id":"A","text":"in the 2010s, science supplied 760 new words and cooking supplied 330."},{"id":"B","text":"the number of new words from sports fell between the 1990s and the 2010s."},{"id":"C","text":"between the 1950s and the 2010s, new words from cooking became more than eight times as numerous, while those from science did not triple."},{"id":"D","text":"cooking supplied more new words than science did in the 2010s."}]'::jsonb, 'published', 'original'),
+  ('2e2b5270-ca86-538b-b7bd-b6949e555e49', 'sat.rw.info.evidence-quantitative', 5, '| Fertilizer (kg per field) | Wheat harvested (tons) | Profit (dollars) |
+|---|---|---|
+| 0 | 3.0 | 600 |
+| 50 | 4.4 | 830 |
+| 100 | 5.0 | 900 |
+| 150 | 5.2 | 850 |
+
+A farm adviser tells growers that the amount of fertilizer that produces the most wheat is not necessarily the amount that earns the most money. The data in the table illustrate the point: ______', 'Which choice most effectively uses data from the table to complete the statement?', 'choice', '[{"id":"A","text":"profit rose from \\$600 with no fertilizer to \\$830 with 50 kilograms."},{"id":"B","text":"the harvest fell from 5.2 tons to 5.0 tons when 150 kilograms was used instead of 100."},{"id":"C","text":"each additional 50 kilograms of fertilizer increased the harvest."},{"id":"D","text":"the harvest was largest with 150 kilograms, but profit was highest with 100 kilograms."}]'::jsonb, 'published', 'original'),
+  ('876f13b0-a460-5225-90e6-5bf75c00ebe8', 'sat.rw.info.evidence-quantitative', 4, '| Species of frog | Calls per minute, quiet ponds | Calls per minute, ponds near roads |
+|---|---|---|
+| Gray | 22 | 9 |
+| Marsh | 14 | 15 |
+| Pine | 30 | 12 |
+| Stream | 18 | 17 |
+
+Noise from traffic does not affect all frogs in the same way. Biologist Jun Ortega found that two of the four species he studied called much less often near roads. Marsh frogs and stream frogs, in contrast, ______', 'Which choice most effectively uses data from the table to complete the statement?', 'choice', '[{"id":"A","text":"called more often near roads than in quiet ponds."},{"id":"B","text":"called at nearly the same rate in both places."},{"id":"C","text":"called less often in quiet ponds than gray frogs and pine frogs did."},{"id":"D","text":"stopped calling when traffic was heavy."}]'::jsonb, 'published', 'original'),
+  ('102badb7-6def-583b-b15a-7447ae9d4fec', 'sat.rw.info.evidence-quantitative', 5, '| Poll | People asked | Said they would vote for the park (%) | Margin of error (percentage points) |
+|---|---|---|---|
+| March | 400 | 53 | 5 |
+| May | 1,000 | 52 | 3 |
+| July | 2,500 | 54 | 2 |
+
+Before a vote on a new park, a newspaper ran three polls. After each one, it announced that most residents supported the park. Statistician Ola Berg points out that only the last poll justified the announcement, because ______', 'Which choice most effectively uses data from the table to complete the statement?', 'choice', '[{"id":"A","text":"it was the only poll in which more than half of the people asked supported the park."},{"id":"B","text":"it included more people than the other two polls combined."},{"id":"C","text":"its result stays above 50 percent even after the margin of error is subtracted, while the other two results do not."},{"id":"D","text":"support for the park rose by 2 percentage points between May and July."}]'::jsonb, 'published', 'original'),
+  ('c5c1ed9a-3947-5c74-a3c0-24a4aa400f7a', 'sat.rw.expression.transitions', 4, 'Most of the letters in the archive were written in French. ______ the clerk who cataloged them in 1902 could not read the language, so his descriptions are often wrong.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"Likewise,"},{"id":"B","text":"For instance,"},{"id":"C","text":"As a result,"},{"id":"D","text":"Unfortunately,"}]'::jsonb, 'published', 'original'),
+  ('bc1b8e73-1890-5016-9a93-07dc55a0b450', 'sat.rw.expression.transitions', 5, 'Philosopher Ana Duarte does not claim that all lies are harmless. ______ she devotes half of her book to lies that ruined lives. What she denies is that the harm explains why lying is wrong.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"Indeed,"},{"id":"B","text":"Nevertheless,"},{"id":"C","text":"Instead,"},{"id":"D","text":"Consequently,"}]'::jsonb, 'published', 'original'),
+  ('69c9bf74-7487-588c-8af7-989d31478266', 'sat.rw.expression.transitions', 3, 'A cork floats because it is less dense than water. ______ a steel ship floats because its hollow body, taken as a whole, is less dense than the water around it.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"In contrast,"},{"id":"B","text":"Therefore,"},{"id":"C","text":"Similarly,"},{"id":"D","text":"Finally,"}]'::jsonb, 'published', 'original'),
+  ('cf2bb1a5-cd3a-5c00-ab20-da9c0909ab9f', 'sat.rw.expression.transitions', 4, 'The committee expected the old theater to need only new paint. Inspectors discovered rotten beams, broken pipes, and a leaking roof. ______ the project that was planned for six weeks took almost three years.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"For example,"},{"id":"B","text":"In other words,"},{"id":"C","text":"Even so,"},{"id":"D","text":"Consequently,"}]'::jsonb, 'published', 'original'),
+  ('e3ecc2fe-c82d-5594-9f01-add1ab76851f', 'sat.rw.expression.transitions', 5, 'It is often said that the poet Rafiq Noor abandoned rhyme after 1940. The late poems do look irregular on the page. Read aloud, ______ they are full of rhymes, hidden in the middle of lines rather than at the ends.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"moreover,"},{"id":"B","text":"however,"},{"id":"C","text":"therefore,"},{"id":"D","text":"for example,"}]'::jsonb, 'published', 'original'),
+  ('e751f340-0752-50b6-ba58-c9ca7d85ff8f', 'sat.rw.expression.transitions', 1, 'Rosa forgot her umbrella at home. ______ she got wet on the way to school.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"As a result,"},{"id":"B","text":"Similarly,"},{"id":"C","text":"For example,"},{"id":"D","text":"However,"}]'::jsonb, 'published', 'original'),
+  ('04ce1652-4f3b-5aea-b924-c314085e2e50', 'sat.rw.expression.transitions', 4, 'Many reptiles leave their eggs as soon as they are laid. The mother crocodile guards her nest for three months, and when the young call from inside their shells, she digs them out. ______ she carries them to the water in her mouth.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"In contrast,"},{"id":"B","text":"For this reason,"},{"id":"C","text":"In other words,"},{"id":"D","text":"Then"}]'::jsonb, 'published', 'original'),
+  ('021220bc-adb7-5018-8d8d-c9d93ecd22fa', 'sat.rw.expression.transitions', 5, 'Defenders of the dam point out that it has never failed in ninety years. ______ its safety record says little about the next ninety. The concrete was mixed for a colder river than the one it now holds back.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"Accordingly,"},{"id":"B","text":"In particular,"},{"id":"C","text":"Still,"},{"id":"D","text":"Likewise,"}]'::jsonb, 'published', 'original'),
+  ('5e1711d3-1519-5db8-aea8-adda7f81bb44', 'sat.rw.expression.transitions', 3, 'Chef Bilal Osman refuses to print a fixed menu. ______ he writes the day''s dishes on a mirror each morning, after he has seen what the fishing boats brought in.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"Nevertheless,"},{"id":"B","text":"Instead,"},{"id":"C","text":"In addition,"},{"id":"D","text":"For example,"}]'::jsonb, 'published', 'original'),
+  ('cb7044c2-4935-537d-b53d-21a72eb8b6f7', 'sat.rw.expression.transitions', 4, 'Saffron is the most expensive spice in the world by weight. Each flower produces only three thin threads, and they must be picked by hand. ______ about 150 flowers are needed to make a single gram.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"In fact,"},{"id":"B","text":"By contrast,"},{"id":"C","text":"Afterward,"},{"id":"D","text":"Regardless,"}]'::jsonb, 'published', 'original'),
+  ('38583bd6-a1c2-5ab9-964a-7c513b8dfede', 'sat.rw.expression.transitions', 5, 'A map of the brain''s regions suggests that each has one job. Patients who recover speech after losing the "speech area" are hard to explain on this view. ______ researchers such as Mei Tanaka now describe abilities as patterns of activity across many regions.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"Similarly,"},{"id":"B","text":"For instance,"},{"id":"C","text":"Meanwhile,"},{"id":"D","text":"For this reason,"}]'::jsonb, 'published', 'original'),
+  ('7ecba3c4-5125-51d1-8339-e405e2cac355', 'sat.rw.expression.transitions', 2, 'Bamboo can grow quickly. ______ one type can grow almost a meter in a single day.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"However,"},{"id":"B","text":"Instead,"},{"id":"C","text":"For example,"},{"id":"D","text":"Finally,"}]'::jsonb, 'published', 'original'),
+  ('11c621c4-c455-52cf-a1e5-b89fa4ea9cac', 'sat.rw.expression.transitions', 4, 'The guitarist Nilo Reyes never learned to read music. His younger sister taught herself from a library book and could write down any tune she heard. ______ it was Nilo, not his sister, whom the conservatory invited to teach.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"Accordingly,"},{"id":"B","text":"Nonetheless,"},{"id":"C","text":"Similarly,"},{"id":"D","text":"Specifically,"}]'::jsonb, 'published', 'original'),
+  ('5aae6a5f-9db6-5e5b-9cc0-20144c95df31', 'sat.rw.expression.transitions', 5, 'The new vaccine produced a strong response in adults over sixty, the group most often harmed by the disease. In adults under thirty, it produced almost none. ______ health officials recommended it, reasoning that protecting the most vulnerable would do the greatest good.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"For instance,"},{"id":"B","text":"Similarly,"},{"id":"C","text":"As a result,"},{"id":"D","text":"Even so,"}]'::jsonb, 'published', 'original'),
+  ('74780d87-5b5c-52aa-b390-4180fc63816a', 'sat.rw.expression.transitions', 3, 'Whales breathe air, give birth to live young, and feed them milk. ______ they are mammals, not fish.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"In short,"},{"id":"B","text":"In contrast,"},{"id":"C","text":"Meanwhile,"},{"id":"D","text":"For example,"}]'::jsonb, 'published', 'original'),
+  ('935efd4e-5c19-5fda-a222-4b62efabbf62', 'sat.rw.expression.transitions', 4, 'Early critics of the telephone feared that it would end the art of letter writing. Post offices expected their business to shrink. ______ the number of letters sent each year kept rising for decades after telephones became common.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"Therefore,"},{"id":"B","text":"Likewise,"},{"id":"C","text":"In reality,"},{"id":"D","text":"That is,"}]'::jsonb, 'published', 'original'),
+  ('85b953cc-a094-5ed3-b34a-822661fc7e50', 'sat.rw.expression.transitions', 5, 'A chess player who knows an opening by heart can play its first ten moves in seconds. This speed is useful in a timed game. ______ it carries a risk: when an opponent leaves the memorized path, the fast player may not have thought about why the moves were good.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"Consequently,"},{"id":"B","text":"At the same time,"},{"id":"C","text":"In other words,"},{"id":"D","text":"To that end,"}]'::jsonb, 'published', 'original'),
+  ('13961f82-a954-59e0-8ac4-347a774b5f40', 'sat.rw.expression.transitions', 4, 'To make felt, a worker lays wool in thin sheets. Warm water and soap are added, and the sheets are rolled and pressed for an hour. ______ the fibers lock together so tightly that the cloth can be cut without coming apart.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"For instance,"},{"id":"B","text":"On the other hand,"},{"id":"C","text":"In the first place,"},{"id":"D","text":"By the end,"}]'::jsonb, 'published', 'original'),
+  ('615bab0d-b8d6-5926-8dad-d412a64b0e3a', 'sat.rw.expression.transitions', 5, 'The two villages share a river, a market, and a festival. Outsiders often take them for one community. ______ each keeps its own school, its own cemetery, and its own name for the river.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"Thus,"},{"id":"B","text":"Furthermore,"},{"id":"C","text":"Yet"},{"id":"D","text":"Namely,"}]'::jsonb, 'published', 'original'),
+  ('3d6edb6c-1409-5d29-b11f-12bdb496429c', 'sat.rw.expression.transitions', 2, 'The museum opens at ten o''clock. ______ the café inside it opens at eight, so visitors can have breakfast before the galleries open.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"However,"},{"id":"B","text":"Therefore,"},{"id":"C","text":"For example,"},{"id":"D","text":"Similarly,"}]'::jsonb, 'published', 'original'),
+  ('0d3b84c9-600d-5e59-b11c-cd74b9b1cf47', 'sat.rw.expression.transitions', 4, 'Geckos can walk across a glass ceiling. Their feet are not sticky, and they have no suction cups. ______ each toe is covered with millions of tiny hairs, which are attracted to the glass by weak electrical forces.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"Besides,"},{"id":"B","text":"Rather,"},{"id":"C","text":"Likewise,"},{"id":"D","text":"Eventually,"}]'::jsonb, 'published', 'original'),
+  ('48bc2c0a-f381-5a72-be7f-cc702222ae1e', 'sat.rw.expression.transitions', 5, 'Suppose that a town builds a second bridge to relieve the first. Drivers who had avoided the area return, shops open near the new bridge, and within a decade both bridges are full. ______ a solution to crowding has produced more of it.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"By contrast,"},{"id":"B","text":"For example,"},{"id":"C","text":"Beforehand,"},{"id":"D","text":"In this way,"}]'::jsonb, 'published', 'original'),
+  ('8b8031f0-e879-5466-b084-67c3abdd3405', 'sat.rw.expression.transitions', 3, 'Glass bottles can be melted and reused again and again without losing quality. Most plastics, ______ become weaker each time they are recycled.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"for example,"},{"id":"B","text":"likewise,"},{"id":"C","text":"by contrast,"},{"id":"D","text":"as a result,"}]'::jsonb, 'published', 'original'),
+  ('ae141b4d-fbca-521a-9efb-daf8e740ac47', 'sat.rw.expression.transitions', 4, 'The archive''s oldest film shows a crowd leaving a factory in 1899. Historians first valued it as a record of workers'' clothing. ______ they noticed the signs in the background, which are the only surviving evidence of several shops on that street.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"Later,"},{"id":"B","text":"In conclusion,"},{"id":"C","text":"For instance,"},{"id":"D","text":"Otherwise,"}]'::jsonb, 'published', 'original'),
+  ('03fe5298-1086-57ba-9ebf-6e2f2b9e7770', 'sat.rw.expression.transitions', 5, 'Ornithologist Dev Rana recorded 900 hours of owl calls to learn how the birds communicate at night. ______ he wanted to know whether neighboring owls answer one another or simply call at the same hours.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"In contrast,"},{"id":"B","text":"As a result,"},{"id":"C","text":"More specifically,"},{"id":"D","text":"Nevertheless,"}]'::jsonb, 'published', 'original'),
+  ('d123a87b-bfca-555f-827a-73ebf94b30a6', 'sat.rw.expression.transitions', 4, 'Painters in the port of Sele mixed crushed shells into their white paint. The shells made the paint slow to dry, which many found inconvenient. ______ the mixture reflected light unusually well, and houses painted with it are still bright today.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"Thus,"},{"id":"B","text":"Similarly,"},{"id":"C","text":"In other words,"},{"id":"D","text":"On the other hand,"}]'::jsonb, 'published', 'original'),
+  ('54a655fb-08e1-57b7-85bd-3ad1454560e8', 'sat.rw.expression.transitions', 5, 'To test the claim that plants grow toward music, Lotte Brandt put a speaker on one side of a tray of seedlings. The seedlings bent toward it. ______ she repeated the test with the speaker turned off, and they bent toward it again. The speaker, it turned out, was warm.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"Next,"},{"id":"B","text":"In conclusion,"},{"id":"C","text":"For example,"},{"id":"D","text":"In contrast,"}]'::jsonb, 'published', 'original'),
+  ('c71862ac-a78d-5b5a-8dc6-42568dc42d9e', 'sat.rw.expression.transitions', 4, 'Residents of the hill district have asked for a bus line since 1995. They have written letters, collected signatures, and spoken at meetings. ______ the nearest stop is still a forty-minute walk away.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"Consequently,"},{"id":"B","text":"In addition,"},{"id":"C","text":"Despite these efforts,"},{"id":"D","text":"For this purpose,"}]'::jsonb, 'published', 'original'),
+  ('2c7ed773-133c-5f54-b2e5-a3904e8f191f', 'sat.rw.expression.transitions', 5, 'The two dictionaries were published in the same year and list nearly the same words. They differ in what they consider an authority. One quotes only novels and speeches. The other, ______ draws its examples from letters, shop signs, and recipes.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"accordingly,"},{"id":"B","text":"meanwhile,"},{"id":"C","text":"similarly,"},{"id":"D","text":"for instance,"}]'::jsonb, 'published', 'original'),
+  ('2968b039-f53a-554a-842c-7fe1334fab97', 'sat.rw.expression.transitions', 3, 'The first version of the app crashed whenever a user typed an accent mark. ______ people writing in Spanish, French, or Vietnamese could not use it at all.', 'Which choice completes the text with the most logical transition?', 'choice', '[{"id":"A","text":"Nonetheless,"},{"id":"B","text":"In comparison,"},{"id":"C","text":"Previously,"},{"id":"D","text":"Therefore,"}]'::jsonb, 'published', 'original'),
+  ('03685281-6686-518f-91cb-9fbf4178b30d', 'sat.rw.expression.synthesis', 4, 'While researching a topic, a student has taken the following notes:
+
+- The Ivel Canal was built between 1801 and 1809.
+- The Tarn Canal was built between 1822 and 1825.
+- The Ivel Canal was dug by hand and is 30 kilometers long.
+- The Tarn Canal was dug with steam-powered machines and is 45 kilometers long.', 'The student wants to emphasize how a difference in method affected construction time. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"The Ivel Canal and the Tarn Canal were both built in the early 1800s."},{"id":"B","text":"The Tarn Canal, at 45 kilometers, is longer than the Ivel Canal, which is 30 kilometers long."},{"id":"C","text":"Dug with steam-powered machines, the Tarn Canal took 3 years to build, while the shorter Ivel Canal, dug by hand, took 8."},{"id":"D","text":"Dug by hand, the Ivel Canal was finished in 1809, before steam-powered machines were used on the Tarn Canal."}]'::jsonb, 'published', 'original'),
+  ('cfe57984-a434-59db-8684-610b28306c65', 'sat.rw.expression.synthesis', 5, 'While researching a topic, a student has taken the following notes:
+
+- Tidal turbines are machines that make electricity from moving seawater.
+- Tides can be predicted many years in advance.
+- Wind turbines produce no power on calm days.
+- Tidal turbines cost about three times as much to install as wind turbines do.', 'The student wants to present an advantage of tidal turbines over wind turbines to an audience unfamiliar with tidal turbines. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"Tidal turbines, machines that make electricity from moving seawater, have an advantage over wind turbines: tides can be predicted years ahead, while wind can fail on any calm day."},{"id":"B","text":"Unlike wind turbines, tidal turbines are not affected by calm days, and the tides that move them can be predicted years ahead."},{"id":"C","text":"Tidal turbines are machines that make electricity from moving seawater, and they cost about three times as much to install as wind turbines do."},{"id":"D","text":"Wind turbines, which produce no power on calm days, cost much less to install than tidal turbines do."}]'::jsonb, 'published', 'original'),
+  ('73237cae-6852-5f2d-948f-43282ff219e7', 'sat.rw.expression.synthesis', 3, 'While researching a topic, a student has taken the following notes:
+
+- Mira Castellan is a glass artist.
+- Her work *Undertow* (2017) hangs in a train station.
+- It is made of 2,000 pieces of broken bottles.
+- The bottles were collected from nearby beaches by schoolchildren.', 'The student wants to describe where the materials for *Undertow* came from. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"*Undertow*, a 2017 work by glass artist Mira Castellan, hangs in a train station."},{"id":"B","text":"Mira Castellan''s *Undertow* is made of 2,000 separate pieces."},{"id":"C","text":"Mira Castellan, a glass artist, has worked with schoolchildren."},{"id":"D","text":"The glass in *Undertow* came from broken bottles that schoolchildren collected on nearby beaches."}]'::jsonb, 'published', 'original'),
+  ('f1d45716-e4a6-51e4-811d-7d44d47bcd66', 'sat.rw.expression.synthesis', 5, 'While researching a topic, a student has taken the following notes:
+
+- Researchers wanted to know whether standing desks help students pay attention.
+- They studied 282 students in 14 classrooms for one year.
+- Half the classrooms received standing desks.
+- Students with standing desks answered questions more often and looked away from the teacher less.
+- Test scores in the two groups were the same.', 'The student wants to summarize the study''s findings, including a result that may limit its importance. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"In a year-long study of 282 students, half of the 14 classrooms received standing desks."},{"id":"B","text":"Students with standing desks paid closer attention in class over the year, but their test scores were no higher than those of other students."},{"id":"C","text":"Students with standing desks answered questions more often and looked away from the teacher less than other students did."},{"id":"D","text":"Researchers studied whether standing desks help students pay attention, and they compared test scores in two groups."}]'::jsonb, 'published', 'original'),
+  ('1d6eb8a6-3547-5441-a462-370dd5227c26', 'sat.rw.expression.synthesis', 4, 'While researching a topic, a student has taken the following notes:
+
+- *Physalia* is often called a jellyfish.
+- It is actually a group of small animals living together.
+- Some of the animals catch food.
+- Others digest the food or produce young.
+- None of them can survive alone.', 'The student wants to correct a common misunderstanding about *Physalia*. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"*Physalia* catches food, digests it, and produces young."},{"id":"B","text":"Although it is often called a jellyfish, *Physalia* catches its own food."},{"id":"C","text":"The small animals that make up *Physalia* cannot survive alone."},{"id":"D","text":"*Physalia* may be called a jellyfish, but it is really a group of small animals that depend on one another."}]'::jsonb, 'published', 'original'),
+  ('058991ff-11cc-5e2a-be5d-2c28f6d9a367', 'sat.rw.expression.synthesis', 5, 'While researching a topic, a student has taken the following notes:
+
+- Historian Celeste Arnaud studies recipes from the 1700s.
+- In a 2012 article, she argued that spices in recipes show what rich families wanted others to think they ate.
+- Historian Piet Vos studies kitchen account books from the 1700s.
+- In a 2016 book, he showed that the same families bought large amounts of those spices.', 'The student wants to explain how Vos''s work challenges Arnaud''s argument. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"Arnaud and Vos both study how families in the 1700s cooked and ate."},{"id":"B","text":"Arnaud''s argument appeared in a 2012 article, while Vos''s work appeared in a 2016 book."},{"id":"C","text":"Arnaud argues that spices in recipes reflect how families wished to appear, but Vos''s account books show that the families really bought those spices in quantity."},{"id":"D","text":"Vos showed that rich families in the 1700s bought large amounts of spices for their kitchens."}]'::jsonb, 'published', 'original'),
+  ('acaa9bce-4174-52aa-8889-c7ae75359f32', 'sat.rw.expression.synthesis', 2, 'While researching a topic, a student has taken the following notes:
+
+- The kakapo is a parrot from New Zealand.
+- It is the heaviest parrot in the world.
+- It cannot fly.
+- It is active at night.', 'The student wants to emphasize the kakapo''s size. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"The kakapo of New Zealand is the heaviest parrot in the world."},{"id":"B","text":"The kakapo is a parrot that cannot fly."},{"id":"C","text":"The kakapo, a parrot from New Zealand, is active at night."},{"id":"D","text":"New Zealand is home to an unusual parrot."}]'::jsonb, 'published', 'original'),
+  ('b71b757f-e4f4-5360-8631-c996ed1a1563', 'sat.rw.expression.synthesis', 4, 'While researching a topic, a student has taken the following notes:
+
+- Architect Yusuf Kaya designed the Hazel Street School in 2014.
+- The school has no hallways.
+- Classrooms open directly onto a covered garden.
+- Kaya wanted students to spend time outdoors between classes.
+- The school won a national design prize in 2016.', 'The student wants to explain the reason for an unusual feature of the school. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"The Hazel Street School, which has no hallways, won a national design prize in 2016."},{"id":"B","text":"Because Kaya wanted students to spend time outdoors between classes, he gave the school a covered garden instead of hallways."},{"id":"C","text":"Yusuf Kaya designed the Hazel Street School in 2014, and its classrooms open onto a garden."},{"id":"D","text":"Yusuf Kaya is an architect who wants students to do well in school."}]'::jsonb, 'published', 'original'),
+  ('efa490fb-4dac-591c-95a8-d96b148792b8', 'sat.rw.expression.synthesis', 5, 'While researching a topic, a student has taken the following notes:
+
+- Some corals grow in deep water where there is little light.
+- Shallow-water corals get energy from algae that need sunlight.
+- Deep-water corals catch tiny animals that drift past.
+- Both kinds build hard skeletons.
+- Shallow-water corals grow up to ten times faster.', 'The student wants to emphasize a similarity between the two kinds of coral while also noting how they obtain energy differently. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"Although both live in the ocean, shallow-water corals grow up to ten times faster than deep-water corals."},{"id":"B","text":"Shallow-water corals get energy from algae, while deep-water corals catch tiny animals that drift past."},{"id":"C","text":"Both kinds of coral build hard skeletons, but only shallow-water corals grow quickly."},{"id":"D","text":"Both kinds of coral build hard skeletons, but shallow-water corals get energy from algae, whereas deep-water corals catch tiny animals."}]'::jsonb, 'published', 'original'),
+  ('f96c751c-0b4d-5e49-be52-690ec1ed1f8f', 'sat.rw.expression.synthesis', 3, 'While researching a topic, a student has taken the following notes:
+
+- The town of Elm Ferry holds a kite festival every April.
+- It began in 1974 with 12 kites.
+- In 2023, more than 3,000 kites were flown.
+- Visitors came from nine countries.', 'The student wants to show how much the festival has grown. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"The town of Elm Ferry has held a kite festival every April since 1974."},{"id":"B","text":"In 2023, visitors from nine countries came to the festival in Elm Ferry."},{"id":"C","text":"The festival in Elm Ferry has gone from 12 kites in 1974 to more than 3,000 in 2023."},{"id":"D","text":"The first kite festival in Elm Ferry had only 12 kites."}]'::jsonb, 'published', 'original'),
+  ('bd70d515-c519-570a-96e1-ece657b4c469', 'sat.rw.expression.synthesis', 5, 'While researching a topic, a student has taken the following notes:
+
+- The Library of Ostia lends paintings as well as books.
+- Members may keep a painting at home for three months.
+- The program began in 1968.
+- In a 2021 survey, 64 percent of borrowers said they had never visited an art museum.
+- Only 3 of 2,400 paintings have been lost.', 'The student wants to argue that the program brings art to people who might not otherwise see it. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"By lending paintings, the library reaches people outside the usual art audience: in a 2021 survey, 64 percent of borrowers had never visited an art museum."},{"id":"B","text":"The library has lent paintings since 1968, and members may keep each one at home for three months."},{"id":"C","text":"The library''s program is a success, since only 3 of its 2,400 paintings have been lost."},{"id":"D","text":"In a 2021 survey, many borrowers said that they enjoy looking at paintings at home."}]'::jsonb, 'published', 'original'),
+  ('9e375fd1-d75a-58c9-b99c-df17e8d0fae0', 'sat.rw.expression.synthesis', 4, 'While researching a topic, a student has taken the following notes:
+
+- Zora Whitlock (1891–1960) was an inventor.
+- She held 23 patents.
+- Her best-known invention was a lock that opens only when two keys are turned together.
+- Banks still use locks based on her design.', 'The student wants to introduce Whitlock and emphasize the lasting influence of her work. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"Zora Whitlock, who lived from 1891 to 1960, held 23 patents."},{"id":"B","text":"Inventor Zora Whitlock (1891–1960) designed a two-key lock that is still the basis of locks used in banks today."},{"id":"C","text":"Banks today use locks that open only when two keys are turned together."},{"id":"D","text":"Zora Whitlock''s best-known invention opens only when two keys are turned together."}]'::jsonb, 'published', 'original'),
+  ('2671971c-ae48-5f9a-9f51-8fcf41311daa', 'sat.rw.expression.synthesis', 5, 'While researching a topic, a student has taken the following notes:
+
+- Some languages mark how a speaker knows something.
+- In Tuyuca, verb endings show whether the speaker saw an event, heard it, or was told about it.
+- In English, speakers may add words such as "apparently."
+- English speakers may also leave this information out.
+- Tuyuca speakers may not leave it out.', 'The student wants to contrast what the two languages require of their speakers. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"Tuyuca verb endings can show whether a speaker saw an event, heard it, or was told about it."},{"id":"B","text":"Both Tuyuca and English have ways to show how a speaker knows something."},{"id":"C","text":"Tuyuca speakers must indicate how they know something through verb endings, while English speakers may do so with words such as \"apparently\" or not at all."},{"id":"D","text":"English speakers use words such as \"apparently,\" while Tuyuca speakers use verb endings."}]'::jsonb, 'published', 'original'),
+  ('5124fdf4-b1b6-5299-a6fe-3dbf92386136', 'sat.rw.expression.synthesis', 4, 'While researching a topic, a student has taken the following notes:
+
+- Permafrost is ground that stays frozen all year.
+- It covers about 15 percent of the land in the Northern Hemisphere.
+- Houses built on it can sink when it melts.
+- Builders in cold regions set houses on tall posts.
+- The space under the house keeps its heat from reaching the ground.', 'The student wants to explain how builders deal with a problem caused by permafrost. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"Permafrost, which stays frozen all year, covers about 15 percent of the land in the Northern Hemisphere."},{"id":"B","text":"Houses built on permafrost can sink when the ground melts."},{"id":"C","text":"In cold regions, many houses stand on tall posts above the ground."},{"id":"D","text":"Because melting permafrost can make houses sink, builders set them on tall posts so that heat from the house does not reach the ground."}]'::jsonb, 'published', 'original'),
+  ('16939419-3ffd-5346-ab6f-8c4f3b247e8a', 'sat.rw.expression.synthesis', 5, 'While researching a topic, a student has taken the following notes:
+
+- *Night Ferry* is a 1987 film by director Hana Morel.
+- It was shot in black and white.
+- Some critics believed that Morel wanted the film to look old.
+- In a 1990 interview, Morel said she could not afford color film.
+- Her later films are all in color.', 'The student wants to present evidence that some critics misunderstood a feature of *Night Ferry*. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"Some critics thought that *Night Ferry* was shot in black and white to look old, but Morel later said that she simply could not afford color film."},{"id":"B","text":"Although *Night Ferry* was shot in black and white, all of Morel''s later films are in color."},{"id":"C","text":"Some critics believed that Morel wanted *Night Ferry*, which was shot in black and white, to look old."},{"id":"D","text":"In a 1990 interview, Morel discussed *Night Ferry*, a film that she had made in 1987."}]'::jsonb, 'published', 'original'),
+  ('e2252ac3-c148-5dcf-83ad-357a667917ae', 'sat.rw.expression.synthesis', 4, 'While researching a topic, a student has taken the following notes:
+
+- The Orlo beetle lives in a desert where rain almost never falls.
+- Fog arrives from the ocean on some mornings.
+- The beetle stands on its head in the fog.
+- Water collects on its back and runs down to its mouth.
+- Engineers have copied the surface of its back to collect water from air.', 'The student wants to explain how the Orlo beetle gets water in the desert. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"The Orlo beetle lives in a desert where rain almost never falls, though fog sometimes arrives from the ocean."},{"id":"B","text":"Engineers have copied the surface of the Orlo beetle''s back in order to collect water from air."},{"id":"C","text":"By standing on its head in morning fog, the Orlo beetle lets water collect on its back and run down to its mouth."},{"id":"D","text":"On some mornings, the Orlo beetle can be seen standing on its head in the desert."}]'::jsonb, 'published', 'original'),
+  ('12ac8f1f-1f35-535e-b249-e3909a1ee874', 'sat.rw.expression.synthesis', 5, 'While researching a topic, a student has taken the following notes:
+
+- Many cities count traffic with cameras that identify license plates.
+- The city of Aldine uses cables under the road.
+- The cables sense the weight of passing cars.
+- They cannot tell one car from another.
+- Aldine chose cables after residents objected to being tracked.', 'The student wants to explain why Aldine''s method satisfied residents'' concerns. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"Aldine counts traffic with cables under the road, while many other cities use cameras."},{"id":"B","text":"Residents of Aldine did not want to be tracked, and the city''s road cables count cars by weight without telling one car from another."},{"id":"C","text":"After residents objected to being tracked, Aldine decided to use cables that sense the weight of passing cars."},{"id":"D","text":"Cameras that identify license plates can count traffic in many cities."}]'::jsonb, 'published', 'original'),
+  ('479501a2-8353-5960-8cda-80f7113024d1', 'sat.rw.expression.synthesis', 3, 'While researching a topic, a student has taken the following notes:
+
+- Saturn and Jupiter are both giant planets made mostly of gas.
+- Saturn''s rings are bright and made mainly of ice.
+- Jupiter''s rings are faint and made mainly of dust.
+- Jupiter''s rings were discovered in 1979.', 'The student wants to contrast the rings of the two planets. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"Saturn and Jupiter, both giant planets made mostly of gas, have rings."},{"id":"B","text":"Jupiter''s rings, which are faint, were not discovered until 1979."},{"id":"C","text":"Saturn''s rings are made mainly of ice and are bright."},{"id":"D","text":"Saturn''s rings are bright and icy, while Jupiter''s are faint and made mainly of dust."}]'::jsonb, 'published', 'original'),
+  ('57aa7bf6-a1a4-520e-a72d-cfc3ffd4d4b7', 'sat.rw.expression.synthesis', 5, 'While researching a topic, a student has taken the following notes:
+
+- Chemist Ines Roque wanted to make a glue that works under water.
+- Most glues fail because water gets between the glue and the surface.
+- Mussels attach themselves to wet rocks with a protein that pushes water aside.
+- Roque built a similar molecule in 2018.
+- Her glue holds for months in seawater.', 'The student wants to explain how an animal helped Roque overcome a specific problem. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"Because water gets between most glues and a surface, Roque built a molecule similar to the mussel protein that pushes water aside."},{"id":"B","text":"Mussels attach themselves to wet rocks with a protein, and Roque is a chemist who studies glue."},{"id":"C","text":"In 2018, Roque made a glue that holds for months in seawater, although most glues fail under water."},{"id":"D","text":"Most glues do not work under water because water gets between the glue and the surface."}]'::jsonb, 'published', 'original'),
+  ('fb433e1e-2112-5432-930d-cb3764af9c73', 'sat.rw.expression.synthesis', 1, 'While researching a topic, a student has taken the following notes:
+
+- Ada Limburg is a baker.
+- She opened her first shop in 2009.
+- She now has six shops.
+- Her most popular bread is made with walnuts.', 'The student wants to tell readers when Limburg opened her first shop. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"Ada Limburg, a baker, now has six shops."},{"id":"B","text":"Ada Limburg''s most popular bread is made with walnuts."},{"id":"C","text":"Baker Ada Limburg opened her first shop in 2009."},{"id":"D","text":"Ada Limburg is a baker who has opened several shops."}]'::jsonb, 'published', 'original'),
+  ('fc611bbd-cad0-54ed-a0bc-1d92b0ba1040', 'sat.rw.expression.synthesis', 4, 'While researching a topic, a student has taken the following notes:
+
+- The Weald Survey counted birds on 60 farms from 2002 to 2022.
+- Farms that kept their hedges lost 5 percent of their birds.
+- Farms that removed their hedges lost 48 percent.
+- Hedges give birds food and places to nest.
+- The survey was carried out by volunteers.', 'The student wants to use data to support the idea that hedges matter to birds. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"Volunteers counted birds on 60 farms over a period of 20 years for the Weald Survey."},{"id":"B","text":"Hedges matter to birds because they provide food and places to nest."},{"id":"C","text":"Farms in the Weald Survey that kept their hedges lost 5 percent of their birds."},{"id":"D","text":"In the Weald Survey, farms that removed their hedges lost 48 percent of their birds, while farms that kept them lost only 5 percent."}]'::jsonb, 'published', 'original'),
+  ('d56c879a-0f5e-55bb-9d7a-51fae98fce37', 'sat.rw.expression.synthesis', 5, 'While researching a topic, a student has taken the following notes:
+
+- *The Clay Year* is a 1949 novel by Ruben Asher.
+- It tells the story of a brickmaker over twelve months.
+- Each chapter is shorter than the one before it.
+- The brickmaker loses his sight as the year passes.
+- Reviewers praised the novel''s realistic dialogue.', 'The student wants to suggest a connection between the structure of the novel and its plot. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"*The Clay Year*, a novel about a brickmaker, was praised for its realistic dialogue."},{"id":"B","text":"In *The Clay Year*, the chapters grow shorter one by one, much as the brickmaker''s sight fades over the course of the year."},{"id":"C","text":"Each chapter of *The Clay Year*, Ruben Asher''s 1949 novel, is shorter than the one before it."},{"id":"D","text":"*The Clay Year* follows a brickmaker over twelve months as he loses his sight."}]'::jsonb, 'published', 'original'),
+  ('2da49cb2-ae8c-52d1-8d64-21b786236b25', 'sat.rw.expression.synthesis', 4, 'While researching a topic, a student has taken the following notes:
+
+- Sourdough bread uses wild yeast from the air and flour.
+- It takes about 24 hours to rise.
+- Ordinary bread uses packaged yeast.
+- It takes about 2 hours to rise.
+- Both need flour, water, and salt.', 'The student wants to compare how long the two kinds of bread take to rise. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"Sourdough bread takes about 24 hours to rise, compared with about 2 hours for ordinary bread."},{"id":"B","text":"Sourdough bread uses wild yeast, while ordinary bread uses packaged yeast."},{"id":"C","text":"Sourdough bread and ordinary bread both need flour, water, salt, and time to rise."},{"id":"D","text":"Because it uses wild yeast, sourdough bread takes about 24 hours to rise."}]'::jsonb, 'published', 'original'),
+  ('3570dc37-c248-5ebd-85a5-744aa72db4f5', 'sat.rw.expression.synthesis', 5, 'While researching a topic, a student has taken the following notes:
+
+- The city of Bram banned cars from its center in 2016.
+- Shop owners predicted that sales would fall.
+- Sales in the center rose 9 percent by 2018.
+- Sales in the rest of the city rose 10 percent in the same period.
+- The number of people walking in the center doubled.', 'The student wants to show that the ban did not cause the harm that shop owners predicted, without overstating its benefits. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"Although shop owners predicted a loss, banning cars caused sales in the center of Bram to rise 9 percent."},{"id":"B","text":"After Bram banned cars from its center, the number of people walking there doubled."},{"id":"C","text":"Sales in the center of Bram did not fall after the 2016 ban, as shop owners had predicted; they rose 9 percent, about as much as in the rest of the city."},{"id":"D","text":"Sales rose more slowly in the center of Bram than in the rest of the city after cars were banned in 2016."}]'::jsonb, 'published', 'original'),
+  ('a64d92d9-384c-583a-afc3-70f11b8bdb9d', 'sat.rw.expression.synthesis', 4, 'While researching a topic, a student has taken the following notes:
+
+- Sign languages have their own grammar.
+- British Sign Language and American Sign Language are not closely related.
+- American Sign Language is more closely related to French Sign Language.
+- A French teacher helped found the first American school for deaf students in 1817.', 'The student wants to explain why American Sign Language resembles French Sign Language. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"American Sign Language and British Sign Language are not closely related, even though both have their own grammar."},{"id":"B","text":"American Sign Language is more closely related to French Sign Language than to British Sign Language."},{"id":"C","text":"In 1817, the first American school for deaf students was founded."},{"id":"D","text":"American Sign Language is related to French Sign Language in part because a French teacher helped found the first American school for deaf students."}]'::jsonb, 'published', 'original'),
+  ('d7f0562c-9e24-54c4-a1cd-03e877312d73', 'sat.rw.expression.synthesis', 5, 'While researching a topic, a student has taken the following notes:
+
+- Ecologist Naomi Feld studied wolves on Isle Corvin.
+- She found that the wolves had fewer pups in warm winters.
+- In warm winters, no ice connects the island to the mainland.
+- Without ice, new wolves cannot reach the island.
+- A small group without new members becomes less healthy over time.', 'The student wants to explain how warm winters could affect the wolves'' health over time. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"Naomi Feld, an ecologist, found that wolves on Isle Corvin had fewer pups in warm winters."},{"id":"B","text":"In warm winters, no ice forms for new wolves to cross to Isle Corvin, and a small group without new members becomes less healthy over time."},{"id":"C","text":"Isle Corvin is connected to the mainland by ice in cold winters, when new wolves can reach the island."},{"id":"D","text":"A small group of wolves without new members becomes less healthy over time."}]'::jsonb, 'published', 'original'),
+  ('bef8d0e0-82d6-5cfe-b11d-61b7fcaf099a', 'sat.rw.expression.synthesis', 3, 'While researching a topic, a student has taken the following notes:
+
+- The Marrow Bridge is made of living tree roots.
+- Villagers guide the roots across a stream.
+- It takes about 20 years before the bridge can hold a person.
+- The bridge grows stronger with age.
+- Some living bridges are 200 years old.', 'The student wants to emphasize an advantage of bridges made of living roots. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"Unlike most structures, a bridge made of living roots grows stronger with age."},{"id":"B","text":"A bridge made of living roots takes about 20 years before it can hold a person."},{"id":"C","text":"Villagers make the Marrow Bridge by guiding roots across a stream."},{"id":"D","text":"The Marrow Bridge is one of several bridges that are made of living roots."}]'::jsonb, 'published', 'original'),
+  ('76ead714-61a9-5e17-8c27-ffe08b8bf9b4', 'sat.rw.expression.synthesis', 5, 'While researching a topic, a student has taken the following notes:
+
+- The word "robot" comes from a 1920 play.
+- The play was written in Czech by Karel Čapek.
+- In Czech, *robota* means forced labor.
+- The robots in the play are not made of metal.
+- They look like human beings.', 'The student wants to explain the origin of the word "robot" to readers who do not know Czech. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"The robots in Karel Čapek''s play look like human beings and are not made of metal."},{"id":"B","text":"The word \"robot\" comes from *robota*, which was used in a 1920 play by Karel Čapek."},{"id":"C","text":"The word \"robot,\" first used in Karel Čapek''s 1920 play, comes from *robota*, the Czech word for forced labor."},{"id":"D","text":"In 1920, Karel Čapek wrote a play in Czech about robots that look like human beings."}]'::jsonb, 'published', 'original'),
+  ('ef49b096-f366-5472-b21b-5c0432f2deb2', 'sat.rw.expression.synthesis', 4, 'While researching a topic, a student has taken the following notes:
+
+- Two teams tested ways to keep fruit fresh without plastic.
+- Team 1 coated bananas with a thin layer of plant oil.
+- The bananas stayed fresh for 14 days.
+- Team 2 stored bananas in clay pots.
+- The bananas stayed fresh for 9 days.
+- Untreated bananas stayed fresh for 6 days.', 'The student wants to identify the more effective method and state how it compares with doing nothing. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"Bananas stored in clay pots stayed fresh for 9 days, compared with 6 days for untreated bananas."},{"id":"B","text":"A coating of plant oil kept bananas fresh for 14 days, longer than clay pots did."},{"id":"C","text":"Two teams found that bananas can be kept fresh without plastic for at least 9 days."},{"id":"D","text":"The plant-oil coating worked best, keeping bananas fresh for 14 days instead of the 6 days that untreated bananas lasted."}]'::jsonb, 'published', 'original'),
+  ('379299ad-c900-5e3c-9cd0-9e7fb1acf097', 'sat.rw.expression.synthesis', 5, 'While researching a topic, a student has taken the following notes:
+
+- Critic Paul Renner wrote in 1931 that photographs could never be art.
+- He said that a camera records what is there and chooses nothing.
+- Photographer Inge Halloran took 90 pictures of the same doorway in 1933.
+- Each picture used a different angle, hour, or lens.
+- No two of the pictures look alike.', 'The student wants to use Halloran''s project to respond to Renner''s argument. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"Renner claimed that a camera \"chooses nothing,\" but Halloran''s 90 different pictures of one doorway show how many choices a photographer makes."},{"id":"B","text":"Halloran took 90 pictures of the same doorway in 1933, two years after Renner wrote about photography."},{"id":"C","text":"Renner believed that photographs could never be art because a camera records only what is there."},{"id":"D","text":"Each of Halloran''s 90 pictures of a doorway used a different angle, hour, or lens."}]'::jsonb, 'published', 'original'),
+  ('b495dbd5-5e62-52fd-aa68-8170150fb5c0', 'sat.rw.expression.synthesis', 2, 'While researching a topic, a student has taken the following notes:
+
+- Mount Tarrow is 2,100 meters high.
+- Its trail is open from May to October.
+- Hikers need a permit.
+- Permits are free and are given out at the visitor center.', 'The student wants to tell hikers how to get a permit. Which choice most effectively uses relevant information from the notes to accomplish this goal?', 'choice', '[{"id":"A","text":"Hikers who want to climb Mount Tarrow need a permit."},{"id":"B","text":"Hikers can get a free permit for Mount Tarrow at the visitor center."},{"id":"C","text":"The trail on Mount Tarrow is open from May to October."},{"id":"D","text":"Mount Tarrow, which is 2,100 meters high, has a trail and a visitor center."}]'::jsonb, 'published', 'original')
 on conflict (id) do update set skill_id = excluded.skill_id, difficulty = excluded.difficulty, passage = excluded.passage, stem = excluded.stem, answer_format = excluded.answer_format, choices = excluded.choices, status = excluded.status;
 
 insert into public.question_keys (question_id, correct_answer, accepted_answers, explanation, explanations_i18n) values
@@ -1894,7 +2265,85 @@ insert into public.question_keys (question_id, correct_answer, accepted_answers,
   ('e23cf5d9-2122-5169-ae93-8fe62d9ce098', 'C', array[]::text[], 'The argument is about how audiences "in Hart''s own time" understood the plays. Letters from that time linking a character to a real minister show that they saw political meaning.', '{"ko":{"text":"주장은 \"in Hart''s own time\"의 관객이 희곡을 어떻게 이해했는지에 대한 거예요. 그때의 편지가 인물을 실제 장관과 연결했다면 정치적 의미를 보았다는 뜻이에요.","reviewed":false}}'::jsonb),
   ('199f7165-614d-538d-972b-3450f9241488', 'D', array[]::text[], 'If mint keeps butterflies away, cabbage next to mint should have fewer butterflies than cabbage without it. That is what this observation shows.', '{"ko":{"text":"박하가 나비를 쫓는다면 박하 옆 양배추에 나비가 더 적어야 해요. 이 관찰이 바로 그것을 보여 줘요.","reviewed":false}}'::jsonb),
   ('43f21159-2cf8-5365-bf19-af534d34105a', 'B', array[]::text[], 'A feature of the ground keeps its position relative to mountains. A patch that moves while the mountains stay in place behaves like a cloud.', '{"ko":{"text":"땅의 지형은 산과의 위치 관계가 변하지 않아요. 산은 그대로인데 어두운 부분이 움직인다면 구름처럼 행동하는 거예요.","reviewed":false}}'::jsonb),
-  ('09c3ff00-d5d9-5a75-ae82-d3d21fee16fc', 'D', array[]::text[], 'The argument has a condition: public thanks works better "only if" people already felt they belonged. Support must show an effect for established members and no effect for newcomers.', '{"ko":{"text":"주장에는 조건이 있어요. 이미 소속감을 느낀 사람에게 \"only if\", 곧 그럴 때만 공개적인 감사가 더 효과가 있어요. 근거는 오래된 회원에게는 효과가 있고 새로 온 사람에게는 없다는 것을 보여야 해요.","reviewed":false}}'::jsonb)
+  ('09c3ff00-d5d9-5a75-ae82-d3d21fee16fc', 'D', array[]::text[], 'The argument has a condition: public thanks works better "only if" people already felt they belonged. Support must show an effect for established members and no effect for newcomers.', '{"ko":{"text":"주장에는 조건이 있어요. 이미 소속감을 느낀 사람에게 \"only if\", 곧 그럴 때만 공개적인 감사가 더 효과가 있어요. 근거는 오래된 회원에게는 효과가 있고 새로 온 사람에게는 없다는 것을 보여야 해요.","reviewed":false}}'::jsonb),
+  ('dc27990c-42cb-5d8e-bb61-799b1cf03f48', 'B', array[]::text[], 'The claim needs a shorter bridge that cost more than a longer one. Cedar is 510 meters and cost \$58 million, while Birch is 650 meters and cost \$41 million, a difference of \$17 million.', '{"ko":{"text":"주장에는 더 짧은데 더 비싼 다리가 필요해요. 시더는 510미터에 \\$58 million, 버치는 650미터에 \\$41 million이고, 차이는 \\$17 million이에요.","reviewed":false}}'::jsonb),
+  ('f221cd65-79c9-5e89-a7b7-b50d3c0f86b0', 'C', array[]::text[], 'The statement has two parts. Lettuce (88% in light, 21% in darkness) challenges the belief about darkness. Onion (34% in light, 79% in darkness) shows that light does not always help.', '{"ko":{"text":"문장은 두 부분이에요. 상추(빛 88%, 어둠 21%)는 어둠이 더 좋다는 믿음에 도전해요. 양파(빛 34%, 어둠 79%)는 빛이 늘 도움이 되지는 않음을 보여 줘요.","reviewed":false}}'::jsonb),
+  ('bab35042-4f9b-56a2-9e9f-4e9e05cc7414', 'B', array[]::text[], 'Only one museum had a large increase: History went from 40,000 to 52,000, a rise of 12,000. Art and Maritime fell, and Science changed by only 500.', '{"ko":{"text":"크게 늘어난 박물관은 하나뿐이에요. 역사 박물관은 40,000명에서 52,000명으로 12,000명 늘었어요. 미술관과 해양 박물관은 줄었고, 과학관은 500명만 변했어요.","reviewed":false}}'::jsonb),
+  ('a38a4caf-d1d1-5362-be74-c98a49243e1f', 'D', array[]::text[], 'The engineers need strength at 500°C, so the column "after heating" matters. There M4 has 410, the highest value, and M2 falls to 280.', '{"ko":{"text":"기술자에게 필요한 것은 500°C에서의 강도이므로 \"after heating\" 열이 중요해요. 거기서 M4는 가장 높은 410이고 M2는 280으로 떨어져요.","reviewed":false}}'::jsonb),
+  ('1a463335-c10b-5125-9c3c-c09f5db1eb19', 'A', array[]::text[], 'To find who both heard and believed it, multiply: 25% of 80% is 20%, and 70% of 30% is 21%. These are almost equal, as the researchers said.', '{"ko":{"text":"듣고 믿은 비율을 구하려면 곱해요. 80%의 25%는 20%이고, 30%의 70%는 21%예요. 연구자들의 말대로 거의 같아요.","reviewed":false}}'::jsonb),
+  ('8efd0749-7535-5e1a-a8f4-72e46be294eb', 'C', array[]::text[], 'An exception must be a route on which the bus is faster. Only the stadium route fits: 25 minutes by bus and 30 minutes by tram.', '{"ko":{"text":"예외가 되려면 버스가 더 빠른 노선이어야 해요. 경기장 노선만 맞아요. 버스 25분, 트램 30분이에요.","reviewed":false}}'::jsonb),
+  ('c31952e3-1d15-56a2-a17c-98b6d05c6815', 'D', array[]::text[], 'Alford speaks about the time since 2010. In 2010, 2015, and 2020 the number of nests with chicks was 24 each time, although total nests rose from 32 to 60.', '{"ko":{"text":"앨퍼드는 2010년 이후를 말해요. 2010년, 2015년, 2020년에 새끼가 있는 둥지는 매번 24개였지만 전체 둥지는 32개에서 60개로 늘었어요.","reviewed":false}}'::jsonb),
+  ('e9a06bc5-cb7d-5733-9e61-64e85b15bb67', 'A', array[]::text[], 'Apple juice has 24 grams, which is more than iced tea (20) and close to cola (27). That shows it is not a low-sugar drink.', '{"ko":{"text":"사과 주스는 24그램으로 아이스티(20)보다 많고 콜라(27)에 가까워요. 설탕이 적은 음료가 아님을 보여 줘요.","reviewed":false}}'::jsonb),
+  ('98bab1ed-d49c-5cc8-95f3-d6c4f15c0cb1', 'C', array[]::text[], 'Find the gains: 18, 6, 16, and 5. Practice adds 12 points with the new lessons (18 − 6) and 11 with the old (16 − 5). The new lessons add only 2 points with practice (18 − 16) and 1 without (6 − 5).', '{"ko":{"text":"오른 점수를 구하면 18, 6, 16, 5예요. 연습의 효과는 새 수업에서 12점(18 − 6), 옛 수업에서 11점(16 − 5)이에요. 새 수업의 효과는 연습했을 때 2점(18 − 16), 하지 않았을 때 1점(6 − 5)뿐이에요.","reviewed":false}}'::jsonb),
+  ('2087ecdf-432f-52ec-8e4c-c7dd4200bb7b', 'D', array[]::text[], 'The idea links sales to weather, so the data must include rain. April had the most rain (85 mm) and the most sales, and June had the least of both (15 mm and 30 umbrellas).', '{"ko":{"text":"이 생각은 판매와 날씨를 연결하므로 비의 양이 들어가야 해요. 4월은 비(85 mm)와 판매가 모두 가장 많고, 6월은 둘 다 가장 적어요(15 mm와 우산 30개).","reviewed":false}}'::jsonb),
+  ('b4f871d2-d33a-55be-a7d5-32e008b4a5b8', 'A', array[]::text[], 'The statement links low forest in 1990 to later gains. Belmor (20 to 26) and Dunn (12 to 18) started lowest and rose, while Arda (60 to 48) and Cassa (45 to 44) started higher and fell.', '{"ko":{"text":"이 말은 1990년에 숲이 적었던 것과 그 뒤의 증가를 연결해요. 벨모어(20에서 26)와 던(12에서 18)은 가장 낮게 시작해 늘었고, 아르다(60에서 48)와 카사(45에서 44)는 더 높게 시작해 줄었어요.","reviewed":false}}'::jsonb),
+  ('77c860c6-0ec6-522f-adaa-41486d9759e2', 'D', array[]::text[], 'To show that size matters apart from waiting, compare clinics with equal waits and different sizes. North and South both had 35-minute waits, but 11% left South (900 patients) and only 4% left North (200 patients).', '{"ko":{"text":"대기 시간과 별도로 크기가 중요함을 보이려면 대기 시간은 같고 크기가 다른 병원을 견주어야 해요. 노스와 사우스는 둘 다 35분이지만, 사우스(900명)에서는 11%가 떠났고 노스(200명)에서는 4%만 떠났어요.","reviewed":false}}'::jsonb),
+  ('cad8dfe6-1298-52e7-a06a-c9fa13c66b4b', 'B', array[]::text[], 'The mural will be outside, so the outdoor column matters. Oro lasts 9 years there, compared with 7 for Vesper and 4 for Lumen.', '{"ko":{"text":"벽화는 바깥에 있으므로 실외 열이 중요해요. 오로는 9년을 가고, 베스퍼는 7년, 루멘은 4년이에요.","reviewed":false}}'::jsonb),
+  ('7a5c5e05-9f6e-5a11-a069-3134d1576f96', 'C', array[]::text[], 'Compare growth: cooking went from 40 to 330, which is 8.25 times as many. Science went from 310 to 760, about 2.5 times, and sports from 90 to 125. So cooking grew the fastest.', '{"ko":{"text":"늘어난 정도를 견줘요. 요리는 40개에서 330개로 8.25배가 되었어요. 과학은 310개에서 760개로 약 2.5배, 운동은 90개에서 125개예요. 그러니 요리가 가장 빨리 늘었어요.","reviewed":false}}'::jsonb),
+  ('2e2b5270-ca86-538b-b7bd-b6949e555e49', 'D', array[]::text[], 'The point needs both measures. The most wheat, 5.2 tons, came with 150 kilograms, but the highest profit, \$900, came with 100 kilograms.', '{"ko":{"text":"이 점을 보이려면 두 가지가 모두 필요해요. 밀은 150킬로그램일 때 5.2톤으로 가장 많았지만, 이익은 100킬로그램일 때 \\$900로 가장 높았어요.","reviewed":false}}'::jsonb),
+  ('876f13b0-a460-5225-90e6-5bf75c00ebe8', 'B', array[]::text[], '"In contrast" calls for species that did not change much. Marsh frogs went from 14 to 15 calls and stream frogs from 18 to 17, so their rates were nearly the same.', '{"ko":{"text":"\"In contrast\" 뒤에는 별로 변하지 않은 종이 와야 해요. 습지개구리는 14번에서 15번, 개울개구리는 18번에서 17번으로 거의 같았어요.","reviewed":false}}'::jsonb),
+  ('102badb7-6def-583b-b15a-7447ae9d4fec', 'C', array[]::text[], 'Subtract the margins: March gives 53 − 5 = 48, May gives 52 − 3 = 49, and July gives 54 − 2 = 52. Only July stays above 50 percent, so only it supports the word "most."', '{"ko":{"text":"오차 범위를 빼 봐요. 3월은 53 − 5 = 48, 5월은 52 − 3 = 49, 7월은 54 − 2 = 52예요. 7월만 50퍼센트를 넘으므로 \"most\"라는 말을 뒷받침해요.","reviewed":false}}'::jsonb),
+  ('c5c1ed9a-3947-5c74-a3c0-24a4aa400f7a', 'D', array[]::text[], 'The letters were in French, and the person describing them could not read French. That is an unlucky mismatch with bad results, so "Unfortunately" fits.', '{"ko":{"text":"편지는 프랑스어인데 설명을 쓴 사람은 프랑스어를 읽지 못했어요. 나쁜 결과를 낳은 불운한 일이므로 \"Unfortunately\"가 맞아요.","reviewed":false}}'::jsonb),
+  ('bc1b8e73-1890-5016-9a93-07dc55a0b450', 'A', array[]::text[], 'The first sentence says she knows some lies are harmful. The second strengthens this by noting how much space she gives to harmful lies. "Indeed" introduces such stronger support.', '{"ko":{"text":"첫 문장은 해로운 거짓말도 있음을 그녀가 안다고 해요. 두 번째 문장은 그런 거짓말에 많은 분량을 썼다며 이를 더 강하게 뒷받침해요. \"Indeed\"가 이런 강조를 이끌어요.","reviewed":false}}'::jsonb),
+  ('69c9bf74-7487-588c-8af7-989d31478266', 'C', array[]::text[], 'Both sentences give the same reason for floating, lower density than water. "Similarly" connects two cases that are alike.', '{"ko":{"text":"두 문장 모두 물보다 밀도가 낮다는 같은 까닭을 들어요. \"Similarly\"는 서로 닮은 두 경우를 이어 줘요.","reviewed":false}}'::jsonb),
+  ('cf2bb1a5-cd3a-5c00-ab20-da9c0909ab9f', 'D', array[]::text[], 'The discovered damage caused the long delay. "Consequently" shows that the second event is a result of the first.', '{"ko":{"text":"발견된 손상 때문에 공사가 오래 걸렸어요. \"Consequently\"는 뒤의 일이 앞일의 결과임을 나타내요.","reviewed":false}}'::jsonb),
+  ('e3ecc2fe-c82d-5594-9f01-add1ab76851f', 'B', array[]::text[], 'The poems look irregular on the page, but read aloud they are full of rhymes. "However" marks this contrast between looking and listening.', '{"ko":{"text":"종이 위에서는 들쭉날쭉해 보이지만 소리 내어 읽으면 운이 가득해요. \"However\"는 눈으로 보는 것과 듣는 것의 대조를 나타내요.","reviewed":false}}'::jsonb),
+  ('e751f340-0752-50b6-ba58-c9ca7d85ff8f', 'A', array[]::text[], 'Forgetting the umbrella caused Rosa to get wet. "As a result" shows cause and effect.', '{"ko":{"text":"우산을 잊은 것이 젖은 까닭이에요. \"As a result\"는 원인과 결과를 나타내요.","reviewed":false}}'::jsonb),
+  ('04ce1652-4f3b-5aea-b924-c314085e2e50', 'D', array[]::text[], 'The sentences list what the mother does in order: she guards, digs, and carries. "Then" introduces the next step.', '{"ko":{"text":"문장들은 어미가 하는 일을 순서대로 말해요. 지키고, 파내고, 옮겨요. \"Then\"은 다음 단계를 이끌어요.","reviewed":false}}'::jsonb),
+  ('021220bc-adb7-5018-8d8d-c9d93ecd22fa', 'C', array[]::text[], 'The author accepts the fact that the dam has not failed but argues that it does not predict the future. "Still" allows a point while introducing one that limits it.', '{"ko":{"text":"글쓴이는 댐이 무너진 적 없다는 사실을 받아들이면서도 그것이 미래를 말해 주지 않는다고 해요. \"Still\"은 앞말을 인정하면서 그것을 제한하는 말을 이끌어요.","reviewed":false}}'::jsonb),
+  ('5e1711d3-1519-5db8-aea8-adda7f81bb44', 'B', array[]::text[], 'The first sentence says what he does not do, and the second says what he does in its place. "Instead" shows this replacement.', '{"ko":{"text":"첫 문장은 하지 않는 일을, 두 번째 문장은 그 자리에 하는 일을 말해요. \"Instead\"가 이 대체 관계를 나타내요.","reviewed":false}}'::jsonb),
+  ('cb7044c2-4935-537d-b53d-21a72eb8b6f7', 'A', array[]::text[], 'The last sentence gives a striking number that strengthens the point about how little each flower produces. "In fact" introduces such emphasis.', '{"ko":{"text":"마지막 문장은 꽃 하나에서 얼마나 조금 나오는지를 강조하는 놀라운 숫자를 말해요. \"In fact\"는 이런 강조를 이끌어요.","reviewed":false}}'::jsonb),
+  ('38583bd6-a1c2-5ab9-964a-7c513b8dfede', 'D', array[]::text[], 'The patients are a problem for the old view, and that problem explains why researchers changed their description. "For this reason" connects the cause with the change.', '{"ko":{"text":"그 환자들은 예전 관점의 문제이고, 이 문제 때문에 연구자들이 설명을 바꾸었어요. \"For this reason\"은 까닭과 변화를 이어 줘요.","reviewed":false}}'::jsonb),
+  ('7ecba3c4-5125-51d1-8339-e405e2cac355', 'C', array[]::text[], 'The second sentence gives a specific case of bamboo growing quickly. "For example" introduces a specific case.', '{"ko":{"text":"두 번째 문장은 빨리 자라는 대나무의 구체적인 경우를 말해요. \"For example\"은 구체적인 예를 이끌어요.","reviewed":false}}'::jsonb),
+  ('11c621c4-c455-52cf-a1e5-b89fa4ea9cac', 'B', array[]::text[], 'We would expect the music school to choose the sister, who could read and write music. It chose Nilo, which is surprising, so "Nonetheless" fits.', '{"ko":{"text":"악보를 읽고 쓸 줄 아는 여동생이 뽑히리라 예상할 만해요. 그런데 닐로가 뽑혔으니 뜻밖이고, \"Nonetheless\"가 맞아요.","reviewed":false}}'::jsonb),
+  ('5aae6a5f-9db6-5e5b-9cc0-20144c95df31', 'D', array[]::text[], 'The sentence just before the blank gives a weakness: almost no response in younger adults. Officials recommended the vaccine in spite of that, so "Even so" is correct.', '{"ko":{"text":"빈칸 바로 앞 문장은 젊은 어른에게 거의 반응이 없었다는 약점이에요. 당국은 그런데도 백신을 권했으므로 \"Even so\"가 맞아요.","reviewed":false}}'::jsonb),
+  ('74780d87-5b5c-52aa-b390-4180fc63816a', 'A', array[]::text[], 'The first sentence lists features, and the second sums up what they mean together. "In short" introduces a brief summary.', '{"ko":{"text":"첫 문장은 특징을 늘어놓고, 두 번째는 그것이 무엇을 뜻하는지 요약해요. \"In short\"는 짧은 요약을 이끌어요.","reviewed":false}}'::jsonb),
+  ('935efd4e-5c19-5fda-a222-4b62efabbf62', 'C', array[]::text[], 'The first two sentences give fears and expectations. The third gives what truly happened, which was the opposite, so "In reality" fits.', '{"ko":{"text":"앞의 두 문장은 걱정과 예상이에요. 세 번째는 실제로 일어난 반대되는 일이므로 \"In reality\"가 맞아요.","reviewed":false}}'::jsonb),
+  ('85b953cc-a094-5ed3-b34a-822661fc7e50', 'B', array[]::text[], 'One sentence gives an advantage of speed and the next gives a risk of the same speed. "At the same time" can present a second side that is also true.', '{"ko":{"text":"한 문장은 속도의 장점을, 다음 문장은 같은 속도의 위험을 말해요. \"At the same time\"은 함께 참인 다른 면을 보여 줄 때 쓸 수 있어요.","reviewed":false}}'::jsonb),
+  ('13961f82-a954-59e0-8ac4-347a774b5f40', 'D', array[]::text[], 'The text gives the steps in order, and the last sentence describes the state of the fibers after the final step. "By the end" fits this order.', '{"ko":{"text":"글은 단계를 순서대로 말하고, 마지막 문장은 끝 단계 뒤의 섬유 상태를 설명해요. \"By the end\"가 이 순서에 맞아요.","reviewed":false}}'::jsonb),
+  ('615bab0d-b8d6-5926-8dad-d412a64b0e3a', 'C', array[]::text[], 'The first sentences make the villages seem like one community. The last lists what they keep separate, which contrasts with that impression, so "Yet" is correct.', '{"ko":{"text":"앞 문장들은 두 마을을 하나처럼 보이게 해요. 마지막은 따로 지키는 것을 늘어놓아 그 인상과 대조되므로 \"Yet\"이 맞아요.","reviewed":false}}'::jsonb),
+  ('3d6edb6c-1409-5d29-b11f-12bdb496429c', 'A', array[]::text[], 'The two opening times are different: ten o''clock and eight. "However" marks the contrast.', '{"ko":{"text":"문을 여는 시간이 열 시와 여덟 시로 달라요. \"However\"가 이 대조를 나타내요.","reviewed":false}}'::jsonb),
+  ('0d3b84c9-600d-5e59-b11c-cd74b9b1cf47', 'B', array[]::text[], 'The second sentence rules out two explanations, and the third gives the correct one. "Rather" replaces a wrong idea with the right one.', '{"ko":{"text":"두 번째 문장은 두 가지 설명을 부정하고, 세 번째는 맞는 설명을 말해요. \"Rather\"는 틀린 생각을 맞는 생각으로 바꿀 때 써요.","reviewed":false}}'::jsonb),
+  ('48bc2c0a-f381-5a72-be7f-cc702222ae1e', 'D', array[]::text[], 'The first sentences describe a chain of events, and the last states what the chain amounts to. "In this way" points back to the process just described.', '{"ko":{"text":"앞 문장들은 이어지는 일들을 설명하고, 마지막은 그것이 무엇을 뜻하는지 말해요. \"In this way\"는 방금 설명한 과정을 가리켜요.","reviewed":false}}'::jsonb),
+  ('8b8031f0-e879-5466-b084-67c3abdd3405', 'C', array[]::text[], 'Glass keeps its quality, and plastic loses it. "By contrast" marks the difference between the two materials.', '{"ko":{"text":"유리는 질이 그대로이고 플라스틱은 떨어져요. \"By contrast\"가 두 재료의 차이를 나타내요.","reviewed":false}}'::jsonb),
+  ('ae141b4d-fbca-521a-9efb-daf8e740ac47', 'A', array[]::text[], 'The word "first" in the second sentence signals a time order. "Later" introduces what historians noticed afterward.', '{"ko":{"text":"두 번째 문장의 \"first\"는 시간 순서를 알려 줘요. \"Later\"는 역사가들이 그 뒤에 알아차린 것을 이끌어요.","reviewed":false}}'::jsonb),
+  ('03fe5298-1086-57ba-9ebf-6e2f2b9e7770', 'C', array[]::text[], 'The first sentence gives a general aim, learning how owls communicate. The second narrows it to one exact question. "More specifically" moves from general to exact.', '{"ko":{"text":"첫 문장은 올빼미의 소통을 알려는 넓은 목적을 말해요. 두 번째는 그것을 정확한 질문 하나로 좁혀요. \"More specifically\"는 넓은 내용에서 구체적인 내용으로 옮겨 갈 때 써요.","reviewed":false}}'::jsonb),
+  ('d123a87b-bfca-555f-827a-73ebf94b30a6', 'D', array[]::text[], 'The text moves from a disadvantage, slow drying, to an advantage, strong reflection. "On the other hand" introduces the opposite side.', '{"ko":{"text":"글은 늦게 마른다는 단점에서 빛을 잘 반사한다는 장점으로 옮겨 가요. \"On the other hand\"는 반대쪽 면을 이끌어요.","reviewed":false}}'::jsonb),
+  ('54a655fb-08e1-57b7-85bd-3ad1454560e8', 'A', array[]::text[], 'Brandt did one test and then a second one. "Next" shows the order of the steps. The result was the same both times, so a contrast word would be wrong.', '{"ko":{"text":"브란트는 시험을 한 번 하고 이어서 두 번째를 했어요. \"Next\"는 단계의 순서를 나타내요. 두 번 다 결과가 같았으므로 대조를 나타내는 말은 맞지 않아요.","reviewed":false}}'::jsonb),
+  ('c71862ac-a78d-5b5a-8dc6-42568dc42d9e', 'C', array[]::text[], 'The residents did many things to get a bus line, but nothing changed. "Despite these efforts" refers to those actions and shows the disappointing result.', '{"ko":{"text":"주민들은 버스 노선을 얻으려고 많은 일을 했지만 달라진 것이 없어요. \"Despite these efforts\"는 그 행동들을 가리키며 실망스러운 결과를 나타내요.","reviewed":false}}'::jsonb),
+  ('2c7ed773-133c-5f54-b2e5-a3904e8f191f', 'B', array[]::text[], 'The sentence before says the dictionaries differ, and then each one is described in turn. "Meanwhile" can move from one of two contrasted subjects to the other.', '{"ko":{"text":"앞 문장은 두 사전이 다르다고 하고, 이어서 하나씩 설명해요. \"Meanwhile\"은 대조되는 두 대상 가운데 하나에서 다른 하나로 옮겨 갈 때 쓸 수 있어요.","reviewed":false}}'::jsonb),
+  ('2968b039-f53a-554a-842c-7fe1334fab97', 'D', array[]::text[], 'These languages need accent marks, and typing one made the app crash. So people writing in them could not use it. "Therefore" introduces this result.', '{"ko":{"text":"이 언어들은 강세 부호가 필요한데 그것을 치면 앱이 멈췄어요. 그래서 그 언어로 쓰는 사람들은 앱을 쓸 수 없었어요. \"Therefore\"가 이 결과를 이끌어요.","reviewed":false}}'::jsonb),
+  ('03685281-6686-518f-91cb-9fbf4178b30d', 'C', array[]::text[], 'The goal needs the two methods and the two construction times. The dates give 8 years (1801 to 1809) and 3 years (1822 to 1825), and only one choice joins each time with its method.', '{"ko":{"text":"목표에는 두 가지 방법과 두 공사 기간이 필요해요. 연도로 보면 8년(1801년부터 1809년)과 3년(1822년부터 1825년)이고, 기간과 방법을 함께 말하는 선택지는 하나뿐이에요.","reviewed":false}}'::jsonb),
+  ('cfe57984-a434-59db-8684-610b28306c65', 'A', array[]::text[], 'The audience does not know tidal turbines, so the sentence must explain what they are. It must also give an advantage over wind turbines. Only one choice does both.', '{"ko":{"text":"듣는 사람은 조류 터빈을 모르므로 그것이 무엇인지 설명해야 해요. 풍력 터빈보다 나은 점도 말해야 해요. 둘 다 하는 선택지는 하나뿐이에요.","reviewed":false}}'::jsonb),
+  ('73237cae-6852-5f2d-948f-43282ff219e7', 'D', array[]::text[], 'The goal is the source of the materials. The correct sentence names the material, broken bottles, and the place, nearby beaches.', '{"ko":{"text":"목표는 재료가 어디에서 왔는지를 말하는 거예요. 정답은 깨진 병이라는 재료와 근처 해변이라는 곳을 모두 말해요.","reviewed":false}}'::jsonb),
+  ('f1d45716-e4a6-51e4-811d-7d44d47bcd66', 'B', array[]::text[], 'The goal has two parts: the findings and a result that limits their importance. Better attention is the main finding, and equal test scores are the limit.', '{"ko":{"text":"목표는 두 부분이에요. 연구 결과와 그 중요성을 제한하는 결과예요. 집중이 나아진 것이 주된 결과이고, 시험 점수가 같았다는 것이 한계예요.","reviewed":false}}'::jsonb),
+  ('1d6eb8a6-3547-5441-a462-370dd5227c26', 'D', array[]::text[], 'To correct a misunderstanding, the sentence must give the wrong idea (a jellyfish) and the truth (a group of small animals). One choice contains both.', '{"ko":{"text":"오해를 바로잡으려면 잘못된 생각(해파리)과 사실(작은 동물들의 무리)을 모두 말해야 해요. 둘 다 있는 선택지는 하나예요.","reviewed":false}}'::jsonb),
+  ('058991ff-11cc-5e2a-be5d-2c28f6d9a367', 'C', array[]::text[], 'A challenge needs both sides. Arnaud says the spices show only what families wanted others to think; Vos''s records show that they truly bought them. The correct choice sets the two against each other.', '{"ko":{"text":"도전을 설명하려면 양쪽이 필요해요. 아르노는 향신료가 남에게 보이고 싶던 모습일 뿐이라고 하고, 포스의 기록은 실제로 샀다는 것을 보여 줘요. 정답은 이 둘을 맞세워요.","reviewed":false}}'::jsonb),
+  ('acaa9bce-4174-52aa-8889-c7ae75359f32', 'A', array[]::text[], 'The goal is size. "The heaviest parrot in the world" is the only information in the notes about how big the bird is.', '{"ko":{"text":"목표는 크기예요. 메모에서 새가 얼마나 큰지 알려 주는 정보는 \"The heaviest parrot in the world\"뿐이에요.","reviewed":false}}'::jsonb),
+  ('b71b757f-e4f4-5360-8631-c996ed1a1563', 'B', array[]::text[], 'The unusual feature is that there are no hallways, and the reason is that Kaya wanted students outdoors between classes. The correct choice connects them with "Because."', '{"ko":{"text":"특별한 점은 복도가 없다는 것이고, 까닭은 카야가 수업 사이에 학생들이 바깥에 있기를 바랐다는 거예요. 정답은 둘을 \"Because\"로 이어 줘요.","reviewed":false}}'::jsonb),
+  ('efa490fb-4dac-591c-95a8-d96b148792b8', 'D', array[]::text[], 'Two things are required: a similarity (hard skeletons) and the difference in energy (algae or tiny animals). Only one choice has both.', '{"ko":{"text":"두 가지가 필요해요. 공통점(단단한 뼈대)과 에너지의 차이(조류 또는 작은 동물)예요. 둘 다 있는 선택지는 하나뿐이에요.","reviewed":false}}'::jsonb),
+  ('f96c751c-0b4d-5e49-be52-690ec1ed1f8f', 'C', array[]::text[], 'Showing growth requires a beginning and a later point. The correct choice gives both: 12 kites in 1974 and more than 3,000 in 2023.', '{"ko":{"text":"커졌음을 보이려면 처음과 나중이 모두 필요해요. 정답은 1974년의 12개와 2023년의 3,000개 이상을 함께 말해요.","reviewed":false}}'::jsonb),
+  ('bd70d515-c519-570a-96e1-ece657b4c469', 'A', array[]::text[], 'The argument is about people who might not see art otherwise. The figure that supports it is the 64 percent who had never visited an art museum.', '{"ko":{"text":"이 주장은 다른 방법으로는 미술을 보지 못할 사람에 대한 것이에요. 그것을 뒷받침하는 숫자는 미술관에 가 본 적이 없는 64퍼센트예요.","reviewed":false}}'::jsonb),
+  ('9e375fd1-d75a-58c9-b99c-df17e8d0fae0', 'B', array[]::text[], 'The sentence must say who Whitlock was and show lasting influence. "Inventor" and her dates introduce her, and "still the basis of locks used in banks today" shows the influence.', '{"ko":{"text":"문장은 휘틀록이 누구인지와 오래 이어진 영향을 모두 보여야 해요. \"Inventor\"와 연도가 그녀를 소개하고, \"still the basis of locks used in banks today\"가 영향을 보여 줘요.","reviewed":false}}'::jsonb),
+  ('2671971c-ae48-5f9a-9f51-8fcf41311daa', 'C', array[]::text[], 'The key word in the goal is "require." Tuyuca speakers "may not leave it out," but English speakers can. The correct choice shows this with "must" and "may ... or not at all."', '{"ko":{"text":"목표의 핵심어는 \"require\"예요. 투유카어는 \"may not leave it out\", 곧 빼놓을 수 없지만 영어는 빼놓을 수 있어요. 정답은 \"must\"와 \"may ... or not at all\"로 이 차이를 보여 줘요.","reviewed":false}}'::jsonb),
+  ('5124fdf4-b1b6-5299-a6fe-3dbf92386136', 'D', array[]::text[], 'The goal needs a problem and the response to it. The problem is sinking houses, and the response is tall posts that keep heat away from the ground.', '{"ko":{"text":"목표에는 문제와 대응이 모두 필요해요. 문제는 집이 가라앉는 것이고, 대응은 열이 땅에 닿지 않게 하는 높은 기둥이에요.","reviewed":false}}'::jsonb),
+  ('16939419-3ffd-5346-ab6f-8c4f3b247e8a', 'A', array[]::text[], 'Evidence of a misunderstanding needs the critics'' belief and a fact that contradicts it. Morel''s own statement about cost is that fact.', '{"ko":{"text":"오해했다는 증거를 보이려면 비평가의 생각과 그에 어긋나는 사실이 필요해요. 비용에 대한 모렐 자신의 말이 그 사실이에요.","reviewed":false}}'::jsonb),
+  ('e2252ac3-c148-5dcf-83ad-357a667917ae', 'C', array[]::text[], 'The goal is to explain the method. The correct sentence gives every step: standing on its head in fog, water collecting on its back, and water reaching its mouth.', '{"ko":{"text":"목표는 방법을 설명하는 거예요. 정답은 안개 속에서 물구나무를 서고, 등에 물이 모이고, 입에 닿는 모든 단계를 말해요.","reviewed":false}}'::jsonb),
+  ('12ac8f1f-1f35-535e-b249-e3909a1ee874', 'B', array[]::text[], 'To explain why the method satisfied people, the sentence must link the worry (being tracked) to the feature that removes it (cables cannot tell cars apart). Only one choice includes that feature.', '{"ko":{"text":"왜 만족했는지 설명하려면 걱정(추적당하는 것)과 그것을 없애는 특징(전선은 차를 구별하지 못함)을 이어야 해요. 그 특징이 있는 선택지는 하나뿐이에요.","reviewed":false}}'::jsonb),
+  ('479501a2-8353-5960-8cda-80f7113024d1', 'D', array[]::text[], 'A contrast needs both sets of rings and a way in which they differ. The correct choice compares their brightness and their materials.', '{"ko":{"text":"대조하려면 두 고리와 서로 다른 점이 모두 필요해요. 정답은 밝기와 재료를 견줘요.","reviewed":false}}'::jsonb),
+  ('57aa7bf6-a1a4-520e-a72d-cfc3ffd4d4b7', 'A', array[]::text[], 'Three things must be connected: the problem (water gets in the way), the animal (the mussel), and the solution (a similar molecule). Only one choice connects all of them.', '{"ko":{"text":"세 가지를 이어야 해요. 문제(물이 끼어듦), 동물(홍합), 해결책(비슷한 분자)이에요. 모두 이어 주는 선택지는 하나뿐이에요.","reviewed":false}}'::jsonb),
+  ('fb433e1e-2112-5432-930d-cb3764af9c73', 'C', array[]::text[], 'The goal asks for a time. Only the choice with the year 2009 tells when the first shop opened.', '{"ko":{"text":"목표는 때를 말하는 거예요. 2009년이라는 해가 있는 선택지만 첫 가게를 연 때를 알려 줘요.","reviewed":false}}'::jsonb),
+  ('fc611bbd-cad0-54ed-a0bc-1d92b0ba1040', 'D', array[]::text[], 'Data that support the idea must compare farms with and without hedges. The two figures, 48 percent and 5 percent, make the importance of hedges clear.', '{"ko":{"text":"이 생각을 뒷받침하는 자료는 산울타리가 있는 농장과 없는 농장을 견주어야 해요. 48퍼센트와 5퍼센트라는 두 숫자가 중요성을 분명히 보여 줘요.","reviewed":false}}'::jsonb),
+  ('d56c879a-0f5e-55bb-9d7a-51fae98fce37', 'B', array[]::text[], 'Structure means how the book is built (chapters that get shorter), and plot means what happens (the loss of sight). The words "much as" connect the two.', '{"ko":{"text":"구조는 책이 짜인 방식(점점 짧아지는 장)이고, 줄거리는 일어나는 일(시력을 잃음)이에요. \"much as\"라는 말이 둘을 이어 줘요.","reviewed":false}}'::jsonb),
+  ('2da49cb2-ae8c-52d1-8d64-21b786236b25', 'A', array[]::text[], 'The comparison needs a time for each bread: about 24 hours and about 2 hours. Only one choice gives both times.', '{"ko":{"text":"견주려면 두 빵의 시간이 모두 필요해요. 약 24시간과 약 2시간이에요. 두 시간이 모두 있는 선택지는 하나예요.","reviewed":false}}'::jsonb),
+  ('3570dc37-c248-5ebd-85a5-744aa72db4f5', 'C', array[]::text[], 'The predicted harm was a fall in sales, and sales rose 9 percent instead. To avoid overstating, the sentence must add that the rest of the city rose about as much (10 percent), so the ban is not given credit.', '{"ko":{"text":"예상한 해는 매출이 떨어지는 것이었지만 오히려 9퍼센트 올랐어요. 부풀리지 않으려면 나머지 지역도 비슷하게(10퍼센트) 올랐다고 덧붙여, 금지 덕분이라고 하지 않아야 해요.","reviewed":false}}'::jsonb),
+  ('a64d92d9-384c-583a-afc3-70f11b8bdb9d', 'D', array[]::text[], 'The goal asks why. The note about the French teacher gives the reason, and the correct choice joins it to the relationship with "because."', '{"ko":{"text":"목표는 까닭을 묻고 있어요. 프랑스인 교사에 대한 메모가 까닭이고, 정답은 그것을 \"because\"로 두 언어의 관계와 이어 줘요.","reviewed":false}}'::jsonb),
+  ('d7f0562c-9e24-54c4-a1cd-03e877312d73', 'B', array[]::text[], 'An explanation of "how" must give the chain: warm winter, no ice, no new wolves, a less healthy group. Only one choice keeps the whole chain.', '{"ko":{"text":"어떻게 영향을 주는지 설명하려면 이어지는 단계가 필요해요. 따뜻한 겨울, 얼음 없음, 새 늑대 없음, 덜 건강한 무리예요. 모든 단계가 있는 선택지는 하나뿐이에요.","reviewed":false}}'::jsonb),
+  ('bef8d0e0-82d6-5cfe-b11d-61b7fcaf099a', 'A', array[]::text[], 'An advantage is something good. Growing stronger with age is good for a bridge, while taking 20 years to become usable is not.', '{"ko":{"text":"장점은 좋은 점이에요. 나이가 들수록 튼튼해지는 것은 다리에 좋은 점이지만, 쓸 수 있기까지 20년이 걸리는 것은 그렇지 않아요.","reviewed":false}}'::jsonb),
+  ('76ead714-61a9-5e17-8c27-ffe08b8bf9b4', 'C', array[]::text[], 'Readers who do not know Czech need the meaning of *robota*. The correct choice gives the play, the source word, and its meaning, forced labor.', '{"ko":{"text":"체코어를 모르는 독자에게는 *robota*의 뜻이 필요해요. 정답은 희곡, 바탕이 된 말, 그리고 강제 노동이라는 뜻을 모두 말해요.","reviewed":false}}'::jsonb),
+  ('ef49b096-f366-5472-b21b-5c0432f2deb2', 'D', array[]::text[], 'The more effective method is the oil coating (14 days, not 9). Doing nothing gave 6 days. The correct choice names the method and gives both figures.', '{"ko":{"text":"더 효과적인 방법은 기름을 입히는 것이에요(9일이 아니라 14일). 아무것도 하지 않으면 6일이었어요. 정답은 방법과 두 숫자를 모두 말해요.","reviewed":false}}'::jsonb),
+  ('379299ad-c900-5e3c-9cd0-9e7fb1acf097', 'A', array[]::text[], 'Renner''s argument depends on the idea that a camera makes no choices. Halloran''s project answers this directly, because angle, hour, and lens are choices that made all 90 pictures different.', '{"ko":{"text":"레너의 주장은 카메라가 아무것도 고르지 않는다는 생각에 기대고 있어요. 각도와 시간과 렌즈는 90장을 모두 다르게 만든 선택이므로, 할로런의 작업은 이 생각에 직접 답해요.","reviewed":false}}'::jsonb),
+  ('b495dbd5-5e62-52fd-aa68-8170150fb5c0', 'B', array[]::text[], 'The goal is how to get a permit. The correct choice gives the place, the visitor center, and adds that the permit is free.', '{"ko":{"text":"목표는 허가증을 받는 방법이에요. 정답은 방문자 센터라는 장소를 말하고 무료라는 점도 덧붙여요.","reviewed":false}}'::jsonb)
 on conflict (question_id) do update set correct_answer = excluded.correct_answer, accepted_answers = excluded.accepted_answers, explanation = excluded.explanation, explanations_i18n = case
   when question_keys.explanation is distinct from excluded.explanation then excluded.explanations_i18n
   else question_keys.explanations_i18n || excluded.explanations_i18n || coalesce((
@@ -2907,5 +3356,191 @@ insert into public.question_misconceptions (question_id, misconception_id, choic
   ('43f21159-2cf8-5365-bf19-af534d34105a', 'sat.rw.info.evidence-textual.topic-match-only', 'D'),
   ('09c3ff00-d5d9-5a75-ae82-d3d21fee16fc', 'sat.rw.info.evidence-textual.ignores-claim-scope', 'A'),
   ('09c3ff00-d5d9-5a75-ae82-d3d21fee16fc', 'sat.rw.info.evidence-textual.topic-match-only', 'B'),
-  ('09c3ff00-d5d9-5a75-ae82-d3d21fee16fc', 'sat.rw.info.evidence-textual.weakens-instead', 'C')
+  ('09c3ff00-d5d9-5a75-ae82-d3d21fee16fc', 'sat.rw.info.evidence-textual.weakens-instead', 'C'),
+  ('dc27990c-42cb-5d8e-bb61-799b1cf03f48', 'sat.rw.info.evidence-quantitative.true-but-irrelevant', 'A'),
+  ('dc27990c-42cb-5d8e-bb61-799b1cf03f48', 'sat.rw.info.evidence-quantitative.wrong-comparison', 'C'),
+  ('dc27990c-42cb-5d8e-bb61-799b1cf03f48', 'sat.rw.info.evidence-quantitative.misreads-axis', 'D'),
+  ('f221cd65-79c9-5e89-a7b7-b50d3c0f86b0', 'sat.rw.info.evidence-quantitative.true-but-irrelevant', 'A'),
+  ('f221cd65-79c9-5e89-a7b7-b50d3c0f86b0', 'sat.rw.info.evidence-quantitative.misreads-axis', 'D'),
+  ('bab35042-4f9b-56a2-9e9f-4e9e05cc7414', 'sat.rw.info.evidence-quantitative.true-but-irrelevant', 'A'),
+  ('bab35042-4f9b-56a2-9e9f-4e9e05cc7414', 'sat.rw.info.evidence-quantitative.wrong-comparison', 'C'),
+  ('bab35042-4f9b-56a2-9e9f-4e9e05cc7414', 'sat.rw.info.evidence-quantitative.misreads-axis', 'D'),
+  ('a38a4caf-d1d1-5362-be74-c98a49243e1f', 'sat.rw.info.evidence-quantitative.misreads-axis', 'A'),
+  ('a38a4caf-d1d1-5362-be74-c98a49243e1f', 'sat.rw.info.evidence-quantitative.true-but-irrelevant', 'B'),
+  ('a38a4caf-d1d1-5362-be74-c98a49243e1f', 'sat.rw.info.evidence-quantitative.wrong-comparison', 'C'),
+  ('1a463335-c10b-5125-9c3c-c09f5db1eb19', 'sat.rw.info.evidence-quantitative.wrong-comparison', 'B'),
+  ('1a463335-c10b-5125-9c3c-c09f5db1eb19', 'sat.rw.info.evidence-quantitative.misreads-axis', 'C'),
+  ('8efd0749-7535-5e1a-a8f4-72e46be294eb', 'sat.rw.info.evidence-quantitative.wrong-comparison', 'A'),
+  ('8efd0749-7535-5e1a-a8f4-72e46be294eb', 'sat.rw.info.evidence-quantitative.true-but-irrelevant', 'B'),
+  ('8efd0749-7535-5e1a-a8f4-72e46be294eb', 'sat.rw.info.evidence-quantitative.misreads-axis', 'D'),
+  ('c31952e3-1d15-56a2-a17c-98b6d05c6815', 'sat.rw.info.evidence-quantitative.true-but-irrelevant', 'A'),
+  ('c31952e3-1d15-56a2-a17c-98b6d05c6815', 'sat.rw.info.evidence-quantitative.misreads-axis', 'B'),
+  ('c31952e3-1d15-56a2-a17c-98b6d05c6815', 'sat.rw.info.evidence-quantitative.wrong-comparison', 'C'),
+  ('e9a06bc5-cb7d-5733-9e61-64e85b15bb67', 'sat.rw.info.evidence-quantitative.true-but-irrelevant', 'B'),
+  ('e9a06bc5-cb7d-5733-9e61-64e85b15bb67', 'sat.rw.info.evidence-quantitative.misreads-axis', 'C'),
+  ('e9a06bc5-cb7d-5733-9e61-64e85b15bb67', 'sat.rw.info.evidence-quantitative.wrong-comparison', 'D'),
+  ('98bab1ed-d49c-5cc8-95f3-d6c4f15c0cb1', 'sat.rw.info.evidence-quantitative.true-but-irrelevant', 'A'),
+  ('98bab1ed-d49c-5cc8-95f3-d6c4f15c0cb1', 'sat.rw.info.evidence-quantitative.misreads-axis', 'D'),
+  ('2087ecdf-432f-52ec-8e4c-c7dd4200bb7b', 'sat.rw.info.evidence-quantitative.misreads-axis', 'A'),
+  ('2087ecdf-432f-52ec-8e4c-c7dd4200bb7b', 'sat.rw.info.evidence-quantitative.wrong-comparison', 'B'),
+  ('2087ecdf-432f-52ec-8e4c-c7dd4200bb7b', 'sat.rw.info.evidence-quantitative.true-but-irrelevant', 'C'),
+  ('b4f871d2-d33a-55be-a7d5-32e008b4a5b8', 'sat.rw.info.evidence-quantitative.true-but-irrelevant', 'B'),
+  ('b4f871d2-d33a-55be-a7d5-32e008b4a5b8', 'sat.rw.info.evidence-quantitative.misreads-axis', 'D'),
+  ('77c860c6-0ec6-522f-adaa-41486d9759e2', 'sat.rw.info.evidence-quantitative.true-but-irrelevant', 'A'),
+  ('77c860c6-0ec6-522f-adaa-41486d9759e2', 'sat.rw.info.evidence-quantitative.wrong-comparison', 'B'),
+  ('77c860c6-0ec6-522f-adaa-41486d9759e2', 'sat.rw.info.evidence-quantitative.misreads-axis', 'C'),
+  ('cad8dfe6-1298-52e7-a06a-c9fa13c66b4b', 'sat.rw.info.evidence-quantitative.true-but-irrelevant', 'A'),
+  ('cad8dfe6-1298-52e7-a06a-c9fa13c66b4b', 'sat.rw.info.evidence-quantitative.misreads-axis', 'C'),
+  ('cad8dfe6-1298-52e7-a06a-c9fa13c66b4b', 'sat.rw.info.evidence-quantitative.wrong-comparison', 'D'),
+  ('7a5c5e05-9f6e-5a11-a069-3134d1576f96', 'sat.rw.info.evidence-quantitative.true-but-irrelevant', 'A'),
+  ('7a5c5e05-9f6e-5a11-a069-3134d1576f96', 'sat.rw.info.evidence-quantitative.wrong-comparison', 'B'),
+  ('7a5c5e05-9f6e-5a11-a069-3134d1576f96', 'sat.rw.info.evidence-quantitative.misreads-axis', 'D'),
+  ('2e2b5270-ca86-538b-b7bd-b6949e555e49', 'sat.rw.info.evidence-quantitative.true-but-irrelevant', 'A'),
+  ('2e2b5270-ca86-538b-b7bd-b6949e555e49', 'sat.rw.info.evidence-quantitative.misreads-axis', 'B'),
+  ('2e2b5270-ca86-538b-b7bd-b6949e555e49', 'sat.rw.info.evidence-quantitative.wrong-comparison', 'C'),
+  ('876f13b0-a460-5225-90e6-5bf75c00ebe8', 'sat.rw.info.evidence-quantitative.misreads-axis', 'A'),
+  ('876f13b0-a460-5225-90e6-5bf75c00ebe8', 'sat.rw.info.evidence-quantitative.true-but-irrelevant', 'C'),
+  ('102badb7-6def-583b-b15a-7447ae9d4fec', 'sat.rw.info.evidence-quantitative.misreads-axis', 'A'),
+  ('102badb7-6def-583b-b15a-7447ae9d4fec', 'sat.rw.info.evidence-quantitative.true-but-irrelevant', 'B'),
+  ('102badb7-6def-583b-b15a-7447ae9d4fec', 'sat.rw.info.evidence-quantitative.wrong-comparison', 'D'),
+  ('c5c1ed9a-3947-5c74-a3c0-24a4aa400f7a', 'sat.rw.expression.transitions.example-vs-restatement', 'B'),
+  ('c5c1ed9a-3947-5c74-a3c0-24a4aa400f7a', 'sat.rw.expression.transitions.cause-vs-sequence', 'C'),
+  ('bc1b8e73-1890-5016-9a93-07dc55a0b450', 'sat.rw.expression.transitions.contrast-vs-addition', 'B'),
+  ('bc1b8e73-1890-5016-9a93-07dc55a0b450', 'sat.rw.expression.transitions.reads-one-sentence', 'C'),
+  ('bc1b8e73-1890-5016-9a93-07dc55a0b450', 'sat.rw.expression.transitions.cause-vs-sequence', 'D'),
+  ('69c9bf74-7487-588c-8af7-989d31478266', 'sat.rw.expression.transitions.contrast-vs-addition', 'A'),
+  ('69c9bf74-7487-588c-8af7-989d31478266', 'sat.rw.expression.transitions.cause-vs-sequence', 'B'),
+  ('cf2bb1a5-cd3a-5c00-ab20-da9c0909ab9f', 'sat.rw.expression.transitions.example-vs-restatement', 'A'),
+  ('cf2bb1a5-cd3a-5c00-ab20-da9c0909ab9f', 'sat.rw.expression.transitions.contrast-vs-addition', 'C'),
+  ('e3ecc2fe-c82d-5594-9f01-add1ab76851f', 'sat.rw.expression.transitions.contrast-vs-addition', 'A'),
+  ('e3ecc2fe-c82d-5594-9f01-add1ab76851f', 'sat.rw.expression.transitions.cause-vs-sequence', 'C'),
+  ('e3ecc2fe-c82d-5594-9f01-add1ab76851f', 'sat.rw.expression.transitions.example-vs-restatement', 'D'),
+  ('e751f340-0752-50b6-ba58-c9ca7d85ff8f', 'sat.rw.expression.transitions.example-vs-restatement', 'C'),
+  ('e751f340-0752-50b6-ba58-c9ca7d85ff8f', 'sat.rw.expression.transitions.contrast-vs-addition', 'D'),
+  ('04ce1652-4f3b-5aea-b924-c314085e2e50', 'sat.rw.expression.transitions.reads-one-sentence', 'A'),
+  ('04ce1652-4f3b-5aea-b924-c314085e2e50', 'sat.rw.expression.transitions.cause-vs-sequence', 'B'),
+  ('04ce1652-4f3b-5aea-b924-c314085e2e50', 'sat.rw.expression.transitions.example-vs-restatement', 'C'),
+  ('021220bc-adb7-5018-8d8d-c9d93ecd22fa', 'sat.rw.expression.transitions.cause-vs-sequence', 'A'),
+  ('021220bc-adb7-5018-8d8d-c9d93ecd22fa', 'sat.rw.expression.transitions.example-vs-restatement', 'B'),
+  ('021220bc-adb7-5018-8d8d-c9d93ecd22fa', 'sat.rw.expression.transitions.contrast-vs-addition', 'D'),
+  ('5e1711d3-1519-5db8-aea8-adda7f81bb44', 'sat.rw.expression.transitions.contrast-vs-addition', 'A'),
+  ('5e1711d3-1519-5db8-aea8-adda7f81bb44', 'sat.rw.expression.transitions.example-vs-restatement', 'D'),
+  ('cb7044c2-4935-537d-b53d-21a72eb8b6f7', 'sat.rw.expression.transitions.contrast-vs-addition', 'B'),
+  ('cb7044c2-4935-537d-b53d-21a72eb8b6f7', 'sat.rw.expression.transitions.cause-vs-sequence', 'C'),
+  ('38583bd6-a1c2-5ab9-964a-7c513b8dfede', 'sat.rw.expression.transitions.reads-one-sentence', 'A'),
+  ('38583bd6-a1c2-5ab9-964a-7c513b8dfede', 'sat.rw.expression.transitions.example-vs-restatement', 'B'),
+  ('7ecba3c4-5125-51d1-8339-e405e2cac355', 'sat.rw.expression.transitions.contrast-vs-addition', 'A'),
+  ('7ecba3c4-5125-51d1-8339-e405e2cac355', 'sat.rw.expression.transitions.cause-vs-sequence', 'D'),
+  ('11c621c4-c455-52cf-a1e5-b89fa4ea9cac', 'sat.rw.expression.transitions.cause-vs-sequence', 'A'),
+  ('11c621c4-c455-52cf-a1e5-b89fa4ea9cac', 'sat.rw.expression.transitions.contrast-vs-addition', 'C'),
+  ('11c621c4-c455-52cf-a1e5-b89fa4ea9cac', 'sat.rw.expression.transitions.example-vs-restatement', 'D'),
+  ('5aae6a5f-9db6-5e5b-9cc0-20144c95df31', 'sat.rw.expression.transitions.example-vs-restatement', 'A'),
+  ('5aae6a5f-9db6-5e5b-9cc0-20144c95df31', 'sat.rw.expression.transitions.reads-one-sentence', 'C'),
+  ('74780d87-5b5c-52aa-b390-4180fc63816a', 'sat.rw.expression.transitions.contrast-vs-addition', 'B'),
+  ('74780d87-5b5c-52aa-b390-4180fc63816a', 'sat.rw.expression.transitions.cause-vs-sequence', 'C'),
+  ('74780d87-5b5c-52aa-b390-4180fc63816a', 'sat.rw.expression.transitions.example-vs-restatement', 'D'),
+  ('935efd4e-5c19-5fda-a222-4b62efabbf62', 'sat.rw.expression.transitions.cause-vs-sequence', 'A'),
+  ('935efd4e-5c19-5fda-a222-4b62efabbf62', 'sat.rw.expression.transitions.contrast-vs-addition', 'B'),
+  ('935efd4e-5c19-5fda-a222-4b62efabbf62', 'sat.rw.expression.transitions.example-vs-restatement', 'D'),
+  ('85b953cc-a094-5ed3-b34a-822661fc7e50', 'sat.rw.expression.transitions.cause-vs-sequence', 'A'),
+  ('85b953cc-a094-5ed3-b34a-822661fc7e50', 'sat.rw.expression.transitions.example-vs-restatement', 'C'),
+  ('85b953cc-a094-5ed3-b34a-822661fc7e50', 'sat.rw.expression.transitions.reads-one-sentence', 'D'),
+  ('13961f82-a954-59e0-8ac4-347a774b5f40', 'sat.rw.expression.transitions.example-vs-restatement', 'A'),
+  ('13961f82-a954-59e0-8ac4-347a774b5f40', 'sat.rw.expression.transitions.contrast-vs-addition', 'B'),
+  ('615bab0d-b8d6-5926-8dad-d412a64b0e3a', 'sat.rw.expression.transitions.cause-vs-sequence', 'A'),
+  ('615bab0d-b8d6-5926-8dad-d412a64b0e3a', 'sat.rw.expression.transitions.contrast-vs-addition', 'B'),
+  ('615bab0d-b8d6-5926-8dad-d412a64b0e3a', 'sat.rw.expression.transitions.example-vs-restatement', 'D'),
+  ('3d6edb6c-1409-5d29-b11f-12bdb496429c', 'sat.rw.expression.transitions.cause-vs-sequence', 'B'),
+  ('3d6edb6c-1409-5d29-b11f-12bdb496429c', 'sat.rw.expression.transitions.example-vs-restatement', 'C'),
+  ('3d6edb6c-1409-5d29-b11f-12bdb496429c', 'sat.rw.expression.transitions.contrast-vs-addition', 'D'),
+  ('0d3b84c9-600d-5e59-b11c-cd74b9b1cf47', 'sat.rw.expression.transitions.contrast-vs-addition', 'A'),
+  ('0d3b84c9-600d-5e59-b11c-cd74b9b1cf47', 'sat.rw.expression.transitions.cause-vs-sequence', 'D'),
+  ('48bc2c0a-f381-5a72-be7f-cc702222ae1e', 'sat.rw.expression.transitions.contrast-vs-addition', 'A'),
+  ('48bc2c0a-f381-5a72-be7f-cc702222ae1e', 'sat.rw.expression.transitions.example-vs-restatement', 'B'),
+  ('48bc2c0a-f381-5a72-be7f-cc702222ae1e', 'sat.rw.expression.transitions.cause-vs-sequence', 'C'),
+  ('8b8031f0-e879-5466-b084-67c3abdd3405', 'sat.rw.expression.transitions.example-vs-restatement', 'A'),
+  ('8b8031f0-e879-5466-b084-67c3abdd3405', 'sat.rw.expression.transitions.contrast-vs-addition', 'B'),
+  ('8b8031f0-e879-5466-b084-67c3abdd3405', 'sat.rw.expression.transitions.cause-vs-sequence', 'D'),
+  ('ae141b4d-fbca-521a-9efb-daf8e740ac47', 'sat.rw.expression.transitions.example-vs-restatement', 'C'),
+  ('ae141b4d-fbca-521a-9efb-daf8e740ac47', 'sat.rw.expression.transitions.contrast-vs-addition', 'D'),
+  ('03fe5298-1086-57ba-9ebf-6e2f2b9e7770', 'sat.rw.expression.transitions.contrast-vs-addition', 'A'),
+  ('03fe5298-1086-57ba-9ebf-6e2f2b9e7770', 'sat.rw.expression.transitions.cause-vs-sequence', 'B'),
+  ('03fe5298-1086-57ba-9ebf-6e2f2b9e7770', 'sat.rw.expression.transitions.reads-one-sentence', 'D'),
+  ('d123a87b-bfca-555f-827a-73ebf94b30a6', 'sat.rw.expression.transitions.cause-vs-sequence', 'A'),
+  ('d123a87b-bfca-555f-827a-73ebf94b30a6', 'sat.rw.expression.transitions.contrast-vs-addition', 'B'),
+  ('d123a87b-bfca-555f-827a-73ebf94b30a6', 'sat.rw.expression.transitions.example-vs-restatement', 'C'),
+  ('54a655fb-08e1-57b7-85bd-3ad1454560e8', 'sat.rw.expression.transitions.reads-one-sentence', 'B'),
+  ('54a655fb-08e1-57b7-85bd-3ad1454560e8', 'sat.rw.expression.transitions.example-vs-restatement', 'C'),
+  ('54a655fb-08e1-57b7-85bd-3ad1454560e8', 'sat.rw.expression.transitions.contrast-vs-addition', 'D'),
+  ('c71862ac-a78d-5b5a-8dc6-42568dc42d9e', 'sat.rw.expression.transitions.cause-vs-sequence', 'A'),
+  ('c71862ac-a78d-5b5a-8dc6-42568dc42d9e', 'sat.rw.expression.transitions.contrast-vs-addition', 'B'),
+  ('c71862ac-a78d-5b5a-8dc6-42568dc42d9e', 'sat.rw.expression.transitions.reads-one-sentence', 'D'),
+  ('2c7ed773-133c-5f54-b2e5-a3904e8f191f', 'sat.rw.expression.transitions.cause-vs-sequence', 'A'),
+  ('2c7ed773-133c-5f54-b2e5-a3904e8f191f', 'sat.rw.expression.transitions.reads-one-sentence', 'C'),
+  ('2c7ed773-133c-5f54-b2e5-a3904e8f191f', 'sat.rw.expression.transitions.example-vs-restatement', 'D'),
+  ('2968b039-f53a-554a-842c-7fe1334fab97', 'sat.rw.expression.transitions.contrast-vs-addition', 'A'),
+  ('2968b039-f53a-554a-842c-7fe1334fab97', 'sat.rw.expression.transitions.cause-vs-sequence', 'C'),
+  ('03685281-6686-518f-91cb-9fbf4178b30d', 'sat.rw.expression.synthesis.ignores-goal', 'A'),
+  ('03685281-6686-518f-91cb-9fbf4178b30d', 'sat.rw.expression.synthesis.missing-element', 'B'),
+  ('cfe57984-a434-59db-8684-610b28306c65', 'sat.rw.expression.synthesis.wrong-audience', 'B'),
+  ('cfe57984-a434-59db-8684-610b28306c65', 'sat.rw.expression.synthesis.ignores-goal', 'C'),
+  ('73237cae-6852-5f2d-948f-43282ff219e7', 'sat.rw.expression.synthesis.ignores-goal', 'A'),
+  ('73237cae-6852-5f2d-948f-43282ff219e7', 'sat.rw.expression.synthesis.missing-element', 'B'),
+  ('f1d45716-e4a6-51e4-811d-7d44d47bcd66', 'sat.rw.expression.synthesis.ignores-goal', 'A'),
+  ('f1d45716-e4a6-51e4-811d-7d44d47bcd66', 'sat.rw.expression.synthesis.missing-element', 'C'),
+  ('1d6eb8a6-3547-5441-a462-370dd5227c26', 'sat.rw.expression.synthesis.ignores-goal', 'A'),
+  ('1d6eb8a6-3547-5441-a462-370dd5227c26', 'sat.rw.expression.synthesis.missing-element', 'B'),
+  ('058991ff-11cc-5e2a-be5d-2c28f6d9a367', 'sat.rw.expression.synthesis.ignores-goal', 'A'),
+  ('058991ff-11cc-5e2a-be5d-2c28f6d9a367', 'sat.rw.expression.synthesis.missing-element', 'D'),
+  ('acaa9bce-4174-52aa-8889-c7ae75359f32', 'sat.rw.expression.synthesis.ignores-goal', 'B'),
+  ('acaa9bce-4174-52aa-8889-c7ae75359f32', 'sat.rw.expression.synthesis.missing-element', 'C'),
+  ('b71b757f-e4f4-5360-8631-c996ed1a1563', 'sat.rw.expression.synthesis.missing-element', 'A'),
+  ('b71b757f-e4f4-5360-8631-c996ed1a1563', 'sat.rw.expression.synthesis.ignores-goal', 'D'),
+  ('efa490fb-4dac-591c-95a8-d96b148792b8', 'sat.rw.expression.synthesis.ignores-goal', 'A'),
+  ('efa490fb-4dac-591c-95a8-d96b148792b8', 'sat.rw.expression.synthesis.missing-element', 'B'),
+  ('f96c751c-0b4d-5e49-be52-690ec1ed1f8f', 'sat.rw.expression.synthesis.ignores-goal', 'A'),
+  ('f96c751c-0b4d-5e49-be52-690ec1ed1f8f', 'sat.rw.expression.synthesis.missing-element', 'B'),
+  ('bd70d515-c519-570a-96e1-ece657b4c469', 'sat.rw.expression.synthesis.ignores-goal', 'B'),
+  ('bd70d515-c519-570a-96e1-ece657b4c469', 'sat.rw.expression.synthesis.missing-element', 'D'),
+  ('9e375fd1-d75a-58c9-b99c-df17e8d0fae0', 'sat.rw.expression.synthesis.missing-element', 'A'),
+  ('9e375fd1-d75a-58c9-b99c-df17e8d0fae0', 'sat.rw.expression.synthesis.ignores-goal', 'C'),
+  ('2671971c-ae48-5f9a-9f51-8fcf41311daa', 'sat.rw.expression.synthesis.missing-element', 'A'),
+  ('2671971c-ae48-5f9a-9f51-8fcf41311daa', 'sat.rw.expression.synthesis.ignores-goal', 'B'),
+  ('5124fdf4-b1b6-5299-a6fe-3dbf92386136', 'sat.rw.expression.synthesis.ignores-goal', 'A'),
+  ('5124fdf4-b1b6-5299-a6fe-3dbf92386136', 'sat.rw.expression.synthesis.missing-element', 'B'),
+  ('16939419-3ffd-5346-ab6f-8c4f3b247e8a', 'sat.rw.expression.synthesis.ignores-goal', 'B'),
+  ('16939419-3ffd-5346-ab6f-8c4f3b247e8a', 'sat.rw.expression.synthesis.missing-element', 'C'),
+  ('e2252ac3-c148-5dcf-83ad-357a667917ae', 'sat.rw.expression.synthesis.missing-element', 'A'),
+  ('e2252ac3-c148-5dcf-83ad-357a667917ae', 'sat.rw.expression.synthesis.ignores-goal', 'B'),
+  ('12ac8f1f-1f35-535e-b249-e3909a1ee874', 'sat.rw.expression.synthesis.missing-element', 'A'),
+  ('12ac8f1f-1f35-535e-b249-e3909a1ee874', 'sat.rw.expression.synthesis.ignores-goal', 'D'),
+  ('479501a2-8353-5960-8cda-80f7113024d1', 'sat.rw.expression.synthesis.ignores-goal', 'A'),
+  ('479501a2-8353-5960-8cda-80f7113024d1', 'sat.rw.expression.synthesis.missing-element', 'B'),
+  ('57aa7bf6-a1a4-520e-a72d-cfc3ffd4d4b7', 'sat.rw.expression.synthesis.missing-element', 'B'),
+  ('57aa7bf6-a1a4-520e-a72d-cfc3ffd4d4b7', 'sat.rw.expression.synthesis.ignores-goal', 'D'),
+  ('fb433e1e-2112-5432-930d-cb3764af9c73', 'sat.rw.expression.synthesis.missing-element', 'A'),
+  ('fb433e1e-2112-5432-930d-cb3764af9c73', 'sat.rw.expression.synthesis.ignores-goal', 'B'),
+  ('fc611bbd-cad0-54ed-a0bc-1d92b0ba1040', 'sat.rw.expression.synthesis.ignores-goal', 'A'),
+  ('fc611bbd-cad0-54ed-a0bc-1d92b0ba1040', 'sat.rw.expression.synthesis.missing-element', 'B'),
+  ('d56c879a-0f5e-55bb-9d7a-51fae98fce37', 'sat.rw.expression.synthesis.ignores-goal', 'A'),
+  ('d56c879a-0f5e-55bb-9d7a-51fae98fce37', 'sat.rw.expression.synthesis.missing-element', 'C'),
+  ('2da49cb2-ae8c-52d1-8d64-21b786236b25', 'sat.rw.expression.synthesis.ignores-goal', 'B'),
+  ('2da49cb2-ae8c-52d1-8d64-21b786236b25', 'sat.rw.expression.synthesis.missing-element', 'D'),
+  ('3570dc37-c248-5ebd-85a5-744aa72db4f5', 'sat.rw.expression.synthesis.missing-element', 'A'),
+  ('3570dc37-c248-5ebd-85a5-744aa72db4f5', 'sat.rw.expression.synthesis.ignores-goal', 'B'),
+  ('a64d92d9-384c-583a-afc3-70f11b8bdb9d', 'sat.rw.expression.synthesis.ignores-goal', 'A'),
+  ('a64d92d9-384c-583a-afc3-70f11b8bdb9d', 'sat.rw.expression.synthesis.missing-element', 'B'),
+  ('d7f0562c-9e24-54c4-a1cd-03e877312d73', 'sat.rw.expression.synthesis.ignores-goal', 'A'),
+  ('d7f0562c-9e24-54c4-a1cd-03e877312d73', 'sat.rw.expression.synthesis.missing-element', 'D'),
+  ('bef8d0e0-82d6-5cfe-b11d-61b7fcaf099a', 'sat.rw.expression.synthesis.ignores-goal', 'B'),
+  ('bef8d0e0-82d6-5cfe-b11d-61b7fcaf099a', 'sat.rw.expression.synthesis.missing-element', 'C'),
+  ('76ead714-61a9-5e17-8c27-ffe08b8bf9b4', 'sat.rw.expression.synthesis.ignores-goal', 'A'),
+  ('76ead714-61a9-5e17-8c27-ffe08b8bf9b4', 'sat.rw.expression.synthesis.wrong-audience', 'B'),
+  ('76ead714-61a9-5e17-8c27-ffe08b8bf9b4', 'sat.rw.expression.synthesis.missing-element', 'D'),
+  ('ef49b096-f366-5472-b21b-5c0432f2deb2', 'sat.rw.expression.synthesis.ignores-goal', 'A'),
+  ('ef49b096-f366-5472-b21b-5c0432f2deb2', 'sat.rw.expression.synthesis.missing-element', 'B'),
+  ('379299ad-c900-5e3c-9cd0-9e7fb1acf097', 'sat.rw.expression.synthesis.missing-element', 'B'),
+  ('379299ad-c900-5e3c-9cd0-9e7fb1acf097', 'sat.rw.expression.synthesis.ignores-goal', 'D'),
+  ('b495dbd5-5e62-52fd-aa68-8170150fb5c0', 'sat.rw.expression.synthesis.missing-element', 'A'),
+  ('b495dbd5-5e62-52fd-aa68-8170150fb5c0', 'sat.rw.expression.synthesis.ignores-goal', 'C')
 on conflict (question_id, misconception_id) do update set choice_id = excluded.choice_id;

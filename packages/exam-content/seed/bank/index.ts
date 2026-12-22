@@ -13,6 +13,10 @@ import { RW_5 } from './rw-5.ts';
 import { RW_6 } from './rw-6.ts';
 import { RW_7 } from './rw-7.ts';
 import { RW_8 } from './rw-8.ts';
+import { RW_9 } from './rw-9.ts';
+import { RW_10 } from './rw-10.ts';
+import { RW_11 } from './rw-11.ts';
+import { RW_12 } from './rw-12.ts';
 
 /** 2026-12-22부터 늘린 SAT 문제. 직접 작성, 공식 문제 아님, 검수 전 */
 export const BANK = mergeBanks([
@@ -30,4 +34,8 @@ export const BANK = mergeBanks([
   parseBank('rw', RW_6),
   parseBank('rw', RW_7),
   parseBank('rw', RW_8),
+  parseBank('rw', RW_9),
+  parseBank('rw', RW_10),
+  parseBank('rw', RW_11),
+  parseBank('rw', RW_12),
 ]);
