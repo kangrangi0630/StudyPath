@@ -9,6 +9,7 @@ import { useAuthStore } from '@/features/auth/store';
 import { useProfile } from '@/features/profile/api';
 import { useSettingsStore } from '@/features/settings/store';
 import { type DiagnosticQuestion, fetchQuestionPool } from '@/features/diagnostic/api';
+import { fetchAllRows } from '@/lib/paging';
 import { supabase } from '@/lib/supabase';
 
 /** 지금은 SAT 하나. 프로필의 target_exam_id로 고르는 자리 */
@@ -43,13 +44,14 @@ export function useAttempts() {
     queryKey: ['attempts', userId],
     enabled: Boolean(userId),
     queryFn: async (): Promise<AttemptRow[]> => {
-      const { data, error } = await supabase
-        .from('attempts')
-        .select('question_id, is_correct, attempt_number, context, time_spent_ms, created_at')
-        .order('id', { ascending: false })
-        .limit(3000);
-      if (error) throw error;
-      return (data as AttemptRow[]).reverse();
+      const rows = await fetchAllRows<AttemptRow>((from, to) =>
+        supabase
+          .from('attempts')
+          .select('question_id, is_correct, attempt_number, context, time_spent_ms, created_at')
+          .order('id', { ascending: false })
+          .range(from, to),
+      );
+      return rows.reverse();
     },
   });
 }
@@ -71,6 +73,18 @@ export function toDatedResponses(
     result.push({ item, correct: a.is_correct, date: localDate(new Date(a.created_at)) });
   }
   return result;
+}
+
+/** 그날 연습 화면에서 푼 새 문제·복습 문제 수 (문제마다 한 번만, 진단·모의고사 제외) */
+export function practisedOn(attempts: readonly AttemptRow[], date: string) {
+  const fresh = new Set<string>();
+  const review = new Set<string>();
+  for (const a of attempts) {
+    if (localDate(new Date(a.created_at)) !== date) continue;
+    if (a.context === 'practice') fresh.add(a.question_id);
+    else if (a.context === 'review') review.add(a.question_id);
+  }
+  return { newQuestions: fresh.size, reviewQuestions: review.size };
 }
 
 /** 진도: 현재 예상 점수·스킬 숙련도·점수 추이·푼 문제 */

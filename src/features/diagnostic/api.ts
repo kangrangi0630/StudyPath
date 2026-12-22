@@ -6,6 +6,7 @@ import type { QuestionContent } from '@/components/QuestionView';
 import type { DiagnosticItem, DiagnosticResponse } from '@/domain/adaptive';
 import type { DiagnosticResult } from '@/domain/scoring';
 import { useAuthStore } from '@/features/auth/store';
+import { fetchAllRows } from '@/lib/paging';
 import { supabase } from '@/lib/supabase';
 
 export type DiagnosticQuestion = DiagnosticItem &
@@ -32,15 +33,15 @@ export async function fetchQuestionPool(
   { includeGenerated = false }: { includeGenerated?: boolean } = {},
 ): Promise<DiagnosticQuestion[]> {
   const skills = new Map(listSkills(exam).map((path) => [path.skill.id, path]));
-  let query = supabase
-    .from('questions')
-    .select('id, skill_id, difficulty, passage, stem, answer_format, choices, source')
-    .in('skill_id', [...skills.keys()]);
-  // 진단은 사람이 만든 원본 문제로만
-  if (!includeGenerated) query = query.eq('source', 'original');
-  const { data, error } = await query;
-  if (error) throw error;
-  return (data as QuestionRow[]).flatMap((row) => {
+  const rows = await fetchAllRows<QuestionRow>((from, to) => {
+    const query = supabase
+      .from('questions')
+      .select('id, skill_id, difficulty, passage, stem, answer_format, choices, source')
+      .in('skill_id', [...skills.keys()]);
+    // 진단은 사람이 만든 원본 문제로만
+    return (includeGenerated ? query : query.eq('source', 'original')).order('id').range(from, to);
+  });
+  return rows.flatMap((row) => {
     const path = skills.get(row.skill_id);
     if (!path) return [];
     return [

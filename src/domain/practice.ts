@@ -28,6 +28,14 @@ type PickOptions = {
   sectionId?: string;
 };
 
+/** 집중 스킬 없이 섞을 때 영역마다 돌아가며 내는 약한 스킬 수 */
+export const REST_SKILLS_PER_SECTION = 3;
+
+/** 값이 가장 작은 첫 원소 (비어 있지 않은 배열) */
+function minBy<T>(items: readonly T[], value: (item: T) => number): T {
+  return items.reduce((best, item) => (value(item) < value(best) ? item : best));
+}
+
 function byFit(target: Difficulty) {
   return (a: PracticeItem, b: PracticeItem) =>
     Math.abs(a.difficulty - target) - Math.abs(b.difficulty - target) ||
@@ -67,19 +75,30 @@ export function pickPracticeItems<T extends PracticeItem>(
     }
   }
 
-  // 2) 나머지는 숙련도가 낮은 스킬부터
-  const rest = available
-    .filter((q) => !taken.has(q.id))
-    .sort(
-      (a, b) =>
-        masteryOf(a.skillId) - masteryOf(b.skillId) ||
-        Math.abs(a.difficulty - practiceDifficulty(masteryOf(a.skillId))) -
-          Math.abs(b.difficulty - practiceDifficulty(masteryOf(b.skillId))) ||
-        a.id.localeCompare(b.id),
+  // 2) 나머지: 영역을 번갈아, 영역마다 약한 스킬 REST_SKILLS_PER_SECTION개를 섞는다.
+  //    (약한 순으로 줄만 세우면 한 스킬 문제만 이어져 '섞어 풀기'가 되지 않는다)
+  const pickedIn = (key: 'sectionId' | 'skillId', id: string) =>
+    picked.filter((q) => q[key] === id).length;
+  while (picked.length < count) {
+    const left = available.filter((q) => !taken.has(q.id));
+    if (left.length === 0) break;
+    const weakest = [...new Set(left.map((q) => q.skillId))].sort(
+      (a, b) => masteryOf(a) - masteryOf(b) || a.localeCompare(b),
     );
-  for (const q of rest) {
-    if (picked.length >= count) break;
-    take(q);
+    const sectionOf = new Map(left.map((q) => [q.skillId, q.sectionId]));
+    // 배열이 약한 순이라, 문항 수가 같으면 더 약한 스킬이 있는 영역·스킬이 먼저 온다
+    const section = minBy([...new Set(weakest.map((id) => sectionOf.get(id)!))], (id) =>
+      pickedIn('sectionId', id),
+    );
+    const skillId = minBy(
+      weakest.filter((id) => sectionOf.get(id) === section).slice(0, REST_SKILLS_PER_SECTION),
+      (id) => pickedIn('skillId', id),
+    );
+    take(
+      left
+        .filter((q) => q.skillId === skillId)
+        .sort(byFit(practiceDifficulty(masteryOf(skillId))))[0],
+    );
   }
   return picked;
 }

@@ -4,6 +4,7 @@
  */
 import { addDays, daysBetween, type IsoDate } from './dates';
 import { DEFAULT_MASTERY } from './practice';
+import { TARGET_MASTERY } from './priority';
 
 /** 항목별 예상 소요 시간(분) */
 export const MINUTES_PER = { newQuestion: 2, reviewQuestion: 1.5, vocabCard: 0.25 } as const;
@@ -20,6 +21,12 @@ export type PlannerSkill = {
   sectionId: string;
   /** 0–1. 측정 전이면 undefined */
   mastery?: number;
+  /** 시험에서 차지하는 점수 몫 (priority.ts scoreShares). 없으면 모두 같게 본다 */
+  weight?: number;
+  /** 오늘 전에 마지막으로 연습한 날 */
+  lastPractised?: IsoDate;
+  /** 지금 낼 새 문제가 없는 스킬 (템플릿도, 안 푼 문제도 없음) */
+  exhausted?: boolean;
 };
 
 export type PlannerInput = {
@@ -31,6 +38,8 @@ export type PlannerInput = {
   dueVocabCards: number;
   /** 오늘 더 풀 수 있는 새 문제 수 (무제한이면 null) */
   remainingNewQuestions: number | null;
+  /** 오늘 이미 푼 양. 오늘의 세트에서 뺀다 */
+  doneToday?: { newQuestions: number; reviewQuestions: number };
 };
 
 export type DayPlan = {
@@ -62,17 +71,49 @@ export function planPhase(daysLeft: number | null): PlanPhase {
   return 'final';
 }
 
+/** 최근에 연습한 스킬은 며칠 쉬게 한다: 지난 날수 → 우선순위 배수 (목록 밖은 1) */
+const REST_FACTOR: Readonly<Record<number, number>> = {
+  0: 0.25,
+  1: 0.25,
+  2: 0.4,
+  3: 0.55,
+  4: 0.7,
+  5: 0.85,
+};
+/** 아직 한 번도 측정하지 못한 스킬은 먼저 확인해 본다 */
+const UNMEASURED_FACTOR = 1.5;
+/** 새 문제가 바닥난 스킬은 뒤로 미룬다 (서버가 새로 채울 수 있어 아예 빼지는 않는다) */
+const EXHAUSTED_FACTOR = 0.3;
+/** 목표 숙련도를 넘은 스킬도 가끔 돌아오게 하는 최소 필요도 */
+const MIN_ROOM = 0.05;
+
 /**
- * 스킬 우선순위: 숙련도가 낮을수록 앞. 측정 안 된 스킬은 0.5로 본다.
- * 마지막 2주(final)는 이미 중간 이상인 스킬(빨리 점수로 이어지는)을 약간 앞으로 당긴다.
+ * 스킬 우선순위 = 점수 몫 × 목표 숙련도까지 남은 폭 × 쉬는 날 배수. 측정 안 된 스킬은 0.5로 본다.
+ * 숙련도만 보면 가장 약한 스킬 한두 개가 몇 주씩 반복되고, 배점이 큰 스킬을 한 번도 못 푼다.
+ * 마지막 2주(final)는 중간 수준 스킬(빨리 점수로 이어지는)을 앞으로 당긴다.
  */
-export function prioritizeSkills(skills: readonly PlannerSkill[], phase: PlanPhase): string[] {
-  const weight = (s: PlannerSkill) => {
+export function prioritizeSkills(
+  skills: readonly PlannerSkill[],
+  phase: PlanPhase,
+  today?: IsoDate,
+): string[] {
+  const need = (s: PlannerSkill) => {
     const m = s.mastery ?? DEFAULT_MASTERY;
-    return phase === 'final' ? Math.abs(m - 0.55) : m;
+    const rest =
+      today && s.lastPractised
+        ? (REST_FACTOR[Math.max(0, daysBetween(s.lastPractised, today))] ?? 1)
+        : 1;
+    return (
+      (s.weight ?? 1) *
+      Math.max(MIN_ROOM, TARGET_MASTERY - m) *
+      (phase === 'final' ? 1 - Math.abs(m - 0.55) : 1) *
+      rest *
+      (s.mastery === undefined ? UNMEASURED_FACTOR : 1) *
+      (s.exhausted ? EXHAUSTED_FACTOR : 1)
+    );
   };
   return [...skills]
-    .sort((a, b) => weight(a) - weight(b) || a.skillId.localeCompare(b.skillId))
+    .sort((a, b) => need(b) - need(a) || a.skillId.localeCompare(b.skillId))
     .map((s) => s.skillId);
 }
 
@@ -102,20 +143,27 @@ function interleaveBySection(
 export function buildStudyPlan(input: PlannerInput): StudyPlan {
   const daysLeft = input.testDate ? Math.max(0, daysBetween(input.today, input.testDate)) : null;
   const phase = planPhase(daysLeft);
-  const rotation = interleaveBySection(input.skills, prioritizeSkills(input.skills, phase));
+  const rotation = interleaveBySection(
+    input.skills,
+    prioritizeSkills(input.skills, phase, input.today),
+  );
   const minutes = Math.max(5, input.dailyMinutes);
 
-  // 오늘: 복습 먼저(최대 시간의 절반), 단어, 남은 시간으로 새 문제
+  // 오늘: 복습 먼저(최대 시간의 절반), 단어, 남은 시간으로 새 문제. 이미 푼 만큼은 뺀다
+  const done = input.doneToday ?? { newQuestions: 0, reviewQuestions: 0 };
   const reviewQuestions = Math.min(
     input.dueReviewQuestions,
-    Math.floor((minutes * 0.5) / MINUTES_PER.reviewQuestion),
+    Math.max(0, Math.floor((minutes * 0.5) / MINUTES_PER.reviewQuestion) - done.reviewQuestions),
   );
   const vocabCards = Math.min(input.dueVocabCards, MAX_VOCAB_PER_DAY);
   const left =
-    minutes - reviewQuestions * MINUTES_PER.reviewQuestion - vocabCards * MINUTES_PER.vocabCard;
+    minutes -
+    (reviewQuestions + done.reviewQuestions) * MINUTES_PER.reviewQuestion -
+    vocabCards * MINUTES_PER.vocabCard;
   const fullNew = Math.max(1, Math.floor(minutes / MINUTES_PER.newQuestion));
   let newQuestions = Math.max(0, Math.floor(left / MINUTES_PER.newQuestion));
   if (phase === 'final') newQuestions = Math.ceil(newQuestions * 0.8);
+  newQuestions = Math.max(0, newQuestions - done.newQuestions);
   if (input.remainingNewQuestions !== null) {
     newQuestions = Math.min(newQuestions, input.remainingNewQuestions);
   }

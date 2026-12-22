@@ -1,12 +1,22 @@
 import { listSkills } from '@exam-content/index';
+import { TWIN_SKILL_IDS } from '@exam-content/twin-skills';
 import { useQuery } from '@tanstack/react-query';
 
 import { localDate } from '@/domain/dates';
 import { buildStudyPlan, type StudyPlan } from '@/domain/planner';
+import { scoreShares } from '@/domain/priority';
+import { currentEstimate } from '@/domain/progress';
 import { useAuthStore } from '@/features/auth/store';
 import { useProfile } from '@/features/profile/api';
 import { dueRows, useReviewQueue } from '@/features/review/api';
-import { CURRENT_EXAM, remainingNewQuestions, useProgress, useUsage } from '@/features/study/api';
+import {
+  CURRENT_EXAM,
+  practisedOn,
+  remainingNewQuestions,
+  useAttempts,
+  useProgress,
+  useUsage,
+} from '@/features/study/api';
 import { useVocabCards } from '@/features/vocab/api';
 import { supabase } from '@/lib/supabase';
 
@@ -20,25 +30,44 @@ export function useStudyPlan() {
   const review = useReviewQueue();
   const vocab = useVocabCards();
   const usage = useUsage();
+  const attempts = useAttempts();
 
   const ready = Boolean(profile.data && progress.data && review.data && usage.data);
   const today = localDate();
-  const plan: StudyPlan | undefined = ready
-    ? buildStudyPlan({
-        today,
-        testDate: profile.data!.test_date,
-        dailyMinutes: profile.data!.daily_minutes ?? 30,
-        skills: listSkills(CURRENT_EXAM).map((p) => ({
-          skillId: p.skill.id,
-          domainId: p.domainId,
-          sectionId: p.sectionId,
-          mastery: progress.data!.mastery.get(p.skill.id),
-        })),
-        dueReviewQuestions: dueRows(review.data, today).length,
-        dueVocabCards: (vocab.data ?? []).filter((c) => c.due_on <= today).length,
-        remainingNewQuestions: remainingNewQuestions(usage.data),
-      })
-    : undefined;
+  const plan: StudyPlan | undefined =
+    ready && attempts.data && progress.pool
+      ? (() => {
+          const pool = progress.pool;
+          const { responses, seen } = progress.data!;
+          // 오늘 푼 결과로 '오늘의 집중 스킬'이 중간에 바뀌지 않게, 어제까지의 기록으로 정한다
+          const before = responses.filter((r) => r.date < today);
+          const estimate = before.length
+            ? currentEstimate(before, CURRENT_EXAM.sections)
+            : progress.data!.estimate;
+          const mastery = new Map(estimate?.skills.map((s) => [s.skillId, s.mastery]) ?? []);
+          const lastPractised = new Map(before.map((r) => [r.item.skillId, r.date]));
+          const withUnseen = new Set(pool.filter((q) => !seen.has(q.id)).map((q) => q.skillId));
+          const shares = scoreShares(CURRENT_EXAM.sections);
+          return buildStudyPlan({
+            today,
+            testDate: profile.data!.test_date,
+            dailyMinutes: profile.data!.daily_minutes ?? 30,
+            skills: listSkills(CURRENT_EXAM).map((p) => ({
+              skillId: p.skill.id,
+              domainId: p.domainId,
+              sectionId: p.sectionId,
+              mastery: mastery.get(p.skill.id),
+              weight: shares.get(p.skill.id),
+              lastPractised: lastPractised.get(p.skill.id),
+              exhausted: !TWIN_SKILL_IDS.has(p.skill.id) && !withUnseen.has(p.skill.id),
+            })),
+            dueReviewQuestions: dueRows(review.data, today).length,
+            dueVocabCards: (vocab.data ?? []).filter((c) => c.due_on <= today).length,
+            remainingNewQuestions: remainingNewQuestions(usage.data),
+            doneToday: practisedOn(attempts.data, today),
+          });
+        })()
+      : undefined;
 
   // 하루 한 번 기록 (실패해도 화면에는 영향 없음)
   useQuery({

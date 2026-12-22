@@ -55,6 +55,24 @@ describe('pickPracticeItems', () => {
     expect(picked.some((q) => q.id === 'a3')).toBe(false);
   });
 
+  it('집중 스킬이 없으면 두 영역과 여러 약한 스킬을 섞는다', () => {
+    const big = ['rw', 'math'].flatMap((section) =>
+      ['1', '2', '3', '4'].flatMap((k) =>
+        Array.from({ length: 12 }, (_, i) =>
+          item(`${section}${k}-${i}`, `${section}${k}`, 3, section),
+        ),
+      ),
+    );
+    const picked = pickPracticeItems(big, {
+      seen: new Set(),
+      mastery: new Map([['rw1', 0.1]]),
+      count: 10,
+    });
+    expect(picked.filter((q) => q.sectionId === 'math')).toHaveLength(5);
+    expect(new Set(picked.map((q) => q.skillId)).size).toBe(6);
+    expect(picked[0].skillId).toBe('rw1');
+  });
+
   it('영역을 고를 수 있고, 모자라면 있는 만큼만', () => {
     const picked = pickPracticeItems(pool, { seen: new Set(), count: 10, sectionId: 'math' });
     expect(picked.map((q) => q.id)).toEqual(['m3']);

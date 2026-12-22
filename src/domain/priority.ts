@@ -56,3 +56,21 @@ export function skillPriorities(
     .sort((a, b) => b.gain - a.gain || a.skillId.localeCompare(b.skillId));
   return limit === undefined ? sorted : sorted.slice(0, limit);
 }
+
+/** 스킬별 점수 몫 (영역 점수 폭 × 도메인 비중 ÷ 도메인 스킬 수). 학습 계획의 가중치 */
+export function scoreShares(sections: readonly PrioritySection[]): Map<string, number> {
+  return new Map(
+    sections.flatMap((section) => {
+      const range = section.scoreScale.max - section.scoreScale.min;
+      return section.domains.flatMap((d) =>
+        d.skills.map(
+          (skill) =>
+            [
+              skill.id,
+              (range * (d.weight ?? 1 / section.domains.length)) / Math.max(1, d.skills.length),
+            ] as const,
+        ),
+      );
+    }),
+  );
+}

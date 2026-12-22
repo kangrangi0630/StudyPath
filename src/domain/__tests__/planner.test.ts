@@ -27,19 +27,64 @@ describe('planPhase', () => {
 });
 
 describe('prioritizeSkills', () => {
-  it('약한 스킬 먼저, 측정 전은 0.5', () => {
-    expect(prioritizeSkills(skills, 'foundation')).toEqual(['rw.b', 'm.a', 'm.b', 'rw.a']);
+  it('약한 스킬 먼저, 측정 전(0.5로 봄)은 확인하려고 조금 앞으로', () => {
+    expect(prioritizeSkills(skills, 'foundation')).toEqual(['rw.b', 'm.b', 'm.a', 'rw.a']);
+  });
+});
+
+describe('prioritizeSkills: 배점·휴식·바닥난 문제', () => {
+  const s = (skillId: string, extra: object = {}) => ({
+    skillId,
+    domainId: 'd',
+    sectionId: 'x',
+    mastery: 0.5,
+    ...extra,
+  });
+
+  it('숙련도가 같으면 배점이 큰 스킬 먼저', () => {
+    const list = [s('small', { weight: 10 }), s('big', { weight: 80 })];
+    expect(prioritizeSkills(list, 'foundation')).toEqual(['big', 'small']);
+  });
+
+  it('어제 연습한 약한 스킬은 쉬고, 며칠 뒤 다시 맨 앞으로', () => {
+    const list = (lastPractised: string) => [s('weak', { mastery: 0.3, lastPractised }), s('mid')];
+    expect(prioritizeSkills(list('2026-12-18'), 'foundation', '2026-12-19')[0]).toBe('mid');
+    expect(prioritizeSkills(list('2026-12-12'), 'foundation', '2026-12-19')[0]).toBe('weak');
+  });
+
+  it('측정 전 스킬은 앞으로, 새 문제가 없는 스킬은 뒤로', () => {
+    expect(
+      prioritizeSkills(
+        [
+          s('empty', { mastery: 0.2, exhausted: true }),
+          s('known'),
+          s('new', { mastery: undefined }),
+        ],
+        'foundation',
+      ),
+    ).toEqual(['new', 'known', 'empty']);
   });
 });
 
 describe('buildStudyPlan', () => {
+  it('오늘 이미 푼 만큼 오늘의 세트에서 뺀다', () => {
+    const part = buildStudyPlan({ ...base, doneToday: { newQuestions: 6, reviewQuestions: 0 } });
+    expect(part.today.newQuestions).toBe(9);
+    const all = buildStudyPlan({
+      ...base,
+      dueReviewQuestions: 5,
+      doneToday: { newQuestions: 7, reviewQuestions: 10 },
+    });
+    expect(all.today).toMatchObject({ newQuestions: 0, reviewQuestions: 0, estimatedMinutes: 0 });
+  });
+
   it('복습이 없으면 시간을 새 문제로, 영역을 번갈아 집중', () => {
     const plan = buildStudyPlan(base);
     expect(plan.daysLeft).toBe(84);
     expect(plan.today.newQuestions).toBe(15);
-    expect(plan.today.focusSkillIds).toEqual(['rw.b', 'm.a']);
+    expect(plan.today.focusSkillIds).toEqual(['rw.b', 'm.b']);
     expect(plan.week).toHaveLength(7);
-    expect(plan.week[1].focusSkillIds).toEqual(['rw.a', 'm.b']);
+    expect(plan.week[1].focusSkillIds).toEqual(['rw.a', 'm.a']);
     expect(plan.today.estimatedMinutes).toBe(30);
   });
 

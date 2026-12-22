@@ -1,4 +1,4 @@
-import { skillPriorities } from '../priority';
+import { scoreShares, skillPriorities } from '../priority';
 
 const sections = [
   {
@@ -38,5 +38,15 @@ describe('skillPriorities', () => {
       { ...sections[0], domains: sections[0].domains.map(({ weight: _w, ...d }) => d) },
     ];
     expect(skillPriorities(noWeight, new Map()).map((p) => p.gain)).toEqual([105, 53, 53]);
+  });
+});
+
+describe('scoreShares', () => {
+  it('영역 점수 폭 × 도메인 비중 ÷ 스킬 수', () => {
+    expect([...scoreShares(sections)]).toEqual([
+      ['math.alg.a', 150],
+      ['math.alg.b', 150],
+      ['math.geo.a', 300],
+    ]);
   });
 });
