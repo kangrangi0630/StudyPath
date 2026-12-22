@@ -24,6 +24,7 @@ import { askTutor, type TutorMessage, type TutorMode, TutorError } from '@/featu
 import { recordHint } from '@/features/tutor/hintUse';
 import { track } from '@/lib/analytics';
 import { examName } from '@/lib/examNames';
+import { misconceptionName } from '@/lib/misconceptionNames';
 
 // 학생이 자주 묻는 후속 질문 (눌러서 바로 보내기)
 const QUICK_REPLIES = {
@@ -293,7 +294,7 @@ export function TutorChat({
           {tag ? (
             <View className="self-start rounded-full bg-amber-100 px-3 py-1 dark:bg-amber-900">
               <Text className="text-sm text-amber-900 dark:text-amber-100">
-                {t('tutor.misconception', { label: tag.label })}
+                {t('tutor.misconception', { label: misconceptionName(tag.label) })}
               </Text>
             </View>
           ) : null}

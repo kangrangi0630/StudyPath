@@ -22,6 +22,7 @@ import { deleteVocab, useSyncVocab, useVocabCards } from '@/features/vocab/api';
 import { stripEmphasis } from '@/lib/emphasis';
 import { plainText, splitMath } from '@/lib/math';
 import { examName } from '@/lib/examNames';
+import { misconceptionName } from '@/lib/misconceptionNames';
 
 type Tab = 'today' | 'misconceptions' | 'vocab' | 'insights';
 
@@ -280,7 +281,7 @@ function TopMisconceptions({ onSeeAll }: { onSeeAll: () => void }) {
             key={g.misconceptionId}
             icon="warning"
             iconColor={colors.danger}
-            title={g.label}
+            title={misconceptionName(g.label)}
             subtitle={g.skillId ? examName(g.skillId) : null}
             right={<Pill tone="streak" label={t('review.times', { count: g.count })} />}
             disabled={g.questionIds.length === 0}
@@ -391,9 +392,9 @@ function Misconceptions() {
             key={g.misconceptionId}
             icon="warning"
             iconColor={colors.danger}
-            title={g.label}
+            title={misconceptionName(g.label)}
             subtitle={g.skillId ? examName(g.skillId) : null}
-            accessibilityLabel={`${g.label}. ${t('review.practiceGroup', { count: g.questionIds.length })}`}
+            accessibilityLabel={`${misconceptionName(g.label)}. ${t('review.practiceGroup', { count: g.questionIds.length })}`}
             right={<Pill tone="streak" label={t('review.times', { count: g.count })} />}
             below={
               g.skillId ? (

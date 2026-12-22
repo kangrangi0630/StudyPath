@@ -12,6 +12,7 @@ import { type MistakePattern, useGenerateQuestion, useMistakePatterns } from '@/
 import { useStudyLanguage } from '@/features/study/api';
 import { track } from '@/lib/analytics';
 import { examName } from '@/lib/examNames';
+import { misconceptionName } from '@/lib/misconceptionNames';
 
 /** 반복되는 오답 패턴 + 패턴 맞춤 연습 (그 오개념과 연결된 문제 + AI 새 문제 1개) */
 export function MistakePatternsCard() {
@@ -96,7 +97,7 @@ function PatternRow({ pattern }: { pattern: MistakePattern }) {
         </View>
         <View className="flex-1 gap-1">
           <Text className="text-base font-bold text-ink dark:text-white">
-            {note?.title ?? pattern.label}
+            {note?.title ?? misconceptionName(pattern.label)}
           </Text>
           <View className="flex-row flex-wrap gap-1.5">
             <Pill tone="neutral" label={examName(pattern.skill_id)} />
@@ -123,9 +124,7 @@ function PatternRow({ pattern }: { pattern: MistakePattern }) {
             </View>
           ) : null}
         </>
-      ) : (
-        <Text className="text-sm text-neutral-500">{pattern.label}</Text>
-      )}
+      ) : null}
       <Button
         variant="ai"
         icon="play"

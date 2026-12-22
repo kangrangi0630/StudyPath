@@ -17,6 +17,7 @@ jest.mock('@tanstack/react-query', () => ({
 jest.mock('@react-native-async-storage/async-storage', () => ({}));
 jest.mock('@/lib/analytics', () => ({ track: jest.fn() }));
 jest.mock('@/lib/examNames', () => ({ examName: (id: string) => id }));
+jest.mock('@/lib/misconceptionNames', () => ({ misconceptionName: (l: string) => l }));
 jest.mock('@/components/ReportSheet', () => ({ ReportSheet: () => null }));
 jest.mock('@/components/Button', () => ({ Button: () => null }));
 jest.mock('@/components/MathText', () => {

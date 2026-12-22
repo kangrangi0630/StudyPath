@@ -4,6 +4,7 @@ import { ActivityIndicator, Text, TextInput, View } from 'react-native';
 
 import { AiError, type ReasoningReview, useCheckReasoning } from '@/features/ai/api';
 import { track } from '@/lib/analytics';
+import { misconceptionName } from '@/lib/misconceptionNames';
 
 import { Button } from './Button';
 import { Pill } from './Card';
@@ -146,7 +147,7 @@ export function ReasoningSheet({
             <Appear index={4}>
               <View className="flex-row flex-wrap items-center gap-2">
                 <Text className="text-sm text-neutral-500">{t('reason.tag')}</Text>
-                <Pill tone="neutral" label={review.misconception_label} />
+                <Pill tone="neutral" label={misconceptionName(review.misconception_label)} />
               </View>
             </Appear>
           ) : null}
