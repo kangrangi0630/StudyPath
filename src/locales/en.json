@@ -574,11 +574,12 @@
     "rules": {
       "adaptive": "Module 2 adapts: score well on module 1 and you get the harder module, which can reach the top score range.",
       "noFeedback": "No hints, no retries, and no answers until you finish.",
-      "tools": "Like the real test: mark questions for review, cross out choices, use the calculator and reference sheet in Math.",
+      "tools": "As in the real test, you can mark questions for later, cross out choices, highlight or underline the passage, and use the line reader. Math also has a graphing calculator and a reference sheet.",
       "linear": "Every student gets the same mix of easy and hard questions. The questions do not change based on your answers.",
       "toolsBasic": "Mark questions for review and cross out choices, then go back to them before you submit the section.",
       "listening": "In Listening, the audio plays only once and the script stays hidden until you finish.",
-      "timer": "Each module has its own timer. When time runs out, the module is submitted automatically."
+      "timer": "Each module has its own timer. When time runs out, the module is submitted automatically.",
+      "breakAndSave": "There is a 10-minute break between the two sections. If you leave or lose the internet, your answers and time are saved so you can continue."
     },
     "start": "Start mock test",
     "approximate": "Estimated score (approximate). Not an official score.",
@@ -590,12 +591,10 @@
     "submitFailed": "Could not submit this module. Your answers are kept — try again.",
     "loadFailed": "Could not load this result.",
     "moduleTitle": "Module {{number}}",
-    "routedHarder": "Great work on module 1 — this module is harder and opens up the top score range.",
-    "routedEasier": "This module is easier. Your score range is capped on this route, so focus on accuracy.",
     "beginModule": "Start module",
     "exit": "Leave test",
     "exitTitle": "Leave the mock test?",
-    "exitBody": "This test will not be scored. Answers you already submitted stay in your review list.",
+    "exitBody": "Your answers and the time left are saved on this device. You can continue later from the mock test page.",
     "exitConfirm": "Leave",
     "timeLeft": "{{time}} left. Tap to hide the timer",
     "showTimer": "Timer hidden. Tap to show",
@@ -626,7 +625,24 @@
     "titleLinear": "Mock test",
     "introLinear": "Take it in one sitting. You will not see answers until the end, then you get an estimated score, your pacing, and every question with its explanation.",
     "cardBodyLinear": "Every section at the real pace, with a real timer — just like test day.",
-    "sectionFormatLinear": "{{questions}} questions · {{minutes}} min"
+    "sectionFormatLinear": "{{questions}} questions · {{minutes}} min",
+    "resumeTitle": "You have a test in progress",
+    "resume": "Continue the test",
+    "resumeLeft": "{{minutes}} min left",
+    "resumeFailed": "This test can no longer be continued. The modules you submitted are kept in your records.",
+    "startOverTitle": "Start a new test?",
+    "startOverBody": "The test you were taking will be deleted.",
+    "waitingTitle": "No internet connection",
+    "waitingBody": "All your answers are saved on this device and the clock is stopped. The test continues by itself when you are back online.",
+    "retryNow": "Try again now",
+    "leaveForNow": "Leave and continue later",
+    "fiveMinutes": "5 minutes left",
+    "timeLeftPlain": "{{time}} left",
+    "breakTitle": "10-minute break",
+    "breakOver": "The break is over",
+    "breakLeft": "{{time}} of break left",
+    "breakBody": "Rest your eyes and drink some water, like on test day. Next: {{section}}.",
+    "breakEnd": "Continue the test"
   },
   "tools": {
     "calculatorTitle": "Calculator",
@@ -674,6 +690,21 @@
     },
     "from": "Smallest {{axis}}",
     "to": "Largest {{axis}}"
+  },
+  "marks": {
+    "highlight": "Highlight",
+    "underline": "Underline",
+    "word": "Word",
+    "sentence": "Sentence",
+    "clear": "Clear all",
+    "lineReader": "Line reader"
+  },
+  "offline": {
+    "saved": "No internet. Your answer is saved on this device and will be checked when you are back online.",
+    "pending": "{{count}} answers waiting to be checked. This happens by itself when you are online.",
+    "graded": "Your saved answers are checked: {{correct}} of {{total}} correct.",
+    "seeWrong": "See {{count}} missed",
+    "allSaved": "Answers saved"
   },
   "insights": {
     "whyWrong": "Why did you miss it?",

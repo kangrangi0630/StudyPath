@@ -4,22 +4,25 @@ import '@/lib/i18n';
 
 import { QueryClientProvider } from '@tanstack/react-query';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useColorScheme } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { getAccess } from '@/features/auth/entry';
 import { startAuthListener, useAuthStore } from '@/features/auth/store';
+import { useOutboxSync } from '@/features/offline/useOutboxSync';
 import { useProfile } from '@/features/profile/api';
 import { configurePurchases } from '@/features/subscription/purchases';
 import { identify } from '@/lib/analytics';
 import { setMonitoringUser, wrapRoot } from '@/lib/monitoring';
+import { persistQueries, restoreQueries } from '@/lib/offline/queryStore';
 import { queryClient } from '@/lib/queryClient';
 
 function RootStack() {
   const initialized = useAuthStore((s) => s.initialized);
   const signedIn = useAuthStore((s) => s.session !== null);
   const profile = useProfile();
+  useOutboxSync();
   const access = getAccess({
     initialized,
     signedIn,
@@ -70,14 +73,23 @@ function useIdentifyUser() {
 
 function RootLayout() {
   const colorScheme = useColorScheme();
-  useEffect(startAuthListener, []);
+  // 지난번에 받아 둔 문제와 기록을 먼저 되살린 뒤 화면을 연다 (인터넷이 없어도 이어 갈 수 있게)
+  const [restored, setRestored] = useState(false);
+  useEffect(() => {
+    const stop = persistQueries(queryClient);
+    void restoreQueries(queryClient).then(() => {
+      setRestored(true);
+      startAuthListener();
+    });
+    return stop;
+  }, []);
   useIdentifyUser();
 
   return (
     <SafeAreaProvider>
       <QueryClientProvider client={queryClient}>
         <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-          <RootStack />
+          {restored ? <RootStack /> : null}
         </ThemeProvider>
       </QueryClientProvider>
     </SafeAreaProvider>

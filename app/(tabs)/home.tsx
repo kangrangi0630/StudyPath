@@ -16,6 +16,7 @@ import { useCoachBrief } from '@/features/ai/api';
 import { useLatestDiagnostic, useOpenDiagnostic } from '@/features/diagnostic/api';
 import { useWeeklyReport } from '@/features/engagement/api';
 import { NewBadgeCard } from '@/features/engagement/components';
+import { OutboxCard } from '@/features/offline/OutboxCard';
 import { useMockPool } from '@/features/mock/pool';
 import { useStudyPlan } from '@/features/plan/api';
 import { useProfile } from '@/features/profile/api';
@@ -73,6 +74,7 @@ export default function HomeScreen() {
         }
       >
         <Header date={today} title={name ? t('home.greetingName', { name }) : t('home.greeting')} />
+        <OutboxCard />
         <NewBadgeCard />
         <Appear index={0}>{latest.data === null ? <DiagnosticCard /> : <TodayCard />}</Appear>
         <Appear index={1}>

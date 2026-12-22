@@ -574,11 +574,12 @@
     "rules": {
       "adaptive": "Mô-đun 2 thích ứng: làm tốt mô-đun 1 thì gặp mô-đun khó hơn, mới có thể đạt khoảng điểm cao nhất.",
       "noFeedback": "Không gợi ý, không làm lại, không xem đáp án cho đến khi xong.",
-      "tools": "Như thi thật: đánh dấu câu để xem lại, gạch bỏ đáp án, dùng máy tính và bảng công thức ở phần Toán.",
+      "tools": "Giống bài thi thật: đánh dấu câu để xem lại, gạch bỏ lựa chọn, tô sáng hoặc gạch chân đoạn văn và dùng thước đọc dòng. Phần Toán có thêm máy tính đồ thị và bảng công thức.",
       "linear": "Mọi học sinh đều làm đề có cả câu dễ và câu khó. Câu hỏi không thay đổi theo câu trả lời của bạn.",
       "toolsBasic": "Bạn có thể đánh dấu câu cần xem lại và gạch bỏ lựa chọn, rồi quay lại kiểm tra trước khi nộp phần thi.",
       "listening": "Trong phần Nghe, âm thanh chỉ phát một lần và lời thoại chỉ hiện sau khi bạn thi xong.",
-      "timer": "Mỗi mô-đun có đồng hồ riêng. Hết giờ, mô-đun sẽ tự động nộp."
+      "timer": "Mỗi mô-đun có đồng hồ riêng. Hết giờ, mô-đun sẽ tự động nộp.",
+      "breakAndSave": "Có 10 phút nghỉ giữa hai phần. Nếu bạn thoát hoặc mất mạng, câu trả lời và thời gian còn lại vẫn được lưu để làm tiếp."
     },
     "start": "Bắt đầu thi thử",
     "approximate": "Điểm ước tính (gần đúng), không phải điểm chính thức.",
@@ -590,12 +591,10 @@
     "submitFailed": "Không nộp được mô-đun. Câu trả lời vẫn được giữ — hãy thử lại.",
     "loadFailed": "Không tải được kết quả.",
     "moduleTitle": "Mô-đun {{number}}",
-    "routedHarder": "Mô-đun 1 làm rất tốt — mô-đun này khó hơn và mở ra khoảng điểm cao nhất.",
-    "routedEasier": "Mô-đun này dễ hơn. Lộ trình này có giới hạn điểm, hãy tập trung vào độ chính xác.",
     "beginModule": "Bắt đầu mô-đun",
     "exit": "Rời bài thi",
     "exitTitle": "Rời bài thi thử?",
-    "exitBody": "Bài thi này sẽ không được chấm. Câu sai trong mô-đun đã nộp vẫn ở danh sách ôn tập.",
+    "exitBody": "Câu trả lời và thời gian còn lại được lưu trên máy. Bạn có thể làm tiếp từ trang thi thử.",
     "exitConfirm": "Rời đi",
     "timeLeft": "Còn {{time}}. Chạm để ẩn đồng hồ",
     "showTimer": "Đã ẩn đồng hồ. Chạm để hiện",
@@ -626,7 +625,24 @@
     "titleLinear": "Bài thi thử",
     "introLinear": "Hãy làm liền một mạch. Bạn sẽ không thấy đáp án cho đến khi kết thúc. Sau đó bạn sẽ xem được điểm ước tính, tốc độ làm bài và lời giải của từng câu.",
     "cardBodyLinear": "Mỗi phần theo tốc độ thật, với bộ hẹn giờ thực — giống như ngày thi thật.",
-    "sectionFormatLinear": "{{questions}} câu · {{minutes}} phút"
+    "sectionFormatLinear": "{{questions}} câu · {{minutes}} phút",
+    "resumeTitle": "Bạn có bài thi đang làm dở",
+    "resume": "Làm tiếp",
+    "resumeLeft": "còn {{minutes}} phút",
+    "resumeFailed": "Không thể làm tiếp bài thi này. Các module đã nộp vẫn được lưu.",
+    "startOverTitle": "Bắt đầu bài thi mới?",
+    "startOverBody": "Bài thi đang làm dở sẽ bị xóa.",
+    "waitingTitle": "Mất kết nối mạng",
+    "waitingBody": "Mọi câu trả lời đã được lưu trên máy và đồng hồ đã dừng. Bài thi tự tiếp tục khi có mạng.",
+    "retryNow": "Thử lại ngay",
+    "leaveForNow": "Thoát và làm tiếp sau",
+    "fiveMinutes": "Còn 5 phút",
+    "timeLeftPlain": "Còn {{time}}",
+    "breakTitle": "Nghỉ 10 phút",
+    "breakOver": "Hết giờ nghỉ",
+    "breakLeft": "Còn {{time}} giờ nghỉ",
+    "breakBody": "Hãy cho mắt nghỉ và uống nước như trong ngày thi. Tiếp theo: {{section}}.",
+    "breakEnd": "Tiếp tục bài thi"
   },
   "tools": {
     "calculatorTitle": "Máy tính",
@@ -674,6 +690,21 @@
     },
     "from": "{{axis}} nhỏ nhất",
     "to": "{{axis}} lớn nhất"
+  },
+  "marks": {
+    "highlight": "Tô sáng",
+    "underline": "Gạch chân",
+    "word": "Từ",
+    "sentence": "Câu",
+    "clear": "Xóa hết",
+    "lineReader": "Thước đọc dòng"
+  },
+  "offline": {
+    "saved": "Không có mạng. Câu trả lời đã được lưu trên máy và sẽ được chấm khi có mạng.",
+    "pending": "Có {{count}} câu trả lời đang chờ chấm. Việc này tự diễn ra khi có mạng.",
+    "graded": "Đã chấm các câu đã lưu: đúng {{correct}}/{{total}} câu.",
+    "seeWrong": "Xem {{count}} câu sai",
+    "allSaved": "Đã lưu câu trả lời"
   },
   "insights": {
     "whyWrong": "Vì sao bạn sai?",

@@ -10,14 +10,17 @@ import {
 } from 'react-native';
 
 import { Icon } from './Icon';
+import { LineReader } from './LineReader';
 import { ListeningPlayer } from './ListeningPlayer';
 import { Feedback, haptic } from './motion';
+import { PenBar } from './PenBar';
 import { colors } from './theme';
 
 import { MathText } from '@/components/MathText';
 import { PassageText } from '@/components/PassageText';
 import { useLayout } from '@/hooks/useLayout';
 import { canSpeak, listeningLines } from '@/lib/listening';
+import { type Marks, NO_MARKS } from '@/lib/marks';
 import { speakableText } from '@/lib/speech';
 
 export type QuestionChoice = { id: string; text: string };
@@ -36,8 +39,11 @@ export type QuestionTools = {
   /** 선택지 지우기 모드: 누르면 고르는 대신 지운다 */
   strikeMode: boolean;
   onToggleEliminate: (choiceId: string) => void;
-  highlights: ReadonlySet<number>;
-  onToggleHighlight: (index: number) => void;
+  /** 지문에 그은 형광펜·밑줄 */
+  marks: Marks;
+  onMarksChange: (marks: Marks) => void;
+  /** 줄 가림자를 켰는가 */
+  lineReader?: boolean;
   onWordLongPress: (word: string, sentence: string) => void;
 };
 
@@ -143,6 +149,9 @@ export function QuestionView({
   ) : question.passage ? (
     <View accessibilityLabel={t('layout.passage')} className="gap-2">
       {passageTool ? <View className="mb-1">{passageTool}</View> : null}
+      {tools && !question.passage.includes('$') ? (
+        <PenBar hasMarks={tools.marks.size > 0} onClear={() => tools.onMarksChange(NO_MARKS)} />
+      ) : null}
       {player}
       {audio ? (
         <Text className="text-sm font-bold text-neutral-500">
@@ -153,8 +162,8 @@ export function QuestionView({
         <PassageText
           text={question.passage}
           fontSize={size.passage}
-          highlights={tools.highlights}
-          onToggleHighlight={tools.onToggleHighlight}
+          marks={tools.marks}
+          onMarksChange={tools.onMarksChange}
           onWordLongPress={tools.onWordLongPress}
         />
       ) : (
@@ -325,12 +334,12 @@ export function QuestionView({
   if (isSplit && !single && passage) {
     return (
       <View className="flex-1 flex-row">
-        <ScrollView
-          className="flex-1 border-r border-neutral-200 dark:border-neutral-800"
-          contentContainerClassName="mx-auto w-full max-w-[680px] px-10 py-8"
-        >
-          {passage}
-        </ScrollView>
+        <View className="flex-1 border-r border-neutral-200 dark:border-neutral-800">
+          <ScrollView contentContainerClassName="mx-auto w-full max-w-[680px] px-10 py-8">
+            {passage}
+          </ScrollView>
+          {tools?.lineReader ? <LineReader lineHeight={size.passage * 1.6} /> : null}
+        </View>
         <ScrollView
           ref={scrollRef}
           className="flex-1"
@@ -344,21 +353,24 @@ export function QuestionView({
   }
 
   return (
-    <ScrollView
-      ref={scrollRef}
-      className="flex-1"
-      contentContainerClassName={`w-full gap-6 pb-8 ${
-        alignStart
-          ? 'max-w-[760px] px-10 py-8'
-          : isSplit
-            ? 'mx-auto max-w-[760px] px-10 py-8'
-            : 'mx-auto max-w-2xl p-5'
-      }`}
-      keyboardShouldPersistTaps="handled"
-    >
-      {passage}
-      {passage ? <View className="h-px bg-neutral-200 dark:bg-neutral-800" /> : null}
-      <View onLayout={(e) => (bodyY.current = e.nativeEvent.layout.y)}>{body}</View>
-    </ScrollView>
+    <View className="flex-1">
+      <ScrollView
+        ref={scrollRef}
+        className="flex-1"
+        contentContainerClassName={`w-full gap-6 pb-8 ${
+          alignStart
+            ? 'max-w-[760px] px-10 py-8'
+            : isSplit
+              ? 'mx-auto max-w-[760px] px-10 py-8'
+              : 'mx-auto max-w-2xl p-5'
+        }`}
+        keyboardShouldPersistTaps="handled"
+      >
+        {passage}
+        {passage ? <View className="h-px bg-neutral-200 dark:bg-neutral-800" /> : null}
+        <View onLayout={(e) => (bodyY.current = e.nativeEvent.layout.y)}>{body}</View>
+      </ScrollView>
+      {tools?.lineReader && passage ? <LineReader lineHeight={size.passage * 1.6} /> : null}
+    </View>
   );
 }

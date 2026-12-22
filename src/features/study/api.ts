@@ -210,6 +210,7 @@ export type SubmitResult = {
 
 export class DailyLimitError extends Error {}
 
+/** 기기에 보관한 답은 features/offline/outbox가 이 함수로 다시 낸다 */
 export async function submitAnswer(
   questionId: string,
   answer: string,

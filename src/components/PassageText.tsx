@@ -2,7 +2,9 @@ import { memo } from 'react';
 import { Text, View } from 'react-native';
 
 import { MathText } from '@/components/MathText';
+import { usePen } from '@/components/PenBar';
 
+import { type Marks, type MarkStyle, sentenceIndices, toggleMarks } from '@/lib/marks';
 import { splitEmphasis, stripEmphasis } from '@/lib/emphasis';
 
 type Token = { index: number; text: string; word: boolean; bold: boolean; italic: boolean };
@@ -33,6 +35,12 @@ function tokenStyle(token: Token) {
     fontWeight: token.bold ? ('700' as const) : undefined,
     fontStyle: token.italic ? ('italic' as const) : undefined,
   };
+}
+
+function markClass(mark: MarkStyle | undefined) {
+  if (mark === 'highlight') return 'bg-yellow-200 dark:bg-yellow-700';
+  if (mark === 'underline') return 'underline decoration-brand';
+  return undefined;
 }
 
 export type PassageBlock = { kind: 'text'; text: string } | { kind: 'table'; rows: string[][] };
@@ -117,20 +125,20 @@ export function sentenceAround(text: string, word: string): string {
 
 type PassageTextProps = {
   text: string;
-  highlights: ReadonlySet<number>;
-  onToggleHighlight: (index: number) => void;
+  marks: Marks;
+  onMarksChange: (marks: Marks) => void;
   onWordLongPress: (word: string, sentence: string) => void;
   fontSize?: number;
 };
 
 /**
- * 지문: 단어를 누르면 하이라이트, 길게 누르면 뜻 보기.
- * 수식이 있는 지문은 KaTeX로만 그린다 (하이라이트 없음).
+ * 지문: 누르면 고른 펜으로 낱말이나 문장에 표시, 길게 누르면 뜻 보기.
+ * 수식이 있는 지문은 KaTeX로만 그린다 (표시 없음).
  */
 export const PassageText = memo(function PassageText(props: PassageTextProps) {
   const blocks = splitPassageBlocks(props.text);
   if (!blocks.some((b) => b.kind === 'table')) return <PassageRun {...props} />;
-  // 글 부분마다 하이라이트 번호가 겹치지 않도록 블록 순서로 띄운다
+  // 글 부분마다 표시 번호가 겹치지 않도록 블록 순서로 띄운다
   return (
     <View className="gap-3">
       {blocks.map((block, i) =>
@@ -146,12 +154,13 @@ export const PassageText = memo(function PassageText(props: PassageTextProps) {
 
 function PassageRun({
   text,
-  highlights,
-  onToggleHighlight,
+  marks,
+  onMarksChange,
   onWordLongPress,
   fontSize = 17,
   offset = 0,
 }: PassageTextProps & { offset?: number }) {
+  const pen = usePen();
   if (text.includes('$')) return <MathText text={text} fontSize={fontSize} />;
 
   const tokens = tokenizePassage(text).map((t) => ({ ...t, index: t.index + offset }));
@@ -165,18 +174,30 @@ function PassageRun({
           <Text
             key={token.index}
             suppressHighlighting
-            onPress={() => onToggleHighlight(token.index)}
+            onPress={() =>
+              onMarksChange(
+                toggleMarks(
+                  marks,
+                  pen.unit === 'word' ? [token.index] : sentenceIndices(tokens, token.index),
+                  pen.style,
+                ),
+              )
+            }
             onLongPress={() => {
               const word = cleanWord(token.text);
               if (word) onWordLongPress(word, sentenceAround(text, word));
             }}
-            className={highlights.has(token.index) ? 'bg-yellow-200 dark:bg-yellow-700' : undefined}
+            className={markClass(marks.get(token.index))}
             style={tokenStyle(token)}
           >
             {token.text}
           </Text>
         ) : (
-          <Text key={token.index} style={tokenStyle(token)}>
+          <Text
+            key={token.index}
+            className={markClass(marks.get(token.index))}
+            style={tokenStyle(token)}
+          >
             {token.text}
           </Text>
         ),

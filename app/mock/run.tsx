@@ -1,10 +1,21 @@
 import { listeningMode } from '@exam-content/index';
+import { MOCK_FORMS } from '@exam-content/mock-forms';
 import type { MockForm } from '@exam-content/types';
 import { useQueryClient } from '@tanstack/react-query';
+import { useKeepAwake } from 'expo-keep-awake';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Alert, Pressable, ScrollView, Text, View } from 'react-native';
+import {
+  AccessibilityInfo,
+  ActivityIndicator,
+  Alert,
+  Pressable,
+  ScrollView,
+  Text,
+  useColorScheme,
+  View,
+} from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
@@ -30,12 +41,25 @@ import { formModule, nextForm } from '@/domain/mockForms';
 import type { DiagnosticQuestion } from '@/features/diagnostic/api';
 import { completeMock, startMock, submitMockModule } from '@/features/mock/api';
 import { useMockPool } from '@/features/mock/pool';
+import {
+  clearMockSession,
+  loadMockSession,
+  type MockSession,
+  saveMockSession,
+} from '@/features/mock/session';
+import { useAuthStore } from '@/features/auth/store';
 import { examFormStatuses, useAttempts, useExam, useInvalidateStudy } from '@/features/study/api';
 import { track } from '@/lib/analytics';
 import { examName } from '@/lib/examNames';
+import { type Marks, NO_MARKS } from '@/lib/marks';
+import { isNetworkError } from '@/lib/offline/network';
 
 const EMPTY = new Set<string>();
-const EMPTY_NUM = new Set<number>();
+/** 쉬는 시간 (영역과 영역 사이, 실제 시험과 같이) */
+const BREAK_MS = 10 * 60_000;
+const WARN_MS = 5 * 60_000;
+/** 인터넷이 끊겼을 때 다시 내 보는 간격 */
+const RETRY_MS = 8_000;
 
 type Module = {
   sectionIndex: number;
@@ -46,7 +70,17 @@ type Module = {
   route?: ModuleRoute;
 };
 
-type Phase = 'setup' | 'ready' | 'question' | 'check' | 'submitting' | 'finishing' | 'error';
+type Phase =
+  | 'setup'
+  | 'ready'
+  | 'break'
+  | 'question'
+  | 'check'
+  | 'submitting'
+  | 'finishing'
+  /** 인터넷이 없어 기다리는 중. 시계는 멈췄고 답은 기기에 있다 */
+  | 'waiting'
+  | 'error';
 
 function formatClock(ms: number) {
   const total = Math.ceil(ms / 1000);
@@ -57,7 +91,9 @@ function formatClock(ms: number) {
 export default function MockRunScreen() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { form: formParam } = useLocalSearchParams<{ form?: string }>();
+  const { form: formParam, resume } = useLocalSearchParams<{ form?: string; resume?: string }>();
+  const userId = useAuthStore((s) => s.session?.user.id);
+  useKeepAwake();
   const queryClient = useQueryClient();
   const invalidate = useInvalidateStudy();
   const exam = useExam();
@@ -74,7 +110,10 @@ export default function MockRunScreen() {
   const [answers, setAnswers] = useState<Map<string, string>>(() => new Map());
   const [marked, setMarked] = useState<Set<string>>(() => new Set());
   const [eliminated, setEliminated] = useState<Map<string, Set<string>>>(() => new Map());
-  const [highlights, setHighlights] = useState<Map<string, Set<number>>>(() => new Map());
+  const [marks, setMarks] = useState<Map<string, Marks>>(() => new Map());
+  const [lineReader, setLineReader] = useState(false);
+  const [breakEndsAt, setBreakEndsAt] = useState(0);
+  const [warning, setWarning] = useState(false);
   const [startedAt, setStartedAt] = useState(0);
   const [now, setNow] = useState(() => Date.now());
   const [showTimer, setShowTimer] = useState(true);
@@ -94,6 +133,11 @@ export default function MockRunScreen() {
   const spent = useRef(new Map<string, number>());
   const shownAt = useRef(0);
   const submittingRef = useRef(false);
+  /** 다 풀고 저장만 남은 결과 */
+  const finished = useRef<MockSession['result']>(undefined);
+  const [saving, setSaving] = useState(false);
+  /** 되살린 시험이 제출 도중이었으면 곧바로 다시 낸다 */
+  const resend = useRef(false);
 
   const buildModule = (
     sectionIndex: number,
@@ -124,6 +168,50 @@ export default function MockRunScreen() {
     () => (pool.data ? planMock(exam.sections, pool.data, exam.mockStages) : undefined),
     [pool.data, exam],
   );
+  /** 기기에 남긴 시험을 그대로 되살린다. 문제가 바뀌어 이어 볼 수 없으면 false */
+  const restore = (saved: MockSession): boolean => {
+    const byId = new Map((pool.data ?? []).map((q) => [q.id, q]));
+    const items = saved.module.ids.flatMap((id) => byId.get(id) ?? []);
+    const plan = saved.plans[saved.module.sectionIndex];
+    if (!plan || items.length !== saved.module.ids.length) return false;
+    const done = saved.responses.flatMap(({ id, correct }) => {
+      const item = byId.get(id);
+      return item ? [{ item, correct }] : [];
+    });
+    if (done.length !== saved.responses.length) return false;
+    form.current = MOCK_FORMS[exam.id]?.find((f) => f.id === saved.formId);
+    responses.current = done;
+    routes.current = saved.routes;
+    used.current = new Set(saved.used);
+    spent.current = new Map(saved.spent);
+    finished.current = saved.result;
+    setSaving(saved.result !== undefined);
+    const at = Date.now();
+    setTestId(saved.testId);
+    setPlans(saved.plans);
+    setModule({
+      sectionIndex: saved.module.sectionIndex,
+      number: saved.module.number,
+      route: saved.module.route,
+      plan,
+      items,
+    });
+    setIndex(Math.min(saved.index, items.length - 1));
+    setAnswers(new Map(saved.answers));
+    setMarked(new Set(saved.marked));
+    setEliminated(new Map(saved.eliminated.map(([id, list]) => [id, new Set(list)])));
+    setMarks(new Map(saved.marks.map(([id, list]) => [id, new Map(list)])));
+    setPlayed(new Set(saved.played));
+    // 앱이 꺼져 있던 동안은 시계가 멈춰 있었다
+    setStartedAt(at - (plan.minutes * 60_000 - saved.leftMs));
+    setNow(at);
+    shownAt.current = at;
+    setBreakEndsAt(saved.breakEndsAt ?? 0);
+    resend.current = saved.step === 'submit' || saved.step === 'finish';
+    setPhase(resend.current ? 'finishing' : (saved.step as 'ready' | 'break' | 'question'));
+    return true;
+  };
+
   useEffect(() => {
     if (phase !== 'setup' || !initialPlan || !attempts.data) return;
     const plan = initialPlan;
@@ -131,6 +219,17 @@ export default function MockRunScreen() {
     form.current =
       statuses.find((s) => String(s.form.id) === formParam)?.form ?? nextForm(statuses)?.form;
     let cancelled = false;
+    if (resume && userId) {
+      void loadMockSession(userId, exam.id).then((saved) => {
+        if (cancelled) return;
+        if (saved && restore(saved)) return;
+        setError(t('mock.resumeFailed'));
+        setPhase('error');
+      });
+      return () => {
+        cancelled = true;
+      };
+    }
     startMock(
       exam.id,
       plan.every((p) => p.full),
@@ -156,7 +255,7 @@ export default function MockRunScreen() {
 
   // ── 시간 ──
   useEffect(() => {
-    if (phase !== 'question' && phase !== 'check') return;
+    if (phase !== 'question' && phase !== 'check' && phase !== 'break') return;
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
   }, [phase]);
@@ -180,13 +279,99 @@ export default function MockRunScreen() {
     setPhase('question');
   };
 
+  // ── 기기에 저장: 답 하나를 고를 때마다, 그리고 푸는 동안 5초마다 ──
+  const step: MockSession['step'] | null =
+    phase === 'ready' || phase === 'break'
+      ? phase
+      : phase === 'question' || phase === 'check'
+        ? 'question'
+        : phase === 'submitting' || phase === 'waiting' || phase === 'finishing'
+          ? saving
+            ? 'finish'
+            : 'submit'
+          : null;
+  const tick = phase === 'question' || phase === 'check' ? Math.floor(left / 5000) : 0;
+  useEffect(() => {
+    if (!step || !testId || !module || !userId) return;
+    const snapshot: MockSession = {
+      testId,
+      formId: form.current?.id,
+      plans,
+      step,
+      module: {
+        sectionIndex: module.sectionIndex,
+        number: module.number,
+        route: module.route,
+        ids: module.items.map((q) => q.id),
+      },
+      index,
+      answers: [...answers],
+      marked: [...marked],
+      eliminated: [...eliminated].map(([id, set]) => [id, [...set]]),
+      marks: [...marks].map(([id, map]) => [id, [...map]]),
+      played: [...played],
+      spent: [...spent.current],
+      leftMs:
+        step === 'question'
+          ? timeLeftMs(startedAt, Date.now(), module.plan.minutes)
+          : step === 'submit'
+            ? 0
+            : module.plan.minutes * 60_000,
+      breakEndsAt,
+      used: [...used.current],
+      responses: responses.current.map((r) => ({ id: r.item.id, correct: r.correct })),
+      routes: routes.current,
+      result: finished.current,
+      savedAt: Date.now(),
+    };
+    void saveMockSession(userId, exam.id, snapshot).catch(() => undefined);
+    // left 대신 tick(5초)만 본다
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step, tick, testId, module, index, answers, marked, eliminated, marks, played, breakEndsAt]);
+
+  /** 결과 저장 → 결과 화면 */
+  const finish = async (result: NonNullable<MockSession['result']>) => {
+    if (!testId) return;
+    finished.current = result;
+    setSaving(true);
+    if (phase !== 'waiting') setPhase('finishing');
+    await completeMock(testId, result);
+    if (userId) await clearMockSession(userId, exam.id).catch(() => undefined);
+    track('mock_completed', { total: result.total.estimate, full: result.full });
+    await invalidate();
+    await queryClient.invalidateQueries({ queryKey: ['mock'] });
+    router.replace({ pathname: '/mock/result', params: { id: testId } });
+  };
+
+  /** 인터넷이 없으면 답을 둔 채 기다리고, 서버가 거절하면 까닭을 알린다 */
+  const onSendFailed = (e: unknown) => {
+    if (isNetworkError(e)) {
+      setPhase('waiting');
+      return;
+    }
+    // 다른 기기에서 새로 시작해 이 시험이 없어졌다
+    if ((e as { message?: string } | null)?.message === 'mock test not found') {
+      if (userId) void clearMockSession(userId, exam.id).catch(() => undefined);
+      setError(t('mock.resumeFailed'));
+      setPhase('error');
+      return;
+    }
+    setError(t('mock.submitFailed'));
+    setPhase(finished.current ? 'waiting' : 'check');
+  };
+
   const submitModule = useCallback(async () => {
     if (!module || !testId || submittingRef.current) return;
     submittingRef.current = true;
     if (phase === 'question') recordTime();
-    setPhase('submitting');
     setError(null);
     try {
+      if (finished.current) {
+        await finish(finished.current);
+        return;
+      }
+      // 다시 내는 동안 화면이 깜빡이지 않게 기다리는 화면을 그대로 둔다
+      if (phase !== 'waiting' && phase !== 'finishing') setPhase('submitting');
       const grades = await submitMockModule(
         testId,
         module.number,
@@ -214,9 +399,14 @@ export default function MockRunScreen() {
       } else if (module.sectionIndex + 1 < plans.length) {
         setModule(buildModule(module.sectionIndex + 1, 1, plans, 'first'));
         setIndex(0);
-        setPhase('ready');
+        // 실전 분량이면 영역 사이에 10분을 쉰다
+        if (adaptive && plans.every((p) => p.full)) {
+          const at = Date.now();
+          setNow(at);
+          setBreakEndsAt(at + BREAK_MS);
+          setPhase('break');
+        } else setPhase('ready');
       } else {
-        setPhase('finishing');
         const result = scoreMock(
           responses.current,
           exam.sections,
@@ -224,15 +414,10 @@ export default function MockRunScreen() {
           plans.every((p) => p.full),
           exam.score,
         );
-        await completeMock(testId, { ...result, form: form.current?.id });
-        track('mock_completed', { total: result.total.estimate, full: result.full });
-        await invalidate();
-        await queryClient.invalidateQueries({ queryKey: ['mock'] });
-        router.replace({ pathname: '/mock/result', params: { id: testId } });
+        await finish({ ...result, form: form.current?.id });
       }
-    } catch {
-      setError(t('mock.submitFailed'));
-      setPhase('check');
+    } catch (e) {
+      onSendFailed(e);
     } finally {
       submittingRef.current = false;
     }
@@ -245,6 +430,40 @@ export default function MockRunScreen() {
       void submitModule();
     }
   }, [left, phase, module, submitModule, error]);
+
+  // 인터넷이 돌아올 때까지 몇 초마다 다시 낸다
+  useEffect(() => {
+    if (phase === 'finishing' && resend.current) {
+      resend.current = false;
+      void submitModule();
+      return;
+    }
+    if (phase !== 'waiting') return;
+    const id = setInterval(() => void submitModule(), RETRY_MS);
+    return () => clearInterval(id);
+  }, [phase, submitModule]);
+
+  // 5분 남았을 때 한 번 알린다 (숨겨 둔 시계도 다시 보인다)
+  const lowTime = left < WARN_MS;
+  const warned = useRef(false);
+  useEffect(() => {
+    if (phase !== 'question' && phase !== 'check') return;
+    if (!lowTime) {
+      warned.current = false;
+      return;
+    }
+    if (warned.current || left <= 0) return;
+    warned.current = true;
+    haptic.select();
+    AccessibilityInfo.announceForAccessibility(t('mock.fiveMinutes'));
+    setWarning(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lowTime, phase]);
+  useEffect(() => {
+    if (!warning) return;
+    const id = setTimeout(() => setWarning(false), 7000);
+    return () => clearTimeout(id);
+  }, [warning]);
 
   const beginModule = () => {
     const at = Date.now();
@@ -299,12 +518,69 @@ export default function MockRunScreen() {
     );
   }
 
+  if (phase === 'waiting') {
+    return (
+      <Centered>
+        <Icon name="clock" size={40} color={colors.brand} />
+        <Text
+          accessibilityRole="header"
+          className="text-center text-2xl font-extrabold text-ink dark:text-white"
+        >
+          {t('mock.waitingTitle')}
+        </Text>
+        <Text className="max-w-md text-center text-base leading-6 text-neutral-600 dark:text-neutral-300">
+          {t('mock.waitingBody')}
+        </Text>
+        <ActivityIndicator accessibilityLabel={t('common.loading')} />
+        <View className="w-full max-w-sm gap-2">
+          <Button size="lg" label={t('mock.retryNow')} onPress={() => void submitModule()} />
+          <Button
+            variant="link"
+            label={t('mock.leaveForNow')}
+            onPress={() => router.replace('/practice')}
+          />
+        </View>
+      </Centered>
+    );
+  }
+
   const section = exam.sections.find((s) => s.id === module.plan.sectionId)!;
   const listening = current ? listeningMode(exam, current) : null;
   const tools = section.tools ?? [];
 
+  if (phase === 'break') {
+    const rest = Math.max(0, breakEndsAt - now);
+    return (
+      <Centered>
+        <Text
+          accessibilityRole="header"
+          className="text-center text-3xl font-extrabold text-ink dark:text-white"
+        >
+          {t(rest > 0 ? 'mock.breakTitle' : 'mock.breakOver')}
+        </Text>
+        <Text
+          accessibilityLabel={t('mock.breakLeft', { time: formatClock(rest) })}
+          style={{ fontVariant: ['tabular-nums'] }}
+          className="text-6xl font-extrabold text-brand dark:text-indigo-300"
+        >
+          {formatClock(rest)}
+        </Text>
+        <Text className="max-w-md text-center text-base leading-6 text-neutral-600 dark:text-neutral-300">
+          {t('mock.breakBody', { section: examName(section.id) })}
+        </Text>
+        <View className="w-full max-w-sm">
+          <Button
+            size="lg"
+            icon="play"
+            label={t('mock.breakEnd')}
+            onPress={() => setPhase('ready')}
+          />
+        </View>
+      </Centered>
+    );
+  }
+
   if (phase === 'ready') {
-    const route = module.route;
     return (
       <Centered>
         <View className="h-16 w-16 items-center justify-center rounded-3xl bg-brand-soft dark:bg-indigo-950">
@@ -325,11 +601,6 @@ export default function MockRunScreen() {
             minutes: module.plan.minutes,
           })}
         </Text>
-        {module.number === 2 && route ? (
-          <Text className="text-center text-sm leading-5 text-neutral-500">
-            {t(route === 'harder' ? 'mock.routedHarder' : 'mock.routedEasier')}
-          </Text>
-        ) : null}
         <View className="w-full max-w-sm">
           <Button size="lg" icon="play" label={t('mock.beginModule')} onPress={beginModule} />
         </View>
@@ -339,7 +610,7 @@ export default function MockRunScreen() {
   }
 
   const total = module.items.length;
-  const lowTime = left < 5 * 60_000;
+  const timerShown = showTimer || lowTime;
 
   return (
     <SafeAreaView edges={['top']} className="flex-1 bg-white dark:bg-neutral-950">
@@ -362,15 +633,20 @@ export default function MockRunScreen() {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={
-            showTimer ? t('mock.timeLeft', { time: formatClock(left) }) : t('mock.showTimer')
+            lowTime
+              ? t('mock.timeLeftPlain', { time: formatClock(left) })
+              : timerShown
+                ? t('mock.timeLeft', { time: formatClock(left) })
+                : t('mock.showTimer')
           }
+          disabled={lowTime}
           onPress={() => setShowTimer((v) => !v)}
           className={`min-h-touch flex-row items-center gap-1 rounded-full px-3 ${
             lowTime ? 'bg-red-50 dark:bg-red-950' : 'bg-neutral-100 dark:bg-neutral-900'
           }`}
         >
           <Icon
-            name={showTimer ? 'timer' : 'eyeSlash'}
+            name={timerShown ? 'timer' : 'eyeSlash'}
             size={14}
             color={lowTime ? '#E11D48' : colors.muted}
           />
@@ -378,9 +654,20 @@ export default function MockRunScreen() {
             style={{ fontVariant: ['tabular-nums'] }}
             className={`text-sm font-bold ${lowTime ? 'text-red-600' : 'text-neutral-700 dark:text-neutral-200'}`}
           >
-            {showTimer ? formatClock(left) : t('mock.timerHidden')}
+            {timerShown ? formatClock(left) : t('mock.timerHidden')}
           </Text>
         </Pressable>
+        {current?.passage && !listening ? (
+          <HeaderButton
+            icon="lineReader"
+            label={t('marks.lineReader')}
+            active={lineReader}
+            onPress={() => {
+              haptic.select();
+              setLineReader((v) => !v);
+            }}
+          />
+        ) : null}
         {tools.includes('calculator') ? (
           <HeaderButton
             icon="math"
@@ -396,6 +683,16 @@ export default function MockRunScreen() {
           />
         ) : null}
       </View>
+
+      {warning ? (
+        <View
+          accessibilityLiveRegion="assertive"
+          className="flex-row items-center justify-center gap-2 bg-red-600 px-4 py-2.5"
+        >
+          <Icon name="timer" size={16} color={colors.white} />
+          <Text className="text-[15px] font-bold text-white">{t('mock.fiveMinutes')}</Text>
+        </View>
+      ) : null}
 
       {phase === 'check' || phase === 'submitting' ? (
         <ModuleCheck
@@ -464,11 +761,9 @@ export default function MockRunScreen() {
                         toggle(prev.get(current.id) ?? EMPTY, choiceId),
                       ),
                     ),
-                  highlights: highlights.get(current.id) ?? EMPTY_NUM,
-                  onToggleHighlight: (i) =>
-                    setHighlights((prev) =>
-                      new Map(prev).set(current.id, toggle(prev.get(current.id) ?? EMPTY_NUM, i)),
-                    ),
+                  marks: marks.get(current.id) ?? NO_MARKS,
+                  onMarksChange: (next) => setMarks((prev) => new Map(prev).set(current.id, next)),
+                  lineReader: lineReader && !listening,
                   onWordLongPress: () => undefined,
                 }}
               />
@@ -626,20 +921,26 @@ function Legend({ swatch, label }: { swatch: string; label: string }) {
 function HeaderButton({
   icon,
   label,
+  active,
   onPress,
 }: {
   icon: IconName;
   label: string;
+  active?: boolean;
   onPress: () => void;
 }) {
+  const dark = useColorScheme() === 'dark';
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
-      className="min-h-touch min-w-touch items-center justify-center rounded-full active:bg-neutral-100 dark:active:bg-neutral-900"
+      accessibilityState={active === undefined ? undefined : { selected: active }}
+      className={`min-h-touch min-w-touch items-center justify-center rounded-full active:opacity-60 ${
+        active ? 'bg-brand' : ''
+      }`}
     >
-      <Icon name={icon} size={18} color={colors.ink} />
+      <Icon name={icon} size={18} color={active || dark ? colors.white : colors.ink} />
     </Pressable>
   );
 }

@@ -31,13 +31,36 @@ export async function submitMockModule(
       time_spent_ms: Math.round(a.timeSpentMs),
     })),
   });
+  // 이미 낸 모듈이다 (서버는 채점했는데 응답이 끊겼다): 기록된 결과를 받는다
+  if (error?.code === '23505') return submittedGrades(testId, module);
   if (error) throw error;
   return data as ModuleGrade[];
 }
 
+async function submittedGrades(testId: string, module: 1 | 2): Promise<ModuleGrade[]> {
+  const { data, error } = await supabase
+    .from('attempts')
+    .select('id, question_id, is_correct')
+    .eq('mock_test_id', testId)
+    .eq('mock_module', module);
+  if (error) throw error;
+  return (data as { id: number; question_id: string; is_correct: boolean }[]).map((row) => ({
+    attempt_id: row.id,
+    question_id: row.question_id,
+    is_correct: row.is_correct,
+  }));
+}
+
 export async function completeMock(testId: string, result: MockResult) {
   const { error } = await supabase.rpc('complete_mock', { p_test_id: testId, p_result: result });
-  if (error) throw error;
+  if (!error) return;
+  // 결과는 저장됐는데 응답이 끊겨 다시 낸 경우
+  const { data } = await supabase
+    .from('mock_tests')
+    .select('completed_at')
+    .eq('id', testId)
+    .maybeSingle();
+  if (!data?.completed_at) throw error;
 }
 
 export type CompletedMock = { id: string; completedAt: string; result: MockResult };

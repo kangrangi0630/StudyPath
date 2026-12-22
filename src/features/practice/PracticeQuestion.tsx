@@ -18,6 +18,8 @@ import { ReasoningSheet } from '@/components/ReasoningSheet';
 import { QuestionView } from '@/components/QuestionView';
 import { type ReportTarget, ReportSheet } from '@/components/ReportSheet';
 import { type WordLookup, WordSheet } from '@/components/WordSheet';
+import { useAuthStore } from '@/features/auth/store';
+import { useOutbox } from '@/features/offline/outbox';
 import { MistakeReasonPicker } from '@/features/insights/MistakeReasonPicker';
 import { type ReviewRow, saveReviewOutcome } from '@/features/review/api';
 import { clearHints, hintLevelSeen } from '@/features/tutor/hintUse';
@@ -44,8 +46,11 @@ import { useLocalizedExplanation } from '@/features/study/explanation';
 import { track } from '@/lib/analytics';
 import { examName } from '@/lib/examNames';
 import { AI_ENABLED } from '@/lib/features';
+import { type Marks, NO_MARKS } from '@/lib/marks';
+import { isNetworkError } from '@/lib/offline/network';
 
-type Phase = 'answering' | 'retry' | 'revealed';
+/** queued: 인터넷이 없어 답을 보관했다. 연결되면 채점한다 */
+type Phase = 'answering' | 'retry' | 'queued' | 'revealed';
 
 export type QuestionOutcome = {
   questionId: string;
@@ -53,6 +58,8 @@ export type QuestionOutcome = {
   correct: boolean;
   firstTryCorrect: boolean;
   elapsedMs: number;
+  /** 아직 채점하지 못했다 (인터넷 없음) */
+  queued?: boolean;
 };
 
 type Props = {
@@ -95,11 +102,12 @@ export function PracticeQuestion({
   const { t } = useTranslation();
   const router = useRouter();
   const language = useStudyLanguage();
+  const userId = useAuthStore((s) => s.session?.user.id);
 
   const [answer, setAnswer] = useState('');
   const [eliminated, setEliminated] = useState<Set<string>>(() => new Set());
   const [strikeMode, setStrikeMode] = useState(false);
-  const [highlights, setHighlights] = useState<Set<number>>(() => new Set());
+  const [marks, setMarks] = useState<Marks>(NO_MARKS);
   const [hintLevel, setHintLevel] = useState(0);
   const [phase, setPhase] = useState<Phase>('answering');
   const [result, setResult] = useState<SubmitResult | null>(null);
@@ -138,7 +146,7 @@ export function PracticeQuestion({
   const [now, setNow] = useState(startedAt);
 
   useEffect(() => {
-    if (phase === 'revealed') return;
+    if (phase === 'revealed' || phase === 'queued') return;
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
   }, [phase]);
@@ -164,8 +172,8 @@ export function PracticeQuestion({
     if (!answer.trim() || submitting) return;
     setSubmitting(true);
     setError(null);
+    const hintsSeen = hintLevelSeen(question.id);
     try {
-      const hintsSeen = hintLevelSeen(question.id);
       const r = await submitAnswer(question.id, answer, context, Date.now() - startedAt, hintsSeen);
       setResult(r);
       if (r.is_correct) haptic.success();
@@ -197,7 +205,28 @@ export function PracticeQuestion({
       }
     } catch (e) {
       if (e instanceof DailyLimitError) onLimitReached();
-      else setError(t('auth.genericError'));
+      else if (isNetworkError(e) && userId) {
+        const elapsedMs = Date.now() - startedAt;
+        useOutbox.getState().add({
+          userId,
+          questionId: question.id,
+          answer,
+          context,
+          timeSpentMs: elapsedMs,
+          hintLevel: hintsSeen,
+          reviewRow,
+        });
+        haptic.select();
+        setPhase('queued');
+        onFinished({
+          questionId: question.id,
+          skillId: question.skillId,
+          correct: false,
+          firstTryCorrect: false,
+          elapsedMs,
+          queued: true,
+        });
+      } else setError(t('auth.genericError'));
     } finally {
       setSubmitting(false);
     }
@@ -437,14 +466,14 @@ export function PracticeQuestion({
               question={question}
               answer={answer}
               onAnswerChange={setAnswer}
-              disabled={submitting || revealed}
+              disabled={submitting || revealed || phase === 'queued'}
               listening={listening}
               tools={{
                 eliminated,
                 strikeMode,
                 onToggleEliminate: (id) => setEliminated((prev) => toggleIn(prev, id)),
-                highlights,
-                onToggleHighlight: (i) => setHighlights((prev) => toggleIn(prev, i)),
+                marks,
+                onMarksChange: setMarks,
                 onWordLongPress: (word, sentence) =>
                   setLookup({ word, sentence, questionId: question.id }),
               }}
@@ -517,6 +546,25 @@ export function PracticeQuestion({
                     />
                   </View>
                 ) : null}
+              </View>
+              <Button
+                size="lg"
+                icon={isLast ? 'check' : 'arrowRight'}
+                label={isLast ? t('practice.finish') : t('common.next')}
+                onPress={onNext}
+              />
+            </>
+          ) : phase === 'queued' ? (
+            <>
+              <View
+                accessible
+                accessibilityLiveRegion="polite"
+                className="flex-row items-center gap-3 rounded-2xl bg-amber-50 p-4 dark:bg-amber-950"
+              >
+                <Icon name="clock" size={20} color={colors.warning} />
+                <Text className="flex-1 text-[15px] leading-5 text-neutral-800 dark:text-neutral-100">
+                  {t('offline.saved')}
+                </Text>
               </View>
               <Button
                 size="lg"

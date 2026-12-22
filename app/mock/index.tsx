@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
@@ -13,6 +13,8 @@ import { planMock } from '@/domain/mock';
 import { nextForm } from '@/domain/mockForms';
 import { useMockHistory } from '@/features/mock/api';
 import { useMockPool } from '@/features/mock/pool';
+import { loadMockSession, type MockSession } from '@/features/mock/session';
+import { useAuthStore } from '@/features/auth/store';
 import { examFormStatuses, useAttempts, useExam } from '@/features/study/api';
 import { examName } from '@/lib/examNames';
 
@@ -28,9 +30,28 @@ export default function MockIntroScreen() {
     pool.data && attempts.data ? examFormStatuses(exam.id, pool.data, attempts.data) : [];
   const [picked, setPicked] = useState<number | null>(null);
   const chosen = forms.find((f) => f.form.id === picked) ?? nextForm(forms);
+  const userId = useAuthStore((s) => s.session?.user.id);
+  const [saved, setSaved] = useState<MockSession | null>(null);
+  useEffect(() => {
+    if (userId) void loadMockSession(userId, exam.id).then(setSaved);
+  }, [userId, exam.id]);
   const plan = pool.data ? planMock(exam.sections, pool.data, exam.mockStages) : undefined;
   const full = plan?.every((p) => p.full) ?? false;
   const totalMinutes = plan?.reduce((sum, p) => sum + p.minutes * exam.mockStages, 0) ?? 0;
+
+  const start = () =>
+    router.replace({
+      pathname: '/mock/run',
+      params: chosen ? { form: String(chosen.form.id) } : {},
+    });
+  /** 보던 시험이 있으면 지워진다고 알리고 묻는다 */
+  const confirmStart = () => {
+    if (!saved) return start();
+    Alert.alert(t('mock.startOverTitle'), t('mock.startOverBody'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('mock.start'), style: 'destructive', onPress: start },
+    ]);
+  };
 
   return (
     <SafeAreaView className="flex-1 bg-canvas dark:bg-black">
@@ -55,6 +76,32 @@ export default function MockIntroScreen() {
             {t(exam.mockStages === 2 ? 'mock.intro' : 'mock.introLinear')}
           </Text>
         </View>
+
+        {saved && pool.data ? (
+          <Card icon="clock" title={t('mock.resumeTitle')}>
+            <Text className="text-[15px] leading-6 text-neutral-700 dark:text-neutral-200">
+              {[
+                saved.formId ? t('mock.formName', { number: saved.formId }) : null,
+                examName(saved.plans[saved.module.sectionIndex].sectionId),
+                exam.mockStages === 2
+                  ? t('mock.moduleTitle', { number: saved.module.number })
+                  : null,
+                saved.step === 'question'
+                  ? t('mock.resumeLeft', { minutes: Math.max(1, Math.ceil(saved.leftMs / 60_000)) })
+                  : null,
+              ]
+                .filter(Boolean)
+                .join(' · ')}
+            </Text>
+            <Button
+              size="lg"
+              icon="play"
+              label={t('mock.resume')}
+              disabled={!attempts.data}
+              onPress={() => router.replace({ pathname: '/mock/run', params: { resume: '1' } })}
+            />
+          </Card>
+        ) : null}
 
         {pool.isLoading ? <ActivityIndicator accessibilityLabel={t('common.loading')} /> : null}
 
@@ -137,7 +184,7 @@ export default function MockIntroScreen() {
 
         <Card icon="lightbulb" title={t('mock.rulesTitle')}>
           {(exam.mockStages === 2
-            ? (['adaptive', 'noFeedback', 'tools', 'timer'] as const)
+            ? (['adaptive', 'noFeedback', 'tools', 'timer', 'breakAndSave'] as const)
             : ([
                 'linear',
                 'noFeedback',
@@ -157,15 +204,11 @@ export default function MockIntroScreen() {
 
         <Button
           size="lg"
+          variant={saved ? 'secondary' : 'primary'}
           icon="play"
           label={t('mock.start')}
           disabled={!plan || !attempts.data}
-          onPress={() =>
-            router.replace({
-              pathname: '/mock/run',
-              params: chosen ? { form: String(chosen.form.id) } : {},
-            })
-          }
+          onPress={confirmStart}
         />
         <Text className="text-center text-xs text-neutral-500">{t('mock.approximate')}</Text>
 

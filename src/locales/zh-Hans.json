@@ -574,11 +574,12 @@
     "rules": {
       "adaptive": "第二模块是自适应的：第一模块表现好就会进入较难的模块，才能冲击最高分段。",
       "noFeedback": "没有提示和重做机会，结束前不显示答案。",
-      "tools": "和真实考试一样：可标记题目、划掉选项，数学部分可使用计算器和公式表。",
+      "tools": "和真实考试一样，可以标记题目稍后再看、划掉选项、给文章涂荧光或下划线，并使用逐行阅读尺。数学部分还有图形计算器和公式表。",
       "linear": "每个人的题目都由简单题和难题混合组成，不会根据你的作答而改变。",
       "toolsBasic": "可以标记要复查的题目、划掉选项，并在提交该部分之前返回查看。",
       "listening": "听力音频只播放一次，听力原文在考试结束后才会显示。",
-      "timer": "每个模块单独计时，时间到会自动提交。"
+      "timer": "每个模块单独计时，时间到会自动提交。",
+      "breakAndSave": "两个部分之间休息 10 分钟。即使离开或断网，答案和剩余时间也会保存，可以继续考试。"
     },
     "start": "开始模拟考试",
     "approximate": "预估分数（近似值），并非官方分数。",
@@ -590,12 +591,10 @@
     "submitFailed": "模块提交失败。答案已保留，请重试。",
     "loadFailed": "无法加载结果。",
     "moduleTitle": "模块 {{number}}",
-    "routedHarder": "第一模块表现很好——这个模块更难，可以冲击最高分段。",
-    "routedEasier": "这个模块较容易。此路径的分数有上限，请专注于准确率。",
     "beginModule": "开始本模块",
     "exit": "退出考试",
     "exitTitle": "要退出模拟考试吗？",
-    "exitBody": "本次考试不会计分。已提交模块中的错题会保留在复习列表中。",
+    "exitBody": "答案和剩余时间会保存在本设备。之后可以在模拟考试页面继续。",
     "exitConfirm": "退出",
     "timeLeft": "剩余 {{time}}。点击隐藏计时器",
     "showTimer": "计时器已隐藏，点击显示",
@@ -626,7 +625,24 @@
     "titleLinear": "模考",
     "introLinear": "请一次性做完。结束之前不会显示答案，结束后可以看到预估分数、答题节奏和每道题的解析。",
     "cardBodyLinear": "每个部分都按真实考试的节奏和计时进行。",
-    "sectionFormatLinear": "{{questions}} 题 · {{minutes}} 分钟"
+    "sectionFormatLinear": "{{questions}} 题 · {{minutes}} 分钟",
+    "resumeTitle": "有一场未完成的考试",
+    "resume": "继续考试",
+    "resumeLeft": "剩余 {{minutes}} 分钟",
+    "resumeFailed": "这场考试无法继续了。已提交的模块仍保留在记录中。",
+    "startOverTitle": "开始新的考试？",
+    "startOverBody": "正在进行的考试将被删除。",
+    "waitingTitle": "网络已断开",
+    "waitingBody": "所有答案都已保存在本设备，计时也已暂停。联网后会自动继续。",
+    "retryNow": "立即重试",
+    "leaveForNow": "先离开，稍后继续",
+    "fiveMinutes": "还剩 5 分钟",
+    "timeLeftPlain": "剩余时间 {{time}}",
+    "breakTitle": "休息 10 分钟",
+    "breakOver": "休息结束",
+    "breakLeft": "休息还剩 {{time}}",
+    "breakBody": "像考试当天一样，让眼睛休息一下，喝点水。接下来是{{section}}。",
+    "breakEnd": "继续考试"
   },
   "tools": {
     "calculatorTitle": "计算器",
@@ -674,6 +690,21 @@
     },
     "from": "最小的 {{axis}}",
     "to": "最大的 {{axis}}"
+  },
+  "marks": {
+    "highlight": "荧光笔",
+    "underline": "下划线",
+    "word": "单词",
+    "sentence": "句子",
+    "clear": "全部清除",
+    "lineReader": "逐行阅读尺"
+  },
+  "offline": {
+    "saved": "没有网络。答案已保存在本设备，联网后会自动批改。",
+    "pending": "有 {{count}} 个答案等待批改。联网后会自动进行。",
+    "graded": "已批改保存的答案：{{total}} 题中答对 {{correct}} 题。",
+    "seeWrong": "查看答错的 {{count}} 题",
+    "allSaved": "答案已保存"
   },
   "insights": {
     "whyWrong": "为什么做错了？",

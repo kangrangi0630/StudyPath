@@ -25,6 +25,7 @@ import {
   type TopUpRequest,
   similarItems,
 } from '@/domain/practice';
+import { useWaitingQuestionIds } from '@/features/offline/outbox';
 import { type QuestionOutcome, PracticeQuestion } from '@/features/practice/PracticeQuestion';
 import { dueRows, reviewQuestions, type ReviewRow, useReviewQueue } from '@/features/review/api';
 import {
@@ -122,6 +123,7 @@ export function PracticeSession({ params }: { params: SessionParams }) {
   const progress = useProgress();
   const review = useReviewQueue();
   const usage = useUsage();
+  const waiting = useWaitingQuestionIds();
   const generate = useGenerateMore();
   const queryClient = useQueryClient();
 
@@ -217,6 +219,11 @@ export function PracticeSession({ params }: { params: SessionParams }) {
       </Centered>
     );
   }
+  // 인터넷이 없을 때 풀어 둔 문제는 이미 푼 것으로 친다 (같은 문제가 또 나오지 않게)
+  const seen = new Set([...progress.data.seen, ...waiting]);
+  const left = remainingNewQuestions(usage.data);
+  const waitingNew = [...waiting].filter((id) => !progress.data?.seen.has(id)).length;
+  const remaining = left === null ? null : Math.max(0, left - waitingNew);
   return (
     <SessionRunner
       params={params}
@@ -225,13 +232,13 @@ export function PracticeSession({ params }: { params: SessionParams }) {
         params,
         progress.pool,
         progress.allQuestions,
-        progress.data.seen,
+        seen,
         progress.data.mastery,
-        review.data,
-        remainingNewQuestions(usage.data),
+        review.data.filter((r) => !waiting.has(r.question_id)),
+        remaining,
         variants,
       )}
-      seen={progress.data.seen}
+      seen={seen}
       mastery={progress.data.mastery}
       weakestSkillId={weakestMakeable(
         listSkills(exam)
@@ -239,9 +246,7 @@ export function PracticeSession({ params }: { params: SessionParams }) {
           .map((p) => p.skill.id),
         progress.data.mastery,
       )}
-      limitReachedAtStart={
-        params.kind !== 'review' && params.kind !== 'ids' && remainingNewQuestions(usage.data) === 0
-      }
+      limitReachedAtStart={params.kind !== 'review' && params.kind !== 'ids' && remaining === 0}
     />
   );
 }
@@ -393,17 +398,22 @@ function SessionRunner({
   }
 
   if (done) {
-    const correct = outcomes.filter((o) => o.correct).length;
-    const total = outcomes.length;
+    // 인터넷이 없어 보관만 한 답은 아직 맞고 틀림을 모른다
+    const checked = outcomes.filter((o) => !o.queued);
+    const queuedCount = outcomes.length - checked.length;
+    const correct = checked.filter((o) => o.correct).length;
+    const total = checked.length;
     const ratio = total ? correct / total : 0;
-    const totalMs = outcomes.reduce((sum, o) => sum + o.elapsedMs, 0);
-    const wrongIds = outcomes.filter((o) => !o.correct).map((o) => o.questionId);
+    const totalMs = checked.reduce((sum, o) => sum + o.elapsedMs, 0);
+    const wrongIds = checked.filter((o) => !o.correct).map((o) => o.questionId);
     const headline =
-      ratio >= 0.8
-        ? t('practice.summaryGreat')
-        : ratio >= 0.5
-          ? t('practice.summaryGood')
-          : t('practice.summaryKeep');
+      total === 0
+        ? t('offline.allSaved')
+        : ratio >= 0.8
+          ? t('practice.summaryGreat')
+          : ratio >= 0.5
+            ? t('practice.summaryGood')
+            : t('practice.summaryKeep');
     const barColor = ratio >= 0.7 ? '#10B981' : ratio >= 0.45 ? '#FBBF24' : '#F43F5E';
     return (
       <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-canvas dark:bg-black">
@@ -431,6 +441,11 @@ function SessionRunner({
             </Appear>
           </View>
 
+          {queuedCount > 0 ? (
+            <Text className="text-center text-base leading-6 text-neutral-600 dark:text-neutral-300">
+              {t('offline.pending', { count: queuedCount })}
+            </Text>
+          ) : null}
           <Appear index={2}>
             <View
               accessible
@@ -485,7 +500,7 @@ function SessionRunner({
                 >
                   {t('practice.byQuestion')}
                 </Text>
-                {outcomes.map((o, i) => (
+                {checked.map((o, i) => (
                   <View
                     key={`${o.questionId}-${i}`}
                     accessible

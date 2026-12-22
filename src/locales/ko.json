@@ -574,11 +574,12 @@
     "rules": {
       "adaptive": "모듈 2는 적응형이에요. 모듈 1을 잘 풀면 더 어려운 모듈 2가 나오고, 그래야 최고 점수대에 닿을 수 있어요.",
       "noFeedback": "힌트·재시도 없이, 끝날 때까지 정답을 보여주지 않아요.",
-      "tools": "실전처럼: 문항 표시(나중에 보기), 선택지 지우기, 수학에서는 계산기와 공식표를 쓸 수 있어요.",
+      "tools": "실전처럼 문항 표시(나중에 보기), 선택지 지우기, 지문 형광펜과 밑줄, 줄 가림자를 쓸 수 있어요. 수학에서는 그래프 계산기와 공식표도 쓸 수 있어요.",
       "linear": "모두가 쉬운 문제와 어려운 문제가 섞인 구성을 풀어요. 답에 따라 문제가 바뀌지 않아요.",
       "toolsBasic": "다시 볼 문제를 표시하고 아닌 선택지를 지울 수 있어요. 영역을 제출하기 전에 돌아가서 확인하세요.",
       "listening": "리스닝 음성은 한 번만 나오고, 스크립트는 시험이 끝난 뒤에 보여요.",
-      "timer": "모듈마다 시간이 따로 있어요. 시간이 끝나면 자동으로 제출돼요."
+      "timer": "모듈마다 시간이 따로 있어요. 시간이 끝나면 자동으로 제출돼요.",
+      "breakAndSave": "두 영역 사이에 10분을 쉬어요. 나가거나 인터넷이 끊겨도 답과 남은 시간이 저장돼서 이어 볼 수 있어요."
     },
     "start": "모의고사 시작",
     "approximate": "예상 점수(근사치)이며 공식 점수가 아닙니다.",
@@ -590,12 +591,10 @@
     "submitFailed": "모듈을 제출하지 못했어요. 답은 그대로 있으니 다시 시도해 주세요.",
     "loadFailed": "결과를 불러오지 못했어요.",
     "moduleTitle": "모듈 {{number}}",
-    "routedHarder": "모듈 1을 잘 풀었어요. 이번 모듈은 더 어렵고, 최고 점수대에 도전할 수 있어요.",
-    "routedEasier": "이번 모듈은 더 쉬워요. 이 경로에서는 점수 상한이 있으니 정확도에 집중하세요.",
     "beginModule": "모듈 시작",
     "exit": "시험 나가기",
     "exitTitle": "모의고사를 나갈까요?",
-    "exitBody": "이 시험은 채점되지 않아요. 이미 제출한 모듈의 오답은 복습 목록에 남아요.",
+    "exitBody": "답과 남은 시간은 이 기기에 저장돼요. 모의고사 화면에서 나중에 이어 볼 수 있어요.",
     "exitConfirm": "나가기",
     "timeLeft": "남은 시간 {{time}}. 누르면 타이머를 숨겨요",
     "showTimer": "타이머 숨김. 누르면 보여요",
@@ -626,7 +625,24 @@
     "titleLinear": "모의고사",
     "introLinear": "한 번에 끝까지 풀어 보세요. 정답은 끝날 때까지 보이지 않고, 끝나면 예상 점수와 시간 배분, 모든 문제의 해설을 볼 수 있어요.",
     "cardBodyLinear": "모든 영역을 실제 시험 속도와 타이머로 풀어요.",
-    "sectionFormatLinear": "{{questions}}문제 · {{minutes}}분"
+    "sectionFormatLinear": "{{questions}}문제 · {{minutes}}분",
+    "resumeTitle": "보던 시험이 있어요",
+    "resume": "이어서 보기",
+    "resumeLeft": "{{minutes}}분 남음",
+    "resumeFailed": "이 시험은 더 이어 볼 수 없어요. 이미 제출한 모듈은 기록에 남아 있어요.",
+    "startOverTitle": "새 시험을 시작할까요?",
+    "startOverBody": "보던 시험은 지워져요.",
+    "waitingTitle": "인터넷이 끊겼어요",
+    "waitingBody": "답은 모두 이 기기에 저장했고 시계도 멈췄어요. 연결되면 저절로 이어져요.",
+    "retryNow": "지금 다시 해 보기",
+    "leaveForNow": "나갔다가 나중에 이어 보기",
+    "fiveMinutes": "5분 남았어요",
+    "timeLeftPlain": "남은 시간 {{time}}",
+    "breakTitle": "10분 쉬는 시간",
+    "breakOver": "쉬는 시간이 끝났어요",
+    "breakLeft": "쉬는 시간 {{time}} 남음",
+    "breakBody": "시험 날처럼 눈을 쉬고 물을 마셔 두세요. 다음은 {{section}}이에요.",
+    "breakEnd": "시험 계속하기"
   },
   "tools": {
     "calculatorTitle": "계산기",
@@ -674,6 +690,21 @@
     },
     "from": "가장 작은 {{axis}}",
     "to": "가장 큰 {{axis}}"
+  },
+  "marks": {
+    "highlight": "형광펜",
+    "underline": "밑줄",
+    "word": "낱말",
+    "sentence": "문장",
+    "clear": "모두 지우기",
+    "lineReader": "줄 가림자"
+  },
+  "offline": {
+    "saved": "인터넷이 없어요. 답은 이 기기에 저장했고, 연결되면 채점해 드려요.",
+    "pending": "채점을 기다리는 답이 {{count}}개 있어요. 인터넷이 연결되면 저절로 채점돼요.",
+    "graded": "저장해 둔 답을 채점했어요. {{total}}개 중 {{correct}}개 맞았어요.",
+    "seeWrong": "틀린 {{count}}문제 보기",
+    "allSaved": "답을 저장했어요"
   },
   "insights": {
     "whyWrong": "왜 틀렸나요?",
