@@ -33,7 +33,12 @@ export async function verifyEmailCode(email: string, token: string) {
 export async function signInWithBrowser(provider: 'google' | 'apple'): Promise<boolean> {
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider,
-    options: { redirectTo: oauthRedirectUri, skipBrowserRedirect: true },
+    options: {
+      redirectTo: oauthRedirectUri,
+      skipBrowserRedirect: true,
+      // 가족이 함께 쓰는 iPad에서 이전 계정으로 바로 들어가지 않게 계정을 고르게 한다
+      ...(provider === 'google' ? { queryParams: { prompt: 'select_account' } } : {}),
+    },
   });
   if (error) throw error;
 

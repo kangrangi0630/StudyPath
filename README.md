@@ -101,6 +101,19 @@ SQL 파일을 직접 고치지 말고 원본을 고친 뒤 `npm run db:build`를
 앱에서 읽는 값은 `EXPO_PUBLIC_` 접두사가 붙고 앱 번들에 포함되므로 공개 키만 넣습니다.
 `ANTHROPIC_API_KEY` 같은 비밀값은 Supabase secrets에만 저장합니다. `.env`는 커밋하지 않습니다.
 
+## Google 로그인
+
+로그인 화면의 Google 버튼은 Supabase에서 Google을 켠 경우에만 보입니다 (`fetchSocialProviders`).
+
+1. Google Cloud › Google Auth Platform에서 **Web application** 클라이언트 생성. Authorized redirect URI는
+   `https://<project-ref>.supabase.co/auth/v1/callback`
+2. Supabase › Authentication › Sign In / Providers › Google에 Client ID·Secret 입력 후 켜기
+3. Supabase › Authentication › URL Configuration › Redirect URLs에 `studypath://auth/callback` 추가
+4. 출시 전 Google Auth Platform › Audience를 **In production**으로 변경, Apple 로그인(또는 동등한 방식)도 준비
+   (App Store 심사 지침 4.8)
+
+연령 확인과 보호자 동의는 로그인 방법과 상관없이 모든 새 계정에 적용됩니다.
+
 ## 서버 함수 (Supabase Edge Functions)
 
 | 함수                    | 역할                                                                            |
