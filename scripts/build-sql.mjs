@@ -16,6 +16,7 @@ import { ACT } from '../packages/exam-content/act.ts';
 import { EIKEN2 } from '../packages/exam-content/eiken.ts';
 import { SAT } from '../packages/exam-content/sat.ts';
 import { EXPLANATIONS_KO } from '../packages/exam-content/seed/explanations/ko.ts';
+import { GUIDES_KO } from '../packages/exam-content/seed/guides/ko.ts';
 import {
   ACT_SEED_QUESTIONS,
   EIKEN2_SEED_QUESTIONS,
@@ -24,6 +25,7 @@ import {
 } from '../packages/exam-content/seed/more-exams.ts';
 import { SAT_SEED_QUESTIONS } from '../packages/exam-content/seed/sat-questions.ts';
 import { TOEIC } from '../packages/exam-content/toeic.ts';
+import { SAT_WORDS } from '../packages/exam-content/words/sat.ts';
 import { CONSENT_AGE_BY_COUNTRY, DEFAULT_CONSENT_AGE } from '../src/domain/consent.ts';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -35,6 +37,8 @@ export const OUTPUTS = {
   seedAct: 'supabase/seed/act_questions.sql',
   seedToeic: 'supabase/seed/toeic_questions.sql',
   seedEiken2: 'supabase/seed/eiken2_questions.sql',
+  seedGuides: 'supabase/seed/sat_reading_guides.sql',
+  seedWords: 'supabase/seed/vocab_words.sql',
 };
 
 /** DB에 들어가는 시험과 시드 문제 (테스트에서도 쓴다) */
@@ -248,6 +252,67 @@ export function buildSeedSql(seedQuestions = SAT_SEED_QUESTIONS, label = 'SAT') 
   ].join('\n');
 }
 
+/** 읽기 도움. 사람이 검수를 마친 행은 다시 넣어도 덮어쓰지 않는다 */
+export function buildGuidesSql() {
+  const rows = Object.entries(GUIDES_KO).map(([key, guide]) => [
+    lit(questionUuid(key)),
+    "'ko'",
+    jsonLit(guide.before),
+    jsonLit(guide.after),
+  ]);
+  return [
+    HEADER,
+    '-- SAT 읽기·쓰기 문제의 한국어 읽기 도움 (packages/exam-content/seed/guides). 검수 전.',
+    `${upsert(
+      'public.reading_guides',
+      ['question_id', 'language', 'before_answer', 'after_answer'],
+      rows,
+      'question_id, language',
+      ['before_answer', 'after_answer'],
+    ).replace(/;\n$/, '')}\n  where not reading_guides.reviewed;\n`,
+  ].join('\n');
+}
+
+/** 단어 뜻: SAT 단어 목록이 먼저, 나머지는 읽기 도움에 나온 단어 (뜻이 여럿이면 셋까지 모은다) */
+export function vocabEntries() {
+  const entries = new Map(SAT_WORDS.map((w) => [w.word, { definition: w.ko, example: w.example }]));
+  const meanings = new Map();
+  for (const guide of Object.values(GUIDES_KO)) {
+    for (const { en, meaning } of guide.before.words) {
+      const word = en.toLowerCase();
+      if (entries.has(word)) continue;
+      const list = meanings.get(word) ?? [];
+      if (!list.includes(meaning)) list.push(meaning);
+      meanings.set(word, list);
+    }
+  }
+  for (const [word, list] of meanings) {
+    entries.set(word, { definition: list.slice(0, 3).join('; '), example: null });
+  }
+  return entries;
+}
+
+export function buildWordsSql() {
+  const rows = [...vocabEntries()].map(([word, { definition, example }]) => [
+    lit(word),
+    "'ko'",
+    lit(definition),
+    lit(example),
+    "'curated'",
+  ]);
+  return [
+    HEADER,
+    '-- 직접 쓴 단어 뜻 (packages/exam-content/words, seed/guides). 같은 단어의 자동 생성 뜻보다 우선한다.',
+    upsert(
+      'public.vocab_definitions',
+      ['word', 'language', 'definition', 'example', 'model'],
+      rows,
+      'word, language',
+      ['definition', 'example', 'model'],
+    ),
+  ].join('\n');
+}
+
 export function buildAll() {
   return {
     reference: buildReferenceSql(),
@@ -256,6 +321,8 @@ export function buildAll() {
     seedAct: buildSeedSql(ACT_SEED_QUESTIONS, 'ACT'),
     seedToeic: buildSeedSql(TOEIC_SEED_QUESTIONS, 'TOEIC'),
     seedEiken2: buildSeedSql(EIKEN2_SEED_QUESTIONS, '영검 2급'),
+    seedGuides: buildGuidesSql(),
+    seedWords: buildWordsSql(),
   };
 }
 

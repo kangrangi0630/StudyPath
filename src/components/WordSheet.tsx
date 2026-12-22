@@ -7,6 +7,8 @@ import { Button } from '@/components/Button';
 import { type ReportTarget, ReportSheet } from '@/components/ReportSheet';
 import { Sheet } from '@/components/Sheet';
 import { useStudyLanguage } from '@/features/study/api';
+import { findWord } from '@/domain/vocab';
+import { useReadingGuide } from '@/features/guide/api';
 import { defineWord, saveVocab } from '@/features/vocab/api';
 import { track } from '@/lib/analytics';
 
@@ -19,13 +21,21 @@ export function WordSheet({ lookup, onClose }: { lookup: WordLookup | null; onCl
   const [saved, setSaved] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
   const [report, setReport] = useState<ReportTarget | null>(null);
 
+  // 이 문제에 써 둔 뜻이 먼저다 (문맥에 맞는 뜻). 없으면 공용 단어 뜻에서 찾는다
+  const guide = useReadingGuide(lookup?.questionId, language);
+  const entry = lookup ? findWord(guide.data?.words ?? [], lookup.word) : undefined;
   const definition = useQuery({
     queryKey: ['define', lookup?.word.toLowerCase(), language],
-    enabled: Boolean(lookup),
+    enabled: Boolean(lookup) && !guide.isLoading && !entry,
     staleTime: Infinity,
     retry: 1,
     queryFn: () => defineWord(lookup!.word, language, lookup!.sentence),
   });
+
+  const loading = guide.isLoading || (!entry && definition.isLoading);
+  const meaning = entry
+    ? { word: entry.en, definition: entry.meaning, example: null, model: 'curated' }
+    : definition.data;
 
   const close = () => {
     setSaved('idle');
@@ -37,7 +47,8 @@ export function WordSheet({ lookup, onClose }: { lookup: WordLookup | null; onCl
     setSaved('saving');
     try {
       await saveVocab({
-        word: lookup.word,
+        // 뜻이 있는 꼴로 저장해야 카드 뒷면에 뜻이 나온다 (refined → refine)
+        word: meaning?.word ?? lookup.word,
         language,
         context: lookup.sentence,
         questionId: lookup.questionId,
@@ -51,19 +62,24 @@ export function WordSheet({ lookup, onClose }: { lookup: WordLookup | null; onCl
 
   return (
     <Sheet visible={lookup !== null} title={lookup?.word ?? ''} onClose={close}>
-      {definition.isLoading ? (
+      {loading ? (
         <ActivityIndicator accessibilityLabel={t('common.loading')} />
-      ) : definition.data ? (
+      ) : meaning ? (
         <>
-          <Text className="text-lg text-neutral-900 dark:text-white">
-            {definition.data.definition}
-          </Text>
-          {definition.data.example ? (
-            <Text className="text-base italic text-neutral-600 dark:text-neutral-400">
-              {definition.data.example}
+          {meaning.word !== lookup?.word.toLowerCase() ? (
+            <Text className="text-base font-bold text-neutral-900 dark:text-white">
+              {meaning.word}
             </Text>
           ) : null}
-          <Text className="text-xs text-neutral-500">{t('vocab.aiGenerated')}</Text>
+          <Text className="text-lg text-neutral-900 dark:text-white">{meaning.definition}</Text>
+          {meaning.example ? (
+            <Text className="text-base italic text-neutral-600 dark:text-neutral-400">
+              {meaning.example}
+            </Text>
+          ) : null}
+          <Text className="text-xs text-neutral-500">
+            {t(meaning.model === 'curated' ? 'readingHelp.unreviewed' : 'vocab.aiGenerated')}
+          </Text>
         </>
       ) : (
         <Text className="text-base text-neutral-600 dark:text-neutral-400">
@@ -82,7 +98,7 @@ export function WordSheet({ lookup, onClose }: { lookup: WordLookup | null; onCl
       {saved === 'error' ? (
         <Text className="text-sm text-red-600">{t('auth.genericError')}</Text>
       ) : null}
-      {definition.data ? (
+      {meaning ? (
         <Button
           variant="link"
           label={t('report.action')}
@@ -90,7 +106,7 @@ export function WordSheet({ lookup, onClose }: { lookup: WordLookup | null; onCl
             setReport({
               kind: 'definition',
               questionId: lookup?.questionId,
-              excerpt: `${lookup?.word}: ${definition.data?.definition}`,
+              excerpt: `${lookup?.word}: ${meaning.definition}`,
             })
           }
         />

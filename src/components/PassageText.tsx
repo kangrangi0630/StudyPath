@@ -12,7 +12,8 @@ export function tokenizePassage(text: string): Token[] {
   const tokens: Token[] = [];
   let index = 0;
   for (const run of splitEmphasis(text)) {
-    for (const part of run.text.split(/(\s+)/)) {
+    // 줄표로 붙은 말(results—some)은 두 단어로 나눈다
+    for (const part of run.text.split(/(\s+|—)/)) {
       if (!part) continue;
       tokens.push({
         index: index++,

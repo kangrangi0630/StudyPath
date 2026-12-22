@@ -214,6 +214,8 @@ export type Explanation = {
   correct_answer: string;
   explanation: string;
   translated: { text: string; reviewed: boolean } | null;
+  /** 읽기 도움 가운데 정답을 확인한 뒤에만 보이는 부분 (준비된 문제만) */
+  guide?: { gist: string; choices: Record<string, string>; reviewed: boolean } | null;
 };
 
 export function useExplanation(questionId: string | undefined, language: string, enabled: boolean) {

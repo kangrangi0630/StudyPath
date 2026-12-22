@@ -831,5 +831,27 @@
     "benefitQuestions": "New questions with no daily limit",
     "benefitVariants": "No limit on fresh variations of SAT math and grammar questions, either",
     "freeIncludes": "Free plan: diagnostic test, 20 new questions a day, unlimited reviews."
+  },
+  "readingHelp": {
+    "title": "Reading help",
+    "words": "Key words",
+    "saveWord": "Save {{word}} to your word list",
+    "openChunks": "Next: read in chunks",
+    "chunks": "Read in chunks",
+    "chunksNote": "Read the English first. Tap only the sentences you get stuck on to see the translation.",
+    "tapSentence": "Show translation",
+    "openAll": "Show the full translation",
+    "assisted": "If you see the full translation first, the question comes back in tomorrow’s review.",
+    "gist": "Main point of the passage",
+    "unreviewed": "Not yet reviewed"
+  },
+  "deck": {
+    "title": "SAT word list",
+    "progress": "{{learned}} of {{total}} added to your word list",
+    "learn": "Learn {{count}} new words",
+    "reviewFirst": "You have {{count}} words to review. Reviewing first helps you remember longer.",
+    "done": "You have added every word. Keep reviewing to remember them.",
+    "body": "Learn 10 a day with cards. They come back after 1, 3, 7, 14, and 30 days.",
+    "failed": "Could not load the words. Check your connection and try again."
   }
 }

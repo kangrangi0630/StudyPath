@@ -831,5 +831,27 @@
     "benefitQuestions": "Câu hỏi mới không giới hạn mỗi ngày",
     "benefitVariants": "Câu tương tự mới cho Toán và ngữ pháp SAT cũng không giới hạn",
     "freeIncludes": "Gói miễn phí: bài kiểm tra chẩn đoán, 20 câu mới mỗi ngày, ôn tập không giới hạn."
+  },
+  "readingHelp": {
+    "title": "Hỗ trợ đọc",
+    "words": "Từ khóa",
+    "saveWord": "Lưu {{word}} vào sổ từ",
+    "openChunks": "Tiếp: đọc theo cụm",
+    "chunks": "Đọc theo cụm",
+    "chunksNote": "Hãy đọc tiếng Anh trước. Chỉ chạm vào câu bạn không hiểu để xem bản dịch.",
+    "tapSentence": "Xem bản dịch",
+    "openAll": "Xem toàn bộ bản dịch",
+    "assisted": "Nếu xem toàn bộ bản dịch rồi mới trả lời đúng, câu này sẽ xuất hiện lại trong phần ôn tập ngày mai.",
+    "gist": "Ý chính của đoạn văn",
+    "unreviewed": "Chưa kiểm duyệt"
+  },
+  "deck": {
+    "title": "Từ vựng SAT cần nhớ",
+    "progress": "Đã thêm {{learned}} trong {{total}} từ vào sổ từ",
+    "learn": "Học {{count}} từ mới",
+    "reviewFirst": "Bạn có {{count}} từ cần ôn. Ôn trước sẽ nhớ lâu hơn.",
+    "done": "Bạn đã thêm tất cả các từ. Hãy tiếp tục ôn tập để nhớ lâu.",
+    "body": "Học 10 từ mỗi ngày bằng thẻ. Chúng sẽ quay lại sau 1, 3, 7, 14 và 30 ngày.",
+    "failed": "Không tải được từ vựng. Hãy kiểm tra kết nối và thử lại."
   }
 }

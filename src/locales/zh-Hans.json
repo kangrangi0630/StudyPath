@@ -831,5 +831,27 @@
     "benefitQuestions": "每天做新题，没有数量上限",
     "benefitVariants": "SAT 数学和语法的同类新题也不限量",
     "freeIncludes": "免费版：诊断测试，每天 20 道新题，复习不限次数。"
+  },
+  "readingHelp": {
+    "title": "阅读帮助",
+    "words": "关键词",
+    "saveWord": "将 {{word}} 保存到单词本",
+    "openChunks": "下一步：断句阅读",
+    "chunks": "断句阅读",
+    "chunksNote": "先读英文，只点开读不懂的句子查看译文。",
+    "tapSentence": "查看译文",
+    "openAll": "查看全部译文",
+    "assisted": "看过全部译文后答对的题目，明天会再次出现在复习中。",
+    "gist": "文章要点",
+    "unreviewed": "未审核"
+  },
+  "deck": {
+    "title": "SAT 必备单词",
+    "progress": "已将 {{total}} 个中的 {{learned}} 个加入单词本",
+    "learn": "学习 {{count}} 个新单词",
+    "reviewFirst": "有 {{count}} 个单词待复习。先复习记得更久。",
+    "done": "已加入全部单词。继续复习以长期记忆。",
+    "body": "每天用卡片学 10 个，会在 1、3、7、14、30 天后再次出现。",
+    "failed": "无法加载单词。请检查网络连接后重试。"
   }
 }

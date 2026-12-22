@@ -8,6 +8,7 @@ import * as SQLite from 'expo-sqlite';
 import { localDate } from '@/domain/dates';
 import { type CardGrade, gradeCard } from '@/domain/srs';
 import { useAuthStore } from '@/features/auth/store';
+import { lemmaCandidates } from '@/domain/vocab';
 import { AI_ENABLED } from '@/lib/features';
 import { supabase } from '@/lib/supabase';
 
@@ -189,24 +190,39 @@ export async function gradeVocabCard(userId: string, card: VocabCard, grade: Car
   pushDirty(userId).catch(() => undefined);
 }
 
-export type Definition = { word: string; definition: string; example: string | null };
+export type Definition = {
+  word: string;
+  definition: string;
+  example: string | null;
+  /** 'curated'면 사람이 쓴 뜻, 아니면 만든 모델 이름 */
+  model?: string;
+};
 
-/** 단어 뜻 (서버 공용 캐시 → 없으면 작은 모델로 생성). AI가 꺼져 있고 저장된 뜻이 없으면 null */
+/** 저장된 뜻. 지문에 나온 꼴(refined)이 없으면 사전 꼴(refine)로 찾는다 */
+async function storedDefinition(word: string, language: string): Promise<Definition | null> {
+  const forms = lemmaCandidates(word);
+  const { data, error } = await supabase
+    .from('vocab_definitions')
+    .select('word, definition, example, model')
+    .eq('language', language)
+    .in('word', forms);
+  if (error) throw error;
+  const found = (data ?? []) as Definition[];
+  for (const form of forms) {
+    const hit = found.find((d) => d.word === form);
+    if (hit) return hit;
+  }
+  return null;
+}
+
+/** 단어 뜻 (직접 쓴 뜻·서버 공용 캐시 → 없으면 작은 모델로 생성). AI가 꺼져 있고 저장된 뜻이 없으면 null */
 export async function defineWord(
   word: string,
   language: string,
   context?: string,
 ): Promise<Definition | null> {
-  if (!AI_ENABLED) {
-    const { data, error } = await supabase
-      .from('vocab_definitions')
-      .select('word, definition, example')
-      .eq('word', word.toLowerCase())
-      .eq('language', language)
-      .maybeSingle();
-    if (error) throw error;
-    return data as Definition | null;
-  }
+  const stored = await storedDefinition(word, language);
+  if (stored || !AI_ENABLED) return stored;
   const { data, error } = await supabase.functions.invoke<Definition>('define-word', {
     body: { word, language, context },
   });
@@ -256,6 +272,35 @@ export async function saveVocab(input: {
   }
   await syncVocab(userId, input.language).catch(() => undefined);
   return cardId;
+}
+
+/** 단어 덱의 단어들을 한꺼번에 단어장에 넣고 오늘부터 복습. 이미 있는 단어는 그대로 둔다 */
+export async function addDeckWords(words: readonly string[], language: string) {
+  const userId = useAuthStore.getState().session?.user.id;
+  if (!userId) throw new Error('not signed in');
+  const { data, error } = await supabase
+    .from('vocab_cards')
+    .upsert(
+      words.map((word) => ({ user_id: userId, word, language })),
+      { onConflict: 'user_id,word', ignoreDuplicates: true },
+    )
+    .select('id');
+  if (error) throw error;
+  if (data.length > 0) {
+    const { error: reviewError } = await supabase.from('review_queue').upsert(
+      data.map((card) => ({
+        user_id: userId,
+        item_type: 'vocab',
+        vocab_card_id: card.id as number,
+        due_on: localDate(),
+        interval_days: 1,
+        correct_streak: 0,
+      })),
+      { onConflict: 'user_id,vocab_card_id', ignoreDuplicates: true },
+    );
+    if (reviewError) throw reviewError;
+  }
+  await syncVocab(userId, language).catch(() => undefined);
 }
 
 export async function deleteVocab(cardId: number) {

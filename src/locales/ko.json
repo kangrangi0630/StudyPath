@@ -831,5 +831,27 @@
     "benefitQuestions": "하루 제한 없이 새 문제 풀기",
     "benefitVariants": "SAT 수학·문법의 비슷한 새 문제도 한도 없이",
     "freeIncludes": "무료 플랜: 진단 테스트, 하루 새 문제 20개, 복습 무제한."
+  },
+  "readingHelp": {
+    "title": "읽기 도움",
+    "words": "핵심 단어",
+    "saveWord": "{{word}} 단어장에 저장",
+    "openChunks": "다음: 끊어 읽기",
+    "chunks": "끊어 읽기",
+    "chunksNote": "영어로 먼저 읽어 보고, 막히는 문장만 눌러 한국어를 확인하세요.",
+    "tapSentence": "한국어 보기",
+    "openAll": "한국어 모두 보기",
+    "assisted": "한국어를 모두 보고 맞힌 문제는 내일 복습에서 다시 만나요.",
+    "gist": "지문 요지",
+    "unreviewed": "검수 전"
+  },
+  "deck": {
+    "title": "SAT 필수 단어",
+    "progress": "{{total}}개 중 {{learned}}개를 단어장에 넣었어요",
+    "learn": "새 단어 {{count}}개 배우기",
+    "reviewFirst": "복습할 단어가 {{count}}개 있어요. 먼저 복습하면 더 오래 기억나요.",
+    "done": "준비된 단어를 모두 넣었어요. 복습으로 오래 기억해 보세요.",
+    "body": "하루 10개씩 카드로 외우면 1·3·7·14·30일 뒤에 다시 나와요.",
+    "failed": "단어를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요."
   }
 }

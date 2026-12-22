@@ -21,6 +21,7 @@ import { colors, shadow } from '@/components/theme';
 import { localDate } from '@/domain/dates';
 import type { CardGrade } from '@/domain/srs';
 import { useAuthStore } from '@/features/auth/store';
+import { useLayout } from '@/hooks/useLayout';
 import { gradeVocabCard, useVocabCards, type VocabCard } from '@/features/vocab/api';
 import { AI_ENABLED } from '@/lib/features';
 
@@ -53,6 +54,7 @@ const GRADES: { grade: CardGrade; icon: IconName; color: string; surface: string
 
 function Deck({ initial, onExit }: { initial: VocabCard[]; onExit: () => void }) {
   const { t } = useTranslation();
+  const { isSplit } = useLayout();
   const userId = useAuthStore((s) => s.session?.user.id);
   const [deck] = useState(initial);
   const [index, setIndex] = useState(0);
@@ -151,7 +153,18 @@ function Deck({ initial, onExit }: { initial: VocabCard[]; onExit: () => void })
       <FlipCard
         key={card.id}
         flipped={flipped}
-        style={{ flex: 1, marginHorizontal: 20, marginVertical: 16 }}
+        style={
+          isSplit
+            ? // iPad: 화면 가득 늘리지 않고 한눈에 들어오는 카드 크기로 가운데 둔다
+              {
+                height: 460,
+                width: '86%',
+                maxWidth: 720,
+                alignSelf: 'center',
+                marginVertical: 'auto',
+              }
+            : { flex: 1, marginHorizontal: 20, marginVertical: 16 }
+        }
         front={face(
           <View className="flex-1 items-center justify-center gap-4">
             <Text
@@ -169,14 +182,20 @@ function Deck({ initial, onExit }: { initial: VocabCard[]; onExit: () => void })
         )}
         back={face(
           <ScrollView contentContainerClassName="grow justify-center gap-4">
-            <Text className="text-center text-3xl font-extrabold text-ink dark:text-white">
+            <Text
+              className={`text-center font-extrabold text-ink dark:text-white ${isSplit ? 'text-5xl' : 'text-3xl'}`}
+            >
               {card.word}
             </Text>
-            <Text className="text-center text-xl leading-7 text-neutral-800 dark:text-neutral-100">
+            <Text
+              className={`text-center text-neutral-800 dark:text-neutral-100 ${isSplit ? 'text-3xl leading-10' : 'text-xl leading-7'}`}
+            >
               {card.definition ?? t(AI_ENABLED ? 'vocab.noDefinition' : 'basic.cardNoMeaning')}
             </Text>
             {card.example ? (
-              <Text className="text-center text-base italic leading-6 text-neutral-600 dark:text-neutral-400">
+              <Text
+                className={`text-center italic text-neutral-600 dark:text-neutral-400 ${isSplit ? 'text-xl leading-8' : 'text-base leading-6'}`}
+              >
                 {card.example}
               </Text>
             ) : null}
@@ -191,7 +210,7 @@ function Deck({ initial, onExit }: { initial: VocabCard[]; onExit: () => void })
           true,
         )}
       />
-      <View className="flex-row gap-2 px-5 pb-4">
+      <View className="w-full max-w-[760px] flex-row gap-2 self-center px-5 pb-4">
         {flipped ? (
           GRADES.map((g) => (
             <PressScale

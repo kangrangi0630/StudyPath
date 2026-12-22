@@ -50,7 +50,13 @@ export type QuestionListening = {
 };
 
 /** 정답 공개 뒤 표시 */
-export type QuestionReveal = { correctAnswer: string | null; selected: string; correct: boolean };
+export type QuestionReveal = {
+  correctAnswer: string | null;
+  selected: string;
+  correct: boolean;
+  /** 선택지별 설명 (왜 틀렸는지) */
+  notes?: Record<string, string>;
+};
 
 type QuestionViewProps = {
   /** 옆에 다른 패널(계산기)이 붙어 있을 때: 가운데 정렬 대신 패널 쪽에 붙여 빈 틈을 없앤다 */
@@ -64,10 +70,14 @@ type QuestionViewProps = {
   reveal?: QuestionReveal | null;
   /** 문항 아래에 붙일 내용 (결과·해설 등) */
   footer?: ReactNode;
+  /** 지문 위에 두는 버튼 (읽기 도움) */
+  passageTool?: ReactNode;
   /** 넓은 화면이어도 위아래 한 줄로 (옆에 튜터 패널이 열렸을 때) */
   single?: boolean;
   /** 바뀔 때마다 footer(결과·해설) 위치로 부드럽게 스크롤 */
   scrollToFooterKey?: number;
+  /** 선택지마다 설명이 붙으면 footer 대신 문항 처음부터 보여 준다 */
+  revealFromStem?: boolean;
 };
 
 /**
@@ -83,8 +93,10 @@ export function QuestionView({
   listening,
   reveal,
   footer,
+  passageTool,
   single,
   scrollToFooterKey,
+  revealFromStem,
   alignStart,
 }: QuestionViewProps) {
   const { t } = useTranslation();
@@ -102,12 +114,12 @@ export function QuestionView({
     // 결과 카드가 그려진 뒤 스크롤 (레이아웃 측정이 끝나도록 한 프레임 늦춘다)
     const id = setTimeout(() => {
       scrollRef.current?.scrollTo({
-        y: Math.max(0, bodyY.current + footerY.current - 16),
+        y: Math.max(0, bodyY.current + (revealFromStem ? 0 : footerY.current) - 16),
         animated: true,
       });
     }, 350);
     return () => clearTimeout(id);
-  }, [scrollToFooterKey]);
+  }, [scrollToFooterKey, revealFromStem]);
 
   const audio = listening && question.passage ? listening : null;
   // 음성을 낼 수 없는 빌드에서는 대본과 선택지를 글로 보여준다
@@ -130,6 +142,7 @@ export function QuestionView({
     player
   ) : question.passage ? (
     <View accessibilityLabel={t('layout.passage')} className="gap-2">
+      {passageTool ? <View className="mb-1">{passageTool}</View> : null}
       {player}
       {audio ? (
         <Text className="text-sm font-bold text-neutral-500">
@@ -163,6 +176,7 @@ export function QuestionView({
             const selected = answer === choice.id;
             const eliminated = tools?.eliminated.has(choice.id) ?? false;
             const isAnswer = reveal?.correctAnswer === choice.id;
+            const note = reveal?.notes?.[choice.id];
             const isWrongPick = reveal && !reveal.correct && reveal.selected === choice.id;
             const surface = isAnswer
               ? 'border-green-500 bg-green-50 dark:border-green-500 dark:bg-green-950'
@@ -262,6 +276,15 @@ export function QuestionView({
                     </Pressable>
                   ) : null}
                 </View>
+                {note ? (
+                  <Text
+                    className={`px-4 pt-1.5 text-neutral-600 dark:text-neutral-300 ${
+                      isSplit ? 'text-base leading-6' : 'text-[15px] leading-[22px]'
+                    }`}
+                  >
+                    {note}
+                  </Text>
+                ) : null}
               </Feedback>
             );
           })}

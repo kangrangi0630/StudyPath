@@ -163,17 +163,67 @@ describe('RLS와 권한', () => {
   test('단어 뜻 캐시는 읽기만 가능, 서버만 쓴다', async () => {
     await asService(db, () =>
       db.query(`insert into public.vocab_definitions (word, language, definition, model)
-                values ('ephemeral', 'ko', '덧없는, 잠깐 동안의', 'test')`),
+                values ('ephemeral', 'ko', '덧없는, 잠깐 동안의', 'test')
+                on conflict (word, language) do update set definition = excluded.definition`),
     );
     await asUser(db, alice, async () => {
-      const { rows } = await db.query('select definition from public.vocab_definitions');
-      assert.equal(rows.length, 1);
+      const { rows } = await db.query(
+        `select word, model from public.vocab_definitions where word in ('ephemeral', 'claim')`,
+      );
+      assert.equal(rows.length, 2);
       await rejectsWithCode(
         db.query(`insert into public.vocab_definitions (word, language, definition, model)
                   values ('x', 'ko', 'x', 'x')`),
         DENIED,
       );
     });
+  });
+
+  test('읽기 도움: 풀기 전 부분만 읽히고, 답이 드러나는 부분은 정답 확인 뒤에만 준다', async () => {
+    const carol = await createAdultUser(db);
+    const explain = () =>
+      db.query('select public.get_explanation($1, $2) as e', [question.id, 'ko']);
+    await asUser(db, carol, async () => {
+      const { rows } = await db.query(
+        `select before_answer, reviewed from public.reading_guides
+          where question_id = $1 and language = 'ko'`,
+        [question.id],
+      );
+      assert.ok(rows[0].before_answer.words.length > 0);
+      assert.ok(rows[0].before_answer.sentences.length > 0);
+      assert.equal(rows[0].reviewed, false);
+      for (const sql of [
+        'select after_answer from public.reading_guides',
+        'select * from public.reading_guides',
+        `update public.reading_guides set reviewed = true`,
+        'delete from public.reading_guides',
+      ]) {
+        await rejectsWithCode(db.query(sql), DENIED);
+      }
+      await rejectsWithCode(explain(), DENIED);
+      await db.query(`select public.submit_attempt($1, $2, 'practice')`, [
+        question.id,
+        question.wrong,
+      ]);
+      await rejectsWithCode(explain(), DENIED);
+      await db.query(`select public.submit_attempt($1, $2, 'practice')`, [
+        question.id,
+        question.correct,
+      ]);
+      const guide = (await explain()).rows[0].e.guide;
+      assert.ok(guide.gist);
+      assert.equal(guide.reviewed, false);
+      assert.equal(Object.keys(guide.choices).length, 3);
+      assert.ok(!(question.correct in guide.choices));
+      const other = await db.query('select public.get_explanation($1, $2) as e', [
+        question.id,
+        'ja',
+      ]);
+      assert.equal(other.rows[0].e.guide, null);
+    });
+    await asAnon(db, () =>
+      rejectsWithCode(db.query('select question_id from public.reading_guides'), DENIED),
+    );
   });
 
   test('보호자 동의 함수는 클라이언트가 호출할 수 없다', async () => {

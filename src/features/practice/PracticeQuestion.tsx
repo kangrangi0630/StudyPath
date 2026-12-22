@@ -23,6 +23,13 @@ import { type ReviewRow, saveReviewOutcome } from '@/features/review/api';
 import { clearHints, hintLevelSeen } from '@/features/tutor/hintUse';
 import { TutorChat } from '@/features/tutor/TutorChat';
 import { HintPanel, HintSheet } from '@/features/practice/HintSteps';
+import { useReadingGuide } from '@/features/guide/api';
+import {
+  GistCard,
+  READING_HELP_START,
+  ReadingHelpPanel,
+  ReadingHelpSheet,
+} from '@/features/guide/ReadingHelp';
 import { useLayout } from '@/hooks/useLayout';
 import {
   type AttemptContext,
@@ -120,8 +127,11 @@ export function PracticeQuestion({
     key: number;
   } | null>(null);
   const [hintOpen, setHintOpen] = useState(false);
+  const [readingOpen, setReadingOpen] = useState(false);
+  const [readingState, setReadingState] = useState(READING_HELP_START);
+  const readingGuide = useReadingGuide(question.passage ? question.id : null, language);
   const { isSplit } = useLayout();
-  const sideOpen = panel !== null || (hintOpen && isSplit);
+  const sideOpen = panel !== null || ((hintOpen || readingOpen) && isSplit);
   const dockable = isSplit && hasCalculator && !question.passage;
   const showDockedCalc = dockable && calcDocked && !sideOpen;
   const [startedAt] = useState(() => Date.now());
@@ -196,6 +206,7 @@ export function PracticeQuestion({
   const openTutor = (mode: 'hint' | 'explain', level?: number) => {
     // iPad(넓은 화면): 문제 오른쪽에 튜터 패널을 연다
     if (isSplit) {
+      setReadingOpen(false);
       setPanel((prev) => ({ mode, level: level ?? 1, key: (prev?.key ?? 0) + 1 }));
       return;
     }
@@ -213,7 +224,18 @@ export function PracticeQuestion({
     const level = Math.min(3, hintLevel + 1);
     setHintLevel(level);
     if (AI_ENABLED) openTutor('hint', level);
-    else setHintOpen(true);
+    else openHints();
+  };
+
+  // 오른쪽 자리는 하나다: 힌트와 읽기 도움 가운데 나중에 연 것만 보인다
+  const openHints = () => {
+    setReadingOpen(false);
+    setHintOpen(true);
+  };
+  const toggleReading = () => {
+    setHintOpen(false);
+    setPanel(null);
+    setReadingOpen((v) => !v);
   };
 
   const hintProps = {
@@ -225,11 +247,24 @@ export function PracticeQuestion({
     onClose: () => setHintOpen(false),
   };
 
+  const readingProps = readingGuide.data
+    ? {
+        questionId: question.id,
+        language,
+        guide: readingGuide.data,
+        state: readingState,
+        onChange: setReadingState,
+        onClose: () => setReadingOpen(false),
+      }
+    : null;
+  const afterGuide = revealed ? (explanation.data?.guide ?? null) : null;
+
   const correctAnswer = result?.correct_answer ?? explanation.data?.correct_answer ?? null;
   const explanationText = result?.explanation ?? explanation.data?.explanation ?? null;
 
   const footer = (
     <View className="gap-3">
+      {afterGuide ? <GistCard gist={afterGuide.gist} reviewed={afterGuide.reviewed} /> : null}
       {revealed && result && !result.is_correct ? (
         <Button
           variant="secondary"
@@ -427,11 +462,34 @@ export function PracticeQuestion({
                       correctAnswer,
                       selected: answer || firstAnswer || '',
                       correct: result.is_correct,
+                      notes: afterGuide?.choices,
                     }
                   : null
               }
               footer={footer}
+              passageTool={
+                readingProps ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityState={{ expanded: readingOpen }}
+                    onPress={toggleReading}
+                    className={`min-h-touch flex-row items-center gap-2 self-start rounded-full px-4 active:opacity-70 ${
+                      readingOpen ? 'bg-brand' : 'bg-brand-soft dark:bg-indigo-950'
+                    }`}
+                  >
+                    <Icon name="text" size={16} color={readingOpen ? colors.white : colors.brand} />
+                    <Text
+                      className={`text-[15px] font-bold ${
+                        readingOpen ? 'text-white' : 'text-brand dark:text-indigo-300'
+                      }`}
+                    >
+                      {t('readingHelp.title')}
+                    </Text>
+                  </Pressable>
+                ) : null
+              }
               scrollToFooterKey={revealKey}
+              revealFromStem={readingProps !== null}
             />
           </View>
         </View>
@@ -488,11 +546,7 @@ export function PracticeQuestion({
                       : t(AI_ENABLED ? 'practice.askTutor' : 'basic.hintAgain')
                   }
                   onPress={
-                    hintLevel < 3
-                      ? askHint
-                      : AI_ENABLED
-                        ? () => openTutor('hint', 3)
-                        : () => setHintOpen(true)
+                    hintLevel < 3 ? askHint : AI_ENABLED ? () => openTutor('hint', 3) : openHints
                   }
                 />
               </View>
@@ -528,6 +582,12 @@ export function PracticeQuestion({
         </View>
       ) : null}
       {hintOpen && !isSplit ? <HintSheet {...hintProps} /> : null}
+      {readingOpen && isSplit && readingProps ? (
+        <View className="w-[380px] border-l border-neutral-200 dark:border-neutral-800">
+          <ReadingHelpPanel {...readingProps} />
+        </View>
+      ) : null}
+      {readingOpen && !isSplit && readingProps ? <ReadingHelpSheet {...readingProps} /> : null}
       <WordSheet lookup={lookup} onClose={() => setLookup(null)} />
       <CalculatorSheet
         visible={calcOpen}

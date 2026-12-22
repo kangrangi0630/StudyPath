@@ -36,6 +36,7 @@ jest.mock('@/lib/supabase', () => {
   const query = {
     select: () => query,
     eq: () => query,
+    in: async () => ({ data: [], error: null }),
     maybeSingle: async () => ({ data: null, error: null }),
   };
   return {

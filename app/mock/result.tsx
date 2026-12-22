@@ -12,6 +12,7 @@ import { MathText } from '@/components/MathText';
 import { CountUp } from '@/components/motion';
 import { colors } from '@/components/theme';
 import { analyzePacing } from '@/domain/pacing';
+import { GistCard } from '@/features/guide/ReadingHelp';
 import { MistakeReasonPicker } from '@/features/insights/MistakeReasonPicker';
 import { pacingTargets } from '@/features/insights/api';
 import { PacingCard } from '@/features/insights/InsightCards';
@@ -171,11 +172,12 @@ function ReviewRow({
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const language = useStudyLanguage();
-  const { localized } = useLocalizedExplanation(
+  const { base, localized } = useLocalizedExplanation(
     item.question_id,
     language,
     open && language !== 'en',
   );
+  const guide = base.data?.guide;
   const seconds = Math.round(item.time_spent_ms / 1000);
   return (
     <View className="rounded-2xl bg-neutral-50 dark:bg-neutral-800/60">
@@ -209,12 +211,19 @@ function ReviewRow({
           {questionText?.passage ? <MathText text={questionText.passage} fontSize={15} /> : null}
           {questionText ? <MathText text={questionText.stem} fontSize={15} /> : null}
           {questionText?.choices?.map((c) => (
-            <MathText
-              key={c.id}
-              text={`${c.id === item.correct_answer ? '✓ ' : ''}${c.id}. ${c.text}`}
-              fontSize={15}
-            />
+            <View key={c.id} className="gap-0.5">
+              <MathText
+                text={`${c.id === item.correct_answer ? '✓ ' : ''}${c.id}. ${c.text}`}
+                fontSize={15}
+              />
+              {guide?.choices[c.id] ? (
+                <Text className="pl-4 text-sm leading-5 text-neutral-600 dark:text-neutral-300">
+                  {guide.choices[c.id]}
+                </Text>
+              ) : null}
+            </View>
           ))}
+          {guide ? <GistCard gist={guide.gist} reviewed={guide.reviewed} /> : null}
           <View className="gap-1 rounded-2xl bg-white p-3 dark:bg-neutral-900">
             <Text className="text-sm font-bold text-ink dark:text-white">
               {t('practice.explanation')}

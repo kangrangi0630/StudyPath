@@ -20,6 +20,7 @@ import { useSavedQuestions } from '@/features/engagement/api';
 import { dueRows, useMisconceptionGroups, useReviewQueue } from '@/features/review/api';
 import { useQuestionPool, useStudyLanguage } from '@/features/study/api';
 import { deleteVocab, useSyncVocab, useVocabCards } from '@/features/vocab/api';
+import { WordDeckCard } from '@/features/vocab/deck';
 import { stripEmphasis } from '@/lib/emphasis';
 import { plainText, splitMath } from '@/lib/math';
 import { examName } from '@/lib/examNames';
@@ -475,6 +476,7 @@ function VocabList() {
 
   return (
     <>
+      <WordDeckCard />
       <Card icon="cards" title={t('vocab.title', { count: cards.data?.length ?? 0 })}>
         <Text className="text-sm leading-5 text-neutral-600 dark:text-neutral-400">
           {t('vocab.howToAdd')}
