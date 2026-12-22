@@ -21,7 +21,7 @@ export function roots(f: Fn, lo = -200, hi = 200): number[] {
   };
   for (let i = 0; i < steps; i += 1) {
     let a = lo + i * h;
-    let b = a + h;
+    let b = lo + (i + 1) * h;
     const [fa, fb] = [f(a), f(b)];
     if (fa === 0) add(a);
     if (Number.isFinite(fa) && Number.isFinite(fb) && fa * fb < 0) {
@@ -213,7 +213,7 @@ export function matches(expected: unknown, text: string): boolean {
     // f(x)= 같은 왼쪽은 떼고 비교한다. 변수가 무엇이든 같은 값을 넣는다
     const right = text.replace(/^\$?[^=$]*=/, '$');
     return SAMPLES.every((x) => {
-      const vars = Object.fromEntries([...'abcdhkmnpqrstwxyz'].map((v) => [v, x]));
+      const vars = Object.fromEntries([...'abcdghkmnpqrstuvwxyz'].map((v) => [v, x]));
       const y = 1.13 * x + 0.71;
       if (expected.length === 2) vars.y = y;
       return near(evalTex(right, vars), expected(x, y));

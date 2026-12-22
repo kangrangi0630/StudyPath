@@ -1,5 +1,19 @@
 import { MATH_1 } from './math-1.ts';
+import { MATH_2 } from './math-2.ts';
+import { MATH_3 } from './math-3.ts';
+import { MATH_4 } from './math-4.ts';
+import { MATH_5 } from './math-5.ts';
+import { MATH_6 } from './math-6.ts';
 import { mergeBanks, parseBank } from './parse.ts';
+import { RW_1 } from './rw-1.ts';
 
 /** 2026-12-22부터 늘린 SAT 문제. 직접 작성, 공식 문제 아님, 검수 전 */
-export const BANK = mergeBanks([parseBank('math', MATH_1)]);
+export const BANK = mergeBanks([
+  parseBank('math', MATH_1),
+  parseBank('math', MATH_2),
+  parseBank('math', MATH_3),
+  parseBank('math', MATH_4),
+  parseBank('math', MATH_5),
+  parseBank('math', MATH_6),
+  parseBank('rw', RW_1),
+]);
