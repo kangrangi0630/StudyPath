@@ -2,6 +2,8 @@
 module.exports = {
   content: ['./app/**/*.{js,jsx,ts,tsx}', './src/**/*.{js,jsx,ts,tsx}'],
   presets: [require('nativewind/preset')],
+  // 웹에서 react-native-css-interop이 html의 dark 클래스를 따라가도록 (media면 웹에서 오류)
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
