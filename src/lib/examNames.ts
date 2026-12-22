@@ -1,5 +1,6 @@
-import { SAT } from '@exam-content/index';
+import { EXAMS } from '@exam-content/index';
 
+import { MORE_NAMES } from '@/lib/examNamesMore';
 import i18n from '@/lib/i18n';
 
 /**
@@ -9,6 +10,7 @@ import i18n from '@/lib/i18n';
 type Lang = 'ko' | 'zh-Hans' | 'ja' | 'vi';
 
 const NAMES: Record<string, Record<Lang, string>> = {
+  ...MORE_NAMES,
   'sat.rw': {
     ko: '읽기와 쓰기',
     'zh-Hans': '阅读与写作',
@@ -232,7 +234,7 @@ const NAMES: Record<string, Record<Lang, string>> = {
 };
 
 const ENGLISH = new Map<string, string>();
-for (const section of SAT.sections) {
+for (const section of EXAMS.flatMap((exam) => exam.sections)) {
   ENGLISH.set(section.id, section.name);
   for (const domain of section.domains) {
     ENGLISH.set(domain.id, domain.name);
