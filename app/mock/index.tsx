@@ -42,7 +42,7 @@ export default function MockIntroScreen() {
             accessibilityRole="header"
             className="text-3xl font-extrabold text-ink dark:text-white"
           >
-            {t('mock.title')}
+            {t(exam.mockStages === 2 ? 'mock.title' : 'mock.titleLinear')}
           </Text>
           <Text className="text-base leading-6 text-neutral-600 dark:text-neutral-300">
             {t(exam.mockStages === 2 ? 'mock.intro' : 'mock.introLinear')}
