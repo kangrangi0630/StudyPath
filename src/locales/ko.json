@@ -250,7 +250,8 @@
     "nextUp": "다음 할 일",
     "nextReviewBody": "전에 틀린 문제가 다시 왔어요. 한 번 더 풀면 확실히 내 것이 돼요.",
     "nextNewBody": "가장 약한 스킬에서 고른 새 문제예요.",
-    "nextVocabBody": "저장한 단어 중 오늘 복습할 단어예요."
+    "nextVocabBody": "저장한 단어 중 오늘 복습할 단어예요.",
+    "mockToday": "오늘은 모의고사 보기"
   },
   "limits": {
     "questionsTitle": "오늘의 무료 문제를 모두 풀었어요",

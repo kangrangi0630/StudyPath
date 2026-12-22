@@ -250,7 +250,8 @@
     "nextUp": "Tiếp theo",
     "nextReviewBody": "Các câu bạn làm sai đã quay lại. Làm lại để nhớ chắc hơn.",
     "nextNewBody": "Những câu hỏi mới được chọn từ kỹ năng yếu nhất của bạn.",
-    "nextVocabBody": "Những từ bạn đã lưu lại, cần ôn tập hôm nay."
+    "nextVocabBody": "Những từ bạn đã lưu lại, cần ôn tập hôm nay.",
+    "mockToday": "Hôm nay làm bài thi thử"
   },
   "limits": {
     "questionsTitle": "Bạn đã dùng hết câu miễn phí hôm nay",

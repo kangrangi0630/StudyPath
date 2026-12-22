@@ -250,7 +250,8 @@
     "nextUp": "次にやること",
     "nextReviewBody": "以前間違えた問題が戻ってきました。もう一度解いて、しっかり覚えてください。",
     "nextNewBody": "いちばん苦手なスキルから選んだ新しい問題です。",
-    "nextVocabBody": "保存した単語のうち、今日復習する単語です。"
+    "nextVocabBody": "保存した単語のうち、今日復習する単語です。",
+    "mockToday": "今日は模擬試験を受ける"
   },
   "limits": {
     "questionsTitle": "今日の無料問題を使い切りました",

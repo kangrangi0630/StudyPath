@@ -250,7 +250,8 @@
     "nextUp": "接下来",
     "nextReviewBody": "之前错过的题目又回来了。再做一遍，彻底掌握它们。",
     "nextNewBody": "从你最薄弱的技能中挑选的新题目。",
-    "nextVocabBody": "你之前保存的词汇，今天需要复习了。"
+    "nextVocabBody": "你之前保存的词汇，今天需要复习了。",
+    "mockToday": "今天做一次模拟考试"
   },
   "limits": {
     "questionsTitle": "今天的免费题目已用完",

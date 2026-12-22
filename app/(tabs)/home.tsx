@@ -10,11 +10,13 @@ import { LessonSheet } from '@/components/LessonSheet';
 import { Appear, GrowBar, PressScale } from '@/components/motion';
 import { colors, sectionColor } from '@/components/theme';
 import { localDate } from '@/domain/dates';
+import { planMock } from '@/domain/mock';
 import { skillPriorities } from '@/domain/priority';
 import { useCoachBrief } from '@/features/ai/api';
 import { useLatestDiagnostic, useOpenDiagnostic } from '@/features/diagnostic/api';
 import { useWeeklyReport } from '@/features/engagement/api';
 import { NewBadgeCard } from '@/features/engagement/components';
+import { useMockPool } from '@/features/mock/pool';
 import { useStudyPlan } from '@/features/plan/api';
 import { useProfile } from '@/features/profile/api';
 import {
@@ -145,11 +147,16 @@ type Task = {
 function TodayCard() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { plan, isLoading } = useStudyPlan();
+  const { plan, isLoading, mockRecommended } = useStudyPlan();
   const attempts = useAttempts();
   const language = useStudyLanguage();
   const { isSplit } = useLayout();
   const [lessonSkill, setLessonSkill] = useState<string | null>(null);
+  const exam = useExam();
+  const mockPool = useMockPool();
+  const mockReady = mockPool.data
+    ? planMock(exam.sections, mockPool.data, exam.mockStages) !== null
+    : false;
   if (isLoading) return <ActivityIndicator accessibilityLabel={t('common.loading')} />;
   if (!plan) return null;
 
@@ -271,6 +278,21 @@ function TodayCard() {
                 </Pressable>
               );
             })}
+            {mockRecommended && mockReady ? (
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => router.push('/mock')}
+                className="min-h-[52px] flex-row items-center gap-3 rounded-2xl px-1 active:bg-neutral-50 dark:active:bg-neutral-800"
+              >
+                <View className="h-[26px] w-[26px] items-center justify-center rounded-full bg-accent">
+                  <Icon name="timer" size={14} color={colors.ink} />
+                </View>
+                <Text className="flex-1 text-[17px] font-semibold text-ink dark:text-white">
+                  {t('home.mockToday')}
+                </Text>
+                <Icon name="chevron" size={14} color={colors.muted} />
+              </Pressable>
+            ) : null}
           </View>
           {left.focusSkillIds.length ? (
             <View className="gap-2 border-t border-neutral-100 pt-4 dark:border-neutral-800">

@@ -250,7 +250,8 @@
     "nextUp": "Next up",
     "nextReviewBody": "Questions you missed are back. Solve them again to lock them in.",
     "nextNewBody": "New questions picked from your weakest skills.",
-    "nextVocabBody": "Words you saved, due for review today."
+    "nextVocabBody": "Words you saved, due for review today.",
+    "mockToday": "Take a mock test today"
   },
   "limits": {
     "questionsTitle": "You've used today's free questions",
