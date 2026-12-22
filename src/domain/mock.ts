@@ -174,6 +174,8 @@ export type MockResult = Omit<DiagnosticResult, 'version' | 'sections'> & {
   kind: 'mock';
   /** 실전과 같은 문항 수였는가 (미니 모의고사면 false) */
   full: boolean;
+  /** 문항을 미리 정해 둔 회차 (없으면 문제 은행에서 골라 만든 시험) */
+  form?: number;
   sections: MockSectionResult[];
 };
 

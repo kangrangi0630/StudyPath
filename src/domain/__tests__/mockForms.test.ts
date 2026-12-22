@@ -1,0 +1,66 @@
+import type { MockForm } from '@exam-content/types';
+
+import { formModule, formStatuses, lockedIds, nextForm, usableForms } from '../mockForms';
+
+const form = (id: number): MockForm => ({
+  id,
+  sections: {
+    rw: { first: [`${id}a`, `${id}b`], easier: [`${id}c`], harder: [`${id}d`] },
+    math: { first: [`${id}e`], easier: [`${id}f`], harder: [`${id}g`] },
+  },
+});
+const FORMS = [form(1), form(2)];
+const pool = FORMS.flatMap((f) => 'abcdefg'.split('').map((x) => ({ id: `${f.id}${x}` })));
+const mock = (ids: string, day: number) =>
+  ids.split(' ').map((question_id) => ({
+    question_id,
+    context: 'mock',
+    created_at: `2026-12-${String(day).padStart(2, '0')}T00:00:00Z`,
+  }));
+
+describe('모의고사 회차', () => {
+  it('문제가 하나라도 없는 회차는 쓰지 않는다', () => {
+    expect(usableForms(FORMS, pool)).toEqual(FORMS);
+    expect(usableForms(FORMS, pool.slice(1)).map((f) => f.id)).toEqual([2]);
+    expect(usableForms(FORMS, [])).toEqual([]);
+  });
+
+  it('영역마다 모듈 1과 모듈 2 한쪽을 모두 내야 본 것으로 친다', () => {
+    const taken = (attempts: ReturnType<typeof mock>) =>
+      formStatuses(FORMS, attempts).map((s) => s.takenAt);
+    expect(taken([])).toEqual([null, null]);
+    expect(taken(mock('1a 1b 1d', 3))).toEqual([null, null]);
+    expect(taken(mock('1a 1b 1d 1e', 3))).toEqual([null, null]);
+    expect(taken([...mock('1a 1b 1d', 3), ...mock('1e 1f', 4)])).toEqual([
+      '2026-12-04T00:00:00Z',
+      null,
+    ]);
+  });
+
+  it('복습·연습에서 푼 것은 모의고사로 세지 않는다', () => {
+    const attempts = mock('1a 1b 1d 1e 1f', 3).map((a) => ({ ...a, context: 'review' }));
+    expect(formStatuses(FORMS, attempts)[0].takenAt).toBeNull();
+  });
+
+  it('안 본 회차부터, 모두 봤으면 가장 오래전에 본 회차', () => {
+    const one = mock('1a 1b 1d 1e 1f', 9);
+    const two = mock('2a 2b 2c 2e 2g', 5);
+    expect(nextForm(formStatuses(FORMS, []))?.form.id).toBe(1);
+    expect(nextForm(formStatuses(FORMS, one))?.form.id).toBe(2);
+    expect(nextForm(formStatuses(FORMS, [...one, ...two]))?.form.id).toBe(2);
+    expect(nextForm([])).toBeUndefined();
+  });
+
+  it('보지 않은 회차의 문제만 잠근다', () => {
+    const locked = lockedIds(formStatuses(FORMS, mock('1a 1b 1d 1e 1f', 9)));
+    expect([...locked].sort()).toEqual(['2a', '2b', '2c', '2d', '2e', '2f', '2g']);
+  });
+
+  it('모듈은 정해 둔 순서대로', () => {
+    expect(formModule(FORMS[0], 'rw', 'first', [...pool].reverse()).map((q) => q.id)).toEqual([
+      '1a',
+      '1b',
+    ]);
+    expect(formModule(FORMS[0], 'none', 'first', pool)).toEqual([]);
+  });
+});

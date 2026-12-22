@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
@@ -9,9 +10,10 @@ import { Icon } from '@/components/Icon';
 import { NotAffiliatedNotice } from '@/components/NotAffiliatedNotice';
 import { colors } from '@/components/theme';
 import { planMock } from '@/domain/mock';
+import { nextForm } from '@/domain/mockForms';
 import { useMockHistory } from '@/features/mock/api';
 import { useMockPool } from '@/features/mock/pool';
-import { useExam } from '@/features/study/api';
+import { examFormStatuses, useAttempts, useExam } from '@/features/study/api';
 import { examName } from '@/lib/examNames';
 
 /** 모의고사 소개: 구성·시간·규칙, 지난 결과 */
@@ -21,6 +23,11 @@ export default function MockIntroScreen() {
   const exam = useExam();
   const pool = useMockPool();
   const history = useMockHistory(exam.id);
+  const attempts = useAttempts();
+  const forms =
+    pool.data && attempts.data ? examFormStatuses(exam.id, pool.data, attempts.data) : [];
+  const [picked, setPicked] = useState<number | null>(null);
+  const chosen = forms.find((f) => f.form.id === picked) ?? nextForm(forms);
   const plan = pool.data ? planMock(exam.sections, pool.data, exam.mockStages) : undefined;
   const full = plan?.every((p) => p.full) ?? false;
   const totalMinutes = plan?.reduce((sum, p) => sum + p.minutes * exam.mockStages, 0) ?? 0;
@@ -91,6 +98,43 @@ export default function MockIntroScreen() {
           </Card>
         ) : null}
 
+        {forms.length > 0 ? (
+          <Card icon="doc" title={t('mock.formsTitle')}>
+            <View accessibilityRole="radiogroup" className="flex-row flex-wrap gap-2">
+              {forms.map((f) => {
+                const selected = f.form.id === chosen?.form.id;
+                return (
+                  <Pressable
+                    key={f.form.id}
+                    accessibilityRole="radio"
+                    accessibilityState={{ checked: selected }}
+                    onPress={() => setPicked(f.form.id)}
+                    className={`min-h-touch min-w-[96px] flex-1 justify-center rounded-2xl border-2 px-4 py-3 ${
+                      selected
+                        ? 'border-brand bg-brand-soft dark:bg-indigo-950'
+                        : 'border-neutral-200 dark:border-neutral-800'
+                    }`}
+                  >
+                    <Text className="text-base font-bold text-ink dark:text-white">
+                      {t('mock.formName', { number: f.form.id })}
+                    </Text>
+                    <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+                      {f.takenAt
+                        ? t('mock.formTaken', {
+                            date: new Date(f.takenAt).toLocaleDateString(i18n.language),
+                          })
+                        : t('mock.formNew')}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+            <Text className="text-sm leading-5 text-neutral-500 dark:text-neutral-400">
+              {t(chosen?.takenAt ? 'mock.formRetakeNote' : 'mock.formNote')}
+            </Text>
+          </Card>
+        ) : null}
+
         <Card icon="lightbulb" title={t('mock.rulesTitle')}>
           {(exam.mockStages === 2
             ? (['adaptive', 'noFeedback', 'tools', 'timer'] as const)
@@ -115,8 +159,13 @@ export default function MockIntroScreen() {
           size="lg"
           icon="play"
           label={t('mock.start')}
-          disabled={!plan}
-          onPress={() => router.replace('/mock/run')}
+          disabled={!plan || !attempts.data}
+          onPress={() =>
+            router.replace({
+              pathname: '/mock/run',
+              params: chosen ? { form: String(chosen.form.id) } : {},
+            })
+          }
         />
         <Text className="text-center text-xs text-neutral-500">{t('mock.approximate')}</Text>
 
@@ -131,7 +180,12 @@ export default function MockIntroScreen() {
                   low: h.result.total.low,
                   high: h.result.total.high,
                 })}
-                subtitle={new Date(h.completedAt).toLocaleDateString(i18n.language)}
+                subtitle={[
+                  h.result.form ? t('mock.formName', { number: h.result.form }) : null,
+                  new Date(h.completedAt).toLocaleDateString(i18n.language),
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
                 onPress={() => router.push({ pathname: '/mock/result', params: { id: h.id } })}
               />
             ))}

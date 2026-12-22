@@ -1,8 +1,11 @@
 import { examById } from '@exam-content/index';
+import { MOCK_FORMS } from '@exam-content/mock-forms';
 import type { ExamDef } from '@exam-content/types';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMemo } from 'react';
 
 import { localDate } from '@/domain/dates';
+import { formStatuses, lockedIds, usableForms } from '@/domain/mockForms';
 import { currentEstimate, type DatedResponse, scoreTrend } from '@/domain/progress';
 import { isAssisted } from '@/domain/srs';
 import { computeStreak, recentDays } from '@/domain/streak';
@@ -102,6 +105,15 @@ export function practisedOn(attempts: readonly AttemptRow[], date: string) {
   return { newQuestions: fresh.size, reviewQuestions: review.size };
 }
 
+/** 모의고사 회차와 본 여부. 회차를 정해 두지 않은 시험이면 빈 배열 */
+export function examFormStatuses(
+  examId: string,
+  pool: readonly Question[],
+  attempts: readonly AttemptRow[],
+) {
+  return formStatuses(usableForms(MOCK_FORMS[examId] ?? [], pool), attempts);
+}
+
 /** 진도: 현재 예상 점수·스킬 숙련도·점수 추이·푼 문제 */
 export function useProgress(selected?: ExamDef) {
   const current = useExam();
@@ -122,9 +134,18 @@ export function useProgress(selected?: ExamDef) {
           };
         })()
       : undefined;
+  // 아직 보지 않은 모의고사의 문제는 연습에 내지 않는다
+  const open = useMemo(() => {
+    if (!pool.data || !attempts.data) return undefined;
+    const locked = lockedIds(examFormStatuses(exam.id, pool.data, attempts.data));
+    return pool.data.filter((q) => !locked.has(q.id));
+  }, [exam.id, pool.data, attempts.data]);
   return {
     data,
-    pool: pool.data,
+    /** 연습에 낼 수 있는 문제 */
+    pool: open,
+    /** 모의고사용까지 모든 문제 (이미 푼 문제를 찾을 때) */
+    allQuestions: pool.data,
     isLoading: pool.isLoading || attempts.isLoading,
     isError: pool.isError || attempts.isError,
     refetch: () => Promise.all([pool.refetch(), attempts.refetch()]),

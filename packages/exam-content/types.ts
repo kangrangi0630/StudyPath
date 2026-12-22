@@ -75,6 +75,17 @@ export type ExamDef = {
   sections: SectionDef[];
 };
 
+/** 모듈의 자리: 모듈 1, 또는 모듈 1 결과로 갈리는 모듈 2 */
+export type MockStage = 'first' | 'easier' | 'harder';
+
+/** 문항을 미리 정해 둔 모의고사 한 회 */
+export type MockForm = {
+  /** 1부터 시작하는 회차 */
+  id: number;
+  /** 영역 id → 모듈 자리 → 문항 (푸는 순서) */
+  sections: Record<string, Record<MockStage, readonly string[]>>;
+};
+
 export type Difficulty = 1 | 2 | 3 | 4 | 5;
 
 export type ChoiceId = 'A' | 'B' | 'C' | 'D';

@@ -564,6 +564,12 @@
     "formatTitle": "约 {{minutes}} 分钟",
     "sectionFormat": "2 个模块 × {{questions}} 题 · 每个 {{minutes}} 分钟",
     "miniNote": "题库仍在扩充中，因此这是按真实节奏（每题用时与考试相同）缩短的考试。",
+    "formsTitle": "选择试卷",
+    "formName": "第 {{number}} 套",
+    "formNew": "还没做过",
+    "formTaken": "{{date}} 做过",
+    "formNote": "每套试卷的题目都不同，也不会出现在练习里，所以考试时看到的都是新题。",
+    "formRetakeNote": "这套试卷你已经做过了。因为题目见过，分数可能会比实际水平高。",
     "rulesTitle": "考试规则",
     "rules": {
       "adaptive": "第二模块是自适应的：第一模块表现好就会进入较难的模块，才能冲击最高分段。",

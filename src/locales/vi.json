@@ -564,6 +564,12 @@
     "formatTitle": "Khoảng {{minutes}} phút",
     "sectionFormat": "2 mô-đun × {{questions}} câu · mỗi mô-đun {{minutes}} phút",
     "miniNote": "Ngân hàng câu hỏi vẫn đang mở rộng, nên đây là bài thi ngắn hơn nhưng giữ nhịp thật (số giây mỗi câu như ngày thi).",
+    "formsTitle": "Chọn đề",
+    "formName": "Đề {{number}}",
+    "formNew": "Chưa làm",
+    "formTaken": "Đã làm ngày {{date}}",
+    "formNote": "Mỗi đề có câu hỏi khác nhau. Các câu này không xuất hiện trong phần luyện tập, nên bạn sẽ gặp chúng lần đầu.",
+    "formRetakeNote": "Bạn đã làm đề này rồi. Vì đã biết câu hỏi, điểm có thể cao hơn trình độ thật.",
     "rulesTitle": "Cách thức",
     "rules": {
       "adaptive": "Mô-đun 2 thích ứng: làm tốt mô-đun 1 thì gặp mô-đun khó hơn, mới có thể đạt khoảng điểm cao nhất.",

@@ -564,6 +564,12 @@
     "formatTitle": "약 {{minutes}}분",
     "sectionFormat": "모듈 2개 × {{questions}}문항 · 모듈당 {{minutes}}분",
     "miniNote": "문제 은행이 아직 커지는 중이라, 실전과 같은 페이스(문항당 시간)로 분량만 줄인 시험이에요.",
+    "formsTitle": "회차 고르기",
+    "formName": "{{number}}회",
+    "formNew": "아직 안 봤어요",
+    "formTaken": "{{date}}에 봤어요",
+    "formNote": "회차마다 문제가 모두 달라요. 연습에도 나오지 않는 문제라 처음 보는 문제로 시험을 볼 수 있어요.",
+    "formRetakeNote": "이미 본 회차예요. 아는 문제가 나오니 점수가 실제보다 높게 나올 수 있어요.",
     "rulesTitle": "진행 방식",
     "rules": {
       "adaptive": "모듈 2는 적응형이에요. 모듈 1을 잘 풀면 더 어려운 모듈 2가 나오고, 그래야 최고 점수대에 닿을 수 있어요.",

@@ -564,6 +564,12 @@
     "formatTitle": "About {{minutes}} minutes",
     "sectionFormat": "2 modules × {{questions}} questions · {{minutes}} min each",
     "miniNote": "The question bank is still growing, so this is a shorter test at the real pace (same seconds per question as test day).",
+    "formsTitle": "Choose a test",
+    "formName": "Test {{number}}",
+    "formNew": "Not taken yet",
+    "formTaken": "Taken {{date}}",
+    "formNote": "Every test has different questions. They never appear in practice, so you will be seeing them for the first time.",
+    "formRetakeNote": "You have already taken this test. Because you know the questions, your score may come out higher than your real level.",
     "rulesTitle": "How it works",
     "rules": {
       "adaptive": "Module 2 adapts: score well on module 1 and you get the harder module, which can reach the top score range.",

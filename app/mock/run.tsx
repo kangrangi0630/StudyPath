@@ -1,6 +1,7 @@
 import { listeningMode } from '@exam-content/index';
+import type { MockForm } from '@exam-content/types';
 import { useQueryClient } from '@tanstack/react-query';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, Pressable, ScrollView, Text, View } from 'react-native';
@@ -25,10 +26,11 @@ import {
   scoreMock,
   timeLeftMs,
 } from '@/domain/mock';
+import { formModule, nextForm } from '@/domain/mockForms';
 import type { DiagnosticQuestion } from '@/features/diagnostic/api';
 import { completeMock, startMock, submitMockModule } from '@/features/mock/api';
 import { useMockPool } from '@/features/mock/pool';
-import { useAttempts, useExam, useInvalidateStudy } from '@/features/study/api';
+import { examFormStatuses, useAttempts, useExam, useInvalidateStudy } from '@/features/study/api';
 import { track } from '@/lib/analytics';
 import { examName } from '@/lib/examNames';
 
@@ -55,6 +57,7 @@ function formatClock(ms: number) {
 export default function MockRunScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const { form: formParam } = useLocalSearchParams<{ form?: string }>();
   const queryClient = useQueryClient();
   const invalidate = useInvalidateStudy();
   const exam = useExam();
@@ -86,6 +89,8 @@ export default function MockRunScreen() {
   /** 이미 들은 듣기 문항 (한 번만 들을 수 있다) */
   const [played, setPlayed] = useState<ReadonlySet<string>>(EMPTY);
   const used = useRef(new Set<string>());
+  /** 이번 시험의 회차 (시작할 때 한 번 정한다) */
+  const form = useRef<MockForm | undefined>(undefined);
   const spent = useRef(new Map<string, number>());
   const shownAt = useRef(0);
   const submittingRef = useRef(false);
@@ -97,17 +102,13 @@ export default function MockRunScreen() {
     stage: 'first' | ModuleRoute,
   ): Module => {
     const sectionPlan = plan[sectionIndex];
-    const seen = new Set(attempts.data?.map((a) => a.question_id) ?? []);
-    const items = assembleModule(
-      pool.data ?? [],
-      sectionPlan.sectionId,
-      sectionPlan.questions,
-      stage,
-      {
-        exclude: used.current,
-        seen,
-      },
-    );
+    // 정해 둔 회차가 있으면 그 문항을, 없으면(다른 시험·작은 문제 은행) 골라서 만든다
+    const items = form.current
+      ? formModule(form.current, sectionPlan.sectionId, stage, pool.data ?? [])
+      : assembleModule(pool.data ?? [], sectionPlan.sectionId, sectionPlan.questions, stage, {
+          exclude: used.current,
+          seen: new Set(attempts.data?.map((a) => a.question_id) ?? []),
+        });
     items.forEach((q) => used.current.add(q.id));
     return {
       sectionIndex,
@@ -126,6 +127,9 @@ export default function MockRunScreen() {
   useEffect(() => {
     if (phase !== 'setup' || !initialPlan || !attempts.data) return;
     const plan = initialPlan;
+    const statuses = examFormStatuses(exam.id, pool.data ?? [], attempts.data);
+    form.current =
+      statuses.find((s) => String(s.form.id) === formParam)?.form ?? nextForm(statuses)?.form;
     let cancelled = false;
     startMock(
       exam.id,
@@ -220,7 +224,7 @@ export default function MockRunScreen() {
           plans.every((p) => p.full),
           exam.score,
         );
-        await completeMock(testId, result);
+        await completeMock(testId, { ...result, form: form.current?.id });
         track('mock_completed', { total: result.total.estimate, full: result.full });
         await invalidate();
         await queryClient.invalidateQueries({ queryKey: ['mock'] });

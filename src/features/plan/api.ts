@@ -71,7 +71,7 @@ export function useStudyPlan() {
       : undefined;
 
   // 기록에는 다른 시험 것도 섞여 있으므로 지금 시험의 문제만 본다
-  const examQuestionIds = new Set(progress.pool?.map((q) => q.id));
+  const examQuestionIds = new Set(progress.allQuestions?.map((q) => q.id));
   const lastTest = attempts.data?.findLast(
     (a) =>
       (a.context === 'mock' || a.context === 'diagnostic') && examQuestionIds.has(a.question_id),

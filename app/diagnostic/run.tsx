@@ -1,4 +1,5 @@
 import { type ExamDef, listeningMode } from '@exam-content/index';
+import { MOCK_FORMS } from '@exam-content/mock-forms';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { type ReactNode, useState } from 'react';
@@ -16,6 +17,7 @@ import {
   type DiagnosticResponse,
   pickNextItem,
 } from '@/domain/adaptive';
+import { formStatuses, lockedIds, usableForms } from '@/domain/mockForms';
 import { buildDiagnosticResult } from '@/domain/scoring';
 import { useAuthStore } from '@/features/auth/store';
 import {
@@ -65,7 +67,10 @@ export default function DiagnosticRunScreen() {
         startDiagnostic(exam.id),
       ]);
       const responses = await fetchSessionResponses(sessionId, pool);
-      return { pool, sessionId, responses };
+      // 모의고사에 쓸 문제는 진단에 내지 않는다
+      const reserved = lockedIds(formStatuses(usableForms(MOCK_FORMS[exam.id] ?? [], pool), []));
+      const candidates = pool.filter((q) => !reserved.has(q.id));
+      return { pool, candidates, sessionId, responses };
     },
   });
 
@@ -103,9 +108,9 @@ export default function DiagnosticRunScreen() {
     );
   }
 
-  const { pool, sessionId } = setup.data;
+  const { pool, candidates, sessionId } = setup.data;
   const answered = responses ?? setup.data.responses;
-  const current = nextQuestion(exam, pool, answered);
+  const current = nextQuestion(exam, candidates, answered);
 
   // 방금 낸 답은 아직 answered에 없으므로 마지막 문항 뒤에는 새 목록을 직접 받는다
   const finish = async (done: DiagnosticResponse[] = answered) => {
@@ -142,7 +147,7 @@ export default function DiagnosticRunScreen() {
       all = await fetchSessionResponses(sessionId, pool);
     }
     setResponses(all);
-    if (!nextQuestion(exam, pool, all)) await finish(all);
+    if (!nextQuestion(exam, candidates, all)) await finish(all);
   };
 
   // 모든 문항을 풀었지만 완료 처리 전에 앱이 닫힌 경우

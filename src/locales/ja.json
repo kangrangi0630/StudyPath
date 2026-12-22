@@ -564,6 +564,12 @@
     "formatTitle": "約{{minutes}}分",
     "sectionFormat": "2モジュール × {{questions}}問 · 各{{minutes}}分",
     "miniNote": "問題バンクが拡充中のため、本番と同じペース（1問あたりの時間）で分量だけ減らした模試です。",
+    "formsTitle": "回を選ぶ",
+    "formName": "第{{number}}回",
+    "formNew": "まだ受けていません",
+    "formTaken": "{{date}}に受験",
+    "formNote": "回ごとに問題はすべて違います。練習にも出ない問題なので、初めて見る問題で受けられます。",
+    "formRetakeNote": "すでに受けた回です。知っている問題が出るので、点数が実力より高く出ることがあります。",
     "rulesTitle": "進め方",
     "rules": {
       "adaptive": "モジュール2は適応型。モジュール1の出来が良いと難しいモジュール2になり、高得点帯を狙えます。",

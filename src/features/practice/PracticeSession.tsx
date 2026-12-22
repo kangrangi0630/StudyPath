@@ -64,14 +64,17 @@ type Item = { question: Question; context: AttemptContext; reviewRow?: ReviewRow
 /** 세션 문항 목록 (시작할 때 한 번 정한다) */
 function buildQueue(
   params: SessionParams,
+  /** 새로 낼 수 있는 문제 */
   pool: readonly Question[],
+  /** 모의고사용까지 모든 문제 (복습은 모의고사에서 틀린 문제도 다룬다) */
+  allQuestions: readonly Question[],
   seen: ReadonlySet<string>,
   mastery: ReadonlyMap<string, number>,
   reviewRows: readonly ReviewRow[],
   remaining: number | null,
   variants: ReadonlyMap<string, string>,
 ): Item[] {
-  const byId = new Map(pool.map((q) => [q.id, q]));
+  const byId = new Map(allQuestions.map((q) => [q.id, q]));
   const reviewById = new Map(reviewRows.map((r) => [r.question_id, r]));
   const fromIds = (ids: readonly string[]) =>
     ids.flatMap((id) => {
@@ -124,18 +127,20 @@ export function PracticeSession({ params }: { params: SessionParams }) {
 
   // 시작 전: 집중 스킬의 안 푼 문제가 모자라면 쌍둥이 문제(템플릿 없는 스킬은 AI 1개)로 채운다.
   // 실패해도 있는 문제로 진행한다. 계획은 처음 데이터가 준비됐을 때 한 번만 정한다.
-  const ready = Boolean(progress.data && progress.pool && review.data) && !usage.isLoading;
+  const ready =
+    Boolean(progress.data && progress.pool && progress.allQuestions && review.data) &&
+    !usage.isLoading;
   const [requests, setRequests] = useState<TopUpRequest[] | null>(null);
   const [topUpDone, setTopUpDone] = useState(false);
   // 두 번째 복습부터는 같은 문제 대신 변형을 낸다 (원래 문제 id 목록. 없거나 실패하면 원래 문제)
   const [variantFor, setVariantFor] = useState<string[]>([]);
   const [variants, setVariants] = useState<ReadonlyMap<string, string>>(new Map());
-  if (ready && requests === null && progress.data && progress.pool) {
+  if (ready && requests === null && progress.data && progress.pool && progress.allQuestions) {
     const remaining = remainingNewQuestions(usage.data);
     const wanted = params.count ?? DEFAULT_COUNT;
     if (params.kind === 'review') {
       const twinnable = new Set(
-        progress.pool.filter((q) => TWIN_SKILL_IDS.has(q.skillId)).map((q) => q.id),
+        progress.allQuestions.filter((q) => TWIN_SKILL_IDS.has(q.skillId)).map((q) => q.id),
       );
       setVariantFor(
         dueRows(review.data, localDate())
@@ -202,7 +207,7 @@ export function PracticeSession({ params }: { params: SessionParams }) {
       </Centered>
     );
   }
-  if (!progress.data || !progress.pool || !review.data) {
+  if (!progress.data || !progress.pool || !progress.allQuestions || !review.data) {
     return (
       <Centered>
         <Text className="text-base text-neutral-700 dark:text-neutral-300">
@@ -219,6 +224,7 @@ export function PracticeSession({ params }: { params: SessionParams }) {
       initialQueue={buildQueue(
         params,
         progress.pool,
+        progress.allQuestions,
         progress.data.seen,
         progress.data.mastery,
         review.data,
