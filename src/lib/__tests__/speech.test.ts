@@ -16,6 +16,10 @@ describe('speakLatex', () => {
     ['(x + 7)(x - 5)', '(x plus 7)(x minus 5)'],
     ['f(x) = -3(x + 7)^2 + 9', 'f(x) equals negative 3(x plus 7) squared plus 9'],
     ['\\frac{x+1}{\\frac{1}{2}}', 'x plus 1 over 1 over 2'],
+    [
+      '\\begin{bmatrix} 1 & -2 \\\\ 3 & 4 \\end{bmatrix}',
+      'the matrix with row 1, negative 2 and row 3, 4',
+    ],
   ])('%s → %s', (latex, spoken) => {
     expect(speakLatex(latex)).toBe(spoken);
   });

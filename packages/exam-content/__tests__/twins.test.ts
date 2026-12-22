@@ -1,6 +1,8 @@
-import { listMisconceptions, listSkills, SAT } from '../index';
+import { ACT_SHARED_SKILLS } from '../act';
+import { ACT, listMisconceptions, listSkills, SAT } from '../index';
 import { TWIN_SKILL_IDS } from '../twin-skills';
 import {
+  ACT_TEMPLATES,
   frac,
   makeTwin,
   seededRng,
@@ -9,8 +11,8 @@ import {
   type Twin,
 } from '../../../supabase/functions/_shared/twins.ts';
 
-const skills = new Set(listSkills(SAT).map((p) => p.skill.id));
-const tags = new Set(listMisconceptions(SAT).map((m) => m.id));
+const skills = new Set([SAT, ACT].flatMap(listSkills).map((p) => p.skill.id));
+const tags = new Set([SAT, ACT].flatMap(listMisconceptions).map((m) => m.id));
 const SEEDS = 120;
 
 function all(skillId: string, difficulty: number): Twin[] {
@@ -27,8 +29,45 @@ const num = (s: string) => Number(s.replace(/\$/g, ''));
 describe('쌍둥이 문제 생성기', () => {
   it('수학 전 스킬과 R&W 문법·연결어를 지원한다', () => {
     for (const id of TWIN_SKILLS) expect(skills.has(id)).toBe(true);
-    for (const id of skills) if (id.startsWith('sat.math.')) expect(supportsTwin(id)).toBe(true);
+    for (const id of skills) if (/^(sat|act)\.math\./.test(id)) expect(supportsTwin(id)).toBe(true);
     expect(makeTwin('sat.rw.info.central-ideas', 3, seededRng(1))).toBeNull();
+  });
+
+  it('ACT 템플릿은 개념이 같은 SAT 스킬의 것이고 모두 객관식이다', () => {
+    for (const [act, sat] of Object.entries(ACT_TEMPLATES))
+      expect(ACT_SHARED_SKILLS[act]).toBe(sat);
+    for (const id of TWIN_SKILLS.filter((s) => s.startsWith('act.'))) {
+      for (const d of [1, 2, 3, 4, 5]) {
+        for (const t of all(id, d)) expect(t.format).toBe('choice');
+      }
+    }
+  });
+
+  it('지수·복소수·행렬: 정답을 다시 계산한다', () => {
+    const id = 'act.math.number.real-complex';
+    for (const t of [...all(id, 1), ...all(id, 2)]) {
+      const { p, q, s, down } = t.facts as Record<string, number>;
+      expect(answerText(t)).toBe(`$x^{${down ? p * s - q : p + q}}$`);
+    }
+    for (const t of all(id, 3)) {
+      const { base, n, d } = t.facts as Record<string, number>;
+      expect(num(answerText(t))).toBeCloseTo(base ** (n / d), 6);
+    }
+    for (const t of all(id, 4)) {
+      const { a, b, c, d, re, im } = t.facts as Record<string, number>;
+      // (a+bi)(c+di)를 i=0, i=1 대입 없이 실수부·허수부로 검산
+      expect([re, im]).toEqual([a * c - b * d, a * d + b * c]);
+      const text = answerText(t).replace(/[$ ]/g, '');
+      const expected =
+        im === 0
+          ? `${re}`
+          : `${re === 0 ? '' : re}${im < 0 ? '-' : re === 0 ? '' : '+'}${Math.abs(im) === 1 ? '' : Math.abs(im)}i`;
+      expect(text).toBe(expected);
+    }
+    for (const t of all(id, 5)) {
+      const { b, f, k } = t.facts as Record<string, number>;
+      expect(num(answerText(t))).toBe(k * b - f);
+    }
   });
 
   it('앱의 쌍둥이 스킬 목록이 서버와 같다', () => {

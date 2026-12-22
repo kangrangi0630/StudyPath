@@ -4,7 +4,8 @@
  * - AI를 쓰지 않는다. 정답과 오답 선택지는 매개변수로 계산하므로 정답 키가 틀릴 수 없다.
  * - 오답 선택지는 그 스킬의 오개념 태그(slug)를 하나씩 모델링한다.
  * - 순수 TypeScript (Deno Edge Function과 Jest 양쪽에서 쓴다). 같은 난수열이면 같은 문제.
- * - 지원: SAT 수학 전 스킬 + R&W 문법(경계·형태)과 연결어. 나머지 독해 스킬은 AI 생성으로.
+ * - 지원: SAT 수학 전 스킬 + R&W 문법(경계·형태)과 연결어, 그리고 같은 개념의 ACT 스킬.
+ *   나머지 독해·듣기 스킬은 AI 생성으로.
  */
 
 export type Rng = () => number;
@@ -1315,6 +1316,109 @@ const transitions: Template = (r) => {
   };
 };
 
+// ── ACT 전용: 지수·복소수·행렬 ─────────────────────────────────────
+const realComplex: Template = (r, diff) => {
+  if (diff <= 2) {
+    const p = int(r, 3, 8);
+    const q = int(r, 2, p - 1);
+    const down = diff === 2;
+    const s = int(r, 2, 5);
+    // 난이도 1: x^p · x^q, 난이도 2: (x^p)^s / x^q
+    const answer = down ? p * s - q : p + q;
+    const wrong = down ? p + s - q : p * q;
+    return {
+      passage: null,
+      stem: down
+        ? `Which expression is equivalent to $\\frac{(x^{${p}})^{${s}}}{x^{${q}}}$ for all $x \\neq 0$?`
+        : `Which expression is equivalent to $x^{${p}} \\cdot x^{${q}}$?`,
+      answer: m(`x^{${answer}}`),
+      distractors: [
+        { text: m(`x^{${wrong}}`), misconception: 'exponent-operation' },
+        { text: m(`x^{${down ? p * s + q : p - q}}`) },
+        { text: m(`${down ? s : 2}x^{${answer}}`) },
+      ],
+      spare: [m(`x^{${answer + 1}}`), m(`x^{${answer + 2}}`)],
+      explanation: down
+        ? `A power of a power multiplies the exponents: $(x^{${p}})^{${s}} = x^{${p * s}}$. Dividing subtracts them: $x^{${p * s} - ${q}} = x^{${answer}}$. Adding ${p} and ${s} instead of multiplying is the most common slip.`
+        : `To multiply powers of the same base, add the exponents: $x^{${p} + ${q}} = x^{${answer}}$. Multiplying the exponents is the rule for a power of a power, not for a product.`,
+      facts: { p, q, s, down: down ? 1 : 0, value: answer },
+    };
+  }
+  if (diff === 3) {
+    // a^(n/d): 완전 거듭제곱만 쓴다
+    const [root, d] = pick(r, [
+      [2, 3],
+      [3, 3],
+      [4, 3],
+      [2, 4],
+      [3, 4],
+      [2, 5],
+      [5, 3],
+    ] as const);
+    const n = d === 3 ? 2 : pick(r, [2, 3] as const);
+    const base = root ** d;
+    const value = root ** n;
+    return {
+      passage: null,
+      stem: `What is the value of $${base}^{${n}/${d}}$?`,
+      answer: m(value),
+      distractors: [
+        { text: m(frac(base * n, d)), misconception: 'root-as-division' },
+        { text: m(root) },
+        { text: m(root * n) },
+      ],
+      spare: [m(value + root), m(value * root), m(value + 1)],
+      explanation: `The denominator ${d} is the root and the numerator ${n} is the power. $${root}^{${d}} = ${base}$, so $${base}^{1/${d}} = ${root}$, and $${root}^{${n}} = ${value}$. A fractional exponent does not mean multiplying ${base} by the fraction.`,
+      facts: { root, d, n, base, value },
+    };
+  }
+  if (diff === 4) {
+    const [a, b, c, d] = [int(r, 1, 5), nonZero(r, -4, 4), int(r, 1, 5), nonZero(r, -4, 4)];
+    const complex = (re: number, im: number) =>
+      m(
+        im === 0
+          ? re
+          : re === 0
+            ? coef(im, 'i')
+            : `${re} ${im < 0 ? '-' : '+'} ${coef(Math.abs(im), 'i')}`,
+      );
+    const im = a * d + b * c;
+    const term = (v: number) => `${v < 0 ? '-' : '+'} ${coef(Math.abs(v), 'i')}`;
+    return {
+      passage: null,
+      stem: `In the complex numbers, where $i^2 = -1$, which of the following is equal to $(${a} ${term(b)})(${c} ${term(d)})$?`,
+      answer: complex(a * c - b * d, im),
+      distractors: [
+        { text: complex(a * c + b * d, im), misconception: 'i-squared-sign' },
+        { text: complex(a * c, b * d) },
+        { text: complex(a + c, b + d) },
+      ],
+      spare: [complex(a * c - b * d, -im - 1), complex(a * c - b * d + 1, im)],
+      explanation: `Multiply each pair of terms: the real products give $${a * c}$, the $i$ terms add up to $${im === 0 ? 0 : coef(im, 'i')}$, and the last product is $${b * d}i^2 = ${-b * d}$ because $i^2 = -1$. The result is ${complex(a * c - b * d, im)}. Treating $i^2$ as $1$ gives the wrong real part.`,
+      facts: { a, b, c, d, re: a * c - b * d, im },
+    };
+  }
+  const [a, b, c, d] = [int(r, 1, 6), int(r, 1, 6), int(r, 1, 6), int(r, 1, 6)];
+  const [e, f, g, h] = [int(r, -5, 5), int(r, -5, 5), int(r, -5, 5), int(r, -5, 5)];
+  const k = int(r, 2, 4);
+  const matrix = (w: number, x: number, y: number, z: number) =>
+    `\\begin{bmatrix} ${w} & ${x} \\\\ ${y} & ${z} \\end{bmatrix}`;
+  const value = k * b - f;
+  return {
+    passage: null,
+    stem: `$$A = ${matrix(a, b, c, d)}, \\quad B = ${matrix(e, f, g, h)}$$\n\nWhat is the entry in the first row and second column of $${k}A - B$?`,
+    answer: m(value),
+    distractors: [
+      { text: m(k * c - g), misconception: 'matrix-entry' },
+      { text: m(b - f) },
+      { text: m(k * b + f) },
+    ],
+    spare: [m(k * (b - f)), m(value + 1), m(value - 2), m(value + 3)],
+    explanation: `Use only the entries in the first row and second column: ${b} in $A$ and ${m(f)} in $B$. Then $${k}(${b}) - (${f}) = ${value}$. Using the second row and first column gives the wrong entry.`,
+    facts: { a, b, c, d, e, f, g, h, k, value },
+  };
+};
+
 // ── 등록 ───────────────────────────────────────────────────────────
 const TEMPLATES: Record<string, Template> = {
   'sat.math.algebra.linear-one-var': linearOneVar,
@@ -1340,6 +1444,50 @@ const TEMPLATES: Record<string, Template> = {
   'sat.rw.conventions.form-structure-sense': formStructure,
   'sat.rw.expression.transitions': transitions,
 };
+
+/** ACT 스킬 → 같은 개념의 SAT 템플릿 (packages/exam-content/act.ts의 ACT_SHARED_SKILLS와 같은지 테스트로 확인) */
+export const ACT_TEMPLATES: Readonly<Record<string, string>> = {
+  'act.english.production.organization': 'sat.rw.expression.transitions',
+  'act.english.conventions.punctuation': 'sat.rw.conventions.boundaries',
+  'act.english.conventions.usage': 'sat.rw.conventions.form-structure-sense',
+  'act.math.algebra.linear-equations': 'sat.math.algebra.linear-one-var',
+  'act.math.algebra.systems': 'sat.math.algebra.systems',
+  'act.math.algebra.inequalities': 'sat.math.algebra.inequalities',
+  'act.math.algebra.expressions': 'sat.math.advanced.equivalent-expressions',
+  'act.math.functions.linear': 'sat.math.algebra.linear-functions',
+  'act.math.functions.nonlinear': 'sat.math.advanced.nonlinear-functions',
+  'act.math.functions.quadratics': 'sat.math.advanced.nonlinear-equations',
+  'act.math.geometry.area-volume': 'sat.math.geometry.area-volume',
+  'act.math.geometry.triangles': 'sat.math.geometry.lines-angles-triangles',
+  'act.math.geometry.trigonometry': 'sat.math.geometry.right-triangles-trig',
+  'act.math.geometry.circles': 'sat.math.geometry.circles',
+  'act.math.statistics.center-spread': 'sat.math.psda.one-var-data',
+  'act.math.statistics.models': 'sat.math.psda.two-var-data',
+  'act.math.statistics.probability': 'sat.math.psda.probability',
+  'act.math.essential.rates': 'sat.math.psda.ratios-rates',
+  'act.math.essential.percentages': 'sat.math.psda.percentages',
+};
+for (const [act, sat] of Object.entries(ACT_TEMPLATES)) TEMPLATES[act] = choiceOnly(TEMPLATES[sat]);
+TEMPLATES['act.math.number.real-complex'] = realComplex;
+
+/** 주관식이 없는 시험용: 숫자 답에 가까운 값으로 선택지를 만든다 (숫자 답은 모두 정수) */
+function choiceOnly(template: Template): Template {
+  return (r, diff) => {
+    const built = template(r, diff);
+    if (built.distractors) return built;
+    const value = Number(built.answer);
+    const near = [value - 2, value - 1, value + 1, value + 2, value * 2, value + 5];
+    for (let i = near.length - 1; i > 0; i -= 1) {
+      const j = int(r, 0, i);
+      [near[i], near[j]] = [near[j], near[i]];
+    }
+    return {
+      ...built,
+      answer: m(value),
+      distractors: near.map((v) => ({ text: m(v) })),
+    };
+  };
+}
 
 export const TWIN_SKILLS: readonly string[] = Object.keys(TEMPLATES);
 

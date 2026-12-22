@@ -73,7 +73,20 @@ export function speakLatex(latex: string): string {
       const m = /^\\([a-zA-Z]+|.)/.exec(latex.slice(i))!;
       const name = m[1];
       i += m[0].length;
-      if (name === 'frac' || name === 'dfrac' || name === 'tfrac') {
+      const matrix =
+        name === 'begin' && /^\{([bpv]?matrix)\}([\s\S]*?)\\end\{\1\}/.exec(latex.slice(i));
+      if (matrix) {
+        // 행렬은 행마다 읽는다: "the matrix with row 1, 2 and row 3, 4"
+        i += matrix[0].length;
+        const rows = matrix[2].split('\\\\').map(
+          (row) =>
+            `row ${row
+              .split('&')
+              .map((cell) => speakLatex(cell))
+              .join(', ')}`,
+        );
+        out += ` the matrix with ${rows.join(' and ')} `;
+      } else if (name === 'frac' || name === 'dfrac' || name === 'tfrac') {
         const [num, a] = readGroup(latex, i);
         const [den, b] = readGroup(latex, a);
         i = b;
