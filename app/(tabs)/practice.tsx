@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { BrandFill } from '@/components/BrandFill';
 import { Icon, type IconName } from '@/components/Icon';
 import { GrowBar, PressScale } from '@/components/motion';
 import { colors, sectionColor } from '@/components/theme';
@@ -223,12 +224,15 @@ function BigStart({
       scaleTo={0.98}
       style={isSplit ? { flex: 1 } : undefined}
       className={`min-h-[176px] justify-between gap-6 rounded-[28px] p-6 ${
-        primary ? 'bg-brand' : 'bg-white dark:bg-neutral-900'
+        primary ? 'overflow-hidden' : 'bg-white dark:bg-neutral-900'
       }`}
     >
+      {primary ? <BrandFill /> : null}
       <View className="flex-row items-start justify-between">
         <View className="flex-1 gap-1">
-          <Text className={`text-sm font-bold ${primary ? 'text-indigo-200' : 'text-brand'}`}>
+          <Text
+            className={`text-sm font-bold ${primary ? 'text-accent' : 'text-brand dark:text-indigo-300'}`}
+          >
             {eyebrow}
           </Text>
           <Text

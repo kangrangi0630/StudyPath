@@ -6,6 +6,7 @@ import { ActivityIndicator, Alert, Linking, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Icon, type IconName } from '@/components/Icon';
+import { GrowBar } from '@/components/motion';
 import { colors } from '@/components/theme';
 import { daysBetween, localDate } from '@/domain/dates';
 import { LanguagePicker } from '@/components/LanguagePicker';
@@ -301,14 +302,15 @@ function BadgeGrid() {
             className="items-center gap-1.5 px-1 py-3"
           >
             <View
-              className={`h-11 w-11 items-center justify-center rounded-full ${
-                b.earned ? 'bg-orange-50 dark:bg-orange-950' : 'bg-neutral-100 dark:bg-neutral-800'
+              className={`h-14 w-14 items-center justify-center rounded-full ${
+                b.earned ? 'bg-accent-soft dark:bg-amber-950' : 'bg-neutral-100 dark:bg-neutral-800'
               }`}
+              style={b.earned ? { borderWidth: 2, borderColor: colors.accent } : { opacity: 0.55 }}
             >
               <Icon
-                name={b.earned ? BADGE_ICONS[b.id] : 'lock'}
-                size={19}
-                color={b.earned ? colors.streak : colors.muted}
+                name={BADGE_ICONS[b.id]}
+                size={22}
+                color={b.earned ? colors.warning : colors.muted}
               />
             </View>
             <Text
@@ -319,10 +321,22 @@ function BadgeGrid() {
             >
               {t(`badges.${b.id}.name`)}
             </Text>
-            {b.earned ? null : (
-              <Text className="text-xs text-neutral-400" style={{ fontVariant: ['tabular-nums'] }}>
-                {b.progress}/{b.goal}
-              </Text>
+            {b.earned ? (
+              <Text className="text-xs font-bold text-amber-600">{t('achievements.earned')}</Text>
+            ) : (
+              <View className="w-16 gap-1">
+                <GrowBar
+                  value={b.goal ? b.progress / b.goal : 0}
+                  color={colors.accent}
+                  height={4}
+                />
+                <Text
+                  className="text-center text-[11px] text-neutral-400"
+                  style={{ fontVariant: ['tabular-nums'] }}
+                >
+                  {b.progress}/{b.goal}
+                </Text>
+              </View>
             )}
           </View>
         ))}

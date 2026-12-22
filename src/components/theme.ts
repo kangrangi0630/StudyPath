@@ -5,6 +5,11 @@ export const colors = {
   brand: '#4F46E5',
   brandSoft: '#EEF0FF',
   brandDeep: '#3730A3',
+  /** 아이콘 그라데이션 시작색 */
+  brandBright: '#6A62FF',
+  /** 강조색 (아이콘의 노란 점): 성취·다음 할 일에만 아껴 쓴다 */
+  accent: '#FFC53D',
+  accentSoft: '#FFF6DB',
   ai: '#7C3AED',
   aiSoft: '#F4EEFF',
   ink: '#0F172A',

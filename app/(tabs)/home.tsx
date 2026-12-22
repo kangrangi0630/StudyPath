@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { BrandFill } from '@/components/BrandFill';
 import { Icon, type IconName } from '@/components/Icon';
 import { LessonSheet } from '@/components/LessonSheet';
 import { Appear, GrowBar, PressScale } from '@/components/motion';
@@ -94,27 +95,39 @@ export default function HomeScreen() {
 /** 맨 위: 날짜 · 인사 · 지금 공부하는 시험 */
 function Header({ date, title }: { date: string; title: string }) {
   const exam = useExam();
+  const { isSplit } = useLayout();
+  const pill = (
+    <View
+      accessible
+      accessibilityLabel={exam.name}
+      className={`flex-row items-center gap-2 rounded-full bg-white dark:bg-neutral-900 ${
+        isSplit ? 'min-h-touch px-4' : 'min-h-[32px] px-3'
+      }`}
+    >
+      <View className="h-2.5 w-2.5 rounded-full bg-brand" />
+      <Text className={`font-bold text-ink dark:text-white ${isSplit ? 'text-base' : 'text-sm'}`}>
+        {exam.name}
+      </Text>
+    </View>
+  );
+  // 폰에서는 시험 이름을 날짜 줄 오른쪽에 두고, 인사말이 한 줄을 다 쓰게 한다
   return (
-    <View className="flex-row items-end justify-between gap-4">
-      <View className="flex-1 gap-1">
-        <Text className="text-[15px] font-semibold text-neutral-500">{date}</Text>
+    <View className={isSplit ? 'flex-row items-end justify-between gap-4' : 'gap-1'}>
+      <View className={isSplit ? 'flex-1 gap-1' : 'gap-1'}>
+        <View className="flex-row items-center justify-between gap-3">
+          <Text className="text-[15px] font-semibold text-neutral-500">{date}</Text>
+          {isSplit ? null : pill}
+        </View>
         <Text
           accessibilityRole="header"
-          numberOfLines={1}
-          className="text-[34px] font-extrabold tracking-tight text-ink dark:text-white"
+          className={`font-extrabold tracking-tight text-ink dark:text-white ${
+            isSplit ? 'text-[34px]' : 'text-[28px] leading-9'
+          }`}
         >
           {title}
         </Text>
       </View>
-      {/* 시험이 늘어나면 여기서 바꾼다 */}
-      <View
-        accessible
-        accessibilityLabel={exam.name}
-        className="min-h-touch flex-row items-center gap-2 rounded-full bg-white px-4 dark:bg-neutral-900"
-      >
-        <View className="h-2.5 w-2.5 rounded-full bg-brand" />
-        <Text className="text-base font-bold text-ink dark:text-white">{exam.name}</Text>
-      </View>
+      {isSplit ? pill : null}
     </View>
   );
 }
@@ -199,7 +212,9 @@ function TodayCard() {
         <View className={`gap-5 p-6 ${isSplit ? 'flex-1' : ''}`}>
           <View className="flex-row items-start justify-between gap-3">
             <View className="gap-1">
-              <Text className="text-sm font-bold text-brand">{t('home.todayTitle')}</Text>
+              <Text className="text-sm font-bold text-brand dark:text-indigo-300">
+                {t('home.todayTitle')}
+              </Text>
               <Text className="text-[28px] font-extrabold tracking-tight text-ink dark:text-white">
                 {next
                   ? t('home.todayMinutes', { minutes: left.estimatedMinutes })
@@ -212,7 +227,9 @@ function TodayCard() {
               className="min-h-touch flex-row items-center gap-1.5 active:opacity-60"
             >
               <Icon name="calendar" size={16} color={colors.brand} />
-              <Text className="text-sm font-semibold text-brand">{t('home.seePlan')}</Text>
+              <Text className="text-sm font-semibold text-brand dark:text-indigo-300">
+                {t('home.seePlan')}
+              </Text>
             </Pressable>
           </View>
           <View className="gap-2">
@@ -267,7 +284,7 @@ function TodayCard() {
                     accessibilityRole="button"
                     accessibilityLabel={t('lesson.reviewSkill', { skill: examName(id) })}
                     onPress={() => setLessonSkill(id)}
-                    className="min-h-touch flex-row items-center gap-1.5 rounded-full bg-amber-50 px-3.5 active:opacity-70 dark:bg-amber-950"
+                    className="min-h-touch flex-row items-center gap-1.5 rounded-full bg-amber-50 px-3.5 active:opacity-70 dark:bg-neutral-800"
                   >
                     <Icon name="lightbulb" size={14} color={colors.warning} />
                     <Text className="text-sm font-semibold text-ink dark:text-white">
@@ -281,9 +298,13 @@ function TodayCard() {
         </View>
 
         {/* 오른쪽: "다음 할 일" 하나를 크게 + 버튼 */}
-        <View className={`justify-between gap-6 bg-brand p-6 ${isSplit ? 'w-[38%]' : ''}`}>
+        <View className={`justify-between gap-6 overflow-hidden p-6 ${isSplit ? 'w-[38%]' : ''}`}>
+          <BrandFill />
           <View className="gap-2">
-            <Text className="text-sm font-bold text-indigo-200">{t('home.nextUp')}</Text>
+            <View className="flex-row items-center gap-1.5">
+              <View className="h-2 w-2 rounded-full bg-accent" />
+              <Text className="text-sm font-bold text-accent">{t('home.nextUp')}</Text>
+            </View>
             {next ? (
               <>
                 <Text className="text-[40px] font-extrabold leading-[46px] tracking-tight text-white">
@@ -406,6 +427,40 @@ function Metrics() {
   }
   if (items.length === 0) return null;
 
+  if (!isSplit) {
+    // 폰: 카드 하나에 숫자 세 개를 나란히 (세로로 쌓으면 화면 한 장을 다 쓴다)
+    return (
+      <View className={`${card} flex-row p-4`}>
+        {items.map((m, i) => (
+          <Pressable
+            key={m.key}
+            accessibilityRole={m.onPress ? 'button' : undefined}
+            accessibilityLabel={`${m.label} ${m.value}. ${m.note}`}
+            disabled={!m.onPress}
+            onPress={m.onPress}
+            className={`min-h-touch flex-1 gap-1 active:opacity-70 ${
+              i > 0 ? 'border-l border-neutral-100 pl-3 dark:border-neutral-800' : ''
+            }`}
+          >
+            <View className="flex-row items-center gap-1">
+              <Icon name={m.icon} size={12} color={m.tint} />
+              <Text numberOfLines={1} className="flex-1 text-xs font-semibold text-neutral-500">
+                {m.label}
+              </Text>
+            </View>
+            <Text
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              className="text-xl font-extrabold tracking-tight text-ink dark:text-white"
+            >
+              {m.value}
+            </Text>
+          </Pressable>
+        ))}
+      </View>
+    );
+  }
+
   return (
     <View className={isSplit ? 'flex-row gap-4' : 'gap-3'}>
       {items.map((m) => (
@@ -473,7 +528,9 @@ function WeekStrip() {
           onPress={() => router.push('/plan')}
           className="min-h-touch flex-row items-center gap-1 active:opacity-60"
         >
-          <Text className="text-sm font-semibold text-brand">{t('home.seePlan')}</Text>
+          <Text className="text-sm font-semibold text-brand dark:text-indigo-300">
+            {t('home.seePlan')}
+          </Text>
           <Icon name="chevron" size={12} color={colors.brand} />
         </Pressable>
       </View>
@@ -486,13 +543,12 @@ function WeekStrip() {
               key={day.date}
               accessible
               accessibilityLabel={`${p.weekday} ${p.day}. ${day.focusSkillIds.map((id) => examName(id)).join(', ')}. ${t('plan.newCount', { count: day.newQuestions })}`}
-              className={`gap-2 rounded-3xl p-4 ${isSplit ? 'flex-1' : 'w-36'} ${
-                isToday ? 'bg-brand' : 'bg-white dark:bg-neutral-900'
+              className={`gap-2 overflow-hidden rounded-3xl p-4 ${isSplit ? 'flex-1' : 'w-36'} ${
+                isToday ? '' : 'bg-white dark:bg-neutral-900'
               }`}
             >
-              <Text
-                className={`text-xs font-bold ${isToday ? 'text-indigo-200' : 'text-neutral-500'}`}
-              >
+              {isToday ? <BrandFill /> : null}
+              <Text className={`text-xs font-bold ${isToday ? 'text-accent' : 'text-neutral-500'}`}>
                 {isToday ? t('plan.today') : p.weekday}
               </Text>
               <Text
@@ -622,7 +678,9 @@ function SkillMap() {
           onPress={() => router.push('/(tabs)/practice')}
           className="min-h-touch flex-row items-center gap-1 active:opacity-60"
         >
-          <Text className="text-sm font-semibold text-brand">{t('achievements.seeAll')}</Text>
+          <Text className="text-sm font-semibold text-brand dark:text-indigo-300">
+            {t('achievements.seeAll')}
+          </Text>
           <Icon name="chevron" size={12} color={colors.brand} />
         </Pressable>
       </View>
@@ -679,7 +737,7 @@ function SkillMap() {
                       </Text>
                       {gain > 0 ? (
                         <View className="rounded-full bg-brand-soft px-2 py-0.5 dark:bg-indigo-950">
-                          <Text className="text-xs font-bold text-brand">
+                          <Text className="text-xs font-bold text-brand dark:text-indigo-300">
                             {t('insights.liftGain', { points: gain })}
                           </Text>
                         </View>
@@ -724,7 +782,9 @@ function UsageLine() {
           tutorLimit: usage.data.tutor_messages_limit,
         })}
       </Text>
-      <Text className="text-sm font-semibold text-brand">{t('paywall.upgrade')}</Text>
+      <Text className="text-sm font-semibold text-brand dark:text-indigo-300">
+        {t('paywall.upgrade')}
+      </Text>
     </Pressable>
   );
 }
@@ -739,7 +799,9 @@ function DiagnosticCard() {
   return (
     <View className={`${card} overflow-hidden ${isSplit ? 'flex-row' : ''}`}>
       <View className={`gap-2 p-6 ${isSplit ? 'flex-1' : ''}`}>
-        <Text className="text-sm font-bold text-brand">{t('home.firstStep')}</Text>
+        <Text className="text-sm font-bold text-brand dark:text-indigo-300">
+          {t('home.firstStep')}
+        </Text>
         <Text className="text-[28px] font-extrabold tracking-tight text-ink dark:text-white">
           {t('diagnostic.homeTitle')}
         </Text>
@@ -747,7 +809,8 @@ function DiagnosticCard() {
           {t('diagnostic.homeBody')}
         </Text>
       </View>
-      <View className={`justify-center bg-brand p-6 ${isSplit ? 'w-[38%]' : ''}`}>
+      <View className={`justify-center overflow-hidden p-6 ${isSplit ? 'w-[38%]' : ''}`}>
+        <BrandFill />
         <PressScale
           accessibilityRole="button"
           onPress={() => router.push(open.data ? '/diagnostic/run' : '/diagnostic')}

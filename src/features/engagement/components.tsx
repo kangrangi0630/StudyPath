@@ -87,8 +87,7 @@ export function LevelCard() {
       accessibilityLabel={t('achievements.title')}
       onPress={() => router.push('/achievements')}
       scaleTo={0.98}
-      style={shadow}
-      className="gap-4 rounded-3xl bg-white p-5 dark:bg-neutral-900"
+      className="gap-4 rounded-[28px] bg-white p-6 dark:bg-neutral-900"
     >
       <View className="flex-row items-center gap-4">
         <LevelBadge level={data.level.level} />
@@ -297,8 +296,7 @@ export function WeeklyReportCard() {
       accessibilityLabel={t('weekly.title')}
       onPress={() => router.push('/report')}
       scaleTo={0.98}
-      style={shadow}
-      className="gap-4 rounded-3xl bg-white p-5 dark:bg-neutral-900"
+      className="gap-4 rounded-[28px] bg-white p-6 dark:bg-neutral-900"
     >
       <View className="flex-row items-center justify-between">
         <View className="flex-row items-center gap-2">

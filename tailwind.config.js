@@ -21,6 +21,7 @@ module.exports = {
         canvas: '#F2F2F7',
         math: '#0D9488',
         streak: '#F97316',
+        accent: { DEFAULT: '#FFC53D', soft: '#FFF6DB' },
       },
       minHeight: { touch: '44px' },
       minWidth: { touch: '44px' },
