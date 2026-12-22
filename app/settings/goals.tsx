@@ -67,6 +67,7 @@ function GoalsForm({ profile }: { profile: Profile }) {
 
   return (
     <ScrollView
+      className="flex-1 bg-canvas dark:bg-black"
       contentContainerClassName="mx-auto w-full max-w-xl gap-5 p-5"
       keyboardShouldPersistTaps="handled"
     >
