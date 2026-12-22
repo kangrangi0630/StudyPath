@@ -41,6 +41,22 @@ export function dueRows(rows: readonly ReviewRow[] | undefined, today = localDat
 }
 
 /**
+ * 오늘 복습할 문제. 변형이 있으면 원래 문제 대신 내고, 일정(reviewRow)은 원래 문제 것을 쓴다.
+ * 변형을 아직 못 받았으면 원래 문제로 복습한다.
+ */
+export function reviewQuestions<T>(
+  due: readonly ReviewRow[],
+  byId: ReadonlyMap<string, T>,
+  variants: ReadonlyMap<string, string>,
+): { question: T; reviewRow: ReviewRow }[] {
+  return due.flatMap((reviewRow) => {
+    const question =
+      byId.get(variants.get(reviewRow.question_id) ?? '') ?? byId.get(reviewRow.question_id);
+    return question ? [{ question, reviewRow }] : [];
+  });
+}
+
+/**
  * 답을 다 낸 뒤 복습 일정 저장. 틀린 문제는 서버(submit_attempt)가 이미 '내일 다시'로 넣어 두었다.
  * - 복습할 날에 첫 시도로 스스로 맞힘 → 간격을 늘린다.
  * - 개념 힌트를 보고 맞힘 → 복습 문제는 내일 다시, 새 문제는 복습에 넣는다.

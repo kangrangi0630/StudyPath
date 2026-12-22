@@ -131,6 +131,33 @@ export function useGenerateMore() {
   });
 }
 
+const VARIANT_TIMEOUT_MS = 8000;
+
+/**
+ * 복습용 변형 문제 (원래 문제 id → 새 문제 id). 서버 템플릿이라 AI를 쓰지 않고, 무료 한도에도 세지 않는다.
+ * 만들지 못하면 빈 목록이다. 그때는 원래 문제로 복습한다.
+ */
+export async function fetchReviewVariants(questionIds: string[]): Promise<Map<string, string>> {
+  if (questionIds.length === 0) return new Map();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const { variants } = await Promise.race([
+      invoke<{ variants: { review_of: string; question_id: string }[] }>('generate-similar', {
+        review_question_ids: questionIds,
+      }),
+      // 느린 연결에서 복습을 붙잡아 두지 않는다
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error('timeout')), VARIANT_TIMEOUT_MS);
+      }),
+    ]);
+    return new Map((variants ?? []).map((v) => [v.review_of, v.question_id]));
+  } catch {
+    return new Map();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /** AI 맞춤 문제 만들기 → 새 문제 id. 문제 목록 캐시를 새로 고친다 */
 export function useGenerateQuestion() {
   const queryClient = useQueryClient();

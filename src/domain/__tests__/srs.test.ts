@@ -2,6 +2,7 @@ import { addDays, daysBetween, weekStart } from '../dates';
 import {
   earnsLongerInterval,
   gradeCard,
+  wantsVariant,
   initialSchedule,
   isDue,
   nextInterval,
@@ -86,5 +87,12 @@ describe('earnsLongerInterval', () => {
     expect(earnsLongerInterval({ ...base, hintLevel: 2 })).toBe(false);
     expect(earnsLongerInterval({ ...base, dueOn: '2026-12-23' })).toBe(false);
     expect(earnsLongerInterval({ ...base, correct: false })).toBe(false);
+  });
+});
+
+describe('wantsVariant', () => {
+  it('첫 복습은 틀린 문제 그대로, 한 번 맞힌 뒤부터 변형', () => {
+    expect(wantsVariant(0)).toBe(false);
+    expect(wantsVariant(1)).toBe(true);
   });
 });

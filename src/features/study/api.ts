@@ -65,7 +65,8 @@ export function useAttempts() {
 }
 
 /**
- * 실력 추정에 쓰는 응답: 진단·연습·모의고사의 첫 시도만 (복습·재시도는 이미 본 문제라 제외).
+ * 실력 추정에 쓰는 응답: 진단·연습·모의고사의 첫 시도만 (재시도와 이미 본 문제의 복습은 제외).
+ * 복습에서 처음 본 변형 문제는 새 문제와 같으므로 넣는다.
  * 개념 힌트를 보고 맞힌 것은 시험에서 혼자 맞힐 수 있다는 증거가 아니므로 '아직 못 함'으로 본다.
  */
 export function toDatedResponses(
@@ -76,7 +77,6 @@ export function toDatedResponses(
   const seen = new Set<string>();
   const result: DatedResponse[] = [];
   for (const a of attempts) {
-    if (a.context === 'review') continue;
     if (a.attempt_number !== 1 || seen.has(a.question_id)) continue;
     const item = byId.get(a.question_id);
     if (!item) continue;

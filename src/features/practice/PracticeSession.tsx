@@ -1,5 +1,6 @@
 import { listSkills } from '@exam-content/index';
 import { TWIN_SKILL_IDS } from '@exam-content/twin-skills';
+import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -12,8 +13,9 @@ import { SessionHeader } from '@/components/SessionHeader';
 import { Appear, Confetti, CountUp, GrowBar, haptic, PopIn } from '@/components/motion';
 import { colors, shadow } from '@/components/theme';
 import { localDate } from '@/domain/dates';
+import { wantsVariant } from '@/domain/srs';
 import { useSavedQuestions } from '@/features/engagement/api';
-import { AiError, useGenerateMore } from '@/features/ai/api';
+import { AiError, fetchReviewVariants, useGenerateMore } from '@/features/ai/api';
 import { fetchQuestionPool } from '@/features/diagnostic/api';
 import {
   DEFAULT_MASTERY,
@@ -24,7 +26,7 @@ import {
   similarItems,
 } from '@/domain/practice';
 import { type QuestionOutcome, PracticeQuestion } from '@/features/practice/PracticeQuestion';
-import { dueRows, type ReviewRow, useReviewQueue } from '@/features/review/api';
+import { dueRows, reviewQuestions, type ReviewRow, useReviewQueue } from '@/features/review/api';
 import {
   type AttemptContext,
   type Question,
@@ -49,6 +51,7 @@ export type SessionParams = {
 };
 
 const DEFAULT_COUNT = 10;
+const REVIEW_COUNT = 20;
 
 function formatDuration(ms: number) {
   const s = Math.round(ms / 1000);
@@ -65,6 +68,7 @@ function buildQueue(
   mastery: ReadonlyMap<string, number>,
   reviewRows: readonly ReviewRow[],
   remaining: number | null,
+  variants: ReadonlyMap<string, string>,
 ): Item[] {
   const byId = new Map(pool.map((q) => [q.id, q]));
   const reviewById = new Map(reviewRows.map((r) => [r.question_id, r]));
@@ -77,10 +81,9 @@ function buildQueue(
     });
 
   if (params.kind === 'review') {
-    return fromIds(dueRows(reviewRows, localDate()).map((r) => r.question_id)).slice(
-      0,
-      params.count ?? 20,
-    );
+    return reviewQuestions(dueRows(reviewRows, localDate()), byId, variants)
+      .slice(0, params.count ?? REVIEW_COUNT)
+      .map((item) => ({ ...item, context: 'review' as const }));
   }
   if (params.kind === 'ids') return fromIds(params.ids ?? []);
 
@@ -108,15 +111,30 @@ export function PracticeSession({ params }: { params: SessionParams }) {
   const review = useReviewQueue();
   const usage = useUsage();
   const generate = useGenerateMore();
+  const queryClient = useQueryClient();
 
   // 시작 전: 집중 스킬의 안 푼 문제가 모자라면 쌍둥이 문제(템플릿 없는 스킬은 AI 1개)로 채운다.
   // 실패해도 있는 문제로 진행한다. 계획은 처음 데이터가 준비됐을 때 한 번만 정한다.
   const ready = Boolean(progress.data && progress.pool && review.data) && !usage.isLoading;
   const [requests, setRequests] = useState<TopUpRequest[] | null>(null);
   const [topUpDone, setTopUpDone] = useState(false);
+  // 두 번째 복습부터는 같은 문제 대신 변형을 낸다 (원래 문제 id 목록. 없거나 실패하면 원래 문제)
+  const [variantFor, setVariantFor] = useState<string[]>([]);
+  const [variants, setVariants] = useState<ReadonlyMap<string, string>>(new Map());
   if (ready && requests === null && progress.data && progress.pool) {
     const remaining = remainingNewQuestions(usage.data);
     const wanted = params.count ?? DEFAULT_COUNT;
+    if (params.kind === 'review') {
+      const twinnable = new Set(
+        progress.pool.filter((q) => TWIN_SKILL_IDS.has(q.skillId)).map((q) => q.id),
+      );
+      setVariantFor(
+        dueRows(review.data, localDate())
+          .slice(0, params.count ?? REVIEW_COUNT)
+          .filter((r) => wantsVariant(r.correct_streak) && twinnable.has(r.question_id))
+          .map((r) => r.question_id),
+      );
+    }
     setRequests(
       params.kind === 'review' || params.kind === 'ids' || remaining === 0
         ? []
@@ -136,7 +154,7 @@ export function PracticeSession({ params }: { params: SessionParams }) {
           }),
     );
   }
-  const toppingUp = Boolean(requests?.length) && !topUpDone;
+  const toppingUp = Boolean(requests?.length || variantFor.length) && !topUpDone;
   const started = useRef(false);
   useEffect(() => {
     if (!toppingUp || !requests || started.current) return;
@@ -148,6 +166,10 @@ export function PracticeSession({ params }: { params: SessionParams }) {
           generate.mutateAsync({ skillId: r.skillId, difficulty: r.difficulty, count: r.count }),
         ),
       );
+      if (variantFor.length) {
+        setVariants(await fetchReviewVariants(variantFor));
+        await queryClient.invalidateQueries({ queryKey: ['questions'] });
+      }
       await progress.refetch();
       setTopUpDone(true);
     })();
@@ -192,6 +214,7 @@ export function PracticeSession({ params }: { params: SessionParams }) {
         progress.data.mastery,
         review.data,
         remainingNewQuestions(usage.data),
+        variants,
       )}
       seen={progress.data.seen}
       mastery={progress.data.mastery}

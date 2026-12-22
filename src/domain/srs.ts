@@ -60,6 +60,14 @@ export function earnsLongerInterval(input: {
   );
 }
 
+/**
+ * 복습에서 똑같은 문제 대신 숫자·문장을 바꾼 변형을 낼 때인가.
+ * 첫 복습은 틀린 그 문제를 다시 풀어 실수를 바로잡고, 한 번 맞힌 뒤부터는 변형으로 푸는 법을 확인한다.
+ */
+export function wantsVariant(correctStreak: number): boolean {
+  return correctStreak >= 1;
+}
+
 export function isDue(dueOn: IsoDate, today: IsoDate): boolean {
   return dueOn <= today;
 }

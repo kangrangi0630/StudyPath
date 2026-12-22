@@ -1,5 +1,5 @@
 import { localDate, addDays } from '@/domain/dates';
-import { saveReviewOutcome, type ReviewRow } from '@/features/review/api';
+import { reviewQuestions, saveReviewOutcome, type ReviewRow } from '@/features/review/api';
 
 const mockUpdate = jest.fn();
 const mockUpsert = jest.fn();
@@ -56,5 +56,24 @@ describe('saveReviewOutcome', () => {
     expect(mockUpsert).toHaveBeenCalledWith(
       expect.objectContaining({ question_id: 'q1', due_on: addDays(today, 1) }),
     );
+  });
+});
+
+describe('reviewQuestions', () => {
+  it('변형이 있으면 원래 문제의 일정으로 변형을, 없으면 원래 문제를 낸다', () => {
+    const other = { ...row, id: 2, question_id: 'q2' };
+    const pool = new Map([
+      ['q1', 'original 1'],
+      ['v1', 'variant 1'],
+      ['q2', 'original 2'],
+    ]);
+    const variants = new Map([
+      ['q1', 'v1'],
+      ['q2', 'not-loaded'],
+    ]);
+    expect(reviewQuestions([row, other], pool, variants)).toEqual([
+      { question: 'variant 1', reviewRow: row },
+      { question: 'original 2', reviewRow: other },
+    ]);
   });
 });

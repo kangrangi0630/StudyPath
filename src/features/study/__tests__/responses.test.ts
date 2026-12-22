@@ -21,4 +21,14 @@ describe('toDatedResponses', () => {
     expect(result(attempt(2))).toBe(false);
     expect(result(attempt(0, false))).toBe(false);
   });
+
+  it('복습에서 처음 본 변형 문제는 넣고, 이미 본 문제의 복습은 넣지 않는다', () => {
+    const variant: AttemptRow = { ...attempt(0), question_id: 'v1', context: 'review' };
+    const again: AttemptRow = { ...attempt(0), context: 'review' };
+    const pool = [question, { ...question, id: 'v1' }] as Question[];
+    expect(toDatedResponses([attempt(0, false), again, variant], pool)).toEqual([
+      expect.objectContaining({ item: pool[0], correct: false }),
+      expect.objectContaining({ item: pool[1], correct: true }),
+    ]);
+  });
 });
