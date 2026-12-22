@@ -42,7 +42,7 @@
     "goalDate": "시험일"
   },
   "legal": {
-    "notAffiliated": "SAT®는 College Board의 등록상표이며, College Board는 이 앱과 제휴하거나 이 앱을 보증하지 않습니다."
+    "notAffiliated": "SAT®는 College Board, ACT®는 ACT Education Corp., TOEIC®은 ETS, EIKEN(영검)은 일본영어검정협회의 상표예요. 이 기관들은 이 앱과 제휴 관계가 없고 이 앱을 보증하지 않아요."
   },
   "common": {
     "signOut": "로그아웃",
@@ -123,8 +123,8 @@
     "goalTitle": "목표",
     "goalSubtitle": "목표 점수와, 정해졌다면 시험일을 알려 주세요.",
     "targetScore": "목표 점수",
-    "targetScoreHint": "{{min}}~{{max}}점, 10점 단위",
-    "invalidScore": "{{min}}~{{max}} 사이의 점수를 10점 단위로 입력하세요.",
+    "targetScoreHint": "{{min}}~{{max}}점, {{step}}점 단위",
+    "invalidScore": "{{min}}~{{max}} 사이의 점수를 {{step}}점 단위로 입력하세요.",
     "testDate": "시험일",
     "testDateKnown": "날짜를 알아요",
     "testDateUnknown": "아직 안 정했어요",
@@ -507,7 +507,7 @@
     "mathFailed": "지금은 문제 읽기 도움을 불러올 수 없어요."
   },
   "welcome": {
-    "tag": "디지털 SAT · AI 튜터",
+    "tag": "SAT · ACT · TOEIC · 영검",
     "f1Title": "막히면 AI 튜터가 힌트부터",
     "f1Body": "정답 대신 단계별 힌트를, 내 언어로 설명해 줘요.",
     "f2Title": "약점을 정확히 찾아내요",
@@ -562,6 +562,9 @@
       "adaptive": "모듈 2는 적응형이에요. 모듈 1을 잘 풀면 더 어려운 모듈 2가 나오고, 그래야 최고 점수대에 닿을 수 있어요.",
       "noFeedback": "힌트·재시도 없이, 끝날 때까지 정답을 보여주지 않아요.",
       "tools": "실전처럼: 문항 표시(나중에 보기), 선택지 지우기, 수학에서는 계산기와 공식표를 쓸 수 있어요.",
+      "linear": "모두가 쉬운 문제와 어려운 문제가 섞인 구성을 풀어요. 답에 따라 문제가 바뀌지 않아요.",
+      "toolsBasic": "다시 볼 문제를 표시하고 아닌 선택지를 지울 수 있어요. 영역을 제출하기 전에 돌아가서 확인하세요.",
+      "listening": "리스닝 음성은 한 번만 나오고, 스크립트는 시험이 끝난 뒤에 보여요.",
       "timer": "모듈마다 시간이 따로 있어요. 시간이 끝나면 자동으로 제출돼요."
     },
     "start": "모의고사 시작",
@@ -606,7 +609,11 @@
     "retryMissed": "틀린 {{count}}문항 다시 풀기",
     "yourAnswer": "내 답 {{answer}} · 정답 {{correct}}",
     "noAnswer": "답 없음 · 정답 {{correct}}",
-    "seconds": "{{seconds}}초"
+    "seconds": "{{seconds}}초",
+    "titleLinear": "모의고사",
+    "introLinear": "한 번에 끝까지 풀어 보세요. 정답은 끝날 때까지 보이지 않고, 끝나면 예상 점수와 시간 배분, 모든 문제의 해설을 볼 수 있어요.",
+    "cardBodyLinear": "모든 영역을 실제 시험 속도와 타이머로 풀어요.",
+    "sectionFormatLinear": "{{questions}}문제 · {{minutes}}분"
   },
   "tools": {
     "calculatorTitle": "계산기",
@@ -765,5 +772,30 @@
     "practice": "이 스킬 연습하기",
     "reviewSkill": "개념 다시 보기: {{skill}}",
     "beforeStart": "먼저 개념을 읽어 보세요 (2~3분)"
+  },
+  "listening": {
+    "play": "음성 재생",
+    "replay": "다시 듣기",
+    "stop": "정지",
+    "playing": "재생 중…",
+    "once": "실제 시험처럼 음성은 한 번만 나와요.",
+    "used": "이 음성은 이미 들었어요.",
+    "practice": "몇 번이든 들어도 돼요. 답을 낸 뒤에 스크립트가 보여요.",
+    "slower": "천천히",
+    "normalSpeed": "보통 속도",
+    "unavailable": "이 버전의 앱에서는 음성을 재생할 수 없어서 스크립트를 대신 보여줘요. 앱을 업데이트하면 들을 수 있어요.",
+    "script": "스크립트",
+    "choiceHidden": "선택지 {{id}} (음성만)",
+    "failed": "음성이 나오지 않았어요. 다시 눌러 주세요.",
+    "silent": "소리가 안 나면 무음 모드를 끄고 음량을 높여 주세요."
+  },
+  "examSwitch": {
+    "title": "내 시험",
+    "note": "점수, 계획, 복습 목록은 시험마다 따로 저장돼요. 언제든 다시 바꿀 수 있어요.",
+    "partial": {
+      "act": "영어, 수학, 읽기를 다뤄요. 선택 과목인 과학과 쓰기는 아직 없어요.",
+      "toeic": "Part 2부터 Part 7까지 다뤄요. Part 1(사진)은 아직 없어요.",
+      "eiken2": "읽기와 듣기를 다뤄요. 쓰기 과제와 말하기 면접은 아직 없어서 점수에는 이 두 영역만 들어가요."
+    }
   }
 }

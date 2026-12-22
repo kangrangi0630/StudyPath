@@ -1,4 +1,3 @@
-import { SAT } from '@exam-content/sat';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, Text, View } from 'react-native';
@@ -11,12 +10,14 @@ import { colors, shadow } from '@/components/theme';
 import { NotAffiliatedNotice } from '@/components/NotAffiliatedNotice';
 import { DIAGNOSTIC_ITEMS_PER_SECTION } from '@/domain/adaptive';
 import { useOpenDiagnostic } from '@/features/diagnostic/api';
+import { useExam } from '@/features/study/api';
 
 /** 진단 안내: 시작(또는 이어 풀기) / 나중에 하기 */
 export default function DiagnosticIntroScreen() {
   const { t } = useTranslation();
   const router = useRouter();
-  const open = useOpenDiagnostic(SAT.id);
+  const exam = useExam();
+  const open = useOpenDiagnostic(exam.id);
   const resuming = Boolean(open.data);
 
   const points: { icon: IconName; text: string }[] = [
@@ -24,7 +25,7 @@ export default function DiagnosticIntroScreen() {
       icon: 'clock',
       text: t('diagnostic.introPointCount', {
         count: DIAGNOSTIC_ITEMS_PER_SECTION,
-        sections: SAT.sections.length,
+        sections: exam.sections.length,
       }),
     },
     { icon: 'chart', text: t('diagnostic.introPointAdaptive') },

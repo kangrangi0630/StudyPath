@@ -1,4 +1,4 @@
-import { SAT } from '@exam-content/sat';
+import { type ExamDef, listeningMode } from '@exam-content/index';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { type ReactNode, useState } from 'react';
@@ -27,18 +27,17 @@ import {
   startDiagnostic,
   submitDiagnosticAnswer,
 } from '@/features/diagnostic/api';
+import { useExam } from '@/features/study/api';
 import { track } from '@/lib/analytics';
 import { examName } from '@/lib/examNames';
 
-const EXAM = SAT;
-const SECTION_IDS = EXAM.sections.map((s) => s.id);
-
 /** 다음에 낼 문항 (영역 순서대로). 모두 끝났으면 null */
 function nextQuestion(
+  exam: ExamDef,
   pool: readonly DiagnosticQuestion[],
   responses: readonly DiagnosticResponse[],
 ): DiagnosticQuestion | null {
-  for (const sectionId of SECTION_IDS) {
+  for (const { id: sectionId } of exam.sections) {
     const next = pickNextItem(pool, sectionId, responses);
     if (next) return next as DiagnosticQuestion;
   }
@@ -49,19 +48,21 @@ export default function DiagnosticRunScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const queryClient = useQueryClient();
+  const exam = useExam();
+  const sectionIds = exam.sections.map((s) => s.id);
   const userId = useAuthStore((s) => s.session?.user.id);
 
   // 세션 시작(또는 이어 풀기)과 문항·기존 응답 불러오기
   const setup = useQuery({
-    queryKey: ['diagnostic', 'run', userId, EXAM.id],
+    queryKey: ['diagnostic', 'run', userId, exam.id],
     enabled: Boolean(userId),
     staleTime: Infinity,
     gcTime: 0,
     retry: 1,
     queryFn: async () => {
       const [pool, sessionId] = await Promise.all([
-        fetchQuestionPool(EXAM),
-        startDiagnostic(EXAM.id),
+        fetchQuestionPool(exam),
+        startDiagnostic(exam.id),
       ]);
       const responses = await fetchSessionResponses(sessionId, pool);
       return { pool, sessionId, responses };
@@ -104,13 +105,13 @@ export default function DiagnosticRunScreen() {
 
   const { pool, sessionId } = setup.data;
   const answered = responses ?? setup.data.responses;
-  const current = nextQuestion(pool, answered);
+  const current = nextQuestion(exam, pool, answered);
 
   const finish = async () => {
     setFinishing(true);
     setError(null);
     try {
-      const result = buildDiagnosticResult(answered, EXAM.sections);
+      const result = buildDiagnosticResult(answered, exam.sections, exam.score);
       await completeDiagnostic(sessionId, result);
       track('diagnostic_completed', { estimate: result.total.estimate, answered: answered.length });
       // 'run' 쿼리는 다시 부르면 새 세션을 열므로 제외한다
@@ -140,7 +141,7 @@ export default function DiagnosticRunScreen() {
       all = await fetchSessionResponses(sessionId, pool);
     }
     setResponses(all);
-    if (!nextQuestion(pool, all)) await finish();
+    if (!nextQuestion(exam, pool, all)) await finish();
   };
 
   // 모든 문항을 풀었지만 완료 처리 전에 앱이 닫힌 경우
@@ -153,14 +154,14 @@ export default function DiagnosticRunScreen() {
     );
   }
 
-  const sectionIndex = SECTION_IDS.indexOf(current.sectionId);
-  const section = EXAM.sections[sectionIndex];
+  const sectionIndex = sectionIds.indexOf(current.sectionId);
+  const section = exam.sections[sectionIndex];
   const answeredInSection = answered.filter((r) => r.item.sectionId === section.id).length;
   const sectionTotal = Math.min(
     DIAGNOSTIC_ITEMS_PER_SECTION,
     pool.filter((q) => q.sectionId === section.id).length,
   );
-  const totalItems = SECTION_IDS.reduce(
+  const totalItems = sectionIds.reduce(
     (sum, id) =>
       sum + Math.min(DIAGNOSTIC_ITEMS_PER_SECTION, pool.filter((q) => q.sectionId === id).length),
     0,
@@ -177,7 +178,7 @@ export default function DiagnosticRunScreen() {
       />
       <View className="flex-row items-center gap-2 border-b border-neutral-100 px-4 pb-2 dark:border-neutral-900">
         <View className="h-7 w-7 items-center justify-center rounded-full bg-brand-soft dark:bg-indigo-950">
-          <Icon name={sectionIndex === 0 ? 'text' : 'math'} size={13} color={colors.brand} />
+          <Icon name={section.icon} size={13} color={colors.brand} />
         </View>
         <Text
           numberOfLines={1}
@@ -186,7 +187,7 @@ export default function DiagnosticRunScreen() {
           {t('diagnostic.sectionProgress', {
             section: examName(section.id),
             index: sectionIndex + 1,
-            sections: SECTION_IDS.length,
+            sections: sectionIds.length,
           })}
         </Text>
         <Text className="text-[13px] font-semibold text-neutral-500">
@@ -216,6 +217,8 @@ function QuestionStep({
   const [answer, setAnswer] = useState('');
   const [shownAt] = useState(() => Date.now());
   const [submitting, setSubmitting] = useState(false);
+  const [played, setPlayed] = useState(false);
+  const listening = listeningMode(useExam(), question);
   const insets = useSafeAreaInsets();
 
   const submit = async () => {
@@ -235,6 +238,7 @@ function QuestionStep({
         answer={answer}
         onAnswerChange={setAnswer}
         disabled={submitting}
+        listening={listening && { ...listening, once: { played, onPlayed: () => setPlayed(true) } }}
       />
       <View
         style={{ paddingBottom: Math.max(insets.bottom, 12) }}

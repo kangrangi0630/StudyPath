@@ -7,7 +7,7 @@ import { STRONG_MASTERY } from '@/domain/scoring';
 import { weeklyReport, type WeeklyReport } from '@/domain/weekly';
 import { useAuthStore } from '@/features/auth/store';
 import { useMockHistory } from '@/features/mock/api';
-import { CURRENT_EXAM, useAttempts, useProgress, useStreak } from '@/features/study/api';
+import { useAttempts, useExam, useProgress, useStreak } from '@/features/study/api';
 import { useVocabCards } from '@/features/vocab/api';
 import { supabase } from '@/lib/supabase';
 
@@ -18,7 +18,7 @@ export function useAchievements(): Achievements | undefined {
   const attempts = useAttempts();
   const streak = useStreak();
   const progress = useProgress();
-  const mocks = useMockHistory(CURRENT_EXAM.id);
+  const mocks = useMockHistory(useExam().id);
   const vocab = useVocabCards();
   return useMemo(() => {
     if (!attempts.data || !streak.data) return undefined;

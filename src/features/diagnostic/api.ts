@@ -54,6 +54,7 @@ export async function fetchQuestionPool(
         passage: row.passage,
         stem: row.stem,
         answerFormat: row.answer_format,
+        choiceCount: row.choices?.length,
         choices: row.choices,
         // 공용 독해 풀(pool)도 AI가 만든 문제라 같은 표시를 단다
         generated: row.source === 'generated' || row.source === 'pool',

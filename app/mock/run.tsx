@@ -1,3 +1,4 @@
+import { listeningMode } from '@exam-content/index';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -18,6 +19,7 @@ import {
   assembleModule,
   type MockSectionPlan,
   type ModuleRoute,
+  type SectionRoute,
   planMock,
   routeModule2,
   scoreMock,
@@ -26,11 +28,10 @@ import {
 import type { DiagnosticQuestion } from '@/features/diagnostic/api';
 import { completeMock, startMock, submitMockModule } from '@/features/mock/api';
 import { useMockPool } from '@/features/mock/pool';
-import { CURRENT_EXAM, useAttempts, useInvalidateStudy } from '@/features/study/api';
+import { useAttempts, useExam, useInvalidateStudy } from '@/features/study/api';
 import { track } from '@/lib/analytics';
 import { examName } from '@/lib/examNames';
 
-const EXAM = CURRENT_EXAM;
 const EMPTY = new Set<string>();
 const EMPTY_NUM = new Set<number>();
 
@@ -56,6 +57,8 @@ export default function MockRunScreen() {
   const router = useRouter();
   const queryClient = useQueryClient();
   const invalidate = useInvalidateStudy();
+  const exam = useExam();
+  const adaptive = exam.mockStages === 2;
   const pool = useMockPool();
   const attempts = useAttempts();
 
@@ -79,7 +82,9 @@ export default function MockRunScreen() {
   const [refOpen, setRefOpen] = useState(false);
 
   const responses = useRef<DiagnosticResponse[]>([]);
-  const routes = useRef<Record<string, ModuleRoute>>({});
+  const routes = useRef<Record<string, SectionRoute>>({});
+  /** 이미 들은 듣기 문항 (한 번만 들을 수 있다) */
+  const [played, setPlayed] = useState<ReadonlySet<string>>(EMPTY);
   const used = useRef(new Set<string>());
   const spent = useRef(new Map<string, number>());
   const shownAt = useRef(0);
@@ -115,15 +120,15 @@ export default function MockRunScreen() {
 
   // ── 시작: 구성 정하고 시험 만들기 ──
   const initialPlan = useMemo(
-    () => (pool.data ? planMock(EXAM.sections, pool.data) : undefined),
-    [pool.data],
+    () => (pool.data ? planMock(exam.sections, pool.data, exam.mockStages) : undefined),
+    [pool.data, exam],
   );
   useEffect(() => {
     if (phase !== 'setup' || !initialPlan || !attempts.data) return;
     const plan = initialPlan;
     let cancelled = false;
     startMock(
-      EXAM.id,
+      exam.id,
       plan.every((p) => p.full),
     )
       .then((id) => {
@@ -195,7 +200,8 @@ export default function MockRunScreen() {
       responses.current.push(...moduleResponses);
       haptic.success();
 
-      if (module.number === 1) {
+      if (!adaptive) routes.current[module.plan.sectionId] = 'linear';
+      if (adaptive && module.number === 1) {
         const route = routeModule2(moduleResponses);
         routes.current[module.plan.sectionId] = route;
         setModule(buildModule(module.sectionIndex, 2, plans, route));
@@ -209,9 +215,10 @@ export default function MockRunScreen() {
         setPhase('finishing');
         const result = scoreMock(
           responses.current,
-          EXAM.sections,
+          exam.sections,
           routes.current,
           plans.every((p) => p.full),
+          exam.score,
         );
         await completeMock(testId, result);
         track('mock_completed', { total: result.total.estimate, full: result.full });
@@ -288,7 +295,8 @@ export default function MockRunScreen() {
     );
   }
 
-  const section = EXAM.sections.find((s) => s.id === module.plan.sectionId)!;
+  const section = exam.sections.find((s) => s.id === module.plan.sectionId)!;
+  const listening = current ? listeningMode(exam, current) : null;
   const tools = section.tools ?? [];
 
   if (phase === 'ready') {
@@ -296,19 +304,19 @@ export default function MockRunScreen() {
     return (
       <Centered>
         <View className="h-16 w-16 items-center justify-center rounded-3xl bg-brand-soft dark:bg-indigo-950">
-          <Icon name={module.sectionIndex === 0 ? 'text' : 'math'} size={28} color={colors.brand} />
+          <Icon name={section.icon} size={28} color={colors.brand} />
         </View>
         <Text className="text-sm font-bold uppercase tracking-wider text-neutral-500">
-          {examName(section.id)}
+          {adaptive ? examName(section.id) : exam.name}
         </Text>
         <Text
           accessibilityRole="header"
           className="text-3xl font-extrabold text-ink dark:text-white"
         >
-          {t('mock.moduleTitle', { number: module.number })}
+          {adaptive ? t('mock.moduleTitle', { number: module.number }) : examName(section.id)}
         </Text>
         <Text className="text-center text-base text-neutral-600 dark:text-neutral-300">
-          {t('mock.sectionFormat', {
+          {t(adaptive ? 'mock.sectionFormat' : 'mock.sectionFormatLinear', {
             questions: module.items.length,
             minutes: module.plan.minutes,
           })}
@@ -341,9 +349,11 @@ export default function MockRunScreen() {
           >
             {examName(section.id)}
           </Text>
-          <Text className="text-xs text-neutral-500">
-            {t('mock.moduleTitle', { number: module.number })}
-          </Text>
+          {adaptive ? (
+            <Text className="text-xs text-neutral-500">
+              {t('mock.moduleTitle', { number: module.number })}
+            </Text>
+          ) : null}
         </View>
         <Pressable
           accessibilityRole="button"
@@ -436,6 +446,15 @@ export default function MockRunScreen() {
                 alignStart={isSplit && tools.includes('calculator') && calcDocked}
                 question={current}
                 answer={answers.get(current.id) ?? ''}
+                listening={
+                  listening && {
+                    ...listening,
+                    once: {
+                      played: played.has(current.id),
+                      onPlayed: () => setPlayed((prev) => new Set(prev).add(current.id)),
+                    },
+                  }
+                }
                 onAnswerChange={(value) =>
                   setAnswers((prev) => new Map(prev).set(current.id, value))
                 }

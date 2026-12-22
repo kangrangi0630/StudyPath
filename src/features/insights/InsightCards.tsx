@@ -10,7 +10,7 @@ import { summarizeMistakes } from '@/domain/mistakes';
 import type { SectionPacing } from '@/domain/pacing';
 import { skillPriorities } from '@/domain/priority';
 import { useMistakeReasons, usePacing } from '@/features/insights/api';
-import { CURRENT_EXAM } from '@/features/study/api';
+import { useExam } from '@/features/study/api';
 import { examName } from '@/lib/examNames';
 
 const sectionName = (id: string) => examName(id);
@@ -20,7 +20,8 @@ const skillName = (id: string) => examName(id);
 export function ScoreLiftCard({ mastery }: { mastery: ReadonlyMap<string, number> }) {
   const { t } = useTranslation();
   const router = useRouter();
-  const top = skillPriorities(CURRENT_EXAM.sections, mastery, { limit: 3 });
+  const exam = useExam();
+  const top = skillPriorities(exam.sections, mastery, { limit: 3, rule: exam.score });
   if (top.length === 0) return null;
   return (
     <Card icon="target" eyebrow={t('insights.liftEyebrow')} title={t('insights.liftTitle')}>
@@ -65,7 +66,8 @@ export function ScoreLiftSection({
 }) {
   const { t } = useTranslation();
   const router = useRouter();
-  const top = skillPriorities(CURRENT_EXAM.sections, mastery, { limit });
+  const exam = useExam();
+  const top = skillPriorities(exam.sections, mastery, { limit, rule: exam.score });
   if (top.length === 0) return null;
   return (
     <Section title={t('insights.liftTitle')} caption={t('insights.liftBody')}>

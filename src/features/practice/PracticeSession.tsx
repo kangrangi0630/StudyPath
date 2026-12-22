@@ -26,10 +26,10 @@ import {
 import { type QuestionOutcome, PracticeQuestion } from '@/features/practice/PracticeQuestion';
 import { dueRows, type ReviewRow, useReviewQueue } from '@/features/review/api';
 import {
-  CURRENT_EXAM,
   type AttemptContext,
   type Question,
   remainingNewQuestions,
+  useExam,
   useInvalidateStudy,
   useProgress,
   useUsage,
@@ -103,6 +103,7 @@ function buildQueue(
 
 export function PracticeSession({ params }: { params: SessionParams }) {
   const { t } = useTranslation();
+  const exam = useExam();
   const progress = useProgress();
   const review = useReviewQueue();
   const usage = useUsage();
@@ -129,7 +130,7 @@ export function PracticeSession({ params }: { params: SessionParams }) {
             count: remaining === null ? wanted : Math.min(wanted, remaining),
             supportsTwin: (id) => TWIN_SKILL_IDS.has(id),
             allowPool: true,
-            candidateSkillIds: listSkills(CURRENT_EXAM)
+            candidateSkillIds: listSkills(exam)
               .filter((p) => params.kind !== 'section' || p.sectionId === params.sectionId)
               .map((p) => p.skill.id),
           }),
@@ -222,6 +223,7 @@ function SessionRunner({
   limitReachedAtStart: boolean;
 }) {
   const { t } = useTranslation();
+  const exam = useExam();
   const router = useRouter();
   const invalidate = useInvalidateStudy();
   const [queue, setQueue] = useState(initialQueue);
@@ -267,7 +269,7 @@ function SessionRunner({
       },
       {
         onSuccess: async (ids) => {
-          const fresh = await fetchQuestionPool(CURRENT_EXAM, { includeGenerated: true });
+          const fresh = await fetchQuestionPool(exam, { includeGenerated: true });
           const byId = new Map(fresh.map((q) => [q.id, q]));
           const items = ids.flatMap((id) => {
             const question = byId.get(id);
@@ -547,7 +549,7 @@ function SessionRunner({
       { questionId: current.question.id },
       {
         onSuccess: async (ids) => {
-          const fresh = await fetchQuestionPool(CURRENT_EXAM, { includeGenerated: true });
+          const fresh = await fetchQuestionPool(exam, { includeGenerated: true });
           const question = fresh.find((q) => q.id === ids[0]);
           if (!question) return;
           setQueue((prev) => [

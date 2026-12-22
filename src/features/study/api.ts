@@ -1,4 +1,4 @@
-import { SAT } from '@exam-content/sat';
+import { examById, SAT } from '@exam-content/index';
 import type { ExamDef } from '@exam-content/types';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
@@ -12,13 +12,20 @@ import { type DiagnosticQuestion, fetchQuestionPool } from '@/features/diagnosti
 import { fetchAllRows } from '@/lib/paging';
 import { supabase } from '@/lib/supabase';
 
-/** 지금은 SAT 하나. 프로필의 target_exam_id로 고르는 자리 */
+/** @deprecated 새 화면은 useExam()을 쓴다. 홈·연습·튜터 탭 개편이 끝나면 지운다 */
 export const CURRENT_EXAM: ExamDef = SAT;
+
+/** 학생이 고른 시험 (프로필 target_exam_id). 아직 없으면 SAT */
+export function useExam(): ExamDef {
+  return examById(useProfile().data?.target_exam_id);
+}
 
 export type Question = DiagnosticQuestion;
 export type AttemptContext = 'practice' | 'review';
 
-export function useQuestionPool(exam: ExamDef = CURRENT_EXAM) {
+export function useQuestionPool(selected?: ExamDef) {
+  const current = useExam();
+  const exam = selected ?? current;
   const userId = useAuthStore((s) => s.session?.user.id);
   return useQuery({
     queryKey: ['questions', exam.id, userId],
@@ -88,18 +95,20 @@ export function practisedOn(attempts: readonly AttemptRow[], date: string) {
 }
 
 /** 진도: 현재 예상 점수·스킬 숙련도·점수 추이·푼 문제 */
-export function useProgress(exam: ExamDef = CURRENT_EXAM) {
+export function useProgress(selected?: ExamDef) {
+  const current = useExam();
+  const exam = selected ?? current;
   const pool = useQuestionPool(exam);
   const attempts = useAttempts();
   const data =
     pool.data && attempts.data
       ? (() => {
           const responses = toDatedResponses(attempts.data, pool.data);
-          const estimate = currentEstimate(responses, exam.sections);
+          const estimate = currentEstimate(responses, exam.sections, exam.score);
           return {
             responses,
             estimate,
-            trend: scoreTrend(responses, exam.sections),
+            trend: scoreTrend(responses, exam.sections, exam.score),
             mastery: new Map(estimate?.skills.map((s) => [s.skillId, s.mastery]) ?? []),
             seen: new Set(attempts.data.map((a) => a.question_id)),
           };

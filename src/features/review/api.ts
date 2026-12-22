@@ -1,8 +1,10 @@
+import { belongsToExam } from '@exam-content/index';
 import { useQuery } from '@tanstack/react-query';
 
 import { localDate } from '@/domain/dates';
 import { initialSchedule, nextReview } from '@/domain/srs';
 import { useAuthStore } from '@/features/auth/store';
+import { useExam } from '@/features/study/api';
 import { supabase } from '@/lib/supabase';
 
 export type ReviewRow = {
@@ -13,21 +15,23 @@ export type ReviewRow = {
   correct_streak: number;
 };
 
-/** 오답 문제 복습 큐 (문제만) */
+/** 오답 문제 복습 큐 (문제만, 지금 고른 시험 것만) */
 export function useReviewQueue() {
+  const exam = useExam();
   const userId = useAuthStore((s) => s.session?.user.id);
   return useQuery({
-    queryKey: ['review', 'questions', userId],
+    queryKey: ['review', 'questions', userId, exam.id],
     enabled: Boolean(userId),
     queryFn: async (): Promise<ReviewRow[]> => {
       const { data, error } = await supabase
         .from('review_queue')
-        .select('id, question_id, due_on, interval_days, correct_streak')
+        .select('id, question_id, due_on, interval_days, correct_streak, questions!inner(skill_id)')
         .eq('item_type', 'question')
+        .like('questions.skill_id', `${exam.id}.%`)
         .order('due_on')
         .limit(1000);
       if (error) throw error;
-      return data as ReviewRow[];
+      return data as unknown as ReviewRow[];
     },
   });
 }
@@ -87,11 +91,12 @@ export type MisconceptionGroup = {
   lastSeen: string;
 };
 
-/** 오개념 태그별로 묶은 오답 (최근 순) */
+/** 오개념 태그별로 묶은 오답 (최근 순, 지금 고른 시험 것만) */
 export function useMisconceptionGroups() {
+  const exam = useExam();
   const userId = useAuthStore((s) => s.session?.user.id);
   return useQuery({
-    queryKey: ['misconceptions', userId],
+    queryKey: ['misconceptions', userId, exam.id],
     enabled: Boolean(userId),
     queryFn: async (): Promise<MisconceptionGroup[]> => {
       const { data, error } = await supabase
@@ -109,6 +114,7 @@ export function useMisconceptionGroups() {
         misconceptions: { label: string; skill_id: string } | null;
         attempts: { question_id: string } | null;
       }[]) {
+        if (!belongsToExam(row.misconception_id, exam)) continue;
         const group = groups.get(row.misconception_id) ?? {
           misconceptionId: row.misconception_id,
           label: row.misconceptions?.label ?? row.misconception_id,

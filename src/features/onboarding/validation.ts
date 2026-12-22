@@ -1,11 +1,11 @@
 import type { ScoreScale } from '@exam-content/types';
 
-/** 시험 총점 범위 안의 10점 단위 목표 점수. 아니면 null */
-export function parseTargetScore(value: string, scale: ScoreScale): number | null {
+/** 시험 총점 범위 안의 목표 점수 (step 단위). 아니면 null */
+export function parseTargetScore(value: string, scale: ScoreScale, step = 10): number | null {
   const trimmed = value.trim();
-  if (!/^\d{3,4}$/.test(trimmed)) return null;
+  if (!/^\d{1,4}$/.test(trimmed)) return null;
   const score = Number(trimmed);
-  if (score < scale.min || score > scale.max || score % 10 !== 0) return null;
+  if (score < scale.min || score > scale.max || score % step !== 0) return null;
   return score;
 }
 
@@ -30,10 +30,4 @@ export function parseTestDate(
 
 export const DAILY_MINUTE_OPTIONS = [15, 30, 45, 60, 90] as const;
 
-/** 총점 범위 (영역 범위의 합) */
-export function totalScale(sections: readonly { scoreScale: ScoreScale }[]): ScoreScale {
-  return sections.reduce(
-    (total, s) => ({ min: total.min + s.scoreScale.min, max: total.max + s.scoreScale.max }),
-    { min: 0, max: 0 },
-  );
-}
+export { totalScale } from '@/domain/scoring';

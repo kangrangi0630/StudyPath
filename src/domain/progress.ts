@@ -3,6 +3,8 @@
  * 진단과 같은 모델(adaptive.ts, scoring.ts)을 쓴다.
  */
 
+import type { ScoreRule } from '@exam-content/types';
+
 import type { DiagnosticResponse } from './adaptive';
 import { type IsoDate, weekStart } from './dates';
 import { buildDiagnosticResult, type DiagnosticResult, type ScoredSection } from './scoring';
@@ -42,22 +44,24 @@ export function recentResponses<T extends DiagnosticResponse>(
 export function currentEstimate(
   responses: readonly DatedResponse[],
   sections: Sections,
+  rule?: ScoreRule,
 ): DiagnosticResult | null {
   if (responses.length === 0) return null;
-  return buildDiagnosticResult(recentResponses(responses), sections);
+  return buildDiagnosticResult(recentResponses(responses), sections, rule);
 }
 
 /** 주별 예상 점수 추이 (각 주 말까지의 기록 기준). 최근 maxPoints주 */
 export function scoreTrend(
   responses: readonly DatedResponse[],
   sections: Sections,
+  rule?: ScoreRule,
   maxPoints = 8,
 ): ScorePoint[] {
   const sorted = [...responses].sort((a, b) => a.date.localeCompare(b.date));
   const weeks = [...new Set(sorted.map((r) => weekStart(r.date)))].slice(-maxPoints);
   return weeks.map((week) => {
     const upTo = sorted.filter((r) => weekStart(r.date) <= week);
-    const result = buildDiagnosticResult(recentResponses(upTo), sections);
+    const result = buildDiagnosticResult(recentResponses(upTo), sections, rule);
     return {
       week,
       estimate: result.total.estimate,

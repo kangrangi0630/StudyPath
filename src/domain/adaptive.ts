@@ -4,7 +4,7 @@
  * - 난이도 규칙: 영역마다 3에서 시작해 정답이면 +1, 오답이면 −1 (1–5).
  * - 능력 추정: 찍기 확률을 넣은 로지스틱 모델, 정규 사전분포를 둔 MAP 추정.
  *   P(정답) = c + (1 − c)·σ(θ − b), b = 난이도 − 3,
- *   c = 객관식 4지선다면 0.25 (찍어도 맞는 확률), 주관식·형식 모름이면 0.
+ *   c = 객관식이면 1 ÷ 선택지 수 (찍어도 맞는 확률), 주관식·형식 모름이면 0.
  *   찍기를 빼지 않으면 객관식 정답률이 실력보다 높게 보여 예상 점수가 부풀려진다.
  * - 스킬 숙련도: 스킬 응답만으로 θ를 다시 추정하되 사전분포 중심을 영역 θ로 둔다
  *   (응답이 적은 스킬은 영역 평균 쪽으로 당겨짐). 숙련도 = 중간 난이도 문항 정답 확률.
@@ -22,13 +22,16 @@ export type DiagnosticItem = {
   difficulty: Difficulty;
   /** 객관식이면 찍기 확률을 보정한다. 없으면 보정하지 않는다 */
   answerFormat?: 'choice' | 'numeric';
+  /** 선택지 수. 없으면 4 (TOEIC Part 2는 3) */
+  choiceCount?: number;
 };
 
 /** 4지선다를 무작위로 찍어 맞힐 확률 */
 export const CHOICE_GUESS = 0.25;
 
-export function guessRate(item: Pick<DiagnosticItem, 'answerFormat'>): number {
-  return item.answerFormat === 'choice' ? CHOICE_GUESS : 0;
+export function guessRate(item: Pick<DiagnosticItem, 'answerFormat' | 'choiceCount'>): number {
+  if (item.answerFormat !== 'choice') return 0;
+  return item.choiceCount ? 1 / item.choiceCount : CHOICE_GUESS;
 }
 
 /** 이 능력의 학생이 이 문항을 맞힐 확률 (찍기 포함) */

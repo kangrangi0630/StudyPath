@@ -42,7 +42,7 @@
     "goalDate": "Test date"
   },
   "legal": {
-    "notAffiliated": "SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this app."
+    "notAffiliated": "SAT® is a trademark of the College Board, ACT® of ACT Education Corp., TOEIC® of ETS, and EIKEN of the Eiken Foundation of Japan. None of these organizations is affiliated with, or endorses, this app."
   },
   "common": {
     "signOut": "Sign out",
@@ -123,8 +123,8 @@
     "goalTitle": "Your goal",
     "goalSubtitle": "Set a target score and, if you know it, your test date.",
     "targetScore": "Target score",
-    "targetScoreHint": "Between {{min}} and {{max}}, in steps of 10.",
-    "invalidScore": "Enter a score between {{min}} and {{max}}, in steps of 10.",
+    "targetScoreHint": "Between {{min}} and {{max}}, in steps of {{step}}.",
+    "invalidScore": "Enter a score between {{min}} and {{max}}, in steps of {{step}}.",
     "testDate": "Test date",
     "testDateKnown": "I know the date",
     "testDateUnknown": "Not decided yet",
@@ -507,7 +507,7 @@
     "mathFailed": "Couldn't load reading help right now."
   },
   "welcome": {
-    "tag": "Digital SAT · AI tutor",
+    "tag": "SAT · ACT · TOEIC · EIKEN",
     "f1Title": "Stuck? Your AI tutor starts with a hint",
     "f1Body": "Step-by-step hints before the answer, explained in your language.",
     "f2Title": "It finds your weak spots",
@@ -562,6 +562,9 @@
       "adaptive": "Module 2 adapts: score well on module 1 and you get the harder module, which can reach the top score range.",
       "noFeedback": "No hints, no retries, and no answers until you finish.",
       "tools": "Like the real test: mark questions for review, cross out choices, use the calculator and reference sheet in Math.",
+      "linear": "Every student gets the same mix of easy and hard questions. The questions do not change based on your answers.",
+      "toolsBasic": "Mark questions for review and cross out choices, then go back to them before you submit the section.",
+      "listening": "In Listening, the audio plays only once and the script stays hidden until you finish.",
       "timer": "Each module has its own timer. When time runs out, the module is submitted automatically."
     },
     "start": "Start mock test",
@@ -606,7 +609,11 @@
     "retryMissed": "Retry {{count}} missed questions",
     "yourAnswer": "You: {{answer}} · Answer: {{correct}}",
     "noAnswer": "No answer · Answer: {{correct}}",
-    "seconds": "{{seconds}}s"
+    "seconds": "{{seconds}}s",
+    "titleLinear": "Mock test",
+    "introLinear": "Take it in one sitting. You will not see answers until the end, then you get an estimated score, your pacing, and every question with its explanation.",
+    "cardBodyLinear": "Every section at the real pace, with a real timer — just like test day.",
+    "sectionFormatLinear": "{{questions}} questions · {{minutes}} min"
   },
   "tools": {
     "calculatorTitle": "Calculator",
@@ -765,5 +772,30 @@
     "practice": "Practice this skill",
     "reviewSkill": "Review the concept: {{skill}}",
     "beforeStart": "Read the concept first (2–3 min)"
+  },
+  "listening": {
+    "play": "Play audio",
+    "replay": "Play again",
+    "stop": "Stop",
+    "playing": "Playing…",
+    "once": "The audio plays only once, like on test day.",
+    "used": "You have already listened to this audio.",
+    "practice": "Listen as many times as you need. The script appears after you answer.",
+    "slower": "Slower",
+    "normalSpeed": "Normal speed",
+    "unavailable": "This version of the app cannot play audio, so the script is shown instead. Update the app to listen.",
+    "script": "Script",
+    "choiceHidden": "Choice {{id}} (audio only)",
+    "failed": "The audio did not play. Try again.",
+    "silent": "No sound? Turn off silent mode and raise the volume."
+  },
+  "examSwitch": {
+    "title": "My exam",
+    "note": "Each exam keeps its own scores, plan, and review list. You can switch back at any time.",
+    "partial": {
+      "act": "Covers English, Math, and Reading. The optional Science and Writing sections are not included yet.",
+      "toeic": "Covers Parts 2 to 7. Part 1 (photographs) is not included yet.",
+      "eiken2": "Covers Reading and Listening. The writing tasks and the speaking interview are not included yet, so scores count only these two skills."
+    }
   }
 }

@@ -1,7 +1,7 @@
 /**
- * 적응형 모의고사 (실전과 같은 2단계 모듈 구조).
+ * 모의고사. 시험에 따라 영역마다 모듈 2개(적응형, SAT) 또는 1개(선형)를 푼다.
  *
- * - 영역마다 모듈 1(난이도 섞음) → 정답률로 모듈 2를 '어려운 모듈' 또는 '쉬운 모듈'로 나눈다.
+ * - 적응형: 영역마다 모듈 1(난이도 섞음) → 정답률로 모듈 2를 '어려운 모듈' 또는 '쉬운 모듈'로 나눈다.
  * - 문항 수·시간은 시험 명세(SectionDef.module)를 따르되, 문제 은행이 작으면
  *   같은 문항당 시간(페이스)을 유지한 채 모듈을 줄인다 (미니 모의고사).
  * - 점수: 진단과 같은 능력 추정(adaptive.ts) + 쉬운 모듈로 간 영역은 상한을 둔다
@@ -9,13 +9,21 @@
  *
  * 시험 독립·결정적 코드. UI·네트워크 의존 없음.
  */
-import type { Difficulty, ModuleSpec, ScoreScale } from '@exam-content/types';
+import type { Difficulty, ModuleSpec, ScoreRule, ScoreScale } from '@exam-content/types';
 
 import type { DiagnosticItem, DiagnosticResponse } from './adaptive';
-import { buildDiagnosticResult, combineScores, type DiagnosticResult, SCORE_STEP } from './scoring';
+import {
+  buildDiagnosticResult,
+  combineScores,
+  DEFAULT_SCORE_RULE,
+  type DiagnosticResult,
+  SCORE_STEP,
+} from './scoring';
 
 export type ModuleRoute = 'harder' | 'easier';
 export type ModuleStage = 'first' | ModuleRoute;
+/** 영역이 끝난 방식: 적응형 모듈 2의 경로, 또는 모듈이 하나인 선형 */
+export type SectionRoute = ModuleRoute | 'linear';
 
 /** 모듈 1 정답률이 이 값 이상이면 어려운 모듈 2 */
 export const ROUTE_THRESHOLD = 0.6;
@@ -47,18 +55,19 @@ export function secondsPerQuestion(spec: ModuleSpec): number {
 }
 
 /**
- * 문제 은행 크기에 맞춘 모의고사 구성. 모듈 2개를 채울 수 없는 영역이 하나라도 있으면 null.
+ * 문제 은행 크기에 맞춘 모의고사 구성. 모듈(stages개)을 채울 수 없는 영역이 하나라도 있으면 null.
  */
 export function planMock(
   sections: readonly MockSection[],
   pool: readonly DiagnosticItem[],
+  stages: 1 | 2 = 2,
   minQuestions = MIN_MODULE_QUESTIONS,
 ): MockSectionPlan[] | null {
   const plans: MockSectionPlan[] = [];
   for (const section of sections) {
     if (!section.module) continue;
     const available = pool.filter((q) => q.sectionId === section.id).length;
-    const questions = Math.min(section.module.questions, Math.floor(available / 2));
+    const questions = Math.min(section.module.questions, Math.floor(available / stages));
     if (questions < minQuestions) return null;
     const minutes =
       questions === section.module.questions
@@ -155,7 +164,7 @@ export function timeLeftMs(startedAtMs: number, nowMs: number, minutes: number):
 }
 
 export type MockSectionResult = DiagnosticResult['sections'][number] & {
-  route: ModuleRoute;
+  route: SectionRoute;
   /** 쉬운 모듈 상한에 걸렸는가 */
   capped: boolean;
 };
@@ -169,9 +178,9 @@ export type MockResult = Omit<DiagnosticResult, 'version' | 'sections'> & {
 };
 
 /** 영역 점수 상한 (쉬운 모듈) */
-export function easierRouteCap(scale: ScoreScale): number {
+export function easierRouteCap(scale: ScoreScale, step = SCORE_STEP): number {
   const raw = scale.min + (scale.max - scale.min) * EASIER_ROUTE_CAP;
-  return Math.round(raw / SCORE_STEP) * SCORE_STEP;
+  return Math.round(raw / step) * step;
 }
 
 /**
@@ -180,16 +189,17 @@ export function easierRouteCap(scale: ScoreScale): number {
 export function scoreMock(
   responses: readonly DiagnosticResponse[],
   sections: readonly MockSection[],
-  routes: Readonly<Record<string, ModuleRoute>>,
+  routes: Readonly<Record<string, SectionRoute>>,
   full: boolean,
+  rule: ScoreRule = DEFAULT_SCORE_RULE,
 ): MockResult {
   const tested = sections.filter((s) => routes[s.id] !== undefined);
-  const base = buildDiagnosticResult(responses, tested);
+  const base = buildDiagnosticResult(responses, tested, rule);
   const resultSections = base.sections.map((section, i): MockSectionResult => {
     const route = routes[section.sectionId];
     const scale = tested[i].scoreScale;
     if (route !== 'easier') return { ...section, route, capped: false };
-    const cap = easierRouteCap(scale);
+    const cap = easierRouteCap(scale, rule.step);
     const capped = section.score.estimate > cap;
     return {
       ...section,
@@ -211,6 +221,7 @@ export function scoreMock(
     sections: resultSections,
     total: combineScores(
       resultSections.map((s, i) => ({ score: s.score, scale: tested[i].scoreScale })),
+      rule,
     ),
     domains: base.domains,
     skills: base.skills,

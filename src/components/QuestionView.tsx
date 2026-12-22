@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Pressable,
@@ -10,12 +10,14 @@ import {
 } from 'react-native';
 
 import { Icon } from './Icon';
+import { ListeningPlayer } from './ListeningPlayer';
 import { Feedback, haptic } from './motion';
 import { colors } from './theme';
 
 import { MathText } from '@/components/MathText';
 import { PassageText } from '@/components/PassageText';
 import { useLayout } from '@/hooks/useLayout';
+import { canSpeak, listeningLines } from '@/lib/listening';
 import { speakableText } from '@/lib/speech';
 
 export type QuestionChoice = { id: string; text: string };
@@ -39,6 +41,14 @@ export type QuestionTools = {
   onWordLongPress: (word: string, sentence: string) => void;
 };
 
+/** 듣기 문항: 답을 공개하기 전에는 대본을 글로 보여주지 않고 음성으로 들려준다 */
+export type QuestionListening = {
+  /** 선택지도 듣기로만 나오는 유형인가 */
+  heardChoices: boolean;
+  /** 실전처럼 한 번만 들을 수 있는가. 들은 기록은 부르는 쪽이 문항별로 갖는다 */
+  once?: { played: boolean; onPlayed: () => void };
+};
+
 /** 정답 공개 뒤 표시 */
 export type QuestionReveal = { correctAnswer: string | null; selected: string; correct: boolean };
 
@@ -50,6 +60,7 @@ type QuestionViewProps = {
   onAnswerChange: (answer: string) => void;
   disabled?: boolean;
   tools?: QuestionTools;
+  listening?: QuestionListening | null;
   reveal?: QuestionReveal | null;
   /** 문항 아래에 붙일 내용 (결과·해설 등) */
   footer?: ReactNode;
@@ -69,6 +80,7 @@ export function QuestionView({
   onAnswerChange,
   disabled,
   tools,
+  listening,
   reveal,
   footer,
   single,
@@ -97,8 +109,33 @@ export function QuestionView({
     return () => clearTimeout(id);
   }, [scrollToFooterKey]);
 
-  const passage = question.passage ? (
+  const audio = listening && question.passage ? listening : null;
+  // 음성을 낼 수 없는 빌드에서는 대본과 선택지를 글로 보여준다
+  const speakable = audio ? canSpeak() : false;
+  const hidden = Boolean(audio && speakable && !reveal);
+  const hideChoices = hidden && Boolean(audio?.heardChoices);
+  const [heard, setHeard] = useState(false);
+
+  const player =
+    audio && speakable && question.passage ? (
+      <ListeningPlayer
+        lines={listeningLines({ ...question, passage: question.passage }, audio.heardChoices)}
+        once={Boolean(audio.once) && !reveal}
+        played={audio.once ? audio.once.played : heard}
+        onPlayed={audio.once ? audio.once.onPlayed : () => setHeard(true)}
+      />
+    ) : null;
+
+  const passage = hidden ? (
+    player
+  ) : question.passage ? (
     <View accessibilityLabel={t('layout.passage')} className="gap-2">
+      {player}
+      {audio ? (
+        <Text className="text-sm font-bold text-neutral-500">
+          {speakable ? t('listening.script') : t('listening.unavailable')}
+        </Text>
+      ) : null}
       {tools ? (
         <PassageText
           text={question.passage}
@@ -160,7 +197,11 @@ export function QuestionView({
                     testID={`choice-${choice.id}`}
                     accessibilityRole="radio"
                     accessibilityState={{ selected, disabled: disabled || eliminated }}
-                    accessibilityLabel={`${choice.id}. ${speakableText(choice.text)}`}
+                    accessibilityLabel={
+                      hideChoices
+                        ? t('listening.choiceHidden', { id: choice.id })
+                        : `${choice.id}. ${speakableText(choice.text)}`
+                    }
                     accessibilityHint={eliminated ? t('practice.eliminatedHint') : undefined}
                     disabled={disabled}
                     onPress={onPress}
@@ -189,7 +230,7 @@ export function QuestionView({
                       )}
                     </View>
                     <View className="flex-1">
-                      <MathText text={choice.text} fontSize={size.choice} />
+                      {hideChoices ? null : <MathText text={choice.text} fontSize={size.choice} />}
                     </View>
                     {eliminated ? (
                       <View

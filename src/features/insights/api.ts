@@ -1,15 +1,16 @@
+import type { ExamDef } from '@exam-content/types';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { isMistakeReason, type MistakeReason, type TaggedMistake } from '@/domain/mistakes';
 import { secondsPerQuestion } from '@/domain/mock';
 import { analyzePacing, type TimedResponse } from '@/domain/pacing';
 import { useAuthStore } from '@/features/auth/store';
-import { CURRENT_EXAM, useAttempts, useQuestionPool } from '@/features/study/api';
+import { useAttempts, useExam, useQuestionPool } from '@/features/study/api';
 import { track } from '@/lib/analytics';
 import { supabase } from '@/lib/supabase';
 
 /** 영역별 실전 페이스(문항당 초) — 시험 명세의 모듈 구성에서 */
-export function pacingTargets(exam = CURRENT_EXAM): Map<string, number> {
+export function pacingTargets(exam: ExamDef): Map<string, number> {
   return new Map(
     exam.sections.flatMap((s) => (s.module ? [[s.id, secondsPerQuestion(s.module)] as const] : [])),
   );
@@ -17,6 +18,7 @@ export function pacingTargets(exam = CURRENT_EXAM): Map<string, number> {
 
 /** 첫 시도(진단·연습·모의고사)의 풀이 시간으로 페이스 분석 */
 export function usePacing() {
+  const exam = useExam();
   const attempts = useAttempts();
   const pool = useQuestionPool();
   const data =
@@ -30,7 +32,7 @@ export function usePacing() {
               ? [{ sectionId: q.sectionId, correct: a.is_correct, timeMs: a.time_spent_ms }]
               : [];
           });
-          return analyzePacing(responses, pacingTargets());
+          return analyzePacing(responses, pacingTargets(exam));
         })()
       : undefined;
   return { data, isLoading: attempts.isLoading || pool.isLoading };

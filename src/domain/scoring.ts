@@ -6,9 +6,9 @@
  *
  * - θ −3 … +3 을 영역 점수 범위 최소 … 최대에 대응 (가운데 = θ 0).
  * - 구간 폭은 표준오차 × 1.28 (약 80% 구간). 총점 폭은 영역 폭을 제곱합으로 합친다.
- * - 점수는 10점 단위로 반올림.
+ * - 점수 단위와 총점 방식(합·평균)은 시험마다 다르다 (ScoreRule). 기본값은 10점 단위 합산.
  */
-import type { ScoreScale } from '@exam-content/types';
+import type { ScoreRule, ScoreScale } from '@exam-content/types';
 
 import {
   type AbilityEstimate,
@@ -19,6 +19,7 @@ import {
 } from './adaptive';
 
 export const SCORE_STEP = 10;
+export const DEFAULT_SCORE_RULE: ScoreRule = { step: SCORE_STEP, total: 'sum' };
 const THETA_SPAN = 6;
 const INTERVAL_Z = 1.28;
 
@@ -30,33 +31,55 @@ export type ScoreRange = {
   margin: number;
 };
 
-export function scaledScore(ability: AbilityEstimate, scale: ScoreScale): ScoreRange {
+export function scaledScore(
+  ability: AbilityEstimate,
+  scale: ScoreScale,
+  step = SCORE_STEP,
+): ScoreRange {
   const pointsPerTheta = (scale.max - scale.min) / THETA_SPAN;
   const middle = (scale.min + scale.max) / 2;
-  const estimate = clampRound(middle + ability.theta * pointsPerTheta, scale);
-  const margin = Math.max(SCORE_STEP, roundStep(INTERVAL_Z * ability.se * pointsPerTheta));
+  const estimate = clampRound(middle + ability.theta * pointsPerTheta, scale, step);
+  const margin = Math.max(step, roundStep(INTERVAL_Z * ability.se * pointsPerTheta, step));
   return {
-    low: clampRound(estimate - margin, scale),
+    low: clampRound(estimate - margin, scale, step),
     estimate,
-    high: clampRound(estimate + margin, scale),
+    high: clampRound(estimate + margin, scale, step),
     margin,
   };
 }
 
-/** 영역 점수를 더해 총점 구간을 만든다 */
+/** 시험 총점 범위 (영역 범위의 합 또는 평균) */
+export function totalScale(
+  sections: readonly { scoreScale: ScoreScale }[],
+  rule: ScoreRule = DEFAULT_SCORE_RULE,
+): ScoreScale {
+  const n = rule.total === 'average' ? Math.max(1, sections.length) : 1;
+  return {
+    min: sum(sections.map((s) => s.scoreScale.min)) / n,
+    max: sum(sections.map((s) => s.scoreScale.max)) / n,
+  };
+}
+
+/** 영역 점수로 총점 구간을 만든다 (더하거나 평균) */
 export function combineScores(
   sections: readonly { score: ScoreRange; scale: ScoreScale }[],
+  rule: ScoreRule = DEFAULT_SCORE_RULE,
 ): ScoreRange {
-  const scale = {
-    min: sum(sections.map((s) => s.scale.min)),
-    max: sum(sections.map((s) => s.scale.max)),
-  };
-  const estimate = sum(sections.map((s) => s.score.estimate));
-  const margin = roundStep(Math.sqrt(sum(sections.map((s) => s.score.margin ** 2))));
+  const { step } = rule;
+  const n = rule.total === 'average' ? Math.max(1, sections.length) : 1;
+  const scale = totalScale(
+    sections.map((s) => ({ scoreScale: s.scale })),
+    rule,
+  );
+  const estimate = clampRound(sum(sections.map((s) => s.score.estimate)) / n, scale, step);
+  const margin = Math.max(
+    step,
+    roundStep(Math.sqrt(sum(sections.map((s) => s.score.margin ** 2))) / n, step),
+  );
   return {
-    low: clampRound(estimate - margin, scale),
+    low: clampRound(estimate - margin, scale, step),
     estimate,
-    high: clampRound(estimate + margin, scale),
+    high: clampRound(estimate + margin, scale, step),
     margin,
   };
 }
@@ -154,6 +177,7 @@ export function blueprintTheta(
 export function buildDiagnosticResult(
   responses: readonly DiagnosticResponse[],
   sections: readonly ScoredSection[],
+  rule: ScoreRule = DEFAULT_SCORE_RULE,
 ): DiagnosticResult {
   const skills = estimateSkillMastery(responses);
   const sectionResults = sections.map((section) => {
@@ -175,7 +199,7 @@ export function buildDiagnosticResult(
         correct: ability.correct,
         theta: ability.theta,
         se: ability.se,
-        score: scaledScore(ability, section.scoreScale),
+        score: scaledScore(ability, section.scoreScale, rule.step),
       },
       scale: section.scoreScale,
     };
@@ -185,18 +209,21 @@ export function buildDiagnosticResult(
     version: 1,
     approximate: true,
     sections: sectionResults.map((s) => s.result),
-    total: combineScores(sectionResults.map((s) => ({ score: s.result.score, scale: s.scale }))),
+    total: combineScores(
+      sectionResults.map((s) => ({ score: s.result.score, scale: s.scale })),
+      rule,
+    ),
     domains: summarizeDomains(skills),
     skills,
   };
 }
 
-function roundStep(value: number): number {
-  return Math.round(value / SCORE_STEP) * SCORE_STEP;
+function roundStep(value: number, step: number): number {
+  return Math.round(value / step) * step;
 }
 
-function clampRound(value: number, scale: ScoreScale): number {
-  return Math.min(scale.max, Math.max(scale.min, roundStep(value)));
+function clampRound(value: number, scale: ScoreScale, step: number): number {
+  return Math.min(scale.max, Math.max(scale.min, roundStep(value, step)));
 }
 
 function sum(values: readonly number[]): number {

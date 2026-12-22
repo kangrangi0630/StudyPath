@@ -19,6 +19,13 @@ describe('parseTargetScore', () => {
     expect(parseTargetScore('390', SAT_TOTAL)).toBeNull();
     expect(parseTargetScore('abc', SAT_TOTAL)).toBeNull();
   });
+
+  it('시험의 점수 단위를 따른다', () => {
+    expect(parseTargetScore('28', { min: 1, max: 36 }, 1)).toBe(28);
+    expect(parseTargetScore('37', { min: 1, max: 36 }, 1)).toBeNull();
+    expect(parseTargetScore('785', { min: 10, max: 990 }, 5)).toBe(785);
+    expect(parseTargetScore('783', { min: 10, max: 990 }, 5)).toBeNull();
+  });
 });
 
 describe('parseTestDate', () => {

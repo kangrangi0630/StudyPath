@@ -1,4 +1,4 @@
-import { SAT } from '@exam-content/sat';
+import { examById, SAT } from '@exam-content/index';
 import { useRouter } from 'expo-router';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -8,6 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
 import { ChoiceChips } from '@/components/ChoiceChips';
+import { ExamScopeNote } from '@/components/ExamScopeNote';
 import { Icon, type IconName } from '@/components/Icon';
 import { GrowBar, haptic, PopIn } from '@/components/motion';
 import { colors } from '@/components/theme';
@@ -20,7 +21,12 @@ import {
   parseTestDate,
   totalScale,
 } from '@/features/onboarding/validation';
-import { useApplyProfile, useCompleteOnboarding, useProfile } from '@/features/profile/api';
+import {
+  useApplyProfile,
+  useAvailableExams,
+  useCompleteOnboarding,
+  useProfile,
+} from '@/features/profile/api';
 import { useSettingsStore } from '@/features/settings/store';
 import { track } from '@/lib/analytics';
 import {
@@ -31,8 +37,7 @@ import {
 } from '@/lib/languages';
 
 /** 이후 지원할 시험 (선택 불가, "준비 중" 표시) */
-const UPCOMING_EXAMS = ['TOEFL', 'ACT', 'AP', 'IELTS'] as const;
-const SCORE_PRESETS = [1200, 1300, 1400, 1500, 1550] as const;
+const UPCOMING_EXAMS = ['TOEFL', 'AP', 'IELTS'] as const;
 const STEPS = 4;
 const STEP_ICONS: IconName[] = ['book', 'target', 'bubble', 'clock'];
 
@@ -43,11 +48,14 @@ export default function OnboardingScreen() {
   const uiLanguage = useSettingsStore((s) => s.language);
   const complete = useCompleteOnboarding();
   const applyProfile = useApplyProfile();
-  const scale = totalScale(SAT.sections);
 
   const [step, setStep] = useState(0);
   const [forward, setForward] = useState(true);
   const [examId, setExamId] = useState<string>(SAT.id);
+  const exams = useAvailableExams();
+  const exam = examById(examId);
+  const scale = totalScale(exam.sections, exam.score);
+  const scoreStep = exam.score.step;
   const [score, setScore] = useState('');
   const [knowsDate, setKnowsDate] = useState(true);
   const [year, setYear] = useState('');
@@ -61,9 +69,9 @@ export default function OnboardingScreen() {
   const [error, setError] = useState<string | null>(null);
 
   const validateGoal = () => {
-    const target = parseTargetScore(score, scale);
+    const target = parseTargetScore(score, scale, scoreStep);
     if (target === null) {
-      setError(t('onboarding.invalidScore', scale));
+      setError(t('onboarding.invalidScore', { ...scale, step: scoreStep }));
       return false;
     }
     if (knowsDate && parseTestDate(year, month, day, localToday()) === null) {
@@ -87,7 +95,7 @@ export default function OnboardingScreen() {
     complete.mutate(
       {
         examId,
-        targetScore: parseTargetScore(score, scale)!,
+        targetScore: parseTargetScore(score, scale, scoreStep)!,
         testDate: knowsDate ? parseTestDate(year, month, day, localToday()) : null,
         nativeLanguage: language,
         dailyMinutes: minutes,
@@ -113,9 +121,13 @@ export default function OnboardingScreen() {
           <ChoiceChips
             label={t('onboarding.examTitle')}
             value={examId}
-            onChange={setExamId}
+            onChange={(id) => {
+              setExamId(id);
+              // 시험마다 점수 범위가 다르다
+              setScore('');
+            }}
             options={[
-              { value: SAT.id, label: SAT.name },
+              ...exams.map((e) => ({ value: e.id, label: e.name })),
               ...UPCOMING_EXAMS.map((name) => ({
                 value: name,
                 label: name,
@@ -124,6 +136,7 @@ export default function OnboardingScreen() {
               })),
             ]}
           />
+          <ExamScopeNote examId={examId} />
         </Section>
       );
       break;
@@ -134,18 +147,18 @@ export default function OnboardingScreen() {
             label={t('onboarding.targetScore')}
             value={score}
             onChangeText={setScore}
-            placeholder="1400"
+            placeholder={String(exam.scorePresets[2])}
             keyboardType="number-pad"
             maxLength={4}
           />
           <Text className="text-sm text-neutral-500 dark:text-neutral-400">
-            {t('onboarding.targetScoreHint', scale)}
+            {t('onboarding.targetScoreHint', { ...scale, step: scoreStep })}
           </Text>
           <ChoiceChips
             label={t('onboarding.targetScore')}
-            value={parseTargetScore(score, scale)}
+            value={parseTargetScore(score, scale, scoreStep)}
             onChange={(value) => setScore(String(value))}
-            options={SCORE_PRESETS.map((value) => ({ value, label: String(value) }))}
+            options={exam.scorePresets.map((value) => ({ value, label: String(value) }))}
           />
           <View className="gap-2 pt-2">
             <Text className="text-sm font-medium text-neutral-700 dark:text-neutral-300">

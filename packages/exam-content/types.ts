@@ -21,6 +21,8 @@ export type DomainDef = {
   name: string;
   /** 영역 안에서 이 도메인이 차지하는 문항 비중 (0–1, 공개 시험 명세 기준). 점수 우선순위 계산용 */
   weight?: number;
+  /** 듣기 영역에서 선택지도 글 없이 음성으로만 나오는 유형 */
+  heardChoices?: boolean;
   skills: SkillDef[];
 };
 
@@ -30,9 +32,16 @@ export type ScoreScale = {
   max: number;
 };
 
-export type SectionTool = 'calculator' | 'reference';
+/** 총점 규칙: 점수 단위와, 영역 점수를 더하는지(SAT) 평균 내는지(ACT Composite) */
+export type ScoreRule = {
+  step: number;
+  total: 'sum' | 'average';
+};
 
-/** 실전 시험의 모듈 구성 (적응형 2단계: 모듈 1 결과로 모듈 2 난이도가 갈린다) */
+export type SectionTool = 'calculator' | 'reference';
+export type SectionIcon = 'text' | 'math' | 'book' | 'headphones';
+
+/** 실전 시험의 모듈 구성. 모듈 수는 ExamDef.mockStages */
 export type ModuleSpec = {
   /** 모듈당 문항 수 */
   questions: number;
@@ -44,6 +53,10 @@ export type SectionDef = {
   id: string;
   name: string;
   scoreScale: ScoreScale;
+  /** 화면에 쓰는 아이콘 */
+  icon: SectionIcon;
+  /** 듣기 영역: 지문은 대본이라 답을 확인하기 전에는 글로 보여주지 않고 음성으로 들려준다 */
+  audio?: boolean;
   /** 실전 모듈 구성. 없으면 모의고사를 만들지 않는다 */
   module?: ModuleSpec;
   /** 풀이 중 열 수 있는 도구 (실전 시험이 제공하는 것) */
@@ -54,6 +67,11 @@ export type SectionDef = {
 export type ExamDef = {
   id: string;
   name: string;
+  score: ScoreRule;
+  /** 목표 점수 추천 칩 */
+  scorePresets: readonly number[];
+  /** 영역마다 푸는 모듈 수. 2 = 모듈 1 결과로 모듈 2 난이도가 갈리는 적응형, 1 = 모두 같은 문항 */
+  mockStages: 1 | 2;
   sections: SectionDef[];
 };
 

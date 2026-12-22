@@ -1,3 +1,4 @@
+import { EXAMS } from '@exam-content/index';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import type { GuardianConsentStatus } from '@/features/auth/entry';
@@ -106,9 +107,31 @@ export function useApplyProfile() {
   return (profile: Profile) => queryClient.setQueryData(profileKey(profile.id), profile);
 }
 
-type GoalsInput = { targetScore: number; testDate: string | null; dailyMinutes: number };
+/**
+ * 고를 수 있는 시험: 앱이 알고 있고 서버에도 들어 있는 것.
+ * 서버에 아직 없는 시험을 고르면 저장이 실패하므로 앱 목록만 믿지 않는다. 확인 전에는 첫 시험만 준다.
+ */
+export function useAvailableExams() {
+  const { data } = useQuery({
+    queryKey: ['exams'],
+    staleTime: 60 * 60_000,
+    queryFn: async () => {
+      const { data: rows, error } = await supabase.from('exams').select('id');
+      if (error) throw error;
+      return (rows as { id: string }[]).map((r) => r.id);
+    },
+  });
+  return data ? EXAMS.filter((e) => data.includes(e.id)) : EXAMS.slice(0, 1);
+}
 
-/** 목표 점수·시험일·하루 공부 시간 수정 */
+type GoalsInput = {
+  examId: string;
+  targetScore: number;
+  testDate: string | null;
+  dailyMinutes: number;
+};
+
+/** 시험·목표 점수·시험일·하루 공부 시간 수정 */
 export function useUpdateGoals() {
   const queryClient = useQueryClient();
   const userId = useAuthStore((s) => s.session?.user.id);
@@ -117,6 +140,7 @@ export function useUpdateGoals() {
       const { data, error } = await supabase
         .from('profiles')
         .update({
+          target_exam_id: input.examId,
           target_score: input.targetScore,
           test_date: input.testDate,
           daily_minutes: input.dailyMinutes,

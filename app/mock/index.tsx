@@ -11,18 +11,19 @@ import { colors } from '@/components/theme';
 import { planMock } from '@/domain/mock';
 import { useMockHistory } from '@/features/mock/api';
 import { useMockPool } from '@/features/mock/pool';
-import { CURRENT_EXAM } from '@/features/study/api';
+import { useExam } from '@/features/study/api';
 import { examName } from '@/lib/examNames';
 
 /** 모의고사 소개: 구성·시간·규칙, 지난 결과 */
 export default function MockIntroScreen() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
+  const exam = useExam();
   const pool = useMockPool();
-  const history = useMockHistory(CURRENT_EXAM.id);
-  const plan = pool.data ? planMock(CURRENT_EXAM.sections, pool.data) : undefined;
+  const history = useMockHistory(exam.id);
+  const plan = pool.data ? planMock(exam.sections, pool.data, exam.mockStages) : undefined;
   const full = plan?.every((p) => p.full) ?? false;
-  const totalMinutes = plan?.reduce((sum, p) => sum + p.minutes * 2, 0) ?? 0;
+  const totalMinutes = plan?.reduce((sum, p) => sum + p.minutes * exam.mockStages, 0) ?? 0;
 
   return (
     <SafeAreaView className="flex-1 bg-canvas dark:bg-black">
@@ -44,7 +45,7 @@ export default function MockIntroScreen() {
             {t('mock.title')}
           </Text>
           <Text className="text-base leading-6 text-neutral-600 dark:text-neutral-300">
-            {t('mock.intro')}
+            {t(exam.mockStages === 2 ? 'mock.intro' : 'mock.introLinear')}
           </Text>
         </View>
 
@@ -60,19 +61,25 @@ export default function MockIntroScreen() {
 
         {plan ? (
           <Card icon="calendar" title={t('mock.formatTitle', { minutes: totalMinutes })}>
-            {plan.map((p, i) => {
-              const section = CURRENT_EXAM.sections.find((s) => s.id === p.sectionId)!;
+            {plan.map((p) => {
+              const section = exam.sections.find((s) => s.id === p.sectionId)!;
               return (
                 <View key={p.sectionId} className="flex-row items-center gap-3">
                   <View className="h-9 w-9 items-center justify-center rounded-xl bg-brand-soft dark:bg-indigo-950">
-                    <Icon name={i === 0 ? 'text' : 'math'} size={16} color={colors.brand} />
+                    <Icon name={section.icon} size={16} color={colors.brand} />
                   </View>
                   <View className="flex-1">
                     <Text className="text-base font-semibold text-ink dark:text-white">
                       {examName(section.id)}
                     </Text>
                     <Text className="text-sm text-neutral-500">
-                      {t('mock.sectionFormat', { questions: p.questions, minutes: p.minutes })}
+                      {t(
+                        exam.mockStages === 2 ? 'mock.sectionFormat' : 'mock.sectionFormatLinear',
+                        {
+                          questions: p.questions,
+                          minutes: p.minutes,
+                        },
+                      )}
                     </Text>
                   </View>
                 </View>
@@ -85,7 +92,16 @@ export default function MockIntroScreen() {
         ) : null}
 
         <Card icon="lightbulb" title={t('mock.rulesTitle')}>
-          {(['adaptive', 'noFeedback', 'tools', 'timer'] as const).map((rule) => (
+          {(exam.mockStages === 2
+            ? (['adaptive', 'noFeedback', 'tools', 'timer'] as const)
+            : ([
+                'linear',
+                'noFeedback',
+                'toolsBasic',
+                ...(exam.sections.some((s) => s.audio) ? (['listening'] as const) : []),
+                'timer',
+              ] as const)
+          ).map((rule) => (
             <View key={rule} className="flex-row gap-2">
               <Text className="text-base text-brand">•</Text>
               <Text className="flex-1 text-sm leading-5 text-neutral-700 dark:text-neutral-200">

@@ -206,10 +206,14 @@ const geometry = domain('sat.math.geometry', 'Geometry and Trigonometry', 0.15, 
 export const SAT: ExamDef = {
   id: 'sat',
   name: 'Digital SAT',
+  score: { step: 10, total: 'sum' },
+  scorePresets: [1200, 1300, 1400, 1500, 1550],
+  mockStages: 2,
   sections: [
     {
       id: 'sat.rw',
       name: 'Reading and Writing',
+      icon: 'text',
       scoreScale: { min: 200, max: 800 },
       module: { questions: 27, minutes: 32 },
       domains: [informationAndIdeas, craftAndStructure, expressionOfIdeas, conventions],
@@ -217,6 +221,7 @@ export const SAT: ExamDef = {
     {
       id: 'sat.math',
       name: 'Math',
+      icon: 'math',
       scoreScale: { min: 200, max: 800 },
       module: { questions: 22, minutes: 35 },
       tools: ['calculator', 'reference'],

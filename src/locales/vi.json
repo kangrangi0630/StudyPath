@@ -42,7 +42,7 @@
     "goalDate": "Ngày thi"
   },
   "legal": {
-    "notAffiliated": "SAT® là nhãn hiệu đã đăng ký của College Board. College Board không liên kết và không xác nhận ứng dụng này."
+    "notAffiliated": "SAT® là nhãn hiệu của College Board, ACT® của ACT Education Corp., TOEIC® của ETS, và EIKEN của Eiken Foundation of Japan. Các tổ chức này không liên kết với và không ủng hộ ứng dụng này."
   },
   "common": {
     "signOut": "Đăng xuất",
@@ -123,8 +123,8 @@
     "goalTitle": "Mục tiêu của bạn",
     "goalSubtitle": "Đặt điểm mục tiêu và ngày thi nếu bạn đã biết.",
     "targetScore": "Điểm mục tiêu",
-    "targetScoreHint": "Từ {{min}} đến {{max}}, bước 10 điểm.",
-    "invalidScore": "Nhập điểm từ {{min}} đến {{max}}, bước 10 điểm.",
+    "targetScoreHint": "Từ {{min}} đến {{max}}, bước {{step}} điểm.",
+    "invalidScore": "Nhập điểm từ {{min}} đến {{max}}, bước {{step}} điểm.",
     "testDate": "Ngày thi",
     "testDateKnown": "Tôi đã biết ngày",
     "testDateUnknown": "Chưa quyết định",
@@ -507,7 +507,7 @@
     "mathFailed": "Không thể tải hỗ trợ đọc lúc này."
   },
   "welcome": {
-    "tag": "Digital SAT · Gia sư AI",
+    "tag": "SAT · ACT · TOEIC · EIKEN",
     "f1Title": "Bí bài? Gia sư AI gợi ý trước",
     "f1Body": "Gợi ý từng bước thay vì đưa đáp án, giải thích bằng ngôn ngữ của bạn.",
     "f2Title": "Tìm đúng điểm yếu của bạn",
@@ -562,6 +562,9 @@
       "adaptive": "Mô-đun 2 thích ứng: làm tốt mô-đun 1 thì gặp mô-đun khó hơn, mới có thể đạt khoảng điểm cao nhất.",
       "noFeedback": "Không gợi ý, không làm lại, không xem đáp án cho đến khi xong.",
       "tools": "Như thi thật: đánh dấu câu để xem lại, gạch bỏ đáp án, dùng máy tính và bảng công thức ở phần Toán.",
+      "linear": "Mọi học sinh đều làm đề có cả câu dễ và câu khó. Câu hỏi không thay đổi theo câu trả lời của bạn.",
+      "toolsBasic": "Bạn có thể đánh dấu câu cần xem lại và gạch bỏ lựa chọn, rồi quay lại kiểm tra trước khi nộp phần thi.",
+      "listening": "Trong phần Nghe, âm thanh chỉ phát một lần và lời thoại chỉ hiện sau khi bạn thi xong.",
       "timer": "Mỗi mô-đun có đồng hồ riêng. Hết giờ, mô-đun sẽ tự động nộp."
     },
     "start": "Bắt đầu thi thử",
@@ -606,7 +609,11 @@
     "retryMissed": "Làm lại {{count}} câu sai",
     "yourAnswer": "Bạn chọn {{answer}} · Đáp án {{correct}}",
     "noAnswer": "Bỏ trống · Đáp án {{correct}}",
-    "seconds": "{{seconds}} giây"
+    "seconds": "{{seconds}} giây",
+    "titleLinear": "Bài thi thử",
+    "introLinear": "Hãy làm liền một mạch. Bạn sẽ không thấy đáp án cho đến khi kết thúc. Sau đó bạn sẽ xem được điểm ước tính, tốc độ làm bài và lời giải của từng câu.",
+    "cardBodyLinear": "Mỗi phần theo tốc độ thật, với bộ hẹn giờ thực — giống như ngày thi thật.",
+    "sectionFormatLinear": "{{questions}} câu · {{minutes}} phút"
   },
   "tools": {
     "calculatorTitle": "Máy tính",
@@ -765,5 +772,30 @@
     "practice": "Luyện kỹ năng này",
     "reviewSkill": "Ôn lại khái niệm: {{skill}}",
     "beforeStart": "Đọc khái niệm trước (2–3 phút)"
+  },
+  "listening": {
+    "play": "Phát âm thanh",
+    "replay": "Nghe lại",
+    "stop": "Dừng",
+    "playing": "Đang phát…",
+    "once": "Âm thanh chỉ phát một lần, như trong ngày thi thật.",
+    "used": "Bạn đã nghe âm thanh này rồi.",
+    "practice": "Bạn có thể nghe bao nhiêu lần tùy ý. Lời thoại sẽ hiện sau khi bạn trả lời.",
+    "slower": "Chậm hơn",
+    "normalSpeed": "Tốc độ bình thường",
+    "unavailable": "Phiên bản ứng dụng này không phát được âm thanh nên lời thoại được hiển thị thay thế. Hãy cập nhật ứng dụng để nghe.",
+    "script": "Lời thoại",
+    "choiceHidden": "Lựa chọn {{id}} (chỉ có âm thanh)",
+    "failed": "Không phát được âm thanh. Hãy thử lại.",
+    "silent": "Không nghe thấy gì? Hãy tắt chế độ im lặng và tăng âm lượng."
+  },
+  "examSwitch": {
+    "title": "Kỳ thi của tôi",
+    "note": "Điểm số, kế hoạch và danh sách ôn tập được lưu riêng cho từng kỳ thi. Bạn có thể đổi lại bất cứ lúc nào.",
+    "partial": {
+      "act": "Gồm tiếng Anh, Toán và Đọc hiểu. Phần Khoa học và Viết tự chọn chưa có.",
+      "toeic": "Gồm Part 2 đến Part 7. Part 1 (hình ảnh) chưa có.",
+      "eiken2": "Gồm Đọc hiểu và Nghe. Phần Viết và phỏng vấn nói chưa có, nên điểm chỉ tính hai kỹ năng này."
+    }
   }
 }

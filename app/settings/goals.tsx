@@ -1,3 +1,4 @@
+import { examById } from '@exam-content/index';
 import { Stack, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -5,6 +6,7 @@ import { ScrollView, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { ChoiceChips } from '@/components/ChoiceChips';
+import { ExamScopeNote } from '@/components/ExamScopeNote';
 import { TextField } from '@/components/TextField';
 import { localToday } from '@/features/auth/validation';
 import {
@@ -13,8 +15,12 @@ import {
   parseTestDate,
   totalScale,
 } from '@/features/onboarding/validation';
-import { type Profile, useProfile, useUpdateGoals } from '@/features/profile/api';
-import { CURRENT_EXAM } from '@/features/study/api';
+import {
+  type Profile,
+  useAvailableExams,
+  useProfile,
+  useUpdateGoals,
+} from '@/features/profile/api';
 
 export default function GoalsScreen() {
   const { t } = useTranslation();
@@ -31,7 +37,11 @@ function GoalsForm({ profile }: { profile: Profile }) {
   const { t } = useTranslation();
   const router = useRouter();
   const update = useUpdateGoals();
-  const scale = totalScale(CURRENT_EXAM.sections);
+  const exams = useAvailableExams();
+  const [examId, setExamId] = useState(examById(profile.target_exam_id).id);
+  const exam = examById(examId);
+  const { step } = exam.score;
+  const scale = totalScale(exam.sections, exam.score);
   const [score, setScore] = useState(profile.target_score ? String(profile.target_score) : '');
   const [knowsDate, setKnowsDate] = useState(Boolean(profile.test_date));
   const [y, m, d] = (profile.test_date ?? '--').split('-');
@@ -43,12 +53,12 @@ function GoalsForm({ profile }: { profile: Profile }) {
 
   const save = () => {
     setError(null);
-    const target = parseTargetScore(score, scale);
-    if (target === null) return setError(t('onboarding.invalidScore', scale));
+    const target = parseTargetScore(score, scale, step);
+    if (target === null) return setError(t('onboarding.invalidScore', { ...scale, step }));
     const testDate = knowsDate ? parseTestDate(year, month, day, localToday()) : null;
     if (knowsDate && !testDate) return setError(t('onboarding.invalidTestDate'));
     update.mutate(
-      { targetScore: target, testDate, dailyMinutes: minutes },
+      { examId, targetScore: target, testDate, dailyMinutes: minutes },
       { onSuccess: () => router.back(), onError: () => setError(t('auth.genericError')) },
     );
   };
@@ -60,12 +70,37 @@ function GoalsForm({ profile }: { profile: Profile }) {
       contentContainerClassName="mx-auto w-full max-w-xl gap-5 p-5"
       keyboardShouldPersistTaps="handled"
     >
+      <View className="gap-2">
+        <Text className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+          {t('examSwitch.title')}
+        </Text>
+        <ChoiceChips
+          label={t('examSwitch.title')}
+          options={exams.map((e) => ({ value: e.id, label: e.name }))}
+          value={examId}
+          onChange={(id) => {
+            setExamId(id);
+            // 시험마다 점수 범위가 다르다. 원래 시험으로 돌아오면 저장된 목표를 되살린다
+            setScore(id === profile.target_exam_id ? String(profile.target_score ?? '') : '');
+          }}
+        />
+        <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+          {t('examSwitch.note')}
+        </Text>
+        <ExamScopeNote examId={examId} />
+      </View>
       <TextField
         label={t('onboarding.targetScore')}
         value={score}
         onChangeText={setScore}
         keyboardType="number-pad"
         maxLength={4}
+      />
+      <ChoiceChips
+        label={t('onboarding.targetScore')}
+        value={parseTargetScore(score, scale, step)}
+        onChange={(value) => setScore(String(value))}
+        options={exam.scorePresets.map((value) => ({ value, label: String(value) }))}
       />
       <ChoiceChips
         label={t('onboarding.testDate')}

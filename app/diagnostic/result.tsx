@@ -1,5 +1,4 @@
 import { listSkills } from '@exam-content/index';
-import { SAT } from '@exam-content/sat';
 import { useQuery } from '@tanstack/react-query';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -13,16 +12,9 @@ import { colors, shadow } from '@/components/theme';
 import { NotAffiliatedNotice } from '@/components/NotAffiliatedNotice';
 import type { DiagnosticResult, DomainLevel } from '@/domain/scoring';
 import { useAuthStore } from '@/features/auth/store';
+import { useExam } from '@/features/study/api';
+import { examName } from '@/lib/examNames';
 import { supabase } from '@/lib/supabase';
-
-const EXAM = SAT;
-const DOMAIN_NAMES = new Map(
-  EXAM.sections.flatMap((section) => section.domains.map((d) => [d.id, d.name] as const)),
-);
-const SECTION_NAMES = new Map(EXAM.sections.map((s) => [s.id, s.name] as const));
-const SECTION_SCALES = new Map(EXAM.sections.map((s) => [s.id, s.scoreScale] as const));
-// 모든 도메인 순서 (응답이 없던 도메인도 "측정 안 됨"으로 보여준다)
-const DOMAIN_ORDER = [...new Set(listSkills(EXAM).map((p) => p.domainId))];
 
 const LEVEL_STYLE: Record<DomainLevel, string> = {
   strong: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-100',
@@ -33,17 +25,20 @@ const LEVEL_STYLE: Record<DomainLevel, string> = {
 export default function DiagnosticResultScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const exam = useExam();
+  // 모든 도메인 순서 (응답이 없던 도메인도 "측정 안 됨"으로 보여준다)
+  const domainOrder = [...new Set(listSkills(exam).map((p) => p.domainId))];
   const { id } = useLocalSearchParams<{ id?: string }>();
   const userId = useAuthStore((s) => s.session?.user.id);
 
   const session = useQuery({
-    queryKey: ['diagnostic', 'result', userId, id ?? 'latest'],
+    queryKey: ['diagnostic', 'result', userId, exam.id, id ?? 'latest'],
     enabled: Boolean(userId),
     queryFn: async () => {
       let query = supabase
         .from('diagnostic_sessions')
         .select('id, result')
-        .eq('exam_id', EXAM.id)
+        .eq('exam_id', exam.id)
         .not('completed_at', 'is', null);
       query = id ? query.eq('id', id) : query.order('completed_at', { ascending: false });
       const { data, error } = await query.limit(1).maybeSingle();
@@ -124,18 +119,19 @@ export default function DiagnosticResultScreen() {
             {t('diagnostic.sectionScores')}
           </Text>
           {result.sections.map((section, i) => {
-            const scale = SECTION_SCALES.get(section.sectionId) ?? { min: 200, max: 800 };
+            const def = exam.sections.find((s) => s.id === section.sectionId);
+            const scale = def?.scoreScale ?? { min: 0, max: 1 };
             const mid = (section.score.low + section.score.high) / 2;
             return (
               <Appear key={section.sectionId} index={i + 1}>
                 <View style={shadow} className="gap-3 rounded-3xl bg-white p-5 dark:bg-neutral-900">
                   <View className="flex-row items-center gap-3">
                     <View className="h-10 w-10 items-center justify-center rounded-2xl bg-brand-soft dark:bg-indigo-950">
-                      <Icon name={i === 0 ? 'text' : 'math'} size={18} color={colors.brand} />
+                      <Icon name={def?.icon ?? 'text'} size={18} color={colors.brand} />
                     </View>
                     <View className="flex-1">
                       <Text className="text-base font-bold text-ink dark:text-white">
-                        {SECTION_NAMES.get(section.sectionId) ?? section.sectionId}
+                        {examName(section.sectionId)}
                       </Text>
                       <Text className="text-sm text-neutral-500 dark:text-neutral-400">
                         {t('diagnostic.correctOf', {
@@ -169,7 +165,7 @@ export default function DiagnosticResultScreen() {
             {t('diagnostic.domains')}
           </Text>
           <View style={shadow} className="rounded-3xl bg-white px-5 py-1 dark:bg-neutral-900">
-            {DOMAIN_ORDER.map((domainId, i) => {
+            {domainOrder.map((domainId, i) => {
               const summary = domains.get(domainId);
               return (
                 <View
@@ -180,7 +176,7 @@ export default function DiagnosticResultScreen() {
                 >
                   <View className="flex-1">
                     <Text className="text-[15px] font-semibold text-ink dark:text-white">
-                      {DOMAIN_NAMES.get(domainId) ?? domainId}
+                      {examName(domainId)}
                     </Text>
                     {summary ? (
                       <Text className="text-sm text-neutral-500 dark:text-neutral-400">

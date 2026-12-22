@@ -1,3 +1,4 @@
+import { listeningMode } from '@exam-content/index';
 import { useRouter } from 'expo-router';
 import { type ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -23,11 +24,11 @@ import { TutorChat } from '@/features/tutor/TutorChat';
 import { useLayout } from '@/hooks/useLayout';
 import {
   type AttemptContext,
-  CURRENT_EXAM,
   DailyLimitError,
   type Question,
   submitAnswer,
   type SubmitResult,
+  useExam,
   useStudyLanguage,
 } from '@/features/study/api';
 import { useLocalizedExplanation } from '@/features/study/explanation';
@@ -102,9 +103,11 @@ export function PracticeQuestion({
   const [calcOpen, setCalcOpen] = useState(false);
   // iPad: 수학 문제는 계산기를 문제 왼쪽에 붙여 둔다 (실제 시험 앱처럼). 버튼으로 접고 펼친다
   const [calcDocked, setCalcDocked] = useState(true);
-  const hasCalculator =
-    CURRENT_EXAM.sections.find((s) => s.id === question.sectionId)?.tools?.includes('calculator') ??
-    false;
+  const exam = useExam();
+  const listening = listeningMode(exam, question);
+  const section = exam.sections.find((s) => s.id === question.sectionId);
+  const hasCalculator = section?.tools?.includes('calculator') ?? false;
+  const hasReference = section?.tools?.includes('reference') ?? false;
   const [timerVisible, setTimerVisible] = useState(true);
   const [revealKey, setRevealKey] = useState(0);
   const [panel, setPanel] = useState<{
@@ -371,7 +374,7 @@ export function PracticeQuestion({
               className="max-w-[400px] flex-[0.8] border-r border-neutral-200 dark:border-neutral-800"
               contentContainerClassName="gap-2 p-5"
             >
-              <CalculatorPanel withReference />
+              <CalculatorPanel withReference={hasReference} />
             </ScrollView>
           ) : null}
           <View className="flex-1">
@@ -382,6 +385,7 @@ export function PracticeQuestion({
               answer={answer}
               onAnswerChange={setAnswer}
               disabled={submitting || revealed}
+              listening={listening}
               tools={{
                 eliminated,
                 strikeMode,
@@ -484,7 +488,11 @@ export function PracticeQuestion({
         </View>
       ) : null}
       <WordSheet lookup={lookup} onClose={() => setLookup(null)} />
-      <CalculatorSheet visible={calcOpen} onClose={() => setCalcOpen(false)} withReference />
+      <CalculatorSheet
+        visible={calcOpen}
+        onClose={() => setCalcOpen(false)}
+        withReference={hasReference}
+      />
       <LessonSheet
         skillId={lessonOpen ? question.skillId : null}
         language={language}

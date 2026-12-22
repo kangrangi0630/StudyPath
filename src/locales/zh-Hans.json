@@ -42,7 +42,7 @@
     "goalDate": "考试日期"
   },
   "legal": {
-    "notAffiliated": "SAT® 是 College Board 的注册商标，College Board 与本应用无关联，也不为其背书。"
+    "notAffiliated": "SAT® 是 College Board 的商标，ACT® 是 ACT Education Corp. 的商标，TOEIC® 是 ETS 的商标，EIKEN（英检）是日本英语检定协会的商标。这些机构与本应用均无关联，也未对本应用表示认可。"
   },
   "common": {
     "signOut": "退出登录",
@@ -123,8 +123,8 @@
     "goalTitle": "你的目标",
     "goalSubtitle": "设定目标分数；如果已确定考试日期，也请填写。",
     "targetScore": "目标分数",
-    "targetScoreHint": "{{min}}–{{max}} 分，以 10 分为单位",
-    "invalidScore": "请输入 {{min}}–{{max}} 之间、以 10 分为单位的分数。",
+    "targetScoreHint": "{{min}}–{{max}} 分，以 {{step}} 分为单位",
+    "invalidScore": "请输入 {{min}}–{{max}} 之间、以 {{step}} 分为单位的分数。",
     "testDate": "考试日期",
     "testDateKnown": "我知道日期",
     "testDateUnknown": "还没确定",
@@ -507,7 +507,7 @@
     "mathFailed": "目前无法加载读题帮助。"
   },
   "welcome": {
-    "tag": "Digital SAT · AI 导师",
+    "tag": "SAT · ACT · TOEIC · 英检",
     "f1Title": "卡住了？AI 导师先给提示",
     "f1Body": "先给分步提示而不是答案，并用你的语言讲解。",
     "f2Title": "精准找到你的薄弱点",
@@ -562,6 +562,9 @@
       "adaptive": "第二模块是自适应的：第一模块表现好就会进入较难的模块，才能冲击最高分段。",
       "noFeedback": "没有提示和重做机会，结束前不显示答案。",
       "tools": "和真实考试一样：可标记题目、划掉选项，数学部分可使用计算器和公式表。",
+      "linear": "每个人的题目都由简单题和难题混合组成，不会根据你的作答而改变。",
+      "toolsBasic": "可以标记要复查的题目、划掉选项，并在提交该部分之前返回查看。",
+      "listening": "听力音频只播放一次，听力原文在考试结束后才会显示。",
       "timer": "每个模块单独计时，时间到会自动提交。"
     },
     "start": "开始模拟考试",
@@ -606,7 +609,11 @@
     "retryMissed": "重做 {{count}} 道错题",
     "yourAnswer": "你的答案 {{answer}} · 正确答案 {{correct}}",
     "noAnswer": "未作答 · 正确答案 {{correct}}",
-    "seconds": "{{seconds}} 秒"
+    "seconds": "{{seconds}} 秒",
+    "titleLinear": "模考",
+    "introLinear": "请一次性做完。结束之前不会显示答案，结束后可以看到预估分数、答题节奏和每道题的解析。",
+    "cardBodyLinear": "每个部分都按真实考试的节奏和计时进行。",
+    "sectionFormatLinear": "{{questions}} 题 · {{minutes}} 分钟"
   },
   "tools": {
     "calculatorTitle": "计算器",
@@ -765,5 +772,30 @@
     "practice": "练习这个技能",
     "reviewSkill": "复习概念：{{skill}}",
     "beforeStart": "先读一下概念（2–3 分钟）"
+  },
+  "listening": {
+    "play": "播放音频",
+    "replay": "再听一遍",
+    "stop": "停止",
+    "playing": "正在播放…",
+    "once": "和正式考试一样，音频只播放一次。",
+    "used": "你已经听过这段音频了。",
+    "practice": "想听几遍都可以。作答后会显示听力原文。",
+    "slower": "慢速",
+    "normalSpeed": "正常速度",
+    "unavailable": "此版本的应用无法播放音频，因此改为显示听力原文。更新应用后即可收听。",
+    "script": "听力原文",
+    "choiceHidden": "选项 {{id}}（仅音频）",
+    "failed": "音频没有播放，请重试。",
+    "silent": "没有声音？请关闭静音模式并调高音量。"
+  },
+  "examSwitch": {
+    "title": "我的考试",
+    "note": "每个考试的分数、计划和复习清单分别保存，随时可以切换。",
+    "partial": {
+      "act": "包含英语、数学和阅读。选考的科学和写作部分暂未收录。",
+      "toeic": "涵盖第2至7部分。第1部分（图片题）尚未收录。",
+      "eiken2": "包含阅读和听力。写作任务和口语面试暂未收录，因此分数只计算这两项技能。"
+    }
   }
 }

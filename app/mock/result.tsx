@@ -17,7 +17,8 @@ import { pacingTargets } from '@/features/insights/api';
 import { PacingCard } from '@/features/insights/InsightCards';
 import { type MockReviewItem, useMockHistory, useMockReview } from '@/features/mock/api';
 import { useMockPool } from '@/features/mock/pool';
-import { CURRENT_EXAM, useStudyLanguage } from '@/features/study/api';
+import { useExam, useStudyLanguage } from '@/features/study/api';
+import { examName } from '@/lib/examNames';
 import { useLocalizedExplanation } from '@/features/study/explanation';
 
 /** 모의고사 결과: 예상 점수, 모듈 경로, 시간 관리, 문항별 다시 보기 */
@@ -25,7 +26,8 @@ export default function MockResultScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const history = useMockHistory(CURRENT_EXAM.id);
+  const exam = useExam();
+  const history = useMockHistory(exam.id);
   const review = useMockReview(id);
   const pool = useMockPool();
   const test = history.data?.find((h) => h.id === id);
@@ -49,7 +51,7 @@ export default function MockResultScreen() {
       const q = byId.get(r.question_id);
       return q ? [{ sectionId: q.sectionId, correct: r.is_correct, timeMs: r.time_spent_ms }] : [];
     }),
-    pacingTargets(),
+    pacingTargets(exam),
   );
   const missedIds = review.data.filter((r) => !r.is_correct).map((r) => r.question_id);
 
@@ -79,17 +81,19 @@ export default function MockResultScreen() {
             {result.sections.map((s) => (
               <View key={s.sectionId} className="flex-1 gap-1 rounded-2xl bg-white/15 p-3">
                 <Text numberOfLines={1} className="text-xs font-bold text-indigo-100">
-                  {CURRENT_EXAM.sections.find((x) => x.id === s.sectionId)?.name}
+                  {examName(s.sectionId)}
                 </Text>
                 <Text className="text-2xl font-extrabold text-white">{s.score.estimate}</Text>
                 <Text className="text-xs text-indigo-100">
                   {t('mock.correctOf', { correct: s.correct, total: s.attempts })}
                 </Text>
-                <Pill
-                  tone="onBrand"
-                  icon={s.route === 'harder' ? 'arrowRight' : 'arrowDown'}
-                  label={t(s.route === 'harder' ? 'mock.routeHarder' : 'mock.routeEasier')}
-                />
+                {s.route === 'linear' ? null : (
+                  <Pill
+                    tone="onBrand"
+                    icon={s.route === 'harder' ? 'arrowRight' : 'arrowDown'}
+                    label={t(s.route === 'harder' ? 'mock.routeHarder' : 'mock.routeEasier')}
+                  />
+                )}
               </View>
             ))}
           </View>
@@ -121,14 +125,16 @@ export default function MockResultScreen() {
           return (
             <Card
               key={s.sectionId}
-              icon={s.sectionId === CURRENT_EXAM.sections[0].id ? 'text' : 'math'}
-              title={CURRENT_EXAM.sections.find((x) => x.id === s.sectionId)?.name}
+              icon={exam.sections.find((x) => x.id === s.sectionId)?.icon ?? 'text'}
+              title={examName(s.sectionId)}
             >
-              {([1, 2] as const).map((module) => (
+              {(s.route === 'linear' ? ([1] as const) : ([1, 2] as const)).map((module) => (
                 <View key={module} className="gap-1">
-                  <Text className="pt-1 text-xs font-bold uppercase tracking-wider text-neutral-500">
-                    {t('mock.moduleTitle', { number: module })}
-                  </Text>
+                  {s.route === 'linear' ? null : (
+                    <Text className="pt-1 text-xs font-bold uppercase tracking-wider text-neutral-500">
+                      {t('mock.moduleTitle', { number: module })}
+                    </Text>
+                  )}
                   {items
                     .filter((r) => r.module === module)
                     .map((r, i) => (
