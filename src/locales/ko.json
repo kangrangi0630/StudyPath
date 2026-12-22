@@ -414,6 +414,7 @@
     "explainTitle": "해설",
     "conceptTitle": "개념: {{skill}}",
     "hintRequest": "{{level}}단계 힌트를 주세요.",
+    "basicHint": "지금은 AI 튜터를 쓸 수 없어서, 이 스킬의 기본 힌트를 보여 드려요.",
     "explainRequest": "이 문제를 설명해 주세요.",
     "nextHint": "다음 힌트 ({{level}}/3)",
     "aboutQuestion": "이 문제에 대해",

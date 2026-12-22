@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { localDate } from '@/domain/dates';
 import { currentEstimate, type DatedResponse, scoreTrend } from '@/domain/progress';
+import { isAssisted } from '@/domain/srs';
 import { computeStreak, recentDays } from '@/domain/streak';
 import { useAuthStore } from '@/features/auth/store';
 import { useProfile } from '@/features/profile/api';
@@ -39,6 +40,7 @@ export type AttemptRow = {
   question_id: string;
   is_correct: boolean;
   attempt_number: number;
+  hint_level_used: number;
   context: 'diagnostic' | 'practice' | 'review' | 'mock';
   time_spent_ms: number;
   created_at: string;
@@ -54,7 +56,9 @@ export function useAttempts() {
       const rows = await fetchAllRows<AttemptRow>((from, to) =>
         supabase
           .from('attempts')
-          .select('question_id, is_correct, attempt_number, context, time_spent_ms, created_at')
+          .select(
+            'question_id, is_correct, attempt_number, hint_level_used, context, time_spent_ms, created_at',
+          )
           .order('id', { ascending: false })
           .range(from, to),
       );
@@ -63,7 +67,10 @@ export function useAttempts() {
   });
 }
 
-/** 실력 추정에 쓰는 응답: 진단·연습·모의고사의 첫 시도만 (복습·재시도는 이미 본 문제라 제외) */
+/**
+ * 실력 추정에 쓰는 응답: 진단·연습·모의고사의 첫 시도만 (복습·재시도는 이미 본 문제라 제외).
+ * 개념 힌트를 보고 맞힌 것은 시험에서 혼자 맞힐 수 있다는 증거가 아니므로 '아직 못 함'으로 본다.
+ */
 export function toDatedResponses(
   attempts: readonly AttemptRow[],
   pool: readonly Question[],
@@ -77,7 +84,11 @@ export function toDatedResponses(
     const item = byId.get(a.question_id);
     if (!item) continue;
     seen.add(a.question_id);
-    result.push({ item, correct: a.is_correct, date: localDate(new Date(a.created_at)) });
+    result.push({
+      item,
+      correct: a.is_correct && !isAssisted(a.hint_level_used),
+      date: localDate(new Date(a.created_at)),
+    });
   }
   return result;
 }

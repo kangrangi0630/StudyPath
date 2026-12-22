@@ -1,4 +1,10 @@
-import { buildStudyPlan, planPhase, prioritizeSkills, type PlannerInput } from '../planner';
+import {
+  buildStudyPlan,
+  mockDue,
+  planPhase,
+  prioritizeSkills,
+  type PlannerInput,
+} from '../planner';
 
 const skills = [
   { skillId: 'rw.a', domainId: 'rw.d', sectionId: 'rw', mastery: 0.8 },
@@ -109,5 +115,23 @@ describe('buildStudyPlan', () => {
 
   it('같은 입력이면 같은 계획', () => {
     expect(buildStudyPlan(base)).toEqual(buildStudyPlan(base));
+  });
+});
+
+describe('mockDue', () => {
+  const today = '2026-12-22';
+  it('시험이 가까울수록 자주 권한다', () => {
+    const due = (testDate: string | null, lastTestOn: string) =>
+      mockDue({ today, testDate, lastTestOn });
+    expect(due(null, '2026-11-25')).toBe(false); // 27일 전
+    expect(due(null, '2026-11-24')).toBe(true); // 28일 전
+    expect(due('2027-01-30', '2026-12-09')).toBe(false); // practice, 13일 전
+    expect(due('2027-01-30', '2026-12-08')).toBe(true);
+    expect(due('2027-01-01', '2026-12-15')).toBe(true); // final, 7일 전
+  });
+  it('시험 직전 이틀과 진단 전에는 권하지 않는다', () => {
+    expect(mockDue({ today, testDate: '2026-12-24', lastTestOn: '2026-11-01' })).toBe(false);
+    expect(mockDue({ today, testDate: '2026-12-25', lastTestOn: '2026-11-01' })).toBe(true);
+    expect(mockDue({ today, testDate: null, lastTestOn: null })).toBe(false);
   });
 });

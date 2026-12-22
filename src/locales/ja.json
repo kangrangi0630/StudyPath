@@ -414,6 +414,7 @@
     "explainTitle": "解説",
     "conceptTitle": "概念：{{skill}}",
     "hintRequest": "レベル{{level}}のヒントをください。",
+    "basicHint": "今はAIチューターを使えないため、このスキルの基本ヒントを表示しています。",
     "explainRequest": "この問題を解説してください。",
     "nextHint": "次のヒント（{{level}}/3）",
     "aboutQuestion": "この問題について",

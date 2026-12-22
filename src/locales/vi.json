@@ -414,6 +414,7 @@
     "explainTitle": "Giải thích",
     "conceptTitle": "Khái niệm: {{skill}}",
     "hintRequest": "Cho mình gợi ý mức {{level}} nhé.",
+    "basicHint": "Hiện chưa dùng được gia sư AI, nên đây là gợi ý chung cho kỹ năng này.",
     "explainRequest": "Hãy giải thích câu này giúp mình.",
     "nextHint": "Gợi ý tiếp ({{level}}/3)",
     "aboutQuestion": "Về câu hỏi này",

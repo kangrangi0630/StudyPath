@@ -19,7 +19,8 @@ import { QuestionView } from '@/components/QuestionView';
 import { type ReportTarget, ReportSheet } from '@/components/ReportSheet';
 import { type WordLookup, WordSheet } from '@/components/WordSheet';
 import { MistakeReasonPicker } from '@/features/insights/MistakeReasonPicker';
-import { type ReviewRow, scheduleAfterReview } from '@/features/review/api';
+import { type ReviewRow, saveReviewOutcome } from '@/features/review/api';
+import { clearHints, hintLevelSeen } from '@/features/tutor/hintUse';
 import { TutorChat } from '@/features/tutor/TutorChat';
 import { useLayout } from '@/hooks/useLayout';
 import {
@@ -141,12 +142,16 @@ export function PracticeQuestion({
     return next;
   };
 
+  // 같은 문제를 다시 만났을 때 지난번 힌트 기록이 남지 않게
+  useEffect(() => clearHints(question.id), [question.id]);
+
   const submit = async () => {
     if (!answer.trim() || submitting) return;
     setSubmitting(true);
     setError(null);
     try {
-      const r = await submitAnswer(question.id, answer, context, Date.now() - startedAt, hintLevel);
+      const hintsSeen = hintLevelSeen(question.id);
+      const r = await submitAnswer(question.id, answer, context, Date.now() - startedAt, hintsSeen);
       setResult(r);
       if (r.is_correct) haptic.success();
       else haptic.error();
@@ -166,8 +171,13 @@ export function PracticeQuestion({
           firstTryCorrect: r.is_correct && r.attempt_number === 1,
           elapsedMs: Date.now() - startedAt,
         });
-        if (context === 'review')
-          await scheduleAfterReview(reviewRow, r.is_correct).catch(() => undefined);
+        await saveReviewOutcome({
+          questionId: question.id,
+          row: reviewRow,
+          correct: r.is_correct,
+          attemptNumber: r.attempt_number,
+          hintLevel: hintsSeen,
+        }).catch(() => undefined);
       }
     } catch (e) {
       if (e instanceof DailyLimitError) onLimitReached();

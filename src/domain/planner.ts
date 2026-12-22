@@ -71,6 +71,30 @@ export function planPhase(daysLeft: number | null): PlanPhase {
   return 'final';
 }
 
+/** 단계마다 모의고사를 보는 간격(일). 시험이 가까울수록 자주 */
+export const MOCK_EVERY_DAYS: Readonly<Record<PlanPhase, number>> = {
+  foundation: 28,
+  practice: 14,
+  final: 7,
+};
+/** 시험 직전에는 새 모의고사를 권하지 않는다 (쉬고 정리할 시간) */
+export const NO_MOCK_LAST_DAYS = 2;
+
+/**
+ * 오늘 모의고사를 권할 때인가. 한 문제씩 푸는 연습만으로는 시간 배분과 긴 집중을 익힐 수 없다.
+ * lastTestOn: 마지막 모의고사(없으면 진단)를 본 날. 둘 다 없으면 진단이 먼저라 권하지 않는다.
+ */
+export function mockDue(input: {
+  today: IsoDate;
+  testDate: IsoDate | null;
+  lastTestOn: IsoDate | null;
+}): boolean {
+  if (!input.lastTestOn) return false;
+  const daysLeft = input.testDate ? Math.max(0, daysBetween(input.today, input.testDate)) : null;
+  if (daysLeft !== null && daysLeft <= NO_MOCK_LAST_DAYS) return false;
+  return daysBetween(input.lastTestOn, input.today) >= MOCK_EVERY_DAYS[planPhase(daysLeft)];
+}
+
 /** 최근에 연습한 스킬은 며칠 쉬게 한다: 지난 날수 → 우선순위 배수 (목록 밖은 1) */
 const REST_FACTOR: Readonly<Record<number, number>> = {
   0: 0.25,

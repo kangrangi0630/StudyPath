@@ -414,6 +414,7 @@
     "explainTitle": "讲解",
     "conceptTitle": "概念：{{skill}}",
     "hintRequest": "请给我第 {{level}} 级提示。",
+    "basicHint": "AI 辅导暂时无法使用，这是该技能的基本提示。",
     "explainRequest": "请讲解这道题。",
     "nextHint": "下一个提示（{{level}}/3）",
     "aboutQuestion": "关于这道题",

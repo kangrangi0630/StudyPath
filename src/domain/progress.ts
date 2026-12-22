@@ -21,8 +21,11 @@ export type ScorePoint = {
 
 type Sections = readonly ScoredSection[];
 
-/** 최근 기록일수록 현재 실력을 잘 보여주므로, 스킬당 최근 N개만 쓴다 */
-export const RECENT_PER_SKILL = 30;
+/**
+ * 최근 기록일수록 현재 실력을 잘 보여주므로, 스킬당 최근 N개만 쓴다.
+ * 30개면 실력이 는 뒤에도 옛 오답이 점수를 붙잡고, 12개면 우연에 흔들린다 (scripts/sim 비교, 2026-12-22).
+ */
+export const RECENT_PER_SKILL = 20;
 
 export function recentResponses<T extends DiagnosticResponse>(
   responses: readonly T[],

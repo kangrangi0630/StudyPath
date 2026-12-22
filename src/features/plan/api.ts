@@ -3,7 +3,7 @@ import { TWIN_SKILL_IDS } from '@exam-content/twin-skills';
 import { useQuery } from '@tanstack/react-query';
 
 import { localDate } from '@/domain/dates';
-import { buildStudyPlan, type StudyPlan } from '@/domain/planner';
+import { buildStudyPlan, mockDue, type StudyPlan } from '@/domain/planner';
 import { scoreShares } from '@/domain/priority';
 import { currentEstimate } from '@/domain/progress';
 import { useAuthStore } from '@/features/auth/store';
@@ -70,6 +70,21 @@ export function useStudyPlan() {
         })()
       : undefined;
 
+  // 기록에는 다른 시험 것도 섞여 있으므로 지금 시험의 문제만 본다
+  const examQuestionIds = new Set(progress.pool?.map((q) => q.id));
+  const lastTest = attempts.data?.findLast(
+    (a) =>
+      (a.context === 'mock' || a.context === 'diagnostic') && examQuestionIds.has(a.question_id),
+  );
+  const mockRecommended =
+    profile.data && attempts.data
+      ? mockDue({
+          today,
+          testDate: profile.data.test_date,
+          lastTestOn: lastTest ? localDate(new Date(lastTest.created_at)) : null,
+        })
+      : false;
+
   // 하루 한 번 기록 (실패해도 화면에는 영향 없음)
   useQuery({
     queryKey: ['plan', 'saved', userId, exam.id, today],
@@ -96,6 +111,8 @@ export function useStudyPlan() {
 
   return {
     plan,
+    /** 오늘 모의고사를 볼 때가 됐는가 (오늘 할 일에 함께 보여 준다) */
+    mockRecommended,
     isLoading: !ready && !(profile.isError || progress.isError || review.isError || usage.isError),
     isError: profile.isError || progress.isError || review.isError || usage.isError,
   };

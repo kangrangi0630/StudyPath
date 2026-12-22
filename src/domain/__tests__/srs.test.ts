@@ -1,5 +1,6 @@
 import { addDays, daysBetween, weekStart } from '../dates';
 import {
+  earnsLongerInterval,
   gradeCard,
   initialSchedule,
   isDue,
@@ -64,5 +65,26 @@ describe('srs', () => {
   it('due 판정', () => {
     expect(isDue('2026-12-19', '2026-12-19')).toBe(true);
     expect(isDue('2026-12-20', '2026-12-19')).toBe(false);
+  });
+});
+
+describe('earnsLongerInterval', () => {
+  const base = {
+    dueOn: '2026-12-22',
+    today: '2026-12-22',
+    correct: true,
+    attemptNumber: 1,
+    hintLevel: 0,
+  };
+  it('복습할 날에 첫 시도로 스스로 맞히면 늘린다 (1단계 힌트까지는 괜찮다)', () => {
+    expect(earnsLongerInterval(base)).toBe(true);
+    expect(earnsLongerInterval({ ...base, hintLevel: 1 })).toBe(true);
+    expect(earnsLongerInterval({ ...base, dueOn: '2026-12-01' })).toBe(true);
+  });
+  it('두 번째 시도, 개념 힌트, 날짜 전 다시 풀기, 오답은 늘리지 않는다', () => {
+    expect(earnsLongerInterval({ ...base, attemptNumber: 2 })).toBe(false);
+    expect(earnsLongerInterval({ ...base, hintLevel: 2 })).toBe(false);
+    expect(earnsLongerInterval({ ...base, dueOn: '2026-12-23' })).toBe(false);
+    expect(earnsLongerInterval({ ...base, correct: false })).toBe(false);
   });
 });

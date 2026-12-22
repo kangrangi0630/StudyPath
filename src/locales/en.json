@@ -414,6 +414,7 @@
     "explainTitle": "Explanation",
     "conceptTitle": "Concept: {{skill}}",
     "hintRequest": "Can I have a level {{level}} hint?",
+    "basicHint": "The AI tutor isn’t available right now, so this is a general hint for this skill.",
     "explainRequest": "Please explain this question.",
     "nextHint": "Next hint ({{level}}/3)",
     "aboutQuestion": "About this question",

@@ -34,6 +34,32 @@ export function nextReview(state: SrsState, correct: boolean, today: IsoDate): S
   return { ...next, dueOn: addDays(today, next.intervalDays) };
 }
 
+/** 이 단계부터의 힌트(핵심 개념·풀이 직전 안내)를 보고 맞히면 스스로 푼 것으로 보지 않는다 */
+export const ASSISTED_HINT_LEVEL = 2;
+
+export function isAssisted(hintLevel: number): boolean {
+  return hintLevel >= ASSISTED_HINT_LEVEL;
+}
+
+/**
+ * 복습 간격을 늘려도 되는가: 복습할 날이 되었고, 첫 시도에, 개념 힌트 없이 맞혔을 때만.
+ * 방금 틀린 문제를 바로 다시 맞힌 것은 기억이 아니라 직전에 본 답이다.
+ */
+export function earnsLongerInterval(input: {
+  dueOn: IsoDate;
+  today: IsoDate;
+  correct: boolean;
+  attemptNumber: number;
+  hintLevel: number;
+}): boolean {
+  return (
+    input.correct &&
+    input.attemptNumber === 1 &&
+    !isAssisted(input.hintLevel) &&
+    isDue(input.dueOn, input.today)
+  );
+}
+
 export function isDue(dueOn: IsoDate, today: IsoDate): boolean {
   return dueOn <= today;
 }

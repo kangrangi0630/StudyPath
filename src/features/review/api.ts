@@ -2,7 +2,7 @@ import { belongsToExam } from '@exam-content/index';
 import { useQuery } from '@tanstack/react-query';
 
 import { localDate } from '@/domain/dates';
-import { initialSchedule, nextReview } from '@/domain/srs';
+import { earnsLongerInterval, initialSchedule, isAssisted, isDue, nextReview } from '@/domain/srs';
 import { useAuthStore } from '@/features/auth/store';
 import { useExam } from '@/features/study/api';
 import { supabase } from '@/lib/supabase';
@@ -41,15 +41,37 @@ export function dueRows(rows: readonly ReviewRow[] | undefined, today = localDat
 }
 
 /**
- * 복습 답을 낸 뒤 다음 일정 저장. 틀리면 서버(submit_attempt)가 이미 1일로 되돌리므로
- * 맞힌 경우만 간격을 늘린다. 큐에 없던 문제(연습에서 맞힌 문제)는 건드리지 않는다.
+ * 답을 다 낸 뒤 복습 일정 저장. 틀린 문제는 서버(submit_attempt)가 이미 '내일 다시'로 넣어 두었다.
+ * - 복습할 날에 첫 시도로 스스로 맞힘 → 간격을 늘린다.
+ * - 개념 힌트를 보고 맞힘 → 복습 문제는 내일 다시, 새 문제는 복습에 넣는다.
+ * - 그 밖(두 번째 시도에 맞힘, 틀린 날 바로 다시 풀기) → 일정을 바꾸지 않는다.
  */
-export async function scheduleAfterReview(row: ReviewRow | undefined, correct: boolean) {
-  if (!row || !correct) return;
+export async function saveReviewOutcome(input: {
+  questionId: string;
+  row: ReviewRow | undefined;
+  correct: boolean;
+  attemptNumber: number;
+  hintLevel: number;
+}) {
+  const { questionId, row, correct, attemptNumber, hintLevel } = input;
+  if (!correct || attemptNumber !== 1) return;
+  const today = localDate();
+  if (!row) {
+    if (isAssisted(hintLevel)) await addToReview(questionId);
+    return;
+  }
+  const longer = earnsLongerInterval({
+    dueOn: row.due_on,
+    today,
+    correct,
+    attemptNumber,
+    hintLevel,
+  });
+  if (!longer && !(isAssisted(hintLevel) && isDue(row.due_on, today))) return;
   const next = nextReview(
     { intervalDays: row.interval_days, correctStreak: row.correct_streak },
-    true,
-    localDate(),
+    longer,
+    today,
   );
   const { error } = await supabase
     .from('review_queue')

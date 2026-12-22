@@ -1,4 +1,5 @@
 import type React from 'react';
+import { lessonHint } from '@exam-content/lessons/hint';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
@@ -20,6 +21,7 @@ import { MathText } from '@/components/MathText';
 import { type ReportTarget, ReportSheet } from '@/components/ReportSheet';
 import { useQuestionPool, useStudyLanguage } from '@/features/study/api';
 import { askTutor, type TutorMessage, type TutorMode, TutorError } from '@/features/tutor/api';
+import { recordHint } from '@/features/tutor/hintUse';
 import { track } from '@/lib/analytics';
 import { examName } from '@/lib/examNames';
 
@@ -37,7 +39,7 @@ const QUICK_REPLIES = {
 
 const FIRST_TUTOR_KEY = 'analytics.firstTutorMessage';
 
-type Failure = { code: string; limit?: number };
+type Failure = { code: string; limit?: number; fallback?: boolean };
 
 export type TutorChatProps = {
   mode: TutorMode;
@@ -113,6 +115,7 @@ export function TutorChat({
         controller.signal,
       );
       setMessages([...history, { role: 'assistant', content: text }]);
+      if (mode === 'hint' && params.questionId) recordHint(params.questionId, level);
       track('tutor_message', { mode });
       if (!(await AsyncStorage.getItem(FIRST_TUTOR_KEY))) {
         await AsyncStorage.setItem(FIRST_TUTOR_KEY, '1');
@@ -121,7 +124,24 @@ export function TutorChat({
     } catch (e) {
       if (controller.signal.aborted) return;
       const code = e instanceof TutorError ? e.code : 'network';
-      setFailure({ code, limit: e instanceof TutorError ? Number(e.detail.limit) : undefined });
+      // 힌트는 AI가 안 될 때도 끊기지 않게: 그 스킬 레슨에서 같은 단계의 힌트를 보여 준다
+      const basic =
+        mode === 'hint' &&
+        question &&
+        params.questionId &&
+        history.at(-1)?.content === t('tutor.hintRequest', { level })
+          ? lessonHint(question.skillId, level, lang)
+          : null;
+      setFailure({
+        code,
+        limit: e instanceof TutorError ? Number(e.detail.limit) : undefined,
+        fallback: basic !== null,
+      });
+      if (basic && params.questionId) {
+        recordHint(params.questionId, level);
+        setMessages([...history, { role: 'assistant', content: basic }]);
+        return;
+      }
       // 실패한 질문은 다시 보낼 수 있게 입력창으로 되돌린다
       const last = history.at(-1);
       if (last?.role === 'user' && history.length > 1) {
@@ -355,6 +375,13 @@ function FailureCard({ failure }: { failure: Failure }) {
         </Text>
         <Button label={t('paywall.upgrade')} onPress={() => router.push('/paywall')} />
       </View>
+    );
+  }
+  if (failure.fallback) {
+    return (
+      <Text className="px-1 text-sm text-neutral-600 dark:text-neutral-400">
+        {t('tutor.basicHint')}
+      </Text>
     );
   }
   const message =
