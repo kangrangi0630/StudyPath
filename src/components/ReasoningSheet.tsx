@@ -146,7 +146,9 @@ export function ReasoningSheet({
           {review.misconception_label ? (
             <Appear index={4}>
               <View className="flex-row flex-wrap items-center gap-2">
-                <Text className="text-sm text-neutral-500">{t('reason.tag')}</Text>
+                <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+                  {t('reason.tag')}
+                </Text>
                 <Pill tone="neutral" label={misconceptionName(review.misconception_label)} />
               </View>
             </Appear>
@@ -157,7 +159,9 @@ export function ReasoningSheet({
             label={t('reason.again')}
             onPress={() => check.reset()}
           />
-          <Text className="text-xs text-neutral-500">{t('guide.disclaimer')}</Text>
+          <Text className="text-xs text-neutral-500 dark:text-neutral-400">
+            {t('guide.disclaimer')}
+          </Text>
         </View>
       ) : (
         <View className="gap-3">
@@ -173,7 +177,7 @@ export function ReasoningSheet({
             textAlignVertical="top"
             className="min-h-[140px] rounded-2xl border border-neutral-200 bg-white p-4 text-base leading-6 text-ink dark:border-neutral-800 dark:bg-neutral-900 dark:text-white"
           />
-          <Text className="text-right text-xs text-neutral-500">
+          <Text className="text-right text-xs text-neutral-500 dark:text-neutral-400">
             {text.length}/{MAX}
           </Text>
           {tooShort ? <Text className="text-sm text-red-600">{t('reason.tooShort')}</Text> : null}
@@ -190,7 +194,9 @@ export function ReasoningSheet({
           {check.isPending ? (
             <View className="flex-row items-center justify-center gap-3 py-3">
               <ActivityIndicator color={colors.ai} />
-              <Text className="text-sm text-neutral-500">{t('reason.checking')}</Text>
+              <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+                {t('reason.checking')}
+              </Text>
             </View>
           ) : (
             <Button

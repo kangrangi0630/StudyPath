@@ -5,14 +5,15 @@ import { ActivityIndicator, ScrollView, Share, Text, View } from 'react-native';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { Appear } from '@/components/motion';
-import { colors } from '@/components/theme';
 import { useAchievements, useWeeklyReport } from '@/features/engagement/api';
 import { Delta, MiniStat, WeekBars } from '@/features/engagement/components';
 import { useStreak } from '@/features/study/api';
+import { useHeaderOptions } from '@/hooks/useHeaderOptions';
 
 /** 주간 리포트: 이번 주와 지난주 비교, 하루별 막대, 공유 */
 export default function WeeklyReportScreen() {
   const { t } = useTranslation();
+  const header = useHeaderOptions();
   const report = useWeeklyReport();
   const streak = useStreak();
   const achievements = useAchievements();
@@ -45,10 +46,7 @@ export default function WeeklyReportScreen() {
       <Stack.Screen
         options={{
           title: t('weekly.title'),
-          headerTintColor: colors.brand,
-          headerBackButtonDisplayMode: 'minimal',
-          headerShadowVisible: false,
-          headerStyle: { backgroundColor: colors.canvas },
+          ...header,
         }}
       />
       <ScrollView

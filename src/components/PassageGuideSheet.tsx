@@ -56,7 +56,7 @@ export function PassageGuideSheet({
       {guide.isLoading ? (
         <View className="items-center gap-3 py-10">
           <ActivityIndicator color={colors.ai} />
-          <Text className="text-sm text-neutral-500">
+          <Text className="text-sm text-neutral-500 dark:text-neutral-400">
             {math ? t('guide.mathLoading') : t('guide.loading')}
           </Text>
         </View>
@@ -135,7 +135,9 @@ export function PassageGuideSheet({
           >
             <Body>{guide.data.question_link}</Body>
           </Section>
-          <Text className="text-xs text-neutral-500">{t('guide.disclaimer')}</Text>
+          <Text className="text-xs text-neutral-500 dark:text-neutral-400">
+            {t('guide.disclaimer')}
+          </Text>
         </>
       ) : null}
     </Sheet>

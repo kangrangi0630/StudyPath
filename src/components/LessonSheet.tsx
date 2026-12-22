@@ -49,7 +49,9 @@ export function LessonSheet({
             {lesson.steps.map((step, i) => (
               <View key={i} className="flex-row gap-3">
                 <View className="h-7 w-7 items-center justify-center rounded-full bg-brand">
-                  <Text className="text-sm font-extrabold text-white">{i + 1}</Text>
+                  <Text maxFontSizeMultiplier={1.4} className="text-sm font-extrabold text-white">
+                    {i + 1}
+                  </Text>
                 </View>
                 <Text className="flex-1 text-base leading-6 text-ink dark:text-neutral-100">
                   {step}
@@ -80,7 +82,9 @@ export function LessonSheet({
           </View>
 
           {lesson.reviewed ? null : (
-            <Text className="text-xs text-neutral-500">{t('practice.unreviewedTranslation')}</Text>
+            <Text className="text-xs text-neutral-500 dark:text-neutral-400">
+              {t('practice.unreviewedTranslation')}
+            </Text>
           )}
           {onPractice ? (
             <Button size="lg" icon="play" label={t('lesson.practice')} onPress={onPractice} />

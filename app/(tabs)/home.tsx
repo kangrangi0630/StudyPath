@@ -117,7 +117,9 @@ function Header({ date, title }: { date: string; title: string }) {
     <View className={isSplit ? 'flex-row items-end justify-between gap-4' : 'gap-1'}>
       <View className={isSplit ? 'flex-1 gap-1' : 'gap-1'}>
         <View className="flex-row items-center justify-between gap-3">
-          <Text className="text-[15px] font-semibold text-neutral-500">{date}</Text>
+          <Text className="text-[15px] font-semibold text-neutral-500 dark:text-neutral-400">
+            {date}
+          </Text>
           {isSplit ? null : pill}
         </View>
         <Text
@@ -230,7 +232,7 @@ function TodayCard() {
           </View>
           <View className="gap-2">
             <GrowBar value={ratio} color={ratio >= 1 ? colors.success : colors.brand} height={10} />
-            <Text className="text-sm font-medium text-neutral-500">
+            <Text className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
               {t('home.todayProgress', { done: finished, total })}
               {plan.daysLeft !== null ? `  ·  ${t('home.daysLeft', { count: plan.daysLeft })}` : ''}
             </Text>
@@ -259,7 +261,7 @@ function TodayCard() {
                     {task.label}
                   </Text>
                   <Text
-                    className="text-[17px] font-bold text-neutral-500"
+                    className="text-[17px] font-bold text-neutral-500 dark:text-neutral-400"
                     style={{ fontVariant: ['tabular-nums'] }}
                   >
                     {task.done}/{task.total}
@@ -285,7 +287,7 @@ function TodayCard() {
           </View>
           {left.focusSkillIds.length ? (
             <View className="gap-2 border-t border-neutral-100 pt-4 dark:border-neutral-800">
-              <Text className="text-sm font-semibold text-neutral-500">
+              <Text className="text-sm font-semibold text-neutral-500 dark:text-neutral-400">
                 {t('lesson.beforeStart')}
               </Text>
               <View className="flex-row flex-wrap gap-2">
@@ -458,7 +460,10 @@ function Metrics() {
           >
             <View className="flex-row items-center gap-1">
               <Icon name={m.icon} size={12} color={m.tint} />
-              <Text numberOfLines={1} className="flex-1 text-xs font-semibold text-neutral-500">
+              <Text
+                numberOfLines={1}
+                className="flex-1 text-xs font-semibold text-neutral-500 dark:text-neutral-400"
+              >
                 {m.label}
               </Text>
             </View>
@@ -469,7 +474,9 @@ function Metrics() {
             >
               {m.value}
             </Text>
-            {m.tag ? <Text className="text-xs text-neutral-500">{m.tag}</Text> : null}
+            {m.tag ? (
+              <Text className="text-xs text-neutral-500 dark:text-neutral-400">{m.tag}</Text>
+            ) : null}
           </Pressable>
         ))}
       </View>
@@ -494,7 +501,9 @@ function Metrics() {
             >
               <Icon name={m.icon} size={15} color={m.tint} />
             </View>
-            <Text className="text-sm font-semibold text-neutral-500">{m.label}</Text>
+            <Text className="text-sm font-semibold text-neutral-500 dark:text-neutral-400">
+              {m.label}
+            </Text>
           </View>
           <Text
             numberOfLines={1}
@@ -503,7 +512,7 @@ function Metrics() {
           >
             {m.value}
           </Text>
-          <Text numberOfLines={1} className="text-sm text-neutral-500">
+          <Text numberOfLines={2} className="text-sm text-neutral-500 dark:text-neutral-400">
             {m.tag ? `${m.tag} · ${m.note}` : m.note}
           </Text>
         </Pressable>
@@ -609,7 +618,7 @@ function SkillMap() {
                   </Text>
                 </View>
                 {score ? (
-                  <Text className="text-lg font-extrabold" style={{ color: tint }}>
+                  <Text className="text-lg font-extrabold text-ink dark:text-white">
                     {score.low}–{score.high}
                   </Text>
                 ) : null}
@@ -651,7 +660,7 @@ function SkillMap() {
                         </View>
                       ) : null}
                       <Text
-                        className="w-12 text-right text-base font-bold text-neutral-500"
+                        className="w-12 text-right text-base font-bold text-neutral-500 dark:text-neutral-400"
                         style={{ fontVariant: ['tabular-nums'] }}
                       >
                         {pct === null ? '—' : `${pct}%`}
@@ -682,7 +691,7 @@ function UsageLine() {
       className="min-h-touch flex-row items-center justify-center gap-2 active:opacity-60"
     >
       <Icon name="crown" size={14} color={colors.warning} />
-      <Text className="text-sm text-neutral-500">
+      <Text className="text-sm text-neutral-500 dark:text-neutral-400">
         {t(AI_ENABLED ? 'home.usage' : 'basic.usage', {
           questions: usage.data.new_questions,
           questionLimit: usage.data.new_questions_limit,

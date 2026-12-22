@@ -90,7 +90,9 @@ export function ListeningPlayer({ lines, once, played, onPlayed }: Props) {
       )}
       <Text
         accessibilityLiveRegion="polite"
-        className={failed ? 'text-sm text-red-600' : 'text-xs text-neutral-500'}
+        className={
+          failed ? 'text-sm text-red-600' : 'text-xs text-neutral-500 dark:text-neutral-400'
+        }
       >
         {failed ? t('listening.failed') : t('listening.silent')}
       </Text>

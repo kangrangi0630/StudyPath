@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Text, useColorScheme, View } from 'react-native';
+import { Text, useColorScheme, useWindowDimensions, View } from 'react-native';
 import { WebView } from 'react-native-webview';
 
 import { splitEmphasis, stripEmphasis } from '@/lib/emphasis';
@@ -13,6 +13,9 @@ type MathTextProps = {
   fontSize?: number;
 };
 
+/** 수식은 줄바꿈이 안 되는 덩어리라, 글자를 이보다 키우면 좁은 화면에서 잘린다 */
+const MAX_MATH_SCALE = 1.6;
+
 /**
  * `$...$` 수식이 있으면 KaTeX(WebView)로, 없으면 일반 Text로 그린다.
  * WebView는 터치를 받지 않아 감싼 Pressable(선택지 등)이 그대로 눌린다.
@@ -20,6 +23,9 @@ type MathTextProps = {
 export function MathText({ text, className, fontSize = 17 }: MathTextProps) {
   const segments = useMemo(() => splitMath(text), [text]);
   const dark = useColorScheme() === 'dark';
+  // WebView 글자는 시스템 글자 크기를 따르지 않으므로 직접 곱한다
+  const { fontScale } = useWindowDimensions();
+  const mathSize = Math.round(fontSize * Math.min(fontScale, MAX_MATH_SCALE));
 
   if (!hasMath(segments)) {
     const runs = splitEmphasis(plainText(segments));
@@ -52,11 +58,11 @@ export function MathText({ text, className, fontSize = 17 }: MathTextProps) {
     <MathWebView
       html={mathDocument(renderMathBody(segments), {
         color: dark ? '#f5f5f5' : '#171717',
-        fontSize,
+        fontSize: mathSize,
         lineHeight: 1.5,
       })}
       label={stripEmphasis(speakableText(text))}
-      minHeight={Math.ceil(fontSize * 1.5)}
+      minHeight={Math.ceil(mathSize * 1.5)}
     />
   );
 }
@@ -87,6 +93,8 @@ function MathWebView({
           if (Number.isFinite(next) && next > 0) setHeight(next);
         }}
         scrollEnabled={false}
+        // Android는 시스템 글자 크기를 한 번 더 곱하므로 끈다
+        textZoom={100}
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
         style={{ backgroundColor: 'transparent' }}

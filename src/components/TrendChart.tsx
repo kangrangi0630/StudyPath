@@ -47,7 +47,9 @@ export function TrendChart({
       <View className="flex-row gap-2">
         {points.map((p) => (
           <View key={p.week} className="flex-1 items-center">
-            <Text className="text-xs text-neutral-500">{p.week.slice(5).replace('-', '/')}</Text>
+            <Text className="text-xs text-neutral-500 dark:text-neutral-400">
+              {p.week.slice(5).replace('-', '/')}
+            </Text>
             <Text className="text-xs font-semibold text-neutral-800 dark:text-neutral-200">
               {p.estimate}
             </Text>

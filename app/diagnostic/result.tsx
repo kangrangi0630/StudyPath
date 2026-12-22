@@ -100,9 +100,7 @@ export default function DiagnosticResultScreen() {
                   className="text-5xl font-extrabold text-white"
                 />
               </View>
-              <Text className="text-sm text-white/80">
-                {t('diagnostic.midpoint', { score: result.total.estimate })}
-              </Text>
+              <Text className="text-sm text-white/80">{t('home.approx')}</Text>
             </View>
           </GradientHero>
         </Appear>

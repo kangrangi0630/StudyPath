@@ -24,7 +24,9 @@ export function ExplanationBody({
       <View className="gap-2">
         <MathText text={translated.text} fontSize={fontSize} />
         {!translated.reviewed ? (
-          <Text className="text-xs text-neutral-500">{t('practice.unreviewedTranslation')}</Text>
+          <Text className="text-xs text-neutral-500 dark:text-neutral-400">
+            {t('practice.unreviewedTranslation')}
+          </Text>
         ) : null}
         {english ? (
           <Pressable
@@ -48,16 +50,20 @@ export function ExplanationBody({
       {status === 'loading' || status === 'translating' ? (
         <View className="flex-row items-center gap-2" accessibilityLiveRegion="polite">
           <ActivityIndicator size="small" />
-          <Text className="flex-1 text-sm text-neutral-500">
+          <Text className="flex-1 text-sm text-neutral-500 dark:text-neutral-400">
             {t('practice.translatingExplanation')}
           </Text>
         </View>
       ) : null}
       {status === 'unavailable' ? (
-        <Text className="text-sm text-neutral-500">{t('practice.translationUnavailable')}</Text>
+        <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+          {t('practice.translationUnavailable')}
+        </Text>
       ) : null}
       {status === 'english' ? (
-        <Text className="text-sm text-neutral-500">{t('basic.englishOnly')}</Text>
+        <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+          {t('basic.englishOnly')}
+        </Text>
       ) : null}
       {english && status !== 'loading' ? <MathText text={english} fontSize={fontSize} /> : null}
     </View>

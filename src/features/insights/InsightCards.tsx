@@ -35,7 +35,7 @@ export function PacingCard({ pacing }: { pacing?: SectionPacing[] }) {
                 {t('insights.pacingAvg', { avg: p.avgSeconds, target: p.targetSeconds })}
               </Text>
               {p.verdict !== 'no_data' ? (
-                <Text className="text-sm leading-5 text-neutral-500">
+                <Text className="text-sm leading-5 text-neutral-500 dark:text-neutral-400">
                   {t(`insights.pacingTip.${p.verdict}`, {
                     rushed: p.rushedErrors,
                     slow: p.slowCount,
@@ -91,7 +91,7 @@ export function MistakeReasonsCard() {
                 <Text className="text-sm font-semibold text-ink dark:text-white">
                   {t(`insights.reason.${r.reason}`)}
                 </Text>
-                <Text className="text-sm text-neutral-500">
+                <Text className="text-sm text-neutral-500 dark:text-neutral-400">
                   {t('insights.reasonCount', { count: r.count, pct: Math.round(r.share * 100) })}
                 </Text>
               </View>
@@ -113,7 +113,9 @@ export function MistakeReasonsCard() {
               </Text>
             </View>
           ) : (
-            <Text className="text-xs text-neutral-500">{t('insights.reasonsMore')}</Text>
+            <Text className="text-xs text-neutral-500 dark:text-neutral-400">
+              {t('insights.reasonsMore')}
+            </Text>
           )}
         </>
       )}

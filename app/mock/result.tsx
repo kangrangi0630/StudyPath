@@ -11,6 +11,7 @@ import { Icon } from '@/components/Icon';
 import { MathText } from '@/components/MathText';
 import { CountUp } from '@/components/motion';
 import { colors } from '@/components/theme';
+import { WindowControlsSpace } from '@/components/WindowControlsSpace';
 import { analyzePacing } from '@/domain/pacing';
 import { GistCard } from '@/features/guide/ReadingHelp';
 import { MistakeReasonPicker } from '@/features/insights/MistakeReasonPicker';
@@ -59,6 +60,7 @@ export default function MockResultScreen() {
   return (
     <SafeAreaView edges={['top']} className="flex-1 bg-canvas dark:bg-black">
       <View className="flex-row items-center px-3">
+        <WindowControlsSpace />
         <Button
           variant="link"
           icon="close"
@@ -82,9 +84,7 @@ export default function MockResultScreen() {
               <Text className="text-5xl font-extrabold text-white">–</Text>
               <CountUp value={result.total.high} className="text-5xl font-extrabold text-white" />
             </View>
-            <Text className="text-base text-indigo-100">
-              {t('home.approx')} · {t('diagnostic.midpoint', { score: result.total.estimate })}
-            </Text>
+            <Text className="text-base text-indigo-100">{t('home.approx')}</Text>
           </View>
           <View className="flex-row gap-2">
             {result.sections.map((s) => (
@@ -146,7 +146,7 @@ export default function MockResultScreen() {
               {(s.route === 'linear' ? ([1] as const) : ([1, 2] as const)).map((module) => (
                 <View key={module} className="gap-1">
                   {s.route === 'linear' ? null : (
-                    <Text className="pt-1 text-xs font-bold uppercase tracking-wider text-neutral-500">
+                    <Text className="pt-1 text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                       {t('mock.moduleTitle', { number: module })}
                     </Text>
                   )}
@@ -212,12 +212,14 @@ function ReviewRow({
           <Icon name={item.is_correct ? 'check' : 'close'} size={13} color={colors.white} />
         </View>
         <Text className="text-base font-bold text-ink dark:text-white">{number}</Text>
-        <Text className="flex-1 text-sm text-neutral-500">
+        <Text className="flex-1 text-sm text-neutral-500 dark:text-neutral-400">
           {item.selected
             ? t('mock.yourAnswer', { answer: item.selected, correct: item.correct_answer })
             : t('mock.noAnswer', { correct: item.correct_answer })}
         </Text>
-        <Text className="text-xs text-neutral-500">{t('mock.seconds', { seconds })}</Text>
+        <Text className="text-xs text-neutral-500 dark:text-neutral-400">
+          {t('mock.seconds', { seconds })}
+        </Text>
         <Icon name={open ? 'arrowDown' : 'chevron'} size={12} color="#94A3B8" />
       </Pressable>
       {open ? (

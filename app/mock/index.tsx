@@ -9,6 +9,7 @@ import { Card, ListRow, Pill } from '@/components/Card';
 import { Icon } from '@/components/Icon';
 import { NotAffiliatedNotice } from '@/components/NotAffiliatedNotice';
 import { colors } from '@/components/theme';
+import { WindowControlsSpace } from '@/components/WindowControlsSpace';
 import { planMock } from '@/domain/mock';
 import { nextForm } from '@/domain/mockForms';
 import { useMockHistory } from '@/features/mock/api';
@@ -56,6 +57,7 @@ export default function MockIntroScreen() {
   return (
     <SafeAreaView className="flex-1 bg-canvas dark:bg-black">
       <View className="flex-row items-center px-3">
+        <WindowControlsSpace />
         <Button
           variant="link"
           icon="close"
@@ -126,7 +128,7 @@ export default function MockIntroScreen() {
                     <Text className="text-base font-semibold text-ink dark:text-white">
                       {examName(section.id)}
                     </Text>
-                    <Text className="text-sm text-neutral-500">
+                    <Text className="text-sm text-neutral-500 dark:text-neutral-400">
                       {t(
                         exam.mockStages === 2 ? 'mock.sectionFormat' : 'mock.sectionFormatLinear',
                         {
@@ -140,7 +142,9 @@ export default function MockIntroScreen() {
               );
             })}
             {!full ? (
-              <Text className="text-xs leading-5 text-neutral-500">{t('mock.miniNote')}</Text>
+              <Text className="text-xs leading-5 text-neutral-500 dark:text-neutral-400">
+                {t('mock.miniNote')}
+              </Text>
             ) : null}
           </Card>
         ) : null}
@@ -210,7 +214,9 @@ export default function MockIntroScreen() {
           disabled={!plan || !attempts.data}
           onPress={confirmStart}
         />
-        <Text className="text-center text-xs text-neutral-500">{t('mock.approximate')}</Text>
+        <Text className="text-center text-xs text-neutral-500 dark:text-neutral-400">
+          {t('mock.approximate')}
+        </Text>
 
         {history.data && history.data.length > 0 ? (
           <Card icon="chart" title={t('mock.historyTitle')}>

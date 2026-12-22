@@ -5,6 +5,7 @@ import { Pressable, Text, View } from 'react-native';
 import { Icon } from './Icon';
 import { GrowBar } from './motion';
 import { colors } from './theme';
+import { WindowControlsSpace } from './WindowControlsSpace';
 
 /** 풀이 화면 공통 머리: 닫기(X) · 채워지는 진행 막대 · n/전체 */
 export function SessionHeader({
@@ -28,6 +29,7 @@ export function SessionHeader({
   const { t } = useTranslation();
   return (
     <View className="flex-row items-center gap-3 px-3 pb-1">
+      <WindowControlsSpace />
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={closeLabel ?? t('practice.exit')}

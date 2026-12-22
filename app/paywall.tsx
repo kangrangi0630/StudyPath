@@ -238,7 +238,7 @@ export default function PaywallScreen() {
             />
           </>
         ) : null}
-        <Text className="text-xs text-neutral-500">
+        <Text className="text-xs text-neutral-500 dark:text-neutral-400">
           {t(Platform.OS === 'ios' ? 'paywall.legalIos' : 'paywall.legalAndroid')}
         </Text>
         <View className="flex-row gap-4">

@@ -119,7 +119,9 @@ export default function SignInScreen() {
           </Appear>
 
           {anySocial ? (
-            <Text className="text-center text-sm text-neutral-500">{t('common.or')}</Text>
+            <Text className="text-center text-sm text-neutral-500 dark:text-neutral-400">
+              {t('common.or')}
+            </Text>
           ) : null}
 
           <View className="gap-3">

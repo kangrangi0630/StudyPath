@@ -236,7 +236,7 @@ export function TutorChat({
         >
           {question ? (
             <View className="gap-1 rounded-2xl bg-neutral-50 p-3 dark:bg-neutral-900">
-              <Text className="text-xs font-semibold uppercase text-neutral-500">
+              <Text className="text-xs font-semibold uppercase text-neutral-500 dark:text-neutral-400">
                 {t('tutor.aboutQuestion')}
               </Text>
               <MathText text={question.stem} fontSize={15} />
@@ -274,7 +274,9 @@ export function TutorChat({
                   }
                   className="min-h-touch justify-center self-start"
                 >
-                  <Text className="text-xs text-neutral-500 underline">{t('report.action')}</Text>
+                  <Text className="text-xs text-neutral-500 underline dark:text-neutral-400">
+                    {t('report.action')}
+                  </Text>
                 </Pressable>
               </View>
             ),
@@ -301,7 +303,9 @@ export function TutorChat({
 
           {failure ? <FailureCard failure={failure} /> : null}
 
-          <Text className="text-center text-xs text-neutral-500">{t('tutor.disclaimer')}</Text>
+          <Text className="text-center text-xs text-neutral-500 dark:text-neutral-400">
+            {t('tutor.disclaimer')}
+          </Text>
         </ScrollView>
 
         {mode === 'hint' && hintLevel < 3 && !busy && messages.length > 1 ? (

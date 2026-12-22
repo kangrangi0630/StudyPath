@@ -72,7 +72,7 @@ export function Card({
                     ? 'text-indigo-200'
                     : tone === 'ai'
                       ? 'text-ai'
-                      : 'text-neutral-500'
+                      : 'text-neutral-500 dark:text-neutral-400'
                 }`}
               >
                 {eyebrow}

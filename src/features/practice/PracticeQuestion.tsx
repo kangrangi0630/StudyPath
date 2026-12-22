@@ -294,17 +294,6 @@ export function PracticeQuestion({
   const footer = (
     <View className="gap-3">
       {afterGuide ? <GistCard gist={afterGuide.gist} reviewed={afterGuide.reviewed} /> : null}
-      {revealed && result && !result.is_correct ? (
-        <Button
-          variant="secondary"
-          icon="lightbulb"
-          label={t('lesson.reviewSkill', { skill: examName(question.skillId) })}
-          onPress={() => setLessonOpen(true)}
-        />
-      ) : null}
-      {revealed && result && !result.is_correct ? (
-        <MistakeReasonPicker attemptId={result.attempt_id} />
-      ) : null}
       {revealed && explanationText ? (
         <View className="gap-3 rounded-3xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-900">
           <View className="flex-row items-center gap-2">
@@ -330,9 +319,23 @@ export function PracticeQuestion({
             }
             className="min-h-touch justify-center self-start"
           >
-            <Text className="text-sm text-neutral-500 underline">{t('report.action')}</Text>
+            <Text className="text-sm text-neutral-500 underline dark:text-neutral-400">
+              {t('report.action')}
+            </Text>
           </Pressable>
         </View>
+      ) : null}
+      {/* 틀렸을 때: 해설을 먼저 읽고, 개념을 다시 보고, 까닭을 고른다 */}
+      {revealed && result && !result.is_correct ? (
+        <Button
+          variant="secondary"
+          icon="lightbulb"
+          label={t('lesson.reviewSkill', { skill: examName(question.skillId) })}
+          onPress={() => setLessonOpen(true)}
+        />
+      ) : null}
+      {revealed && result && !result.is_correct ? (
+        <MistakeReasonPicker attemptId={result.attempt_id} />
       ) : null}
       {revealed && AI_ENABLED ? (
         <View className="gap-2 rounded-3xl bg-ai-soft p-4 dark:bg-violet-950">
@@ -390,6 +393,7 @@ export function PracticeQuestion({
             <View className="shrink gap-0.5">
               <Text
                 numberOfLines={1}
+                maxFontSizeMultiplier={1.3}
                 className={`font-bold text-neutral-700 dark:text-neutral-200 ${
                   isSplit ? 'text-base' : 'text-[13px]'
                 }`}

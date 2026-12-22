@@ -9,6 +9,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
+import { KeyboardSafe } from '@/components/KeyboardSafe';
 import { CalculatorDock, CalculatorSheet } from '@/features/calculator/CalculatorSheet';
 import { useLayout } from '@/hooks/useLayout';
 import { QuestionView } from '@/components/QuestionView';
@@ -180,39 +181,41 @@ export default function DiagnosticRunScreen() {
 
   return (
     <SafeAreaView edges={['top']} className="flex-1 bg-white dark:bg-neutral-950">
-      <SessionHeader
-        onClose={() => {
-          void invalidateStudy();
-          router.replace('/home');
-        }}
-        closeLabel={t('diagnostic.exit')}
-        progress={answered.length / Math.max(1, totalItems)}
-        current={answered.length + 1}
-        total={totalItems}
-      />
-      <View className="flex-row items-center gap-2 border-b border-neutral-100 px-4 pb-2 dark:border-neutral-900">
-        <View className="h-7 w-7 items-center justify-center rounded-full bg-brand-soft dark:bg-indigo-950">
-          <Icon name={section.icon} size={13} color={colors.brand} />
+      <KeyboardSafe>
+        <SessionHeader
+          onClose={() => {
+            void invalidateStudy();
+            router.replace('/home');
+          }}
+          closeLabel={t('diagnostic.exit')}
+          progress={answered.length / Math.max(1, totalItems)}
+          current={answered.length + 1}
+          total={totalItems}
+        />
+        <View className="flex-row items-center gap-2 border-b border-neutral-100 px-4 pb-2 dark:border-neutral-900">
+          <View className="h-7 w-7 items-center justify-center rounded-full bg-brand-soft dark:bg-indigo-950">
+            <Icon name={section.icon} size={13} color={colors.brand} />
+          </View>
+          <Text
+            numberOfLines={1}
+            className="flex-1 text-[13px] font-bold text-neutral-700 dark:text-neutral-200"
+          >
+            {t('diagnostic.sectionProgress', {
+              section: examName(section.id),
+              index: sectionIndex + 1,
+              sections: sectionIds.length,
+            })}
+          </Text>
+          <Text className="text-[13px] font-semibold text-neutral-500 dark:text-neutral-400">
+            {t('diagnostic.questionProgress', {
+              current: answeredInSection + 1,
+              total: sectionTotal,
+            })}
+          </Text>
         </View>
-        <Text
-          numberOfLines={1}
-          className="flex-1 text-[13px] font-bold text-neutral-700 dark:text-neutral-200"
-        >
-          {t('diagnostic.sectionProgress', {
-            section: examName(section.id),
-            index: sectionIndex + 1,
-            sections: sectionIds.length,
-          })}
-        </Text>
-        <Text className="text-[13px] font-semibold text-neutral-500">
-          {t('diagnostic.questionProgress', {
-            current: answeredInSection + 1,
-            total: sectionTotal,
-          })}
-        </Text>
-      </View>
 
-      <QuestionStep key={current.id} question={current} error={error} onSubmit={submit} />
+        <QuestionStep key={current.id} question={current} error={error} onSubmit={submit} />
+      </KeyboardSafe>
     </SafeAreaView>
   );
 }

@@ -154,7 +154,7 @@ export function QuestionView({
       ) : null}
       {player}
       {audio ? (
-        <Text className="text-sm font-bold text-neutral-500">
+        <Text className="text-sm font-bold text-neutral-500 dark:text-neutral-400">
           {speakable ? t('listening.script') : t('listening.unavailable')}
         </Text>
       ) : null}
@@ -242,6 +242,7 @@ export function QuestionView({
                         <Icon name="close" size={16} color={colors.white} />
                       ) : (
                         <Text
+                          maxFontSizeMultiplier={1.4}
                           className={
                             selected
                               ? 'text-base font-extrabold text-white'
@@ -258,8 +259,10 @@ export function QuestionView({
                     {eliminated ? (
                       <View
                         pointerEvents="none"
-                        className="absolute left-3 right-3 top-1/2 h-0.5 rounded-full bg-neutral-500"
-                      />
+                        className="absolute bottom-0 left-3 right-3 top-0 justify-center"
+                      >
+                        <View className="h-0.5 rounded-full bg-neutral-500" />
+                      </View>
                     ) : null}
                   </Pressable>
                   {tools && !disabled ? (

@@ -6,11 +6,12 @@ import { Button } from '@/components/Button';
 import { Card, Pill, Stat } from '@/components/Card';
 import { Icon } from '@/components/Icon';
 import { Appear } from '@/components/motion';
-import { colors, shadow } from '@/components/theme';
+import { shadow } from '@/components/theme';
 import { useProfile } from '@/features/profile/api';
 import { useStudyPlan } from '@/features/plan/api';
 import { nextTask, todayHref } from '@/features/plan/start';
 import { examName } from '@/lib/examNames';
+import { useHeaderOptions } from '@/hooks/useHeaderOptions';
 
 const START_LABEL = {
   review: 'home.startReview',
@@ -21,6 +22,7 @@ const START_LABEL = {
 /** 학습 계획: 남은 기간·단계, 오늘의 세트, 이번 주 집중 스킬 */
 export default function PlanScreen() {
   const { t, i18n } = useTranslation();
+  const header = useHeaderOptions();
   const router = useRouter();
   const profile = useProfile();
   const { plan, isLoading } = useStudyPlan();
@@ -39,10 +41,7 @@ export default function PlanScreen() {
       <Stack.Screen
         options={{
           title: t('plan.title'),
-          headerTintColor: colors.brand,
-          headerBackButtonDisplayMode: 'minimal',
-          headerShadowVisible: false,
-          headerStyle: { backgroundColor: colors.canvas },
+          ...header,
         }}
       />
       <ScrollView
@@ -130,7 +129,7 @@ export default function PlanScreen() {
                       >
                         <Text
                           className={`text-xs font-bold ${
-                            today ? 'text-indigo-100' : 'text-neutral-500'
+                            today ? 'text-indigo-100' : 'text-neutral-500 dark:text-neutral-400'
                           }`}
                         >
                           {today ? t('plan.today') : label.weekday}
@@ -158,7 +157,9 @@ export default function PlanScreen() {
                 );
               })}
             </View>
-            <Text className="px-1 text-xs leading-5 text-neutral-500">{t('plan.howItWorks')}</Text>
+            <Text className="px-1 text-xs leading-5 text-neutral-500 dark:text-neutral-400">
+              {t('plan.howItWorks')}
+            </Text>
           </>
         )}
       </ScrollView>

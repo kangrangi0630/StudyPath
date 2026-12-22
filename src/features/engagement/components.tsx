@@ -60,7 +60,7 @@ export function LevelProgress({ level }: { level: Level }) {
           {t('achievements.level', { level: level.level })}
         </Text>
         <Text
-          className="text-xs font-semibold text-neutral-500"
+          className="text-xs font-semibold text-neutral-500 dark:text-neutral-400"
           style={{ fontVariant: ['tabular-nums'] }}
         >
           {level.xpIntoLevel} / {level.xpForNext} XP
@@ -104,7 +104,9 @@ export function LevelCard() {
             </View>
           ))}
           {earned.length === 0 ? (
-            <Text className="text-sm text-neutral-500">{t('achievements.noneYet')}</Text>
+            <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+              {t('achievements.noneYet')}
+            </Text>
           ) : null}
         </View>
         <View className="flex-row items-center gap-1">
@@ -152,7 +154,7 @@ export function BadgeTile({ badge }: { badge: Badge }) {
         <View className="gap-1">
           <GrowBar value={badge.progress / badge.goal} color={colors.streak} height={6} />
           <Text
-            className="text-xs font-semibold text-neutral-500"
+            className="text-xs font-semibold text-neutral-500 dark:text-neutral-400"
             style={{ fontVariant: ['tabular-nums'] }}
           >
             {badge.progress} / {badge.goal}
@@ -204,7 +206,7 @@ export function NewBadgeCard() {
             />
           </View>
           <View className="flex-1">
-            <Button label={t('common.close')} onPress={dismiss} />
+            <Button variant="ghost" label={t('common.close')} onPress={dismiss} />
           </View>
         </View>
       </View>
@@ -216,7 +218,7 @@ export function NewBadgeCard() {
 
 export function Delta({ value, suffix = '' }: { value: number | null; suffix?: string }) {
   if (value === null || value === 0) {
-    return <Text className="text-xs font-semibold text-neutral-500">—</Text>;
+    return <Text className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">—</Text>;
   }
   const up = value > 0;
   return (
@@ -272,7 +274,7 @@ export function WeekBars({
                     : 'text-indigo-100'
                   : today
                     ? 'font-bold text-brand'
-                    : 'text-neutral-500'
+                    : 'text-neutral-500 dark:text-neutral-400'
               }`}
             >
               {weekday.format(new Date(y, m - 1, day))}

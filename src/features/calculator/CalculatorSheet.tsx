@@ -143,7 +143,10 @@ function BasicCalculator({ withReference }: { withReference?: boolean }) {
         accessibilityLabel={`${expr || '0'}${result !== null ? ` = ${result}` : ''}`}
         className="min-h-[96px] justify-end gap-1 rounded-2xl bg-neutral-100 px-4 py-3 dark:bg-neutral-900"
       >
-        <Text numberOfLines={2} className="text-right text-lg text-neutral-500">
+        <Text
+          numberOfLines={2}
+          className="text-right text-lg text-neutral-500 dark:text-neutral-400"
+        >
           {expr || '0'}
         </Text>
         <Text
@@ -186,7 +189,7 @@ function BasicCalculator({ withReference }: { withReference?: boolean }) {
           ))}
         </View>
       ))}
-      <Text className="text-xs text-neutral-500">
+      <Text className="text-xs text-neutral-500 dark:text-neutral-400">
         {t(angle === 'deg' ? 'graph.angleDeg' : 'graph.angleRad')}
       </Text>
       {withReference ? (

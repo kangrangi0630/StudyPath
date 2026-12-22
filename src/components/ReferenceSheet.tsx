@@ -24,7 +24,9 @@ export function ReferenceSheet({ visible, onClose }: { visible: boolean; onClose
   const { t } = useTranslation();
   return (
     <Sheet visible={visible} title={t('tools.referenceTitle')} onClose={onClose}>
-      <Text className="text-sm text-neutral-500">{t('tools.referenceBody')}</Text>
+      <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+        {t('tools.referenceBody')}
+      </Text>
       <MathText text={FORMULAS} fontSize={16} />
     </Sheet>
   );

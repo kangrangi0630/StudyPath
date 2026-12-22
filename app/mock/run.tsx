@@ -22,10 +22,12 @@ import { Button } from '@/components/Button';
 import { CalculatorDock, CalculatorSheet } from '@/features/calculator/CalculatorSheet';
 import { useLayout } from '@/hooks/useLayout';
 import { Icon, type IconName } from '@/components/Icon';
+import { KeyboardSafe } from '@/components/KeyboardSafe';
 import { haptic } from '@/components/motion';
 import { QuestionView } from '@/components/QuestionView';
 import { ReferenceSheet } from '@/components/ReferenceSheet';
 import { colors } from '@/components/theme';
+import { WindowControlsSpace } from '@/components/WindowControlsSpace';
 import type { DiagnosticResponse } from '@/domain/adaptive';
 import {
   assembleModule,
@@ -586,7 +588,7 @@ export default function MockRunScreen() {
         <View className="h-16 w-16 items-center justify-center rounded-3xl bg-brand-soft dark:bg-indigo-950">
           <Icon name={section.icon} size={28} color={colors.brand} />
         </View>
-        <Text className="text-sm font-bold uppercase tracking-wider text-neutral-500">
+        <Text className="text-sm font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
           {adaptive ? examName(section.id) : exam.name}
         </Text>
         <Text
@@ -614,200 +616,204 @@ export default function MockRunScreen() {
 
   return (
     <SafeAreaView edges={['top']} className="flex-1 bg-white dark:bg-neutral-950">
-      {/* 머리: 닫기 · 영역/모듈 · 시간 · 도구 */}
-      <View className="flex-row items-center gap-1 border-b border-neutral-100 px-2 pb-2 dark:border-neutral-900">
-        <HeaderButton icon="close" label={t('mock.exit')} onPress={confirmExit} />
-        <View className="flex-1">
-          <Text
-            numberOfLines={1}
-            className="text-[13px] font-bold text-neutral-700 dark:text-neutral-200"
-          >
-            {examName(section.id)}
-          </Text>
-          {adaptive ? (
-            <Text className="text-xs text-neutral-500">
-              {t('mock.moduleTitle', { number: module.number })}
+      <KeyboardSafe>
+        {/* 머리: 닫기 · 영역/모듈 · 시간 · 도구 */}
+        <View className="flex-row items-center gap-1 border-b border-neutral-100 px-2 pb-2 dark:border-neutral-900">
+          <WindowControlsSpace />
+          <HeaderButton icon="close" label={t('mock.exit')} onPress={confirmExit} />
+          <View className="flex-1">
+            <Text
+              numberOfLines={1}
+              className="text-[13px] font-bold text-neutral-700 dark:text-neutral-200"
+            >
+              {examName(section.id)}
             </Text>
-          ) : null}
-        </View>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={
-            lowTime
-              ? t('mock.timeLeftPlain', { time: formatClock(left) })
-              : timerShown
-                ? t('mock.timeLeft', { time: formatClock(left) })
-                : t('mock.showTimer')
-          }
-          disabled={lowTime}
-          onPress={() => setShowTimer((v) => !v)}
-          className={`min-h-touch flex-row items-center gap-1 rounded-full px-3 ${
-            lowTime ? 'bg-red-50 dark:bg-red-950' : 'bg-neutral-100 dark:bg-neutral-900'
-          }`}
-        >
-          <Icon
-            name={timerShown ? 'timer' : 'eyeSlash'}
-            size={14}
-            color={lowTime ? '#E11D48' : colors.muted}
-          />
-          <Text
-            style={{ fontVariant: ['tabular-nums'] }}
-            className={`text-sm font-bold ${lowTime ? 'text-red-600' : 'text-neutral-700 dark:text-neutral-200'}`}
+            {adaptive ? (
+              <Text className="text-xs text-neutral-500 dark:text-neutral-400">
+                {t('mock.moduleTitle', { number: module.number })}
+              </Text>
+            ) : null}
+          </View>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={
+              lowTime
+                ? t('mock.timeLeftPlain', { time: formatClock(left) })
+                : timerShown
+                  ? t('mock.timeLeft', { time: formatClock(left) })
+                  : t('mock.showTimer')
+            }
+            disabled={lowTime}
+            onPress={() => setShowTimer((v) => !v)}
+            className={`min-h-touch flex-row items-center gap-1 rounded-full px-3 ${
+              lowTime ? 'bg-red-50 dark:bg-red-950' : 'bg-neutral-100 dark:bg-neutral-900'
+            }`}
           >
-            {timerShown ? formatClock(left) : t('mock.timerHidden')}
-          </Text>
-        </Pressable>
-        {current?.passage && !listening ? (
-          <HeaderButton
-            icon="lineReader"
-            label={t('marks.lineReader')}
-            active={lineReader}
-            onPress={() => {
-              haptic.select();
-              setLineReader((v) => !v);
-            }}
-          />
-        ) : null}
-        {tools.includes('calculator') ? (
-          <HeaderButton
-            icon="math"
-            label={t('tools.calculatorTitle')}
-            onPress={() => (isSplit ? setCalcDocked((v) => !v) : setCalcOpen(true))}
-          />
-        ) : null}
-        {tools.includes('reference') ? (
-          <HeaderButton
-            icon="doc"
-            label={t('tools.referenceTitle')}
-            onPress={() => setRefOpen(true)}
-          />
-        ) : null}
-      </View>
-
-      {warning ? (
-        <View
-          accessibilityLiveRegion="assertive"
-          className="flex-row items-center justify-center gap-2 bg-red-600 px-4 py-2.5"
-        >
-          <Icon name="timer" size={16} color={colors.white} />
-          <Text className="text-[15px] font-bold text-white">{t('mock.fiveMinutes')}</Text>
-        </View>
-      ) : null}
-
-      {phase === 'check' || phase === 'submitting' ? (
-        <ModuleCheck
-          items={module.items}
-          answers={answers}
-          marked={marked}
-          onJump={goTo}
-          error={error}
-          submitting={phase === 'submitting'}
-          onSubmit={confirmSubmit}
-        />
-      ) : current ? (
-        <>
-          <View className="flex-row items-center gap-2 px-4 py-2">
-            <View className="rounded-lg bg-ink px-2.5 py-1 dark:bg-white">
-              <Text className="text-sm font-bold text-white dark:text-ink">{index + 1}</Text>
-            </View>
-            <View className="flex-1" />
-            <Pressable
-              accessibilityRole="button"
-              accessibilityState={{ selected: marked.has(current.id) }}
-              accessibilityLabel={t('mock.markForReview')}
+            <Icon
+              name={timerShown ? 'timer' : 'eyeSlash'}
+              size={14}
+              color={lowTime ? '#E11D48' : colors.muted}
+            />
+            <Text
+              style={{ fontVariant: ['tabular-nums'] }}
+              className={`text-sm font-bold ${lowTime ? 'text-red-600' : 'text-neutral-700 dark:text-neutral-200'}`}
+            >
+              {timerShown ? formatClock(left) : t('mock.timerHidden')}
+            </Text>
+          </Pressable>
+          {current?.passage && !listening ? (
+            <HeaderButton
+              icon="lineReader"
+              label={t('marks.lineReader')}
+              active={lineReader}
               onPress={() => {
                 haptic.select();
-                setMarked((prev) => toggle(prev, current.id));
+                setLineReader((v) => !v);
               }}
-              className="min-h-touch flex-row items-center gap-1.5 px-2"
-            >
-              <Icon
-                name={marked.has(current.id) ? 'flag' : 'flagOutline'}
-                size={16}
-                color={marked.has(current.id) ? '#E11D48' : colors.muted}
-              />
-              <Text className="text-sm font-semibold text-neutral-600 dark:text-neutral-300">
-                {t('mock.markForReview')}
-              </Text>
-            </Pressable>
-          </View>
-          <View className="flex-1 flex-row">
-            {isSplit && tools.includes('calculator') && calcDocked ? <CalculatorDock /> : null}
-            <View className="flex-1">
-              <QuestionView
-                key={current.id}
-                alignStart={isSplit && tools.includes('calculator') && calcDocked}
-                question={current}
-                answer={answers.get(current.id) ?? ''}
-                listening={
-                  listening && {
-                    ...listening,
-                    once: {
-                      played: played.has(current.id),
-                      onPlayed: () => setPlayed((prev) => new Set(prev).add(current.id)),
-                    },
-                  }
-                }
-                onAnswerChange={(value) =>
-                  setAnswers((prev) => new Map(prev).set(current.id, value))
-                }
-                tools={{
-                  eliminated: eliminated.get(current.id) ?? EMPTY,
-                  strikeMode: false,
-                  onToggleEliminate: (choiceId) =>
-                    setEliminated((prev) =>
-                      new Map(prev).set(
-                        current.id,
-                        toggle(prev.get(current.id) ?? EMPTY, choiceId),
-                      ),
-                    ),
-                  marks: marks.get(current.id) ?? NO_MARKS,
-                  onMarksChange: (next) => setMarks((prev) => new Map(prev).set(current.id, next)),
-                  lineReader: lineReader && !listening,
-                  onWordLongPress: () => undefined,
-                }}
-              />
-            </View>
-          </View>
-          <BottomBar>
-            <Button
-              variant="secondary"
-              icon="undo"
-              label={t('common.back')}
-              disabled={index === 0}
-              onPress={() => goTo(index - 1)}
             />
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t('mock.openNavigator')}
-              onPress={() => {
-                recordTime();
-                setPhase('check');
-              }}
-              className="min-h-[48px] flex-1 flex-row items-center justify-center gap-1 rounded-2xl bg-neutral-100 dark:bg-neutral-900"
-            >
-              <Text className="text-base font-bold text-ink dark:text-white">
-                {t('mock.position', { current: index + 1, total })}
-              </Text>
-              <Icon name="arrowDown" size={12} color={colors.muted} />
-            </Pressable>
-            <Button
-              icon="arrowRight"
-              label={index + 1 < total ? t('common.next') : t('mock.reviewModule')}
-              onPress={() => {
-                if (index + 1 < total) goTo(index + 1);
-                else {
+          ) : null}
+          {tools.includes('calculator') ? (
+            <HeaderButton
+              icon="math"
+              label={t('tools.calculatorTitle')}
+              onPress={() => (isSplit ? setCalcDocked((v) => !v) : setCalcOpen(true))}
+            />
+          ) : null}
+          {tools.includes('reference') ? (
+            <HeaderButton
+              icon="doc"
+              label={t('tools.referenceTitle')}
+              onPress={() => setRefOpen(true)}
+            />
+          ) : null}
+        </View>
+
+        {warning ? (
+          <View
+            accessibilityLiveRegion="assertive"
+            className="flex-row items-center justify-center gap-2 bg-red-600 px-4 py-2.5"
+          >
+            <Icon name="timer" size={16} color={colors.white} />
+            <Text className="text-[15px] font-bold text-white">{t('mock.fiveMinutes')}</Text>
+          </View>
+        ) : null}
+
+        {phase === 'check' || phase === 'submitting' ? (
+          <ModuleCheck
+            items={module.items}
+            answers={answers}
+            marked={marked}
+            onJump={goTo}
+            error={error}
+            submitting={phase === 'submitting'}
+            onSubmit={confirmSubmit}
+          />
+        ) : current ? (
+          <>
+            <View className="flex-row items-center gap-2 px-4 py-2">
+              <View className="rounded-lg bg-ink px-2.5 py-1 dark:bg-white">
+                <Text className="text-sm font-bold text-white dark:text-ink">{index + 1}</Text>
+              </View>
+              <View className="flex-1" />
+              <Pressable
+                accessibilityRole="button"
+                accessibilityState={{ selected: marked.has(current.id) }}
+                accessibilityLabel={t('mock.markForReview')}
+                onPress={() => {
+                  haptic.select();
+                  setMarked((prev) => toggle(prev, current.id));
+                }}
+                className="min-h-touch flex-row items-center gap-1.5 px-2"
+              >
+                <Icon
+                  name={marked.has(current.id) ? 'flag' : 'flagOutline'}
+                  size={16}
+                  color={marked.has(current.id) ? '#E11D48' : colors.muted}
+                />
+                <Text className="text-sm font-semibold text-neutral-600 dark:text-neutral-300">
+                  {t('mock.markForReview')}
+                </Text>
+              </Pressable>
+            </View>
+            <View className="flex-1 flex-row">
+              {isSplit && tools.includes('calculator') && calcDocked ? <CalculatorDock /> : null}
+              <View className="flex-1">
+                <QuestionView
+                  key={current.id}
+                  alignStart={isSplit && tools.includes('calculator') && calcDocked}
+                  question={current}
+                  answer={answers.get(current.id) ?? ''}
+                  listening={
+                    listening && {
+                      ...listening,
+                      once: {
+                        played: played.has(current.id),
+                        onPlayed: () => setPlayed((prev) => new Set(prev).add(current.id)),
+                      },
+                    }
+                  }
+                  onAnswerChange={(value) =>
+                    setAnswers((prev) => new Map(prev).set(current.id, value))
+                  }
+                  tools={{
+                    eliminated: eliminated.get(current.id) ?? EMPTY,
+                    strikeMode: false,
+                    onToggleEliminate: (choiceId) =>
+                      setEliminated((prev) =>
+                        new Map(prev).set(
+                          current.id,
+                          toggle(prev.get(current.id) ?? EMPTY, choiceId),
+                        ),
+                      ),
+                    marks: marks.get(current.id) ?? NO_MARKS,
+                    onMarksChange: (next) =>
+                      setMarks((prev) => new Map(prev).set(current.id, next)),
+                    lineReader: lineReader && !listening,
+                    onWordLongPress: () => undefined,
+                  }}
+                />
+              </View>
+            </View>
+            <BottomBar>
+              <Button
+                variant="secondary"
+                icon="undo"
+                label={t('common.back')}
+                disabled={index === 0}
+                onPress={() => goTo(index - 1)}
+              />
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t('mock.openNavigator')}
+                onPress={() => {
                   recordTime();
                   setPhase('check');
-                }
-              }}
-            />
-          </BottomBar>
-        </>
-      ) : null}
+                }}
+                className="min-h-[48px] flex-1 flex-row items-center justify-center gap-1 rounded-2xl bg-neutral-100 dark:bg-neutral-900"
+              >
+                <Text className="text-base font-bold text-ink dark:text-white">
+                  {t('mock.position', { current: index + 1, total })}
+                </Text>
+                <Icon name="arrowDown" size={12} color={colors.muted} />
+              </Pressable>
+              <Button
+                icon="arrowRight"
+                label={index + 1 < total ? t('common.next') : t('mock.reviewModule')}
+                onPress={() => {
+                  if (index + 1 < total) goTo(index + 1);
+                  else {
+                    recordTime();
+                    setPhase('check');
+                  }
+                }}
+              />
+            </BottomBar>
+          </>
+        ) : null}
 
-      <CalculatorSheet visible={calcOpen} onClose={() => setCalcOpen(false)} />
-      <ReferenceSheet visible={refOpen} onClose={() => setRefOpen(false)} />
+        <CalculatorSheet visible={calcOpen} onClose={() => setCalcOpen(false)} />
+        <ReferenceSheet visible={refOpen} onClose={() => setRefOpen(false)} />
+      </KeyboardSafe>
     </SafeAreaView>
   );
 }
@@ -885,7 +891,9 @@ function ModuleCheck({
           <Legend swatch="border-2 border-dashed border-neutral-300" label={t('mock.unanswered')} />
           <View className="flex-row items-center gap-1.5">
             <Icon name="flag" size={12} color="#E11D48" />
-            <Text className="text-xs text-neutral-500">{t('mock.marked')}</Text>
+            <Text className="text-xs text-neutral-500 dark:text-neutral-400">
+              {t('mock.marked')}
+            </Text>
           </View>
         </View>
       </ScrollView>
@@ -913,7 +921,7 @@ function Legend({ swatch, label }: { swatch: string; label: string }) {
   return (
     <View className="flex-row items-center gap-1.5">
       <View className={`h-3 w-3 rounded ${swatch}`} />
-      <Text className="text-xs text-neutral-500">{label}</Text>
+      <Text className="text-xs text-neutral-500 dark:text-neutral-400">{label}</Text>
     </View>
   );
 }

@@ -21,7 +21,9 @@ export function MistakeReasonPicker({ attemptId }: { attemptId: number }) {
   return (
     <View className="gap-2 rounded-3xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900">
       <Text className="text-base font-bold text-ink dark:text-white">{t('insights.whyWrong')}</Text>
-      <Text className="text-sm text-neutral-500">{t('insights.whyWrongBody')}</Text>
+      <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+        {t('insights.whyWrongBody')}
+      </Text>
       <ChoiceChips
         label={t('insights.whyWrong')}
         options={MISTAKE_REASONS.map((reason) => ({

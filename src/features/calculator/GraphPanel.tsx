@@ -489,7 +489,9 @@ function LineRow({
         style={{ backgroundColor: color }}
         className="h-6 w-6 items-center justify-center rounded-full"
       >
-        <Text className="text-xs font-bold text-white">{no}</Text>
+        <Text maxFontSizeMultiplier={1.4} className="text-xs font-bold text-white">
+          {no}
+        </Text>
       </View>
       <TextInput
         ref={inputRef}
@@ -645,7 +647,9 @@ function TableView({
         />
       </View>
       <View className="flex-row border-b border-neutral-200 pb-1 dark:border-neutral-800">
-        <Text className="flex-1 text-center text-sm font-bold text-neutral-500">x</Text>
+        <Text className="flex-1 text-center text-sm font-bold text-neutral-500 dark:text-neutral-400">
+          x
+        </Text>
         {columns.map(({ i }) => (
           <View key={i} className="flex-1 items-center">
             <View
@@ -743,7 +747,7 @@ function WindowEditor({
             {axis}
           </Text>
           {field(`${axis}0`, t('graph.from', { axis }))}
-          <Text className="text-neutral-500">~</Text>
+          <Text className="text-neutral-500 dark:text-neutral-400">~</Text>
           {field(`${axis}1`, t('graph.to', { axis }))}
         </View>
       ))}
@@ -764,7 +768,12 @@ function RoundKey({ label, name, onPress }: { label: string; name: string; onPre
       hitSlop={{ left: 8, right: 8, top: 3, bottom: 3 }}
       className="h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white/95 active:opacity-60 dark:border-neutral-700 dark:bg-neutral-800"
     >
-      <Text className="text-xl font-bold leading-6 text-ink dark:text-white">{label}</Text>
+      <Text
+        maxFontSizeMultiplier={1.3}
+        className="text-xl font-bold leading-6 text-ink dark:text-white"
+      >
+        {label}
+      </Text>
     </Pressable>
   );
 }

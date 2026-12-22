@@ -104,7 +104,10 @@ function Deck({ initial, onExit }: { initial: VocabCard[]; onExit: () => void })
             className="flex-row items-baseline justify-center rounded-3xl bg-white p-5 dark:bg-neutral-900"
           >
             <CountUp value={known} className="text-5xl font-extrabold text-green-600" />
-            <Text className="text-2xl font-bold text-neutral-500"> / {deck.length}</Text>
+            <Text className="text-2xl font-bold text-neutral-500 dark:text-neutral-400">
+              {' '}
+              / {deck.length}
+            </Text>
           </View>
         </Appear>
         <View className="self-stretch">

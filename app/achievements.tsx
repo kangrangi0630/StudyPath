@@ -4,7 +4,7 @@ import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
 
 import { Card } from '@/components/Card';
 import { Appear } from '@/components/motion';
-import { colors, shadow } from '@/components/theme';
+import { shadow } from '@/components/theme';
 import { XP } from '@/domain/achievements';
 import { useAchievements } from '@/features/engagement/api';
 import {
@@ -13,10 +13,12 @@ import {
   LevelProgress,
   SectionTitle,
 } from '@/features/engagement/components';
+import { useHeaderOptions } from '@/hooks/useHeaderOptions';
 
 /** 업적: 레벨·XP와 배지 전체 */
 export default function AchievementsScreen() {
   const { t } = useTranslation();
+  const header = useHeaderOptions();
   const data = useAchievements();
   const earned = data?.badges.filter((b) => b.earned) ?? [];
   const locked = data?.badges.filter((b) => !b.earned) ?? [];
@@ -25,10 +27,7 @@ export default function AchievementsScreen() {
       <Stack.Screen
         options={{
           title: t('achievements.title'),
-          headerTintColor: colors.brand,
-          headerBackButtonDisplayMode: 'minimal',
-          headerShadowVisible: false,
-          headerStyle: { backgroundColor: colors.canvas },
+          ...header,
         }}
       />
       <ScrollView

@@ -44,7 +44,7 @@ export default function PracticeScreen() {
       >
         <View className="flex-row items-end justify-between gap-4">
           <View className="flex-1 gap-1">
-            <Text className="text-[15px] font-semibold text-neutral-500">
+            <Text className="text-[15px] font-semibold text-neutral-500 dark:text-neutral-400">
               {t('practice.subtitle')}
             </Text>
             <Text
@@ -157,8 +157,7 @@ export default function PracticeScreen() {
                           <View className="gap-1">
                             <Text
                               numberOfLines={1}
-                              className="text-xs font-bold"
-                              style={{ color: tint }}
+                              className="text-xs font-bold text-neutral-600 dark:text-neutral-400"
                             >
                               {examName(domain.id)}
                             </Text>
@@ -169,7 +168,10 @@ export default function PracticeScreen() {
                               {examName(skill.id)}
                             </Text>
                             {english ? (
-                              <Text numberOfLines={1} className="text-xs text-neutral-500">
+                              <Text
+                                numberOfLines={1}
+                                className="text-xs text-neutral-500 dark:text-neutral-400"
+                              >
                                 {english}
                               </Text>
                             ) : null}
@@ -177,10 +179,10 @@ export default function PracticeScreen() {
                           <View className="gap-1.5">
                             <GrowBar value={mastery ?? 0} color={tint} height={6} />
                             <View className="flex-row justify-between">
-                              <Text className="text-xs font-semibold text-neutral-500">
+                              <Text className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                                 {level}
                               </Text>
-                              <Text className="text-xs text-neutral-500">
+                              <Text className="text-xs text-neutral-500 dark:text-neutral-400">
                                 {t('practice.unseen', { count: unseen, total })}
                               </Text>
                             </View>

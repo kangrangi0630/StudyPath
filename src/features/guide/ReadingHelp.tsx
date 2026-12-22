@@ -91,11 +91,15 @@ function HelpSteps({ questionId, language, guide, state, onChange }: Omit<Props,
               onPress={() => open(new Set(readable))}
             />
           )}
-          <Text className="text-xs leading-4 text-neutral-500">{t('readingHelp.assisted')}</Text>
+          <Text className="text-xs leading-4 text-neutral-500 dark:text-neutral-400">
+            {t('readingHelp.assisted')}
+          </Text>
         </>
       )}
       {guide.reviewed ? null : (
-        <Text className="text-xs text-neutral-500">{t('readingHelp.unreviewed')}</Text>
+        <Text className="text-xs text-neutral-500 dark:text-neutral-400">
+          {t('readingHelp.unreviewed')}
+        </Text>
       )}
     </>
   );
@@ -177,7 +181,7 @@ function Sentence({
   const { t } = useTranslation();
   if (!hasMeaning(sentence)) {
     return (
-      <Text className="pt-1 text-sm font-bold text-neutral-500">
+      <Text className="pt-1 text-sm font-bold text-neutral-500 dark:text-neutral-400">
         {sentence.map(([en]) => stripEmphasis(en)).join(' ')}
       </Text>
     );
@@ -289,7 +293,9 @@ export function GistCard({ gist, reviewed }: { gist: string; reviewed: boolean }
       </Text>
       <Text className="text-base leading-6 text-neutral-900 dark:text-neutral-100">{gist}</Text>
       {reviewed ? null : (
-        <Text className="text-xs text-neutral-500">{t('readingHelp.unreviewed')}</Text>
+        <Text className="text-xs text-neutral-500 dark:text-neutral-400">
+          {t('readingHelp.unreviewed')}
+        </Text>
       )}
     </View>
   );

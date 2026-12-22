@@ -22,6 +22,7 @@ import { useQuestionPool, useStudyLanguage } from '@/features/study/api';
 import { deleteVocab, useSyncVocab, useVocabCards } from '@/features/vocab/api';
 import { WordDeckCard } from '@/features/vocab/deck';
 import { questionPreview } from '@/lib/preview';
+import { dayLabel } from '@/lib/dateLabel';
 import { examName } from '@/lib/examNames';
 import { AI_ENABLED } from '@/lib/features';
 import { misconceptionName } from '@/lib/misconceptionNames';
@@ -63,7 +64,7 @@ export default function ReviewScreen() {
 }
 
 function TodayReview({ onSeeMisconceptions }: { onSeeMisconceptions: () => void }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const queue = useReviewQueue();
   const pool = useQuestionPool();
@@ -109,7 +110,10 @@ function TodayReview({ onSeeMisconceptions }: { onSeeMisconceptions: () => void 
             title={t('review.nothingDue')}
             body={
               upcoming.length > 0
-                ? t('review.upcoming', { count: upcoming.length, date: upcoming[0].due_on })
+                ? t('review.upcoming', {
+                    count: upcoming.length,
+                    date: dayLabel(upcoming[0].due_on, i18n.language),
+                  })
                 : t('review.howItWorks')
             }
           />
@@ -442,7 +446,7 @@ function Misconceptions() {
 }
 
 function VocabList() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const cards = useVocabCards();
   const sync = useSyncVocab();
@@ -504,7 +508,9 @@ function VocabList() {
                 {c.due_on <= today ? (
                   <Pill tone="streak" label={t('vocab.dueNow')} />
                 ) : (
-                  <Text className="text-xs text-neutral-500">{c.due_on}</Text>
+                  <Text className="text-xs text-neutral-500 dark:text-neutral-400">
+                    {dayLabel(c.due_on, i18n.language)}
+                  </Text>
                 )}
               </View>
               {c.definition ? (

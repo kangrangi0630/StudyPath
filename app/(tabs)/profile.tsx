@@ -25,6 +25,7 @@ import { deleteAccount, signOutEverywhere } from '@/features/account/api';
 import { useAuthStore } from '@/features/auth/store';
 import { useProfile } from '@/features/profile/api';
 import { useProgress, useStreak, useUsage } from '@/features/study/api';
+import { dayLabel } from '@/lib/dateLabel';
 import {
   manageSubscriptions,
   purchasesEnabled,
@@ -38,7 +39,7 @@ const TERMS_URL = process.env.EXPO_PUBLIC_TERMS_URL ?? '';
 const SUPPORT_EMAIL = process.env.EXPO_PUBLIC_SUPPORT_EMAIL ?? '';
 
 export default function ProfileScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const email = useAuthStore((s) => s.session?.user.email);
   const profile = useProfile();
@@ -175,7 +176,9 @@ export default function ProfileScreen() {
           <PanelRow
             icon="calendar"
             title={t('profile.goalDate')}
-            subtitle={p?.test_date ?? t('onboarding.testDateUnknown')}
+            subtitle={
+              p?.test_date ? dayLabel(p.test_date, i18n.language) : t('onboarding.testDateUnknown')
+            }
             right={value(daysLeft === null ? '—' : daysLeft > 0 ? `D-${daysLeft}` : 'D-day')}
             onPress={() => router.push('/settings/goals')}
           />
@@ -272,7 +275,9 @@ function WeekSection() {
               className={`flex-1 gap-0.5 ${i > 0 ? 'border-l border-neutral-100 pl-4 dark:border-neutral-800' : ''}`}
             >
               <Text className="text-2xl font-extrabold text-ink dark:text-white">{m.value}</Text>
-              <Text className="text-xs font-semibold text-neutral-500">{m.label}</Text>
+              <Text className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                {m.label}
+              </Text>
               {m.delta}
             </View>
           ))}
@@ -320,7 +325,7 @@ function BadgeGrid() {
             <Text
               numberOfLines={1}
               className={`text-center text-xs font-semibold ${
-                b.earned ? 'text-ink dark:text-white' : 'text-neutral-500'
+                b.earned ? 'text-ink dark:text-white' : 'text-neutral-500 dark:text-neutral-400'
               }`}
             >
               {t(`badges.${b.id}.name`)}

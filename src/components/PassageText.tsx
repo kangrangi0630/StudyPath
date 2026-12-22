@@ -97,6 +97,7 @@ export function PassageTable({ rows, fontSize = 15 }: { rows: string[][]; fontSi
           {row.map((cell, c) => (
             <Text
               key={c}
+              maxFontSizeMultiplier={1.5}
               className={`flex-1 px-2 py-2 text-neutral-900 dark:text-neutral-100 ${
                 c > 0 ? 'text-center' : ''
               }`}

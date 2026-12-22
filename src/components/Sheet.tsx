@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { WindowControlsSpace } from './WindowControlsSpace';
+
 type SheetProps = {
   visible: boolean;
   title: string;
@@ -30,6 +32,7 @@ export function Sheet({ visible, title, onClose, children, fixed }: SheetProps) 
         className="flex-1 bg-white dark:bg-neutral-950"
       >
         <View className="flex-row items-center justify-between border-b border-neutral-200 px-5 py-2 dark:border-neutral-800">
+          {fixed ? <WindowControlsSpace /> : null}
           <Text
             accessibilityRole="header"
             className="flex-1 text-lg font-bold text-neutral-900 dark:text-white"

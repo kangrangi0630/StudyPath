@@ -9,6 +9,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
+import { KeyboardSafe } from '@/components/KeyboardSafe';
 import { SessionHeader } from '@/components/SessionHeader';
 import { Appear, Confetti, CountUp, GrowBar, haptic, PopIn } from '@/components/motion';
 import { colors, shadow } from '@/components/theme';
@@ -55,9 +56,11 @@ export type SessionParams = {
 const DEFAULT_COUNT = 10;
 const REVIEW_COUNT = 20;
 
-function formatDuration(ms: number) {
-  const s = Math.round(ms / 1000);
-  return s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : `${s}s`;
+/** 1분이 안 되면 null (화면에서 '33초'처럼 언어에 맞게 적는다) */
+function clockLabel(seconds: number) {
+  return seconds >= 60
+    ? `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
+    : null;
 }
 
 type Item = { question: Question; context: AttemptContext; reviewRow?: ReviewRow };
@@ -269,6 +272,10 @@ function SessionRunner({
   limitReachedAtStart: boolean;
 }) {
   const { t } = useTranslation();
+  const formatDuration = (ms: number) => {
+    const seconds = Math.round(ms / 1000);
+    return clockLabel(seconds) ?? t('mock.seconds', { seconds });
+  };
   const exam = useExam();
   const router = useRouter();
   const invalidate = useInvalidateStudy();
@@ -460,7 +467,10 @@ function SessionRunner({
                       value={correct}
                       className="text-3xl font-extrabold text-ink dark:text-white"
                     />
-                    <Text className="text-lg font-bold text-neutral-500"> / {total}</Text>
+                    <Text className="text-lg font-bold text-neutral-500 dark:text-neutral-400">
+                      {' '}
+                      / {total}
+                    </Text>
                   </View>
                 </SummaryStat>
                 <SummaryStat label={t('practice.accuracy')}>
@@ -535,7 +545,7 @@ function SessionRunner({
                     </View>
                     <Text
                       style={{ fontVariant: ['tabular-nums'] }}
-                      className="text-sm text-neutral-500"
+                      className="text-sm text-neutral-500 dark:text-neutral-400"
                     >
                       {formatDuration(o.elapsedMs)}
                     </Text>
@@ -635,44 +645,46 @@ function SessionRunner({
 
   return (
     <SafeAreaView edges={['top']} className="flex-1 bg-white dark:bg-neutral-950">
-      <SessionHeader
-        onClose={exit}
-        progress={(index + (outcomes.length > index ? 1 : 0.5)) / queue.length}
-        current={index + 1}
-        total={queue.length}
-      />
-      <PracticeQuestion
-        key={`${current.question.id}-${index}`}
-        question={current.question}
-        context={current.context}
-        reviewRow={current.reviewRow}
-        flagged={flagged.has(current.question.id) || saved.isSaved(current.question.id)}
-        onToggleFlag={() => {
-          // 표시 = 저장: 세션 요약의 '다시 보기'와 복습 탭의 '저장한 문제'에 함께 남는다
-          const id = current.question.id;
-          const on = !(flagged.has(id) || saved.isSaved(id));
-          setFlagged((prev) => {
-            const nextSet = new Set(prev);
-            if (on) nextSet.add(id);
-            else nextSet.delete(id);
-            return nextSet;
-          });
-          if (saved.isSaved(id) !== on) saved.toggle(id);
-        }}
-        onFinished={(o) => setOutcomes((prev) => [...prev, o])}
-        onNext={next}
-        onSimilar={
-          unseenSimilarExists
-            ? similar
-            : !AI_ENABLED && canMake(current.question.skillId)
-              ? aiSimilar
-              : undefined
-        }
-        onAiSimilar={AI_ENABLED ? aiSimilar : undefined}
-        aiBusy={generate.isPending}
-        onLimitReached={() => setLimitReached(true)}
-        isLast={isLast}
-      />
+      <KeyboardSafe>
+        <SessionHeader
+          onClose={exit}
+          progress={(index + (outcomes.length > index ? 1 : 0.5)) / queue.length}
+          current={index + 1}
+          total={queue.length}
+        />
+        <PracticeQuestion
+          key={`${current.question.id}-${index}`}
+          question={current.question}
+          context={current.context}
+          reviewRow={current.reviewRow}
+          flagged={flagged.has(current.question.id) || saved.isSaved(current.question.id)}
+          onToggleFlag={() => {
+            // 표시 = 저장: 세션 요약의 '다시 보기'와 복습 탭의 '저장한 문제'에 함께 남는다
+            const id = current.question.id;
+            const on = !(flagged.has(id) || saved.isSaved(id));
+            setFlagged((prev) => {
+              const nextSet = new Set(prev);
+              if (on) nextSet.add(id);
+              else nextSet.delete(id);
+              return nextSet;
+            });
+            if (saved.isSaved(id) !== on) saved.toggle(id);
+          }}
+          onFinished={(o) => setOutcomes((prev) => [...prev, o])}
+          onNext={next}
+          onSimilar={
+            unseenSimilarExists
+              ? similar
+              : !AI_ENABLED && canMake(current.question.skillId)
+                ? aiSimilar
+                : undefined
+          }
+          onAiSimilar={AI_ENABLED ? aiSimilar : undefined}
+          aiBusy={generate.isPending}
+          onLimitReached={() => setLimitReached(true)}
+          isLast={isLast}
+        />
+      </KeyboardSafe>
     </SafeAreaView>
   );
 }

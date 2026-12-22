@@ -77,7 +77,7 @@ export function WordSheet({ lookup, onClose }: { lookup: WordLookup | null; onCl
               {meaning.example}
             </Text>
           ) : null}
-          <Text className="text-xs text-neutral-500">
+          <Text className="text-xs text-neutral-500 dark:text-neutral-400">
             {t(meaning.model === 'curated' ? 'readingHelp.unreviewed' : 'vocab.aiGenerated')}
           </Text>
         </>

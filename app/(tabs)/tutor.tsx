@@ -84,7 +84,7 @@ function TutorScreen() {
                 >
                   {s.summary ?? ''}
                 </Text>
-                <Text numberOfLines={1} className="text-xs text-neutral-500">
+                <Text numberOfLines={1} className="text-xs text-neutral-500 dark:text-neutral-400">
                   {[
                     t(`tutor.mode.${s.mode}`),
                     s.skill_id ? examName(s.skill_id) : null,
