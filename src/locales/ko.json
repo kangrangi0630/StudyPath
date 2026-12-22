@@ -567,7 +567,7 @@
     "formsTitle": "회차 고르기",
     "formName": "{{number}}회",
     "formNew": "아직 안 봤어요",
-    "formTaken": "{{date}}에 봤어요",
+    "formTaken": "봤어요 · {{date}}",
     "formNote": "회차마다 문제가 모두 달라요. 연습에도 나오지 않는 문제라 처음 보는 문제로 시험을 볼 수 있어요.",
     "formRetakeNote": "이미 본 회차예요. 아는 문제가 나오니 점수가 실제보다 높게 나올 수 있어요.",
     "rulesTitle": "진행 방식",
