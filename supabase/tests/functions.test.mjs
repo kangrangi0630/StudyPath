@@ -538,7 +538,8 @@ describe('요금제 한도·해설·신고', () => {
 
   test('시드를 다시 넣어도 서버가 만든 번역과 검수한 번역은 남는다', async () => {
     const { rows: keys } = await db.query(
-      'select question_id from public.question_keys order by question_id limit 1',
+      `select k.question_id from public.question_keys k join public.questions q on q.id = k.question_id
+        where q.skill_id like 'sat.%' order by 1 limit 1`,
     );
     const qid = keys[0].question_id;
     const read = async () =>

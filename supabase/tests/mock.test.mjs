@@ -63,6 +63,26 @@ describe('모의고사와 오답 원인', () => {
     );
   });
 
+  test('TOEIC처럼 60문항이 넘는 모듈도 받고, 다른 시험 문제는 거절한다', async () => {
+    const { rows: pool } = await db.query(
+      `select id from public.questions where skill_id like 'toeic.reading.%' and status = 'published'`,
+    );
+    const carol = await createAdultUser(db);
+    assert.ok(pool.length > 60);
+    const testId = await asUser(
+      db,
+      carol,
+      async () => (await db.query(`select public.start_mock('toeic', false) as id`)).rows[0].id,
+    );
+    const answers = pool.map((q) => ({ question_id: q.id, answer: 'A', time_spent_ms: 1000 }));
+    assert.equal((await submit(carol, testId, 1, answers)).length, pool.length);
+    await rejectsWithCode(
+      submit(carol, testId, 2, [{ question_id: q1.id, answer: q1.correct }]),
+      '22023',
+    );
+    await rejectsWithCode(submit(carol, testId, 2, Array(101).fill(answers[0])), '22023');
+  });
+
   test('완료 전에는 다시 보기 잠김, 완료 뒤에는 정답·해설 공개', async () => {
     const testId = await start(alice);
     await submit(alice, testId, 1, [{ question_id: q1.id, answer: q1.wrong, time_spent_ms: 10 }]);

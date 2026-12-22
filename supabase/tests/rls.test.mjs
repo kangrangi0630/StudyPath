@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { before, describe, test } from 'node:test';
 
-import { SAT_SEED_QUESTIONS } from '../../packages/exam-content/seed/sat-questions.ts';
+import { DB_SEED_QUESTIONS } from '../../scripts/build-sql.mjs';
 
 import {
   asAnon,
@@ -41,7 +41,7 @@ describe('RLS와 권한', () => {
   test('비로그인(anon)은 시험 구조만 읽고 문제는 못 읽는다', async () => {
     await asAnon(db, async () => {
       const skills = await db.query('select count(*)::int as n from public.skills');
-      assert.equal(skills.rows[0].n, 30);
+      assert.ok(skills.rows[0].n >= 30);
       await rejectsWithCode(db.query('select * from public.questions'), DENIED);
     });
   });
@@ -51,7 +51,7 @@ describe('RLS와 권한', () => {
                     values ('sat.math.algebra.linear-one-var', 1, 'draft question', 'numeric', 'draft')`);
     await asUser(db, alice, async () => {
       const { rows } = await db.query('select status from public.questions');
-      assert.equal(rows.length, SAT_SEED_QUESTIONS.length);
+      assert.equal(rows.length, DB_SEED_QUESTIONS.length);
       assert.ok(rows.every((r) => r.status === 'published'));
     });
   });
