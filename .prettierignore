@@ -10,3 +10,4 @@ supabase/config.jsonc
 supabase/templates/
 # 로컬 도구 설정
 .claude/launch.json
+src/lib/katexAssets.ts

@@ -1,5 +1,8 @@
 import { SAT_SEED_QUESTIONS } from '@exam-content/seed/sat-questions';
 
+import katex from 'katex';
+
+import { KATEX_VERSION } from '../katexAssets';
 import { escapeHtml, hasMath, mathDocument, plainText, renderMathBody, splitMath } from '../math';
 
 describe('splitMath', () => {
@@ -47,11 +50,19 @@ describe('renderMathBody', () => {
 });
 
 describe('mathDocument', () => {
-  it('설치된 KaTeX 버전의 CSS를 쓰고 높이를 알린다', () => {
-    const doc = mathDocument('x', { color: '#111', fontSize: 16, lineHeight: 1.5 });
-    expect(doc).toMatch(/katex@\d+\.\d+\.\d+\/dist\/katex\.min\.css/);
+  const style = { color: '#111', fontSize: 16, lineHeight: 1.5 };
+  it('인터넷에서 아무것도 받지 않고 높이를 알린다', () => {
+    const doc = mathDocument(renderMathBody(splitMath('$\\frac{1}{2}$')), style);
+    expect(doc).not.toMatch(/(?:src|href)="|url\((?!data:)/);
+    expect(doc).toContain('KaTeX_Main');
     expect(doc).toContain('ReactNativeWebView.postMessage');
   });
+
+  it('앱에 넣은 모양은 설치된 KaTeX와 같은 버전이다 (다르면 node scripts/build-katex.mjs)', () =>
+    expect(KATEX_VERSION).toBe(katex.version));
+
+  it('한 줄을 쓰는 수식 옆의 줄바꿈은 여백을 두 번 만들지 않는다', () =>
+    expect(renderMathBody(splitMath('$$x=0$$\n\nWhat is $x$?'))).not.toContain('<br>'));
 
   it('escapeHtml', () => {
     expect(escapeHtml(`"'&`)).toBe('&quot;&#39;&amp;');

@@ -7,6 +7,8 @@
  */
 import katex from 'katex';
 
+import { KATEX_CSS, KATEX_FONTS } from './katexAssets';
+
 import { splitEmphasis } from './emphasis';
 
 export type MathSegment =
@@ -79,10 +81,19 @@ export function escapeHtml(value: string): string {
 
 /** 본문 HTML 조각. 글자는 이스케이프하고 줄바꿈은 <br>로 */
 export function renderMathBody(segments: readonly MathSegment[]): string {
+  // 따로 한 줄을 쓰는 수식은 위아래 여백이 이미 있으므로 옆의 줄바꿈은 뺀다
+  const display = (i: number) => {
+    const next = segments[i];
+    return next !== undefined && next.type !== 'text' && next.display;
+  };
+  const trim = (value: string, i: number) => {
+    const start = display(i - 1) ? value.replace(/^\s*\n\s*/, '') : value;
+    return display(i + 1) ? start.replace(/\s*\n\s*$/, '') : start;
+  };
   return segments
-    .map((segment) =>
+    .map((segment, i) =>
       segment.type === 'text'
-        ? splitEmphasis(segment.value)
+        ? splitEmphasis(trim(segment.value, i))
             .map((run) => {
               const html = escapeHtml(run.text).replace(/\n/g, '<br>');
               if (run.bold) return `<strong>${html}</strong>`;
@@ -100,6 +111,28 @@ export function renderMathBody(segments: readonly MathSegment[]): string {
     .join('');
 }
 
+type FontName = keyof typeof KATEX_FONTS;
+
+/** 이 수식에 필요한 글꼴만 넣는다 (화면마다 수식이 여러 개라 가볍게) */
+function fontFaces(body: string): string {
+  const face = (name: FontName) => {
+    const [family, kind] = name.split('-');
+    return `@font-face{font-display:block;font-family:KaTeX_${family};font-weight:${
+      kind === 'Bold' ? 700 : 400
+    };font-style:${kind === 'Italic' ? 'italic' : 'normal'};src:url(data:font/woff2;base64,${
+      KATEX_FONTS[name]
+    }) format("woff2");}`;
+  };
+  const names: FontName[] = ['Main-Regular', 'Math-Italic'];
+  if (/mathbf|textbf/.test(body)) names.push('Main-Bold');
+  if (/mathit|textit/.test(body)) names.push('Main-Italic');
+  if (/amsrm|mathbb/.test(body)) names.push('AMS-Regular');
+  if (/size[1-4]|small-op|large-op/.test(body)) {
+    names.push('Size1-Regular', 'Size2-Regular', 'Size3-Regular', 'Size4-Regular');
+  }
+  return names.map(face).join('');
+}
+
 export type MathDocumentStyle = {
   color: string;
   fontSize: number;
@@ -111,13 +144,13 @@ export type MathDocumentStyle = {
  * KaTeX CSS·글꼴은 설치된 버전과 같은 CDN 파일을 쓴다 (오프라인 캐시는 이후 단계).
  */
 export function mathDocument(body: string, style: MathDocumentStyle): string {
-  const css = `https://cdn.jsdelivr.net/npm/katex@${katex.version}/dist/katex.min.css`;
   return `<!DOCTYPE html><html><head>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<link rel="stylesheet" href="${css}">
+<style>${fontFaces(body)}${KATEX_CSS}</style>
 <style>
 html,body{margin:0;padding:0;background:transparent;}
 body{color:${style.color};font:${style.fontSize}px/${style.lineHeight} -apple-system,system-ui,Roboto,sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:break-word;}
+#c{display:flow-root;}
 .katex{font-size:1.05em;}
 .katex-display{margin:.4em 0;overflow-x:auto;overflow-y:hidden;}
 </style></head><body><div id="c">${body}</div>
