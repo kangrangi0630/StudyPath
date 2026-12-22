@@ -662,7 +662,7 @@ export const READING_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.craft.words-in-context',
     difficulty: 2,
     passage:
-      "Because the museum's collection of ancient coins is so ______, curators can display only a small portion of it at any one time; the rest is kept in climate-controlled storage.",
+      "The museum's collection of ancient coins is so ______, with more than forty thousand pieces, that curators can display only a small portion of it at any one time; the rest is kept in storage.",
     stem: 'Which choice completes the text with the most logical and precise word or phrase?',
     choices: [
       ['A', 'valuable', 'related-word-trap'],
@@ -672,7 +672,7 @@ export const READING_RW_DRAFTS: Draft[] = [
     ],
     answer: 'C',
     explanation:
-      "Curators can show only a small portion because there are so many coins, so 'extensive' (large in amount) fits. 'Valuable' and 'fragile' could describe coins but do not explain why only part of the collection fits on display, and 'recent' contradicts 'ancient.'",
+      "The collection has more than forty thousand pieces, too many to show at once, so 'extensive' (large in amount) fits. 'Valuable' and 'fragile' could describe coins but do not explain why only part of the collection fits on display, and 'recent' contradicts 'ancient.'",
   },
   {
     key: 'sat-rw-227',
@@ -853,28 +853,28 @@ export const READING_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.craft.structure-purpose',
     difficulty: 5,
     passage:
-      "Many historians credit the printing press with rapidly spreading literacy across Europe. Historian Bettina Krol accepts that the press made books cheaper, but she notes that in several regions literacy rose only slowly for a century afterward. **In those regions, she argues, what mattered more was the founding of village schools, which taught children to read the books the press produced.** Krol's work suggests that technology alone rarely transforms a society.",
+      "Many historians credit the electric streetcar with drawing families out of crowded city centers. Historian Bettina Krol accepts that streetcars made longer commutes possible, but she notes that in several cities, new neighborhoods grew only slowly for decades after the lines opened. **In those cities, she argues, what mattered more was the arrival of affordable home loans, which allowed families to buy houses along the routes the streetcars served.** Krol's work suggests that technology alone rarely transforms a society.",
     stem: 'Which choice best describes the function of the bolded sentence in the text as a whole?',
     choices: [
       [
         'A',
-        "It presents Krol's explanation for a rise in literacy that the printing press alone does not account for.",
+        "It presents Krol's explanation for a change that the streetcar alone does not account for.",
       ],
-      ['B', 'It describes how the printing press made books cheaper.', 'content-vs-function'],
+      ['B', 'It describes how streetcars made longer commutes possible.', 'content-vs-function'],
       [
         'C',
-        'It shows that Krol rejects the idea that the printing press had any effect on literacy.',
+        'It shows that Krol rejects the idea that streetcars had any effect on where families lived.',
         'misreads-stance',
       ],
       [
         'D',
-        'It summarizes the view held by many historians about the printing press.',
+        'It summarizes the view held by many historians about the electric streetcar.',
         'partial-purpose',
       ],
     ],
     answer: 'A',
     explanation:
-      "After noting that literacy rose slowly despite cheaper books, the bolded sentence gives Krol's alternative explanation: village schools (A). C overstates her position, since she accepts the press made books cheaper and the schools taught children to read printed books. B and D describe other sentences.",
+      "After noting that neighborhoods grew slowly even where streetcars ran, the bolded sentence gives Krol's alternative explanation: affordable home loans (A). C overstates her position, since she accepts that streetcars made longer commutes possible and says the new houses stood along their routes. B and D describe other sentences.",
   },
   {
     key: 'sat-rw-237',
@@ -962,32 +962,32 @@ export const READING_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.craft.cross-text',
     difficulty: 3,
     passage:
-      '**Text 1**\n\nNutrition researchers have often warned that skipping breakfast leads people to eat more later in the day and therefore causes weight gain.\n\n**Text 2**\n\nIn a twelve-week trial, nutrition scientist Mei Tanaka randomly assigned adults either to eat breakfast or to skip it. Those who skipped breakfast ate slightly more at lunch, but their total daily calories were lower, and they did not gain weight. Tanaka cautions, however, that her participants were healthy adults and that the results may not apply to children.',
+      '**Text 1**\n\nSleep researchers have often warned that an afternoon nap makes it harder to fall asleep at night and therefore leaves people more tired the next day.\n\n**Text 2**\n\nIn a twelve-week trial, sleep scientist Mei Tanaka randomly assigned adults either to take a twenty-minute afternoon nap or to stay awake. Those who napped took slightly longer to fall asleep at night, but they reported feeling more rested the next day, and their scores on attention tests rose. Tanaka cautions, however, that her participants were healthy adults and that the results may not apply to people with sleep disorders.',
     stem: 'Based on the texts, how would Tanaka (Text 2) most likely respond to the warning in Text 1?',
     choices: [
       [
         'A',
-        'She would agree that skipping breakfast causes weight gain in adults.',
+        'She would agree that afternoon naps leave adults more tired the next day.',
         'merges-texts',
       ],
       [
         'B',
-        'She would argue that, at least for healthy adults, skipping breakfast does not appear to cause weight gain.',
+        'She would argue that, at least for healthy adults, a short nap does not appear to leave people more tired.',
       ],
       [
         'C',
-        'She would claim that skipping breakfast is harmful for children.',
+        'She would claim that napping is harmful for people with sleep disorders.',
         'ignores-qualifier',
       ],
       [
         'D',
-        'She would say that the researchers in Text 1 are wrong about every effect of skipping breakfast.',
+        'She would say that the researchers in Text 1 are wrong about every effect of napping.',
         'assumes-disagreement',
       ],
     ],
     answer: 'B',
     explanation:
-      "Tanaka's trial found no weight gain from skipping breakfast among healthy adults, and she limits her conclusion to that group (B). D overstates the disagreement, since her participants did eat slightly more at lunch, as Text 1 predicts. C turns her caution into a claim she never makes.",
+      "In Tanaka's trial, healthy adults who took short naps felt more rested the next day, not more tired, and she limits her conclusion to that group (B). D overstates the disagreement, since her participants did take slightly longer to fall asleep, as Text 1 predicts. C turns her caution into a claim she never makes, and A contradicts her results.",
   },
   {
     key: 'sat-rw-241',
@@ -1095,28 +1095,28 @@ export const READING_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.expression.synthesis',
     difficulty: 3,
     passage:
-      'While researching a topic, a student has taken the following notes:\n\n- The ruby-throated hummingbird weighs about 3 grams.\n- It migrates about 3,000 kilometers each year.\n- The Arctic tern weighs about 100 grams.\n- It migrates about 70,000 kilometers each year.',
-    stem: 'The student wants to contrast the migration distances of the two birds. Which choice most effectively uses relevant information from the notes to accomplish this goal?',
+      'While researching a topic, a student has taken the following notes:\n\n- The Ostra River is 320 kilometers long.\n- It flows through farmland.\n- The Velda River is 1,150 kilometers long.\n- It flows through rain forest.\n- Both rivers empty into the Gulf of Tamar.',
+    stem: 'The student wants to contrast the lengths of the two rivers. Which choice most effectively uses relevant information from the notes to accomplish this goal?',
     choices: [
       [
         'A',
-        'The ruby-throated hummingbird weighs about 3 grams, while the Arctic tern weighs about 100 grams.',
+        'The Ostra River flows through farmland, while the Velda River flows through rain forest.',
         'ignores-goal',
       ],
       [
         'B',
-        'Both the ruby-throated hummingbird and the Arctic tern migrate every year.',
+        'Both the Ostra River and the Velda River empty into the Gulf of Tamar.',
         'missing-element',
       ],
-      ['C', 'The Arctic tern migrates about 70,000 kilometers each year.'],
+      ['C', 'The Velda River is 1,150 kilometers long.'],
       [
         'D',
-        'While the ruby-throated hummingbird migrates about 3,000 kilometers each year, the Arctic tern migrates about 70,000 kilometers.',
+        'While the Ostra River is 320 kilometers long, the Velda River stretches 1,150 kilometers.',
       ],
     ],
     answer: 'D',
     explanation:
-      "D gives both distances and sets them against each other with 'While.' A contrasts weights instead of distances, B gives no distances, and C mentions only one bird.",
+      "D gives both lengths and sets them against each other with 'While.' A contrasts landscapes instead of lengths, B states a similarity, and C mentions only one river.",
   },
   {
     key: 'sat-rw-246',

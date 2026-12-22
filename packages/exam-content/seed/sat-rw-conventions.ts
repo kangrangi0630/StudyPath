@@ -19,7 +19,7 @@ export const CONVENTIONS_RW_DRAFTS: Draft[] = [
     key: 'sat-rw-301',
     skillId: B,
     difficulty: 1,
-    passage: 'Marisol finished her shift at the bakery ______ walked to the library to study.',
+    passage: 'Marisol finished her shift at the ______ walked to the library to study.',
     stem: CONVENTIONS,
     choices: [
       ['A', 'bakery, she', 'comma-splice'],
@@ -52,13 +52,13 @@ export const CONVENTIONS_RW_DRAFTS: Draft[] = [
     skillId: B,
     difficulty: 2,
     passage:
-      "The museum's new exhibit features three kinds of ______ trilobites, ammonites, and early jawless fish.",
+      'The city council approved three changes to the main ______ wider sidewalks, new bus shelters, and a protected bike lane.',
     stem: CONVENTIONS,
     choices: [
-      ['A', 'fossils;', 'semicolon-misuse'],
-      ['B', 'fossils, and'],
-      ['C', 'fossils:'],
-      ['D', 'fossils, they are', 'comma-splice'],
+      ['A', 'street;', 'semicolon-misuse'],
+      ['B', 'street, and'],
+      ['C', 'street:'],
+      ['D', 'street, they are', 'comma-splice'],
     ],
     answer: 'C',
     explanation:

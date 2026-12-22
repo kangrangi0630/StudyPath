@@ -192,7 +192,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.info.evidence-textual',
     difficulty: 3,
     passage:
-      'In the poem “Harbor at Evening” by the fictional poet Celia Marsh, the speaker describes a fishing town where people work hard but find moments of rest. A student claims that the poem presents rest as something earned through labor.',
+      'In the poem “Harbor at Evening” by the poet Celia Marsh, the speaker describes a fishing town where people work hard but find moments of rest. A student claims that the poem presents rest as something earned through labor.',
     stem: 'Which quotation from “Harbor at Evening” most effectively illustrates the student’s claim?',
     choices: [
       ['A', '“The gulls wheel high above the gray stone pier.”', 'topic-match-only'],
@@ -240,7 +240,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.info.evidence-textual',
     difficulty: 5,
     passage:
-      'Some scholars argue that the fictional novelist Ines Varga wrote her early novels mainly for a local audience, but that her later work was aimed at international readers. A literature student agrees and notes that Varga’s writing style changed in ways that reflect this shift.',
+      'Some scholars argue that the novelist Ines Varga wrote her early novels mainly for a local audience, but that her later work was aimed at international readers. A literature student agrees and notes that Varga’s writing style changed in ways that reflect this shift.',
     stem: 'Which finding, if true, would most directly support the student’s claim?',
     choices: [
       ['A', 'Varga’s later novels sold more copies than her early novels.', 'topic-match-only'],
@@ -781,7 +781,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.craft.cross-text',
     difficulty: 4,
     passage:
-      '**Text 1**\nSome historians describe the 1850s gold rush in the fictional territory of Corvan as a period of chaos, when miners ignored all rules. Diaries from the time, they argue, are full of disputes and theft.\n\n**Text 2**\nHistorian Lucía Benz points out that miners in Corvan wrote their own claim codes within months of arriving, and that most disputes recorded in diaries were settled through these codes. Disorder certainly existed, she says, but so did a surprisingly effective system of self-rule.',
+      '**Text 1**\nSome historians describe the 1850s gold rush in the territory of Corvan as a period of chaos, when miners ignored all rules. Diaries from the time, they argue, are full of disputes and theft.\n\n**Text 2**\nHistorian Lucía Benz points out that miners in Corvan wrote their own claim codes within months of arriving, and that most disputes recorded in diaries were settled through these codes. Disorder certainly existed, she says, but so did a surprisingly effective system of self-rule.',
     stem: 'Based on the texts, how would Benz (Text 2) most likely respond to the historians in Text 1?',
     choices: [
       ['A', 'She would argue that the gold rush was entirely peaceful.', 'assumes-disagreement'],
@@ -833,36 +833,32 @@ export const MORE_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.expression.synthesis',
     difficulty: 1,
     passage:
-      '- The Atacama Desert is in northern Chile.\n- Some parts of it have gone years without rain.\n- It is one of the driest places on Earth.\n- Astronomers build telescopes there because the dry, clear air is ideal for viewing stars.',
-    stem: 'While researching a topic, a student has taken the following notes:\n\nThe student wants to explain why astronomers build telescopes in the Atacama Desert. Which choice most effectively uses relevant information from the notes to accomplish this goal?',
+      'While researching a topic, a student has taken the following notes:\n\n- The axolotl is a salamander from the lakes near Mexico City.\n- It keeps its feathery gills for its whole life.\n- It can regrow a lost leg.\n- Scientists study axolotls to learn how bodies repair themselves.',
+    stem: 'The student wants to explain why scientists study axolotls. Which choice most effectively uses relevant information from the notes to accomplish this goal?',
     choices: [
-      [
-        'A',
-        'Chile is a country in South America with many deserts and mountains.',
-        'wrong-audience',
-      ],
+      ['A', 'Mexico is home to many lakes and many unusual animals.', 'wrong-audience'],
       [
         'B',
-        'The Atacama Desert, in northern Chile, is one of the driest places on Earth.',
+        'The axolotl, a salamander from the lakes near Mexico City, keeps its feathery gills for its whole life.',
         'ignores-goal',
       ],
-      ['C', 'Some parts of the Atacama Desert have gone years without rain.', 'missing-element'],
+      ['C', 'An axolotl can regrow a lost leg.', 'missing-element'],
       [
         'D',
-        'Astronomers build telescopes in the Atacama Desert because its dry, clear air is ideal for viewing stars.',
+        'Scientists study axolotls, which can regrow lost legs, to learn how bodies repair themselves.',
       ],
     ],
     answer: 'D',
     explanation:
-      'The goal is to explain why telescopes are built there, which requires the reason: the dry, clear air. Only D gives that reason. B and C describe the desert without connecting it to telescopes, and A uses information not in the notes.',
+      'The goal is to explain why scientists study axolotls, which requires their reason: learning how bodies repair themselves. Only D gives that reason. B describes the animal, C states an ability without mentioning scientists, and A uses information not in the notes.',
   },
   {
     key: 'sat-rw-137',
     skillId: 'sat.rw.expression.synthesis',
     difficulty: 2,
     passage:
-      '- Hedy Lamarr (1914–2000) was a famous film actress.\n- During World War II she co-invented a radio system called frequency hopping.\n- Frequency hopping made signals harder to jam.\n- Ideas from her invention are used in modern Wi-Fi and Bluetooth.',
-    stem: 'While researching a topic, a student has taken the following notes:\n\nThe student wants to emphasize the lasting importance of Lamarr’s invention. Which choice most effectively uses relevant information from the notes to accomplish this goal?',
+      'While researching a topic, a student has taken the following notes:\n\n- Hedy Lamarr (1914–2000) was a famous film actress.\n- During World War II she co-invented a radio system called frequency hopping.\n- Frequency hopping made signals harder to jam.\n- Ideas from her invention are used in modern Wi-Fi and Bluetooth.',
+    stem: 'The student wants to emphasize the lasting importance of Lamarr’s invention. Which choice most effectively uses relevant information from the notes to accomplish this goal?',
     choices: [
       ['A', 'Hedy Lamarr, who lived from 1914 to 2000, was a famous film actress.', 'ignores-goal'],
       ['B', 'Lamarr co-invented frequency hopping during World War II.', 'missing-element'],
@@ -881,8 +877,8 @@ export const MORE_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.expression.synthesis',
     difficulty: 3,
     passage:
-      '- The monarch butterfly and the painted lady butterfly both migrate long distances.\n- Monarchs travel up to 4,800 kilometers between Canada and Mexico.\n- Painted ladies travel up to 14,000 kilometers between Europe and Africa.\n- A single painted lady does not finish the trip; the journey takes several generations.',
-    stem: 'While researching a topic, a student has taken the following notes:\n\nThe student wants to contrast the distances the two butterflies travel. Which choice most effectively uses relevant information from the notes to accomplish this goal?',
+      'While researching a topic, a student has taken the following notes:\n\n- The monarch butterfly and the painted lady butterfly both migrate long distances.\n- Monarchs travel up to 4,800 kilometers between Canada and Mexico.\n- Painted ladies travel up to 14,000 kilometers between Europe and Africa.\n- A single painted lady does not finish the trip; the journey takes several generations.',
+    stem: 'The student wants to contrast the distances the two butterflies travel. Which choice most effectively uses relevant information from the notes to accomplish this goal?',
     choices: [
       [
         'A',
@@ -913,8 +909,8 @@ export const MORE_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.expression.synthesis',
     difficulty: 4,
     passage:
-      '- Researchers studied 300 community gardens in five cities.\n- Gardens with shared tool sheds had 40% more active members than gardens without them.\n- Shared sheds cost about \\$2,000 to build.\n- Members said the sheds made it easier to start gardening without buying equipment.',
-    stem: 'While researching a topic, a student has taken the following notes:\n\nThe student wants to persuade a city council to fund tool sheds for community gardens. Which choice most effectively uses relevant information from the notes to accomplish this goal?',
+      'While researching a topic, a student has taken the following notes:\n\n- Researchers studied 300 community gardens in five cities.\n- Gardens with shared tool sheds had 40% more active members than gardens without them.\n- Shared sheds cost about \\$2,000 to build.\n- Members said the sheds made it easier to start gardening without buying equipment.',
+    stem: 'The student wants to persuade a city council to fund tool sheds for community gardens. Which choice most effectively uses relevant information from the notes to accomplish this goal?',
     choices: [
       ['A', 'Researchers studied 300 community gardens in five different cities.', 'ignores-goal'],
       ['B', 'A tool shed costs about \\$2,000 to build.', 'missing-element'],
@@ -933,8 +929,8 @@ export const MORE_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.expression.synthesis',
     difficulty: 5,
     passage:
-      '- Composer Amara Lind wrote *River Suite* in 1962.\n- The piece uses recordings of running water alongside a string orchestra.\n- At its premiere, many critics called it noise.\n- Today, it is often cited as an early example of combining recorded sound with live instruments.\n- Lind said she wanted listeners to “hear the river as music.”',
-    stem: 'While researching a topic, a student has taken the following notes:\n\nThe student wants to present *River Suite* to an audience unfamiliar with Lind, emphasizing how views of the piece changed. Which choice most effectively uses relevant information from the notes to accomplish this goal?',
+      'While researching a topic, a student has taken the following notes:\n\n- Composer Amara Lind wrote *River Suite* in 1962.\n- The piece uses recordings of running water alongside a string orchestra.\n- At its premiere, many critics called it noise.\n- Today, it is often cited as an early example of combining recorded sound with live instruments.\n- Lind said she wanted listeners to “hear the river as music.”',
+    stem: 'The student wants to present *River Suite* to an audience unfamiliar with Lind, emphasizing how views of the piece changed. Which choice most effectively uses relevant information from the notes to accomplish this goal?',
     choices: [
       [
         'A',
@@ -1041,8 +1037,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
     key: 'sat-rw-146',
     skillId: 'sat.rw.conventions.boundaries',
     difficulty: 1,
-    passage:
-      'The storm knocked down several trees along the river ______ the road was closed for two days.',
+    passage: 'The storm knocked down several trees along the ______ road was closed for two days.',
     stem: 'Which choice completes the text so that it conforms to the conventions of Standard English?',
     choices: [
       ['A', 'river, the', 'comma-splice'],
@@ -1116,11 +1111,11 @@ export const MORE_RW_DRAFTS: Draft[] = [
       ['A', 'problems:'],
       ['B', 'problems,', 'comma-splice'],
       ['C', 'problems; that', 'semicolon-misuse'],
-      ['D', 'problems, and'],
+      ['D', 'problems'],
     ],
     answer: 'A',
     explanation:
-      'The first clause is complete and promises "two serious problems," and what follows names them. A colon introduces that explanation. A comma alone creates a comma splice, and C and D add words that make the sentence ungrammatical or illogical.',
+      'The first clause is complete and promises "two serious problems," and what follows names them. A colon introduces that explanation. A comma alone creates a comma splice, C puts a semicolon before words that cannot stand alone, and D runs the two parts together with no punctuation.',
   },
   {
     key: 'sat-rw-151',
@@ -1161,7 +1156,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.conventions.form-structure-sense',
     difficulty: 3,
     passage:
-      'The collection of letters written by the explorer during her travels ______ now on display at the national library.',
+      'The set of sketches made by the architect during her travels ______ now on display at the national library.',
     stem: 'Which choice completes the text so that it conforms to the conventions of Standard English?',
     choices: [
       ['A', 'are', 'subject-verb-distance'],
@@ -1171,7 +1166,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
     ],
     answer: 'B',
     explanation:
-      'The subject is "collection" (singular); "of letters written by the explorer during her travels" only describes it. So the verb is "is." "Are" agrees with the nearby plural "letters" or "travels," "were" is plural and past, and "being" is not a complete verb.',
+      'The subject is "set" (singular); "of sketches made by the architect during her travels" only describes it. So the verb is "is." "Are" agrees with the nearby plural "sketches" or "travels," "were" is plural and past, and "being" is not a complete verb.',
   },
   {
     key: 'sat-rw-154',
@@ -1204,6 +1199,6 @@ export const MORE_RW_DRAFTS: Draft[] = [
     ],
     answer: 'C',
     explanation:
-      '"Each spring" describes a repeated, present-day habit, and the subject "farmers" is plural, so the present-tense plural "plant" fits. "Plants" is singular, "had planted" shifts to the past perfect without reason, and D adds an incorrect possessive.',
+      '"Each spring" describes a repeated, present-day habit, and the subject "farmers" is plural, so the present-tense plural "plant" fits. "Plants" is singular, "had planted" shifts to the past perfect without reason, and "planting" is not a complete verb.',
   },
 ];

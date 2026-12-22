@@ -80,7 +80,7 @@ const drafts: Draft[] = [
     skillId: 'sat.rw.info.evidence-textual',
     difficulty: 3,
     passage:
-      'In the novel *The Salt Road* by Leni Okafor, the narrator, Tomas, often appears calm to others while privately feeling anxious.',
+      'In the novel *The Salt Road* by Leni Okafor, the main character, Tomas, often appears calm to others while privately feeling anxious.',
     stem: 'Which quotation from *The Salt Road* most effectively illustrates the claim?',
     choices: [
       [
@@ -349,12 +349,12 @@ const drafts: Draft[] = [
     choices: [
       ['A', 'Ocean,'],
       ['B', 'Ocean;', 'semicolon-misuse'],
-      ['C', 'Ocean. A'],
+      ['C', 'Ocean'],
       ['D', 'Ocean, and'],
     ],
     answer: 'A',
     explanation:
-      '"A journey that took nearly fifteen hours" is a noun phrase that renames the flight, not an independent clause. A comma correctly attaches it to the main clause. A semicolon (B) must join two independent clauses, C turns the phrase into a sentence fragment, and D links a clause to a phrase with "and," which is ungrammatical.',
+      '"A journey that took nearly fifteen hours" is a noun phrase that renames the flight, not an independent clause. A comma correctly attaches it to the main clause. A semicolon (B) must join two independent clauses, C leaves out the punctuation that sets the phrase off, and D links a clause to a phrase with "and," which is ungrammatical.',
   },
   {
     key: 'sat-rw-014',
