@@ -56,6 +56,9 @@ export function ExplanationBody({
       {status === 'unavailable' ? (
         <Text className="text-sm text-neutral-500">{t('practice.translationUnavailable')}</Text>
       ) : null}
+      {status === 'english' ? (
+        <Text className="text-sm text-neutral-500">{t('basic.englishOnly')}</Text>
+      ) : null}
       {english && status !== 'loading' ? <MathText text={english} fontSize={fontSize} /> : null}
     </View>
   );

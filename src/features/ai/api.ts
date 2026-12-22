@@ -3,6 +3,7 @@ import { FunctionsHttpError } from '@supabase/supabase-js';
 
 import { useAuthStore } from '@/features/auth/store';
 import { useExam } from '@/features/study/api';
+import { AI_ENABLED } from '@/lib/features';
 import { supabase } from '@/lib/supabase';
 
 export type CoachBrief = {
@@ -46,7 +47,7 @@ export function useCoachBrief(language: string) {
   const userId = useAuthStore((s) => s.session?.user.id);
   return useQuery({
     queryKey: ['coach-brief', userId, exam.id, language],
-    enabled: Boolean(userId),
+    enabled: AI_ENABLED && Boolean(userId),
     staleTime: 60 * 60_000,
     retry: false,
     queryFn: async () =>
@@ -122,6 +123,8 @@ export function useGenerateMore() {
         ).question_ids;
       } catch (e) {
         if (!(e instanceof AiError && e.code === 'twin_unsupported')) throw e;
+        // AI가 꺼져 있으면 템플릿 없는 스킬은 새로 만들 수 없다 (오류가 아니라 '없음')
+        if (!AI_ENABLED) return [];
         ids = await fromPool(input);
       }
       await queryClient.invalidateQueries({ queryKey: ['questions'] });
@@ -193,7 +196,7 @@ export type PassageGuide = {
 export function usePassageGuide(questionId: string, language: string, enabled: boolean) {
   return useQuery({
     queryKey: ['passage-guide', questionId, language],
-    enabled,
+    enabled: AI_ENABLED && enabled,
     staleTime: Infinity,
     retry: false,
     queryFn: async () =>
@@ -249,7 +252,7 @@ export function useMistakePatterns(language: string) {
   const userId = useAuthStore((s) => s.session?.user.id);
   return useQuery({
     queryKey: ['mistake-patterns', userId, exam.id, language],
-    enabled: Boolean(userId),
+    enabled: AI_ENABLED && Boolean(userId),
     staleTime: 10 * 60_000,
     retry: false,
     queryFn: async () =>

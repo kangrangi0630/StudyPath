@@ -6,6 +6,7 @@ import { Button } from '@/components/Button';
 import { ChoiceChips } from '@/components/ChoiceChips';
 import { Sheet } from '@/components/Sheet';
 import { reportContent, type ReportReason } from '@/features/study/api';
+import { AI_ENABLED } from '@/lib/features';
 
 export type ReportTarget = {
   kind: 'explanation' | 'tutor' | 'definition' | 'question';
@@ -58,7 +59,7 @@ export function ReportSheet({
       ) : (
         <>
           <Text className="text-base text-neutral-700 dark:text-neutral-300">
-            {t('report.body')}
+            {t(AI_ENABLED ? 'report.body' : 'basic.reportBody')}
           </Text>
           <ChoiceChips
             label={t('report.reason')}

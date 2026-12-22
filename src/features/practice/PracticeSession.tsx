@@ -38,6 +38,7 @@ import {
 } from '@/features/study/api';
 import { track } from '@/lib/analytics';
 import { examName } from '@/lib/examNames';
+import { AI_ENABLED } from '@/lib/features';
 
 export type SessionKind = 'today' | 'section' | 'skill' | 'review' | 'ids';
 
@@ -104,6 +105,14 @@ function buildQueue(
   return filtered.map((question) => ({ question, context: 'practice' as const }));
 }
 
+/** 새 문제를 만들 수 있는 스킬: AI가 꺼져 있으면 서버 템플릿이 있는 스킬만 */
+const canMake = (skillId: string) => AI_ENABLED || TWIN_SKILL_IDS.has(skillId);
+
+function weakestMakeable(skillIds: readonly string[], mastery: ReadonlyMap<string, number>) {
+  const level = (id: string) => mastery.get(id) ?? DEFAULT_MASTERY;
+  return skillIds.filter(canMake).sort((a, b) => level(a) - level(b) || a.localeCompare(b))[0];
+}
+
 export function PracticeSession({ params }: { params: SessionParams }) {
   const { t } = useTranslation();
   const exam = useExam();
@@ -147,7 +156,7 @@ export function PracticeSession({ params }: { params: SessionParams }) {
                 : (params.skillIds ?? []),
             count: remaining === null ? wanted : Math.min(wanted, remaining),
             supportsTwin: (id) => TWIN_SKILL_IDS.has(id),
-            allowPool: true,
+            allowPool: AI_ENABLED,
             candidateSkillIds: listSkills(exam)
               .filter((p) => params.kind !== 'section' || p.sectionId === params.sectionId)
               .map((p) => p.skill.id),
@@ -218,9 +227,12 @@ export function PracticeSession({ params }: { params: SessionParams }) {
       )}
       seen={progress.data.seen}
       mastery={progress.data.mastery}
-      weakestSkillId={
-        [...progress.data.mastery].sort((a, b) => a[1] - b[1])[0]?.[0] ?? progress.pool[0]?.skillId
-      }
+      weakestSkillId={weakestMakeable(
+        listSkills(exam)
+          .filter((p) => params.kind !== 'section' || p.sectionId === params.sectionId)
+          .map((p) => p.skill.id),
+        progress.data.mastery,
+      )}
       limitReachedAtStart={
         params.kind !== 'review' && params.kind !== 'ids' && remainingNewQuestions(usage.data) === 0
       }
@@ -270,6 +282,8 @@ function SessionRunner({
         { text: t('common.cancel'), style: 'cancel' },
         { text: t('paywall.upgrade'), onPress: () => router.push('/paywall') },
       ]);
+    } else if (!AI_ENABLED) {
+      Alert.alert(t('basic.makeFailedTitle'), t('basic.makeFailedBody'));
     } else {
       Alert.alert(t('ai.failedTitle'), t('ai.failedBody'));
     }
@@ -280,7 +294,11 @@ function SessionRunner({
    * 쌍둥이를 지원하지 않는 스킬은 AI가 1개를 만든다. 처음 한 번은 자동으로 시작한다.
    */
   const freshSkillId =
-    params.kind === 'skill' ? params.skillId : (params.skillIds?.[0] ?? weakestSkillId);
+    params.kind === 'skill'
+      ? params.skillId && canMake(params.skillId)
+        ? params.skillId
+        : undefined
+      : (params.skillIds?.find(canMake) ?? weakestSkillId);
   const freshKind = params.kind !== 'review' && params.kind !== 'ids';
   const generateFresh = () => {
     if (!freshSkillId) return;
@@ -349,7 +367,7 @@ function SessionRunner({
             ? t('practice.makingMore')
             : params.kind === 'review'
               ? t('review.nothingDue')
-              : t('practice.noQuestions')}
+              : t(AI_ENABLED ? 'practice.noQuestions' : 'basic.noQuestions')}
         </Text>
         {generate.isPending ? <ActivityIndicator accessibilityLabel={t('ai.generating')} /> : null}
         {freshKind && freshSkillId && !generate.isPending ? (
@@ -622,8 +640,14 @@ function SessionRunner({
         }}
         onFinished={(o) => setOutcomes((prev) => [...prev, o])}
         onNext={next}
-        onSimilar={unseenSimilarExists ? similar : undefined}
-        onAiSimilar={aiSimilar}
+        onSimilar={
+          unseenSimilarExists
+            ? similar
+            : !AI_ENABLED && canMake(current.question.skillId)
+              ? aiSimilar
+              : undefined
+        }
+        onAiSimilar={AI_ENABLED ? aiSimilar : undefined}
         aiBusy={generate.isPending}
         onLimitReached={() => setLimitReached(true)}
         isLast={isLast}

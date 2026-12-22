@@ -11,9 +11,12 @@ import Animated, {
 import { Icon, type IconName } from '@/components/Icon';
 import { Float, GradientHero, Pulse } from '@/components/motion';
 import { colors } from '@/components/theme';
+import { AI_ENABLED } from '@/lib/features';
 
 const FEATURES = [
-  { icon: 'sparkles', title: 'welcome.f1Title', body: 'welcome.f1Body' },
+  AI_ENABLED
+    ? ({ icon: 'sparkles', title: 'welcome.f1Title', body: 'welcome.f1Body' } as const)
+    : ({ icon: 'lightbulb', title: 'basic.f1Title', body: 'basic.f1Body' } as const),
   { icon: 'target', title: 'welcome.f2Title', body: 'welcome.f2Body' },
   { icon: 'repeat', title: 'welcome.f3Title', body: 'welcome.f3Body' },
 ] as const satisfies readonly { icon: IconName; title: string; body: string }[];

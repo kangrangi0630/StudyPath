@@ -31,6 +31,7 @@ import {
   restorePurchases,
 } from '@/features/subscription/purchases';
 import { track } from '@/lib/analytics';
+import { AI_ENABLED } from '@/lib/features';
 
 const PRIVACY_URL = process.env.EXPO_PUBLIC_PRIVACY_URL ?? '';
 const TERMS_URL = process.env.EXPO_PUBLIC_TERMS_URL ?? '';
@@ -221,7 +222,10 @@ export default function ProfileScreen() {
 
       <WeekSection />
       <ReminderCard />
-      <Section title={t('profile.language')} caption={t('profile.languageBody')}>
+      <Section
+        title={t('profile.language')}
+        caption={t(AI_ENABLED ? 'profile.languageBody' : 'basic.languageBody')}
+      >
         <View className="rounded-[28px] bg-white p-5 dark:bg-neutral-900">
           <LanguagePicker />
         </View>

@@ -8,6 +8,7 @@ import * as SQLite from 'expo-sqlite';
 import { localDate } from '@/domain/dates';
 import { type CardGrade, gradeCard } from '@/domain/srs';
 import { useAuthStore } from '@/features/auth/store';
+import { AI_ENABLED } from '@/lib/features';
 import { supabase } from '@/lib/supabase';
 
 export type VocabCard = {
@@ -190,8 +191,22 @@ export async function gradeVocabCard(userId: string, card: VocabCard, grade: Car
 
 export type Definition = { word: string; definition: string; example: string | null };
 
-/** 단어 뜻 (서버 공용 캐시 → 없으면 작은 모델로 생성) */
-export async function defineWord(word: string, language: string, context?: string) {
+/** 단어 뜻 (서버 공용 캐시 → 없으면 작은 모델로 생성). AI가 꺼져 있고 저장된 뜻이 없으면 null */
+export async function defineWord(
+  word: string,
+  language: string,
+  context?: string,
+): Promise<Definition | null> {
+  if (!AI_ENABLED) {
+    const { data, error } = await supabase
+      .from('vocab_definitions')
+      .select('word, definition, example')
+      .eq('word', word.toLowerCase())
+      .eq('language', language)
+      .maybeSingle();
+    if (error) throw error;
+    return data as Definition | null;
+  }
   const { data, error } = await supabase.functions.invoke<Definition>('define-word', {
     body: { word, language, context },
   });

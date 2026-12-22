@@ -12,6 +12,7 @@ import { skillPriorities } from '@/domain/priority';
 import { useMistakeReasons, usePacing } from '@/features/insights/api';
 import { useExam } from '@/features/study/api';
 import { examName } from '@/lib/examNames';
+import { AI_ENABLED } from '@/lib/features';
 
 const sectionName = (id: string) => examName(id);
 const skillName = (id: string) => examName(id);
@@ -194,7 +195,9 @@ export function MistakeReasonsCard() {
             <View className="flex-row gap-2 rounded-2xl bg-amber-50 p-3 dark:bg-amber-950">
               <Icon name="lightbulb" size={16} color={colors.warning} />
               <Text className="flex-1 text-sm leading-5 text-amber-900 dark:text-amber-100">
-                {t(`insights.reasonTip.${summary.top}`)}
+                {!AI_ENABLED && summary.top === 'concept'
+                  ? t('basic.conceptTip')
+                  : t(`insights.reasonTip.${summary.top}`)}
               </Text>
             </View>
           ) : (

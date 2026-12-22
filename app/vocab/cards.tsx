@@ -22,6 +22,7 @@ import { localDate } from '@/domain/dates';
 import type { CardGrade } from '@/domain/srs';
 import { useAuthStore } from '@/features/auth/store';
 import { gradeVocabCard, useVocabCards, type VocabCard } from '@/features/vocab/api';
+import { AI_ENABLED } from '@/lib/features';
 
 /** 단어 플래시카드 (기기 캐시로 오프라인에서도 동작) */
 export default function VocabCardsScreen() {
@@ -172,7 +173,7 @@ function Deck({ initial, onExit }: { initial: VocabCard[]; onExit: () => void })
               {card.word}
             </Text>
             <Text className="text-center text-xl leading-7 text-neutral-800 dark:text-neutral-100">
-              {card.definition ?? t('vocab.noDefinition')}
+              {card.definition ?? t(AI_ENABLED ? 'vocab.noDefinition' : 'basic.cardNoMeaning')}
             </Text>
             {card.example ? (
               <Text className="text-center text-base italic leading-6 text-neutral-600 dark:text-neutral-400">

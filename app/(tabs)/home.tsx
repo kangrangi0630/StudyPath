@@ -32,6 +32,7 @@ import {
 import { useLayout } from '@/hooks/useLayout';
 import type { ExamDef } from '@exam-content/types';
 import { examName } from '@/lib/examNames';
+import { AI_ENABLED } from '@/lib/features';
 
 const card = 'rounded-[28px] bg-white dark:bg-neutral-900';
 
@@ -797,7 +798,7 @@ function UsageLine() {
     >
       <Icon name="crown" size={14} color={colors.warning} />
       <Text className="text-sm text-neutral-500">
-        {t('home.usage', {
+        {t(AI_ENABLED ? 'home.usage' : 'basic.usage', {
           questions: usage.data.new_questions,
           questionLimit: usage.data.new_questions_limit,
           tutor: usage.data.tutor_messages,

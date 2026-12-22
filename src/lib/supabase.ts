@@ -8,7 +8,9 @@ const url = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
 const publishableKey = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '';
 
 /** .env가 비어 있으면 앱은 설정 안내 화면을 보여준다 */
-export const isSupabaseConfigured = url.startsWith('https://') && publishableKey.length > 0;
+export const isSupabaseConfigured =
+  (url.startsWith('https://') || (__DEV__ && url.startsWith('http://127.0.0.1:'))) &&
+  publishableKey.length > 0;
 
 export const supabase = createClient(
   isSupabaseConfigured ? url : 'https://not-configured.supabase.co',

@@ -101,6 +101,22 @@ SQL 파일을 직접 고치지 말고 원본을 고친 뒤 `npm run db:build`를
 앱에서 읽는 값은 `EXPO_PUBLIC_` 접두사가 붙고 앱 번들에 포함되므로 공개 키만 넣습니다.
 `ANTHROPIC_API_KEY` 같은 비밀값은 Supabase secrets에만 저장합니다. `.env`는 커밋하지 않습니다.
 
+### AI 기능 스위치
+
+`EXPO_PUBLIC_AI_ENABLED=true`일 때만 AI 튜터·AI 해설 번역·문장 구조 도우미 등이 보입니다. 비워 두면(기본값)
+AI 함수를 한 번도 부르지 않고, 준비된 개념·힌트·해설로만 동작합니다. 스위치는 `src/lib/features.ts` 한 곳입니다.
+
+### 로컬 점검 서버
+
+실제 서버와 계정을 건드리지 않고 화면을 끝까지 써 볼 때 씁니다. 시뮬레이터 전용(127.0.0.1)입니다.
+
+```bash
+node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/dev-backend/server.mjs   # 로그인 코드는 000000
+EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321 npx expo start --port 8090
+```
+
+`http://127.0.0.1:54321/_calls`에서 앱이 부른 서버 함수 목록을 볼 수 있습니다. AI 함수는 503을 돌려줍니다.
+
 ## Google 로그인
 
 로그인 화면의 Google 버튼은 Supabase에서 Google을 켠 경우에만 보입니다 (`fetchSocialProviders`).

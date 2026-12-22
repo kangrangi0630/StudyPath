@@ -13,10 +13,15 @@ import { Screen } from '@/components/Screen';
 import { Panel, PanelRow, Section } from '@/components/Section';
 import { useLayout } from '@/hooks/useLayout';
 import { useExam, useUsage } from '@/features/study/api';
+import { LearnScreen } from '@/features/learn/LearnScreen';
 import { deleteTutorSession, useTutorSessions } from '@/features/tutor/api';
 import { examEnglish, examName } from '@/lib/examNames';
+import { AI_ENABLED } from '@/lib/features';
 
-export default function TutorScreen() {
+/** AI가 꺼져 있으면 같은 자리에 개념 레슨을 둔다 */
+export default AI_ENABLED ? TutorScreen : LearnScreen;
+
+function TutorScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const sessions = useTutorSessions();

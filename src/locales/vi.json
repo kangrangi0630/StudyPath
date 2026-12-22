@@ -804,5 +804,32 @@
       "toeic": "Gồm Part 2 đến Part 7. Part 1 (hình ảnh) chưa có.",
       "eiken2": "Gồm Đọc hiểu và Nghe. Phần Viết và phỏng vấn nói chưa có, nên điểm chỉ tính hai kỹ năng này."
     }
+  },
+  "basic": {
+    "learnTab": "Khái niệm",
+    "learnSubtitle": "Bài học 2–3 phút cho mỗi kỹ năng",
+    "learnFirst": "Đọc bài này trước",
+    "learnFirstBody": "Đây là kỹ năng giúp bạn tăng điểm nhiều nhất lúc này. Đọc xong hãy luyện tập ngay.",
+    "readConcept": "Đọc bài học",
+    "hintTitle": "Gợi ý",
+    "hintNote": "Đây là cách làm dạng câu hỏi này. Gợi ý không tiết lộ đáp án.",
+    "hintDone": "Bạn đã xem hết gợi ý. Hãy chọn đáp án và nộp bài.",
+    "hintAgain": "Xem lại gợi ý",
+    "englishOnly": "Lời giải này hiện chỉ có tiếng Anh.",
+    "wordNoMeaning": "Từ này chưa có nghĩa. Lưu lại để ôn cùng câu này.",
+    "cardNoMeaning": "Từ này chưa có nghĩa. Hãy thử nhớ nghĩa qua câu văn.",
+    "noQuestions": "Bạn đã làm hết câu mới ở đây. Hãy thử kỹ năng khác hoặc ôn tập.",
+    "makeFailedTitle": "Không tạo được câu hỏi mới",
+    "makeFailedBody": "Hãy kiểm tra kết nối mạng rồi thử lại.",
+    "usage": "Gói miễn phí hôm nay: {{questions}}/{{questionLimit}} câu mới",
+    "languageBody": "Gợi ý, bài học và lời giải dùng ngôn ngữ này khi có sẵn. Đề bài giữ nguyên tiếng Anh.",
+    "reportBody": "Hãy cho chúng tôi biết nội dung sai ở đâu. Báo cáo của bạn giúp chúng tôi sửa.",
+    "conceptTip": "Phần lớn lỗi do khái niệm. Trước khi làm câu mới, đọc bài học trong thẻ Khái niệm rồi làm 3 câu tương tự.",
+    "f1Title": "Bí bài? Xem gợi ý trước",
+    "f1Body": "Gợi ý từng bước thay vì đưa đáp án, bằng ngôn ngữ của bạn.",
+    "paywallTagline": "Luyện tập không giới hạn, theo đúng điểm yếu của bạn.",
+    "benefitQuestions": "Câu hỏi mới không giới hạn mỗi ngày",
+    "benefitVariants": "Câu tương tự mới cho Toán và ngữ pháp SAT cũng không giới hạn",
+    "freeIncludes": "Gói miễn phí: bài kiểm tra chẩn đoán, 20 câu mới mỗi ngày, ôn tập không giới hạn."
   }
 }

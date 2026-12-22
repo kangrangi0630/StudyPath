@@ -22,6 +22,7 @@ import { MistakeReasonPicker } from '@/features/insights/MistakeReasonPicker';
 import { type ReviewRow, saveReviewOutcome } from '@/features/review/api';
 import { clearHints, hintLevelSeen } from '@/features/tutor/hintUse';
 import { TutorChat } from '@/features/tutor/TutorChat';
+import { HintPanel, HintSheet } from '@/features/practice/HintSteps';
 import { useLayout } from '@/hooks/useLayout';
 import {
   type AttemptContext,
@@ -35,6 +36,7 @@ import {
 import { useLocalizedExplanation } from '@/features/study/explanation';
 import { track } from '@/lib/analytics';
 import { examName } from '@/lib/examNames';
+import { AI_ENABLED } from '@/lib/features';
 
 type Phase = 'answering' | 'retry' | 'revealed';
 
@@ -55,8 +57,9 @@ type Props = {
   onFinished: (outcome: QuestionOutcome) => void;
   onNext: () => void;
   onSimilar?: () => void;
-  /** AI가 이 문제와 비슷한 새 문제를 만들어 다음에 넣는다 */
+  /** AI가 이 문제와 비슷한 새 문제를 만들어 다음에 넣는다 (AI가 꺼져 있으면 없음) */
   onAiSimilar?: () => void;
+  /** 비슷한 새 문제를 만드는 중 */
   aiBusy?: boolean;
   onLimitReached: () => void;
   isLast: boolean;
@@ -116,9 +119,11 @@ export function PracticeQuestion({
     level: number;
     key: number;
   } | null>(null);
+  const [hintOpen, setHintOpen] = useState(false);
   const { isSplit } = useLayout();
+  const sideOpen = panel !== null || (hintOpen && isSplit);
   const dockable = isSplit && hasCalculator && !question.passage;
-  const showDockedCalc = dockable && calcDocked && panel === null;
+  const showDockedCalc = dockable && calcDocked && !sideOpen;
   const [startedAt] = useState(() => Date.now());
   const [now, setNow] = useState(startedAt);
 
@@ -163,6 +168,7 @@ export function PracticeQuestion({
         setPhase('retry');
       } else {
         setPhase('revealed');
+        setHintOpen(false);
         setRevealKey((k) => k + 1);
         onFinished({
           questionId: question.id,
@@ -206,7 +212,17 @@ export function PracticeQuestion({
   const askHint = () => {
     const level = Math.min(3, hintLevel + 1);
     setHintLevel(level);
-    openTutor('hint', level);
+    if (AI_ENABLED) openTutor('hint', level);
+    else setHintOpen(true);
+  };
+
+  const hintProps = {
+    questionId: question.id,
+    skillId: question.skillId,
+    language,
+    level: hintLevel,
+    onNext: askHint,
+    onClose: () => setHintOpen(false),
   };
 
   const correctAnswer = result?.correct_answer ?? explanation.data?.correct_answer ?? null;
@@ -254,7 +270,7 @@ export function PracticeQuestion({
           </Pressable>
         </View>
       ) : null}
-      {revealed ? (
+      {revealed && AI_ENABLED ? (
         <View className="gap-2 rounded-3xl bg-ai-soft p-4 dark:bg-violet-950">
           <Pill tone="ai" icon="sparkles" label={t('ai.toolsTitle')} />
           <Button
@@ -341,7 +357,7 @@ export function PracticeQuestion({
             active={lessonOpen}
             onPress={() => setLessonOpen(true)}
           />
-          {!question.passage && !revealed ? (
+          {AI_ENABLED && !question.passage && !revealed ? (
             <ToolButton
               icon="text"
               label={t('guide.mathShort')}
@@ -389,7 +405,7 @@ export function PracticeQuestion({
           ) : null}
           <View className="flex-1">
             <QuestionView
-              single={panel !== null}
+              single={sideOpen}
               alignStart={showDockedCalc}
               question={question}
               answer={answer}
@@ -421,7 +437,7 @@ export function PracticeQuestion({
         </View>
 
         <ResultPanel
-          split={isSplit && panel === null && (!!question.passage || showDockedCalc)}
+          split={isSplit && !sideOpen && (!!question.passage || showDockedCalc)}
           phase={phase}
           correct={result?.is_correct ?? null}
           correctAnswer={correctAnswer}
@@ -430,20 +446,23 @@ export function PracticeQuestion({
           {revealed ? (
             <>
               <View className="flex-row gap-2">
-                <View className="flex-1">
-                  <Button
-                    variant={result?.is_correct ? 'ghost' : 'secondary'}
-                    icon="bubble"
-                    label={t('practice.askTutor')}
-                    onPress={() => openTutor('explain')}
-                  />
-                </View>
+                {AI_ENABLED ? (
+                  <View className="flex-1">
+                    <Button
+                      variant={result?.is_correct ? 'ghost' : 'secondary'}
+                      icon="bubble"
+                      label={t('practice.askTutor')}
+                      onPress={() => openTutor('explain')}
+                    />
+                  </View>
+                ) : null}
                 {onSimilar ? (
                   <View className="flex-1">
                     <Button
                       variant={result?.is_correct ? 'ghost' : 'secondary'}
                       icon="repeat"
                       label={t('practice.similar')}
+                      loading={!AI_ENABLED && aiBusy}
                       onPress={onSimilar}
                     />
                   </View>
@@ -462,13 +481,19 @@ export function PracticeQuestion({
                 <Button
                   variant="secondary"
                   size="lg"
-                  icon={hintLevel >= 3 ? 'bubble' : 'lightbulb'}
+                  icon={AI_ENABLED && hintLevel >= 3 ? 'bubble' : 'lightbulb'}
                   label={
-                    hintLevel >= 3
-                      ? t('practice.askTutor')
-                      : t('practice.hint', { level: hintLevel + 1 })
+                    hintLevel < 3
+                      ? t('practice.hint', { level: hintLevel + 1 })
+                      : t(AI_ENABLED ? 'practice.askTutor' : 'basic.hintAgain')
                   }
-                  onPress={hintLevel >= 3 ? () => openTutor('hint', 3) : askHint}
+                  onPress={
+                    hintLevel < 3
+                      ? askHint
+                      : AI_ENABLED
+                        ? () => openTutor('hint', 3)
+                        : () => setHintOpen(true)
+                  }
                 />
               </View>
               <View className="flex-[1.1]">
@@ -497,6 +522,12 @@ export function PracticeQuestion({
           />
         </View>
       ) : null}
+      {hintOpen && isSplit ? (
+        <View className="w-[360px] border-l border-neutral-200 dark:border-neutral-800">
+          <HintPanel {...hintProps} />
+        </View>
+      ) : null}
+      {hintOpen && !isSplit ? <HintSheet {...hintProps} /> : null}
       <WordSheet lookup={lookup} onClose={() => setLookup(null)} />
       <CalculatorSheet
         visible={calcOpen}

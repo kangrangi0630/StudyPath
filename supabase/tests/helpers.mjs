@@ -13,7 +13,7 @@ import { vector } from '@electric-sql/pglite-pgvector';
 
 const SUPABASE_DIR = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-const SUPABASE_STUB = `
+export const SUPABASE_STUB = `
 create role anon nologin noinherit;
 create role authenticated nologin noinherit;
 create role service_role nologin noinherit bypassrls;

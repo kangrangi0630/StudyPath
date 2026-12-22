@@ -804,5 +804,32 @@
       "toeic": "涵盖第2至7部分。第1部分（图片题）尚未收录。",
       "eiken2": "包含阅读和听力。写作任务和口语面试暂未收录，因此分数只计算这两项技能。"
     }
+  },
+  "basic": {
+    "learnTab": "概念",
+    "learnSubtitle": "每个技能 2~3 分钟读完的要点",
+    "learnFirst": "先读这一课",
+    "learnFirstBody": "这是你目前最能提分的技能。读完后马上练习吧。",
+    "readConcept": "阅读讲解",
+    "hintTitle": "提示",
+    "hintNote": "这里讲的是这类题的解法，不会透露答案。",
+    "hintDone": "提示已全部看完。现在选出答案并提交吧。",
+    "hintAgain": "再看提示",
+    "englishOnly": "这份解析目前只有英文版。",
+    "wordNoMeaning": "这个单词还没有释义。保存后可以结合这个句子复习。",
+    "cardNoMeaning": "这个单词还没有释义。试着根据句子回想它的意思。",
+    "noQuestions": "这个范围的新题已全部做完。试试其他技能或复习。",
+    "makeFailedTitle": "无法生成新题目",
+    "makeFailedBody": "请检查网络连接后重试。",
+    "usage": "免费版今日：新题 {{questions}}/{{questionLimit}}",
+    "languageBody": "提示、概念和解析会尽量使用该语言（以已有内容为准），题目保持英文原文。",
+    "reportBody": "请告诉我们哪里有问题。你的报告能帮助我们改进。",
+    "conceptTip": "大多数错误源于概念。做新题前，先在“概念”页阅读讲解，再做 3 道类似题。",
+    "f1Title": "卡住了？先看提示",
+    "f1Body": "先给分步提示而不是答案，并使用你的语言。",
+    "paywallTagline": "针对薄弱点练习，不限次数。",
+    "benefitQuestions": "每天做新题，没有数量上限",
+    "benefitVariants": "SAT 数学和语法的同类新题也不限量",
+    "freeIncludes": "免费版：诊断测试，每天 20 道新题，复习不限次数。"
   }
 }

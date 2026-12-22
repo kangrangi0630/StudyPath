@@ -7,6 +7,7 @@ import { Button } from '@/components/Button';
 import { Card, Pill } from '@/components/Card';
 import { EmptyState } from '@/components/EmptyState';
 import { Icon } from '@/components/Icon';
+import { LessonSheet } from '@/components/LessonSheet';
 import { Columns, Screen } from '@/components/Screen';
 import { Panel, PanelRow, Section } from '@/components/Section';
 import { useLayout } from '@/hooks/useLayout';
@@ -22,6 +23,7 @@ import { deleteVocab, useSyncVocab, useVocabCards } from '@/features/vocab/api';
 import { stripEmphasis } from '@/lib/emphasis';
 import { plainText, splitMath } from '@/lib/math';
 import { examName } from '@/lib/examNames';
+import { AI_ENABLED } from '@/lib/features';
 import { misconceptionName } from '@/lib/misconceptionNames';
 
 type Tab = 'today' | 'misconceptions' | 'vocab' | 'insights';
@@ -157,7 +159,7 @@ function TodayReview({ onSeeMisconceptions }: { onSeeMisconceptions: () => void 
         />
       </>
       <>
-        <MistakePatternsCard />
+        {AI_ENABLED ? <MistakePatternsCard /> : null}
         <TopMisconceptions onSeeAll={onSeeMisconceptions} />
         <VocabDueRow />
         <SavedQuestions />
@@ -373,6 +375,8 @@ function Misconceptions() {
   const { t } = useTranslation();
   const router = useRouter();
   const groups = useMisconceptionGroups();
+  const language = useStudyLanguage();
+  const [lessonSkill, setLessonSkill] = useState<string | null>(null);
   const { isSplit } = useLayout();
   if (groups.data && groups.data.length === 0) {
     return (
@@ -401,15 +405,17 @@ function Misconceptions() {
                 <Pressable
                   accessibilityRole="button"
                   onPress={() =>
-                    router.push({
-                      pathname: '/tutor/chat',
-                      params: { mode: 'concept', skillId: g.skillId! },
-                    })
+                    AI_ENABLED
+                      ? router.push({
+                          pathname: '/tutor/chat',
+                          params: { mode: 'concept', skillId: g.skillId! },
+                        })
+                      : setLessonSkill(g.skillId)
                   }
                   className="min-h-touch justify-center self-start active:opacity-60"
                 >
                   <Text className="text-sm font-semibold text-brand dark:text-indigo-300">
-                    {t('review.askConcept')}
+                    {t(AI_ENABLED ? 'review.askConcept' : 'basic.readConcept')}
                   </Text>
                 </Pressable>
               ) : null
@@ -424,6 +430,18 @@ function Misconceptions() {
           />
         ))}
       </Panel>
+      <LessonSheet
+        skillId={lessonSkill}
+        language={language}
+        onClose={() => setLessonSkill(null)}
+        onPractice={() => {
+          const skillId = lessonSkill;
+          setLessonSkill(null);
+          if (skillId) {
+            router.push({ pathname: '/practice/session', params: { kind: 'skill', skillId } });
+          }
+        }}
+      />
     </Section>
   );
 }

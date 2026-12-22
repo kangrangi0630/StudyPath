@@ -67,7 +67,7 @@ export function WordSheet({ lookup, onClose }: { lookup: WordLookup | null; onCl
         </>
       ) : (
         <Text className="text-base text-neutral-600 dark:text-neutral-400">
-          {t('vocab.noDefinition')}
+          {t(definition.data === null ? 'basic.wordNoMeaning' : 'vocab.noDefinition')}
         </Text>
       )}
       {lookup?.sentence ? (

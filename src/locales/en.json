@@ -804,5 +804,32 @@
       "toeic": "Covers Parts 2 to 7. Part 1 (photographs) is not included yet.",
       "eiken2": "Covers Reading and Listening. The writing tasks and the speaking interview are not included yet, so scores count only these two skills."
     }
+  },
+  "basic": {
+    "learnTab": "Concepts",
+    "learnSubtitle": "A 2–3 minute lesson for every skill",
+    "learnFirst": "Read this first",
+    "learnFirstBody": "This is where you can gain the most right now. Read the lesson, then practice it.",
+    "readConcept": "Read the lesson",
+    "hintTitle": "Hints",
+    "hintNote": "These hints show how to approach this type of question. They never give away the answer.",
+    "hintDone": "You have seen every hint. Pick your answer and submit it.",
+    "hintAgain": "See hints again",
+    "englishOnly": "This explanation is only available in English for now.",
+    "wordNoMeaning": "We don’t have a meaning for this word yet. Save it to review it with this sentence.",
+    "cardNoMeaning": "No meaning for this word yet. Try to recall it from the sentence.",
+    "noQuestions": "You have done every new question here. Try another skill or review.",
+    "makeFailedTitle": "Couldn’t make new questions",
+    "makeFailedBody": "Check your internet connection and try again.",
+    "usage": "Free plan today: {{questions}}/{{questionLimit}} new questions",
+    "languageBody": "Hints, lessons and explanations use this language when available. Questions stay in English.",
+    "reportBody": "Tell us what is wrong with this content. Your report helps us fix it.",
+    "conceptTip": "Most misses come from concepts. Before new questions, read the lesson in the Concepts tab, then do 3 similar questions.",
+    "f1Title": "Stuck? Start with a hint",
+    "f1Body": "Step-by-step hints before the answer, in your language.",
+    "paywallTagline": "Practice as much as you want, built around your weak spots.",
+    "benefitQuestions": "New questions with no daily limit",
+    "benefitVariants": "No limit on fresh variations of SAT math and grammar questions, either",
+    "freeIncludes": "Free plan: diagnostic test, 20 new questions a day, unlimited reviews."
   }
 }

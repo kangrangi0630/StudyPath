@@ -804,5 +804,32 @@
       "toeic": "Part 2부터 Part 7까지 다뤄요. Part 1(사진)은 아직 없어요.",
       "eiken2": "읽기와 듣기를 다뤄요. 쓰기 과제와 말하기 면접은 아직 없어서 점수에는 이 두 영역만 들어가요."
     }
+  },
+  "basic": {
+    "learnTab": "개념",
+    "learnSubtitle": "스킬마다 2~3분이면 읽는 핵심 정리",
+    "learnFirst": "먼저 읽어 보세요",
+    "learnFirstBody": "지금 점수를 가장 많이 올릴 수 있는 스킬이에요. 읽고 나서 바로 연습해 보세요.",
+    "readConcept": "개념 읽기",
+    "hintTitle": "힌트",
+    "hintNote": "이 유형을 푸는 방법이에요. 정답은 알려 주지 않아요.",
+    "hintDone": "힌트를 모두 봤어요. 이제 답을 골라 제출해 보세요.",
+    "hintAgain": "힌트 다시 보기",
+    "englishOnly": "이 해설은 아직 영어로만 볼 수 있어요.",
+    "wordNoMeaning": "아직 뜻이 준비되지 않은 단어예요. 저장해 두면 이 문장과 함께 복습할 수 있어요.",
+    "cardNoMeaning": "아직 뜻이 없는 단어예요. 문장을 보고 뜻을 떠올려 보세요.",
+    "noQuestions": "이 범위의 새 문제를 모두 풀었어요. 다른 스킬을 풀거나 복습을 해 보세요.",
+    "makeFailedTitle": "새 문제를 만들지 못했어요",
+    "makeFailedBody": "인터넷 연결을 확인하고 다시 시도해 주세요.",
+    "usage": "무료 플랜 오늘: 새 문제 {{questions}}/{{questionLimit}}",
+    "languageBody": "힌트·개념·해설을 이 언어로 보여 줘요(준비된 것만). 문제는 영어 원문 그대로예요.",
+    "reportBody": "어떤 점이 잘못됐는지 알려 주세요. 신고는 고치는 데 도움이 돼요.",
+    "conceptTip": "개념 부족이 가장 많아요. 새 문제를 풀기 전에 개념 탭에서 레슨을 읽고 비슷한 문제 3개를 풀어 보세요.",
+    "f1Title": "막히면 힌트부터",
+    "f1Body": "정답 대신 단계별 힌트를 내 언어로 보여 줘요.",
+    "paywallTagline": "약점에 맞춘 문제 연습을 한도 없이.",
+    "benefitQuestions": "하루 제한 없이 새 문제 풀기",
+    "benefitVariants": "SAT 수학·문법의 비슷한 새 문제도 한도 없이",
+    "freeIncludes": "무료 플랜: 진단 테스트, 하루 새 문제 20개, 복습 무제한."
   }
 }

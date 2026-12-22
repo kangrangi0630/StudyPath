@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { colors } from '@/components/theme';
 import { useReminderSync } from '@/features/engagement/reminders';
 import { dueRows, useReviewQueue } from '@/features/review/api';
+import { AI_ENABLED } from '@/lib/features';
 
 export default function TabsLayout() {
   const { t } = useTranslation();
@@ -29,8 +30,14 @@ export default function TabsLayout() {
         ) : null}
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="tutor">
-        <NativeTabs.Trigger.Label>{t('tabs.tutor')}</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="bubble.left.and.bubble.right" md="forum" />
+        <NativeTabs.Trigger.Label>
+          {t(AI_ENABLED ? 'tabs.tutor' : 'basic.learnTab')}
+        </NativeTabs.Trigger.Label>
+        {AI_ENABLED ? (
+          <NativeTabs.Trigger.Icon sf="bubble.left.and.bubble.right" md="forum" />
+        ) : (
+          <NativeTabs.Trigger.Icon sf="lightbulb" md="lightbulb" />
+        )}
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="profile">
         <NativeTabs.Trigger.Label>{t('tabs.profile')}</NativeTabs.Trigger.Label>

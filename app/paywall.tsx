@@ -27,6 +27,7 @@ import {
   restorePurchases,
 } from '@/features/subscription/purchases';
 import { track } from '@/lib/analytics';
+import { AI_ENABLED } from '@/lib/features';
 
 const PRIVACY_URL = process.env.EXPO_PUBLIC_PRIVACY_URL ?? '';
 const TERMS_URL = process.env.EXPO_PUBLIC_TERMS_URL ?? '';
@@ -98,10 +99,15 @@ export default function PaywallScreen() {
   };
 
   // 출시된 혜택만 적는다 (스토어 심사: 아직 없는 기능을 결제 혜택으로 내세우지 않는다)
-  const benefits: { key: 'tutor' | 'questions'; icon: IconName }[] = [
-    { key: 'tutor', icon: 'sparkles' },
-    { key: 'questions', icon: 'book' },
-  ];
+  const benefits: { label: string; icon: IconName }[] = AI_ENABLED
+    ? [
+        { label: t('paywall.benefits.tutor'), icon: 'sparkles' },
+        { label: t('paywall.benefits.questions'), icon: 'book' },
+      ]
+    : [
+        { label: t('basic.benefitQuestions'), icon: 'book' },
+        { label: t('basic.benefitVariants'), icon: 'repeat' },
+      ];
   return (
     <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-canvas dark:bg-black">
       <View className="flex-row justify-end px-3">
@@ -130,7 +136,7 @@ export default function PaywallScreen() {
                 {t('paywall.title')}
               </Text>
               <Text className="text-center text-base leading-6 text-indigo-100">
-                {t('paywall.tagline')}
+                {t(AI_ENABLED ? 'paywall.tagline' : 'basic.paywallTagline')}
               </Text>
             </View>
           </GradientHero>
@@ -138,13 +144,13 @@ export default function PaywallScreen() {
 
         <View style={shadow} className="gap-4 rounded-3xl bg-white p-5 dark:bg-neutral-900">
           {benefits.map((b, i) => (
-            <Appear key={b.key} index={i + 1}>
+            <Appear key={b.label} index={i + 1}>
               <View className="flex-row items-center gap-3">
                 <View className="h-10 w-10 items-center justify-center rounded-2xl bg-ai-soft dark:bg-violet-950">
                   <Icon name={b.icon} size={18} color={colors.ai} />
                 </View>
                 <Text className="flex-1 text-[15px] font-semibold leading-5 text-ink dark:text-white">
-                  {t(`paywall.benefits.${b.key}`)}
+                  {b.label}
                 </Text>
                 <Icon name="check" size={18} color={colors.success} />
               </View>
@@ -154,7 +160,7 @@ export default function PaywallScreen() {
         <View className="flex-row items-start gap-2 px-1">
           <Icon name="lightbulb" size={14} color={colors.muted} />
           <Text className="flex-1 text-sm leading-5 text-neutral-500 dark:text-neutral-400">
-            {t('paywall.freeIncludes')}
+            {t(AI_ENABLED ? 'paywall.freeIncludes' : 'basic.freeIncludes')}
           </Text>
         </View>
 
