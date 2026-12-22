@@ -365,7 +365,7 @@ E The shrubs are contrasted with the grasses that died, and they "even flowered 
 K 관목은 죽은 풀과 대조되고 제때 꽃까지 피웠어요. 그러니 가뭄의 영향을 받지 않은, 곧 "unaffected"한 거예요.
 
 @sat-rw-429 craft.words-in-context 5
-w archivist=기록 관리사; order=순서; impose=억지로 부과하다
+w archivist=기록 관리사; order=순서; design=의도
 > Archivist Dele Okoro left the poet's papers / in the disorder in which they were found. / To sort them by date, he argued, / would ______ a neatness / that the poet herself had never wanted, / and future readers might mistake it / for her own design.
 = 기록 관리사 델레 오코로는 그 시인의 문서를 남겨 두었다 / 발견된 그대로의 어지러운 상태로. / 날짜순으로 정리하는 것은, 그의 주장으로는, / 깔끔함을 ______하게 된다 / 시인 자신은 원한 적이 없는, / 그리고 미래의 독자는 그것을 오해할 수도 있다 / 시인의 의도라고
 ? !word

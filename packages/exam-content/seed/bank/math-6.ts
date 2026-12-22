@@ -94,7 +94,7 @@ V roots(x=>x*x+(x+1)**2-25).find(x=>x>0)
 = 1.3333 ; 4/3 ; 1.333
 E The product of the solutions is $\frac{12}{3} = 4$. If one solution is $3$, the other is $\frac{4}{3}$. You can also find $k$: $27 + 3k + 12 = 0$ gives $k = -13$, and $3x^2 - 13x + 12 = (3x - 4)(x - 3)$.
 K 두 해의 곱은 $\frac{12}{3} = 4$예요. 한 해가 $3$이면 다른 해는 $\frac{4}{3}$예요. $k$를 구해도 돼요: $27 + 3k + 12 = 0$이므로 $k = -13$이고 $3x^2 - 13x + 12 = (3x - 4)(x - 3)$이에요.
-V Math.round(roots(x=>3*x*x+solve(k=>27+3*k+12)*x+12,0,5).find(x=>Math.abs(x-3)>1e-3)*1e4)/1e4
+V (k=>Math.round(roots(x=>3*x*x+k*x+12,0,5).find(x=>Math.abs(x-3)>1e-3)*1e4)/1e4)(solve(k=>27+3*k+12))
 
 @sat-math-581 advanced.nonlinear-equations 2
 ? At how many points do the graphs of $y = |x - 2|$ and $y = 3$ intersect in the $xy$-plane?
@@ -180,7 +180,7 @@ A $-144$
 C $6$
 D $12$
 E Factor: $y = x(x - k)$, so $k = 12$. The vertex is halfway between the intercepts, at $x = 6$, where $y = 6(6 - 12) = -36$. The value $6$ is where the minimum occurs, not the minimum itself.
-K 인수분해하면 $y = x(x - k)$이므로 $k = 12$예요. 꼭짓점은 두 절편의 가운데인 $x = 6$이고 $y = 6(6 - 12) = -36$이에요. $6$은 최솟값이 아니라 최솟값이 나오는 $x$예요.
+K 인수분해하면 $y = x(x - k)$이므로 $k = 12$예요. 꼭짓점은 두 절편의 가운데인 $x = 6$이고 $y = 6(6 - 12) = -36$이에요. $6$은 최솟값이 나오는 위치이지, 최솟값이 아니에요.
 V min(x=>x*(x-12))
 
 @sat-math-590 advanced.nonlinear-functions 4
