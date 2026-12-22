@@ -11,11 +11,14 @@ these terms for you.
 ## 1. The service
 
 Study On offers practice questions, diagnostics, review scheduling, vocabulary study and an AI tutor
-for admissions tests. Predicted scores are estimates based on your practice and are **not** official
+for the Digital SAT, ACT, TOEIC Listening & Reading and EIKEN Grade 2. Some parts of these tests are
+not covered; the app shows which ones. Predicted scores are estimates based on your practice and are **not** official
 scores or a guarantee of any result.
 
-Study On is not affiliated with or endorsed by the College Board, ETS or any test owner. SAT® is a
-trademark registered by the College Board. TOEFL® is a trademark of ETS.
+Study On is not affiliated with or endorsed by the College Board, ACT Education Corp., ETS, the
+Eiken Foundation of Japan or any other test owner. SAT® is a trademark registered by the College
+Board. ACT® is a trademark of ACT Education Corp. TOEIC® and TOEFL® are trademarks of ETS. EIKEN is a
+trademark of the Eiken Foundation of Japan.
 
 ## 2. Your account
 

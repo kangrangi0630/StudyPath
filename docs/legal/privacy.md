@@ -6,7 +6,8 @@
 
 _Last updated: [[DATE]]_
 
-Study On ("we", "us") is an AI-assisted study app for admissions tests such as the Digital SAT.
+Study On ("we", "us") is an AI-assisted study app for English-language exams: the Digital SAT, ACT, TOEIC
+Listening & Reading and EIKEN Grade 2.
 This policy explains what we collect, why, who processes it, and the choices you have.
 
 Operator: [[LEGAL NAME / COMPANY]], [[ADDRESS]]. Contact: [[SUPPORT EMAIL]].
@@ -87,6 +88,7 @@ We will post changes here and update the date above. If a change is significant,
 
 ## 9. Trademarks
 
-SAT® is a trademark registered by the College Board, which is not affiliated with, and does not
-endorse, this app. TOEFL® is a trademark of ETS. Study On's questions are original and are not
+SAT® is a trademark registered by the College Board. ACT® is a trademark of ACT Education Corp.
+TOEIC® and TOEFL® are trademarks of ETS. EIKEN is a trademark of the Eiken Foundation of Japan. None
+of these organizations is affiliated with, or endorses, this app. Study On's questions are original and are not
 official test questions.

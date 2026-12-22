@@ -196,4 +196,5 @@ Sentry 소스맵 업로드가 필요하면 `@sentry/react-native` 설정 플러�
 
 ## 고지
 
-SAT®는 College Board의 등록상표이며, College Board는 이 앱과 제휴하거나 이 앱을 보증하지 않습니다.
+SAT®는 College Board, ACT®는 ACT Education Corp., TOEIC®은 ETS, EIKEN(영검)은 일본영어검정협회의 상표이며,
+이 기관들은 이 앱과 제휴하거나 이 앱을 보증하지 않습니다.
