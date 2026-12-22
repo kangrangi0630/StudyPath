@@ -7,9 +7,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '@/components/Button';
 import { CalculatorPanel, CalculatorSheet } from '@/components/CalculatorSheet';
 import { Pill } from '@/components/Card';
+import { ExplanationBody } from '@/components/ExplanationBody';
 import { Icon, type IconName } from '@/components/Icon';
 import { LessonSheet } from '@/components/LessonSheet';
-import { MathText } from '@/components/MathText';
 import { Feedback, haptic, PopIn } from '@/components/motion';
 import { colors } from '@/components/theme';
 import { PassageGuideSheet } from '@/components/PassageGuideSheet';
@@ -28,9 +28,9 @@ import {
   type Question,
   submitAnswer,
   type SubmitResult,
-  useExplanation,
   useStudyLanguage,
 } from '@/features/study/api';
+import { useLocalizedExplanation } from '@/features/study/explanation';
 import { track } from '@/lib/analytics';
 import { examName } from '@/lib/examNames';
 
@@ -125,7 +125,11 @@ export function PracticeQuestion({
   }, [phase]);
 
   const revealed = phase === 'revealed';
-  const explanation = useExplanation(question.id, language, revealed && !result?.explanation);
+  const { base: explanation, localized } = useLocalizedExplanation(
+    question.id,
+    language,
+    revealed && (language !== 'en' || !result?.explanation),
+  );
 
   const toggleIn = <T,>(set: Set<T>, value: T) => {
     const next = new Set(set);
@@ -194,7 +198,6 @@ export function PracticeQuestion({
 
   const correctAnswer = result?.correct_answer ?? explanation.data?.correct_answer ?? null;
   const explanationText = result?.explanation ?? explanation.data?.explanation ?? null;
-  const translated = explanation.data?.translated;
 
   const footer = (
     <View className="gap-3">
@@ -222,21 +225,15 @@ export function PracticeQuestion({
               {t('practice.explanation')}
             </Text>
           </View>
-          <MathText text={explanationText} fontSize={16} />
-          {translated?.text ? (
-            <>
-              <MathText text={translated.text} fontSize={16} />
-              {!translated.reviewed ? (
-                <Text className="text-xs text-neutral-500">
-                  {t('practice.unreviewedTranslation')}
-                </Text>
-              ) : null}
-            </>
-          ) : null}
+          <ExplanationBody english={explanationText} localized={localized} />
           <Pressable
             accessibilityRole="button"
             onPress={() =>
-              setReport({ kind: 'explanation', questionId: question.id, excerpt: explanationText })
+              setReport({
+                kind: 'explanation',
+                questionId: question.id,
+                excerpt: localized.translated?.text ?? explanationText,
+              })
             }
             className="min-h-touch justify-center self-start"
           >

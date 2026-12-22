@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
 import { Card, Pill } from '@/components/Card';
+import { ExplanationBody } from '@/components/ExplanationBody';
 import { Icon } from '@/components/Icon';
 import { MathText } from '@/components/MathText';
 import { CountUp } from '@/components/motion';
@@ -16,7 +17,8 @@ import { pacingTargets } from '@/features/insights/api';
 import { PacingCard } from '@/features/insights/InsightCards';
 import { type MockReviewItem, useMockHistory, useMockReview } from '@/features/mock/api';
 import { useMockPool } from '@/features/mock/pool';
-import { CURRENT_EXAM } from '@/features/study/api';
+import { CURRENT_EXAM, useStudyLanguage } from '@/features/study/api';
+import { useLocalizedExplanation } from '@/features/study/explanation';
 
 /** 모의고사 결과: 예상 점수, 모듈 경로, 시간 관리, 문항별 다시 보기 */
 export default function MockResultScreen() {
@@ -162,6 +164,12 @@ function ReviewRow({
 }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const language = useStudyLanguage();
+  const { localized } = useLocalizedExplanation(
+    item.question_id,
+    language,
+    open && language !== 'en',
+  );
   const seconds = Math.round(item.time_spent_ms / 1000);
   return (
     <View className="rounded-2xl bg-neutral-50 dark:bg-neutral-800/60">
@@ -205,7 +213,7 @@ function ReviewRow({
             <Text className="text-sm font-bold text-ink dark:text-white">
               {t('practice.explanation')}
             </Text>
-            <MathText text={item.explanation} fontSize={15} />
+            <ExplanationBody english={item.explanation} localized={localized} fontSize={15} />
           </View>
           {!item.is_correct ? <MistakeReasonPicker attemptId={item.attempt_id} /> : null}
         </View>

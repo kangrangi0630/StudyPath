@@ -13,6 +13,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { SAT } from '../packages/exam-content/sat.ts';
+import { EXPLANATIONS_KO } from '../packages/exam-content/seed/explanations/ko.ts';
 import { SAT_SEED_QUESTIONS } from '../packages/exam-content/seed/sat-questions.ts';
 import { CONSENT_AGE_BY_COUNTRY, DEFAULT_CONSENT_AGE } from '../src/domain/consent.ts';
 
@@ -24,6 +25,9 @@ export const OUTPUTS = {
 };
 
 const EXAMS = [SAT];
+
+/** 시드 해설의 번역 (언어 → 문제 key → 글). 사람 검수 전 */
+const EXPLANATION_TRANSLATIONS = { ko: EXPLANATIONS_KO };
 
 /** SQL 문자열 리터럴 (standard_conforming_strings = on 가정) */
 function lit(value) {
@@ -53,11 +57,11 @@ export function questionUuid(key) {
   ].join('-');
 }
 
-function upsert(table, columns, rows, conflict, updates) {
+function upsert(table, columns, rows, conflict, updates, extraUpdates = []) {
   if (rows.length === 0) return '';
   const values = rows.map((row) => `  (${row.join(', ')})`).join(',\n');
   const action = updates.length
-    ? `do update set ${updates.map((c) => `${c} = excluded.${c}`).join(', ')}`
+    ? `do update set ${[...updates.map((c) => `${c} = excluded.${c}`), ...extraUpdates].join(', ')}`
     : 'do nothing';
   return `insert into ${table} (${columns.join(', ')}) values\n${values}\non conflict (${conflict}) ${action};\n`;
 }
@@ -128,6 +132,17 @@ $$;
   ].join('\n');
 }
 
+/**
+ * 시드를 다시 넣어도 서버에서 만든 다른 언어 번역과 사람이 검수한 번역은 남긴다.
+ * 영어 해설이 바뀌었으면 옛 번역은 버린다.
+ */
+const KEEP_TRANSLATIONS = `explanations_i18n = case
+  when question_keys.explanation is distinct from excluded.explanation then excluded.explanations_i18n
+  else question_keys.explanations_i18n || excluded.explanations_i18n || coalesce((
+    select jsonb_object_agg(t.key, t.value) from jsonb_each(question_keys.explanations_i18n) t
+     where t.value ->> 'reviewed' = 'true'), '{}'::jsonb)
+  end`;
+
 export function buildSeedSql() {
   const questions = [];
   const keys = [];
@@ -147,7 +162,18 @@ export function buildSeedSql() {
       "'published'",
       "'original'",
     ]);
-    keys.push([lit(id), lit(q.answer), textArray(q.acceptedAnswers ?? []), lit(q.explanation)]);
+    const translations = Object.fromEntries(
+      Object.entries(EXPLANATION_TRANSLATIONS)
+        .filter(([, byKey]) => byKey[q.key])
+        .map(([language, byKey]) => [language, { text: byKey[q.key], reviewed: false }]),
+    );
+    keys.push([
+      lit(id),
+      lit(q.answer),
+      textArray(q.acceptedAnswers ?? []),
+      lit(q.explanation),
+      jsonLit(translations),
+    ]);
     for (const c of q.choices ?? []) {
       if (c.misconceptionId) tags.push([lit(id), lit(c.misconceptionId), lit(c.id)]);
     }
@@ -175,10 +201,11 @@ export function buildSeedSql() {
     ),
     upsert(
       'public.question_keys',
-      ['question_id', 'correct_answer', 'accepted_answers', 'explanation'],
+      ['question_id', 'correct_answer', 'accepted_answers', 'explanation', 'explanations_i18n'],
       keys,
       'question_id',
       ['correct_answer', 'accepted_answers', 'explanation'],
+      [KEEP_TRANSLATIONS],
     ),
     upsert(
       'public.question_misconceptions',

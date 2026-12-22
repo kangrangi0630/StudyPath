@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { before, describe, test } from 'node:test';
 
@@ -506,6 +507,63 @@ describe('요금제 한도·해설·신고', () => {
     const e = await get();
     assert.equal(e.correct_answer, q.correct);
     assert.ok(e.explanation.length > 0);
+    // 시드 문제는 한국어 해설이 함께 들어 있다 (사람 검수 전)
+    assert.match(e.translated.text, /[가-힣]/);
+    assert.equal(e.translated.reviewed, false);
+  });
+
+  test('해설 번역은 서버만 저장하고, 이미 있거나 원문이 바뀌었으면 덮어쓰지 않는다', async () => {
+    const id = await createAdultUser(db);
+    const { rows: keys } = await db.query(
+      'select question_id, explanation from public.question_keys limit 1',
+    );
+    const { question_id: qid, explanation } = keys[0];
+    const sql = 'select public.save_explanation_translation($1, $2, $3, $4) as r';
+    await asUser(db, id, () =>
+      rejectsWithCode(db.query(sql, [qid, 'ja', explanation, 'x']), '42501'),
+    );
+    const save = (language, source, text) =>
+      asService(db, async () => (await db.query(sql, [qid, language, source, text])).rows[0].r);
+    assert.equal(await save('ja', 'old text', '古い訳'), null);
+    assert.deepEqual(await save('ja', explanation, '解説'), { text: '解説', reviewed: false });
+    assert.equal((await save('ja', explanation, '別の訳')).text, '解説');
+    assert.equal((await save('vi', explanation, 'Lời giải')).text, 'Lời giải');
+    const { rows } = await db.query(
+      'select explanations_i18n as t from public.question_keys where question_id = $1',
+      [qid],
+    );
+    assert.deepEqual(Object.keys(rows[0].t).sort(), ['ja', 'ko', 'vi']);
+    await rejectsWithCode(save('fr', explanation, 'x'), '22023');
+  });
+
+  test('시드를 다시 넣어도 서버가 만든 번역과 검수한 번역은 남는다', async () => {
+    const { rows: keys } = await db.query(
+      'select question_id from public.question_keys order by question_id limit 1',
+    );
+    const qid = keys[0].question_id;
+    const read = async () =>
+      (
+        await db.query(
+          'select explanations_i18n as t from public.question_keys where question_id = $1',
+          [qid],
+        )
+      ).rows[0].t;
+    await db.query(
+      `update public.question_keys set explanations_i18n =
+         '{"ko": {"text": "검수함", "reviewed": true}, "ja": {"text": "解説", "reviewed": false}}'
+       where question_id = $1`,
+      [qid],
+    );
+    const seed = readFileSync(new URL('../seed/sat_questions.sql', import.meta.url), 'utf8');
+    await db.exec(seed);
+    assert.equal((await read()).ko.text, '검수함');
+    assert.equal((await read()).ja.text, '解説');
+    await db.query(`update public.question_keys set explanation = 'old' where question_id = $1`, [
+      qid,
+    ]);
+    await db.exec(seed);
+    assert.deepEqual(Object.keys(await read()), ['ko']);
+    assert.notEqual((await read()).ko.text, '검수함');
   });
 
   test('튜터 메시지는 서버만 차감하고, 무료는 하루 10개', async () => {

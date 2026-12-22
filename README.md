@@ -103,21 +103,23 @@ SQL 파일을 직접 고치지 말고 원본을 고친 뒤 `npm run db:build`를
 
 ## 서버 함수 (Supabase Edge Functions)
 
-| 함수                 | 역할                                                                            |
-| -------------------- | ------------------------------------------------------------------------------- |
-| `tutor-chat`         | AI 튜터 (힌트 3단계·해설·개념). 스트리밍, 프롬프트 캐싱, 오개념 태그, 일일 한도 |
-| `define-word`        | 단어 뜻 (작은 모델, 단어+언어 단위 공용 캐시)                                   |
-| `revenuecat-webhook` | 구독 상태 → `subscriptions` 테이블 (JWT 검증 끔, 비밀 헤더로 확인)              |
-| `delete-account`     | 계정과 모든 학습 기록 삭제                                                      |
-| `generate-similar`   | 쌍둥이 문제 (서버 템플릿, AI 없음): 수학 전 스킬·문법·전환어                    |
-| `refill-pool`        | 공용 독해 문제 풀 (AI 생성 + 독립 풀이 검증). 예약 실행과 학생 요청 둘 다       |
-| `generate-question`  | 개인 맞춤 AI 문제 (오개념 집중 등, 튜터 한도 1회)                               |
-| `guardian-consent`   | 보호자 동의 메일 발송(학생)과 동의·거절 처리(보호자 웹 페이지, JWT 검증 끔)     |
+| 함수                    | 역할                                                                            |
+| ----------------------- | ------------------------------------------------------------------------------- |
+| `tutor-chat`            | AI 튜터 (힌트 3단계·해설·개념). 스트리밍, 프롬프트 캐싱, 오개념 태그, 일일 한도 |
+| `define-word`           | 단어 뜻 (작은 모델, 단어+언어 단위 공용 캐시)                                   |
+| `revenuecat-webhook`    | 구독 상태 → `subscriptions` 테이블 (JWT 검증 끔, 비밀 헤더로 확인)              |
+| `delete-account`        | 계정과 모든 학습 기록 삭제                                                      |
+| `generate-similar`      | 쌍둥이 문제 (서버 템플릿, AI 없음): 수학 전 스킬·문법·전환어                    |
+| `refill-pool`           | 공용 독해 문제 풀 (AI 생성 + 독립 풀이 검증). 예약 실행과 학생 요청 둘 다       |
+| `generate-question`     | 개인 맞춤 AI 문제 (오개념 집중 등, 튜터 한도 1회)                               |
+| `translate-explanation` | 해설 번역 (문제+언어 단위 공용 캐시, 수식·숫자가 다르면 버림)                   |
+| `guardian-consent`      | 보호자 동의 메일 발송(학생)과 동의·거절 처리(보호자 웹 페이지, JWT 검증 끔)     |
 
 ```bash
 npx supabase functions deploy tutor-chat --use-api
 npx supabase functions deploy revenuecat-webhook --use-api --no-verify-jwt
 npx supabase functions deploy refill-pool --use-api
+npx supabase functions deploy translate-explanation --use-api
 npx supabase functions deploy guardian-consent --use-api --no-verify-jwt
 npx supabase secrets set ANTHROPIC_API_KEY=... REVENUECAT_WEBHOOK_SECRET=... POOL_CRON_SECRET=... \
   RESEND_API_KEY=... GUARDIAN_FROM_EMAIL='StudyPath <noreply@your-domain>' \
