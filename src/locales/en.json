@@ -187,7 +187,7 @@
     "daysLeft": "{{count}} days left · target {{score}}",
     "noTestDate": "No test date yet. Add one to get a countdown plan.",
     "editGoals": "Edit goals",
-    "howItWorks": "The plan puts your weakest skills first, alternates sections, and fits reviews and new questions into your daily study time. It updates as you practice.",
+    "howItWorks": "The plan picks skills that are worth the most points and still have room to grow, alternates sections, and gives each skill a few days of rest. It fits review and new questions into your daily time and updates as you practice.",
     "phase": {
       "foundation": "Build the foundation",
       "practice": "Targeted practice",
@@ -733,5 +733,14 @@
     "title": "Saved questions ({{count}})",
     "practiceAll": "Practice all",
     "remove": "Remove from saved"
+  },
+  "lesson": {
+    "title": "Concept",
+    "steps": "How to solve it",
+    "example": "Example",
+    "trap": "Common trap",
+    "practice": "Practice this skill",
+    "reviewSkill": "Review the concept: {{skill}}",
+    "beforeStart": "Read the concept first (2–3 min)"
   }
 }

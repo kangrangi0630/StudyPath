@@ -187,7 +187,7 @@
     "daysLeft": "距考试 {{count}} 天 · 目标 {{score}} 分",
     "noTestDate": "还没有考试日期。添加后会生成倒计时计划。",
     "editGoals": "修改目标",
-    "howItWorks": "计划会优先安排薄弱技能，交替安排不同部分，并在每日学习时间内分配复习和新题。随着练习不断更新。",
+    "howItWorks": "计划会优先选择分值高且仍有提升空间的技能，交替安排两个部分，并让练过的技能休息几天。它会在你每天的学习时间内分配复习和新题，并随着练习不断更新。",
     "phase": {
       "foundation": "打好基础",
       "practice": "针对性练习",
@@ -733,5 +733,14 @@
     "title": "已收藏的题目 ({{count}})",
     "practiceAll": "全部练习",
     "remove": "取消收藏"
+  },
+  "lesson": {
+    "title": "概念",
+    "steps": "解题步骤",
+    "example": "例题",
+    "trap": "常见陷阱",
+    "practice": "练习这个技能",
+    "reviewSkill": "复习概念：{{skill}}",
+    "beforeStart": "先读一下概念（2–3 分钟）"
   }
 }

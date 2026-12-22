@@ -187,7 +187,7 @@
     "daysLeft": "Còn {{count}} ngày · mục tiêu {{score}}",
     "noTestDate": "Chưa có ngày thi. Thêm ngày thi để có kế hoạch đếm ngược.",
     "editGoals": "Sửa mục tiêu",
-    "howItWorks": "Kế hoạch ưu tiên kỹ năng yếu, xen kẽ các phần và chia thời gian học mỗi ngày cho ôn tập và câu mới. Kế hoạch cập nhật khi bạn luyện tập.",
+    "howItWorks": "Kế hoạch ưu tiên các kỹ năng có nhiều điểm và còn có thể tiến bộ, luân phiên hai phần thi và cho mỗi kỹ năng nghỉ vài ngày. Kế hoạch chia thời gian mỗi ngày cho ôn tập và câu hỏi mới, và cập nhật khi bạn luyện tập.",
     "phase": {
       "foundation": "Xây nền tảng",
       "practice": "Luyện tập trọng tâm",
@@ -733,5 +733,14 @@
     "title": "Câu đã lưu ({{count}})",
     "practiceAll": "Luyện tất cả",
     "remove": "Bỏ lưu"
+  },
+  "lesson": {
+    "title": "Khái niệm",
+    "steps": "Các bước giải",
+    "example": "Ví dụ",
+    "trap": "Bẫy thường gặp",
+    "practice": "Luyện kỹ năng này",
+    "reviewSkill": "Ôn lại khái niệm: {{skill}}",
+    "beforeStart": "Đọc khái niệm trước (2–3 phút)"
   }
 }

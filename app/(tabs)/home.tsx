@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, Pressable, RefreshControl, Text, View } from 'react-native';
 
@@ -6,6 +7,7 @@ import { Button } from '@/components/Button';
 import { Card, Pill, Stat } from '@/components/Card';
 import { Appear, CountUp, GrowBar, PressScale, Pulse } from '@/components/motion';
 import { Icon, type IconName } from '@/components/Icon';
+import { LessonSheet } from '@/components/LessonSheet';
 import { Screen } from '@/components/Screen';
 import { NewBadgeCard, WeeklyReportCard } from '@/features/engagement/components';
 import { colors, shadow } from '@/components/theme';
@@ -118,6 +120,8 @@ function TodayHero() {
   const { t } = useTranslation();
   const router = useRouter();
   const { plan, isLoading } = useStudyPlan();
+  const language = useStudyLanguage();
+  const [lessonSkill, setLessonSkill] = useState<string | null>(null);
   if (isLoading) return <ActivityIndicator accessibilityLabel={t('common.loading')} />;
   if (!plan) return null;
   const today = plan.today;
@@ -165,10 +169,21 @@ function TodayHero() {
         <Stat onBrand value={today.vocabCards} label={t('home.statWords')} />
       </View>
       {today.focusSkillIds.length ? (
-        <View className="flex-row flex-wrap gap-2">
-          {today.focusSkillIds.map((id) => (
-            <Pill key={id} tone="onBrand" icon="bolt" label={examName(id)} />
-          ))}
+        <View className="gap-1">
+          <Text className="text-sm font-medium text-indigo-100">{t('lesson.beforeStart')}</Text>
+          <View className="flex-row flex-wrap gap-x-2">
+            {today.focusSkillIds.map((id) => (
+              <Pressable
+                key={id}
+                accessibilityRole="button"
+                accessibilityLabel={t('lesson.reviewSkill', { skill: examName(id) })}
+                onPress={() => setLessonSkill(id)}
+                className="min-h-touch justify-center active:opacity-70"
+              >
+                <Pill tone="onBrand" icon="lightbulb" label={examName(id)} />
+              </Pressable>
+            ))}
+          </View>
         </View>
       ) : null}
       {plan.daysLeft !== null ? (
@@ -210,6 +225,18 @@ function TodayHero() {
           </Text>
         </Pressable>
       ) : null}
+      <LessonSheet
+        skillId={lessonSkill}
+        language={language}
+        onClose={() => setLessonSkill(null)}
+        onPractice={() => {
+          const skillId = lessonSkill;
+          setLessonSkill(null);
+          if (skillId) {
+            router.push({ pathname: '/practice/session', params: { kind: 'skill', skillId } });
+          }
+        }}
+      />
     </Card>
   );
 }

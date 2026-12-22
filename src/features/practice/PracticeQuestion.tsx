@@ -8,6 +8,7 @@ import { Button } from '@/components/Button';
 import { CalculatorPanel, CalculatorSheet } from '@/components/CalculatorSheet';
 import { Pill } from '@/components/Card';
 import { Icon, type IconName } from '@/components/Icon';
+import { LessonSheet } from '@/components/LessonSheet';
 import { MathText } from '@/components/MathText';
 import { Feedback, haptic, PopIn } from '@/components/motion';
 import { colors } from '@/components/theme';
@@ -96,6 +97,7 @@ export function PracticeQuestion({
   const [lookup, setLookup] = useState<WordLookup | null>(null);
   const [report, setReport] = useState<ReportTarget | null>(null);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [lessonOpen, setLessonOpen] = useState(false);
   const [reasonOpen, setReasonOpen] = useState(false);
   const [calcOpen, setCalcOpen] = useState(false);
   // iPad: 수학 문제는 계산기를 문제 왼쪽에 붙여 둔다 (실제 시험 앱처럼). 버튼으로 접고 펼친다
@@ -196,6 +198,14 @@ export function PracticeQuestion({
 
   const footer = (
     <View className="gap-3">
+      {revealed && result && !result.is_correct ? (
+        <Button
+          variant="secondary"
+          icon="lightbulb"
+          label={t('lesson.reviewSkill', { skill: examName(question.skillId) })}
+          onPress={() => setLessonOpen(true)}
+        />
+      ) : null}
       {revealed && result && !result.is_correct ? (
         <MistakeReasonPicker attemptId={result.attempt_id} />
       ) : null}
@@ -315,6 +325,12 @@ export function PracticeQuestion({
               </Text>
             ) : null}
           </Pressable>
+          <ToolButton
+            icon="lightbulb"
+            label={t('lesson.title')}
+            active={lessonOpen}
+            onPress={() => setLessonOpen(true)}
+          />
           {!question.passage && !revealed ? (
             <ToolButton
               icon="text"
@@ -472,6 +488,11 @@ export function PracticeQuestion({
       ) : null}
       <WordSheet lookup={lookup} onClose={() => setLookup(null)} />
       <CalculatorSheet visible={calcOpen} onClose={() => setCalcOpen(false)} withReference />
+      <LessonSheet
+        skillId={lessonOpen ? question.skillId : null}
+        language={language}
+        onClose={() => setLessonOpen(false)}
+      />
       <ReportSheet target={report} onClose={() => setReport(null)} />
       <ReasoningSheet
         visible={reasonOpen}
