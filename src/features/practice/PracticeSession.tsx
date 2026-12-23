@@ -13,7 +13,15 @@ import { KeyboardSafe } from '@/components/KeyboardSafe';
 import { SessionHeader } from '@/components/SessionHeader';
 import { Appear, Confetti, CountUp, GrowBar, haptic, PopIn } from '@/components/motion';
 import { colors, shadow } from '@/components/theme';
-import { localDate } from '@/domain/dates';
+import {
+  type CustomScope,
+  inScope,
+  type LevelBand,
+  pickCustomItems,
+  repeatable,
+  timeBudgetMs,
+} from '@/domain/custom';
+import { type IsoDate, localDate } from '@/domain/dates';
 import { wantsVariant } from '@/domain/srs';
 import { useSavedQuestions } from '@/features/engagement/api';
 import { AiError, fetchReviewVariants, useGenerateMore } from '@/features/ai/api';
@@ -26,6 +34,7 @@ import {
   type TopUpRequest,
   similarItems,
 } from '@/domain/practice';
+import { pacingTargets } from '@/features/insights/api';
 import { useWaitingQuestionIds } from '@/features/offline/outbox';
 import { type QuestionOutcome, PracticeQuestion } from '@/features/practice/PracticeQuestion';
 import { dueRows, reviewQuestions, type ReviewRow, useReviewQueue } from '@/features/review/api';
@@ -42,7 +51,7 @@ import { track } from '@/lib/analytics';
 import { examName } from '@/lib/examNames';
 import { AI_ENABLED } from '@/lib/features';
 
-export type SessionKind = 'today' | 'section' | 'skill' | 'review' | 'ids';
+export type SessionKind = 'today' | 'section' | 'skill' | 'review' | 'ids' | 'custom';
 
 export type SessionParams = {
   kind: SessionKind;
@@ -51,7 +60,22 @@ export type SessionParams = {
   skillIds?: string[];
   ids?: string[];
   count?: number;
+  /** 직접 고르기: 도메인과 난이도 */
+  domainIds?: string[];
+  band?: LevelBand;
+  /** 실전 속도로 시간을 재고, 시간이 끝나면 세트를 마친다 */
+  timed?: boolean;
 };
+
+/** 이 세션이 다루는 문제의 범위 */
+function scopeOf(params: SessionParams): CustomScope {
+  if (params.kind === 'skill') return { skillIds: params.skillId ? [params.skillId] : [] };
+  if (params.kind === 'section') return { sectionId: params.sectionId };
+  if (params.kind === 'custom') {
+    return { sectionId: params.sectionId, domainIds: params.domainIds, band: params.band };
+  }
+  return {};
+}
 
 const DEFAULT_COUNT = 10;
 const REVIEW_COUNT = 20;
@@ -77,6 +101,7 @@ function buildQueue(
   reviewRows: readonly ReviewRow[],
   remaining: number | null,
   variants: ReadonlyMap<string, string>,
+  lastAnswered: ReadonlyMap<string, IsoDate>,
 ): Item[] {
   const byId = new Map(allQuestions.map((q) => [q.id, q]));
   const reviewById = new Map(reviewRows.map((r) => [r.question_id, r]));
@@ -99,6 +124,25 @@ function buildQueue(
   const count = remaining === null ? wanted : Math.min(wanted, remaining);
   const focus =
     params.kind === 'skill' && params.skillId ? [params.skillId] : (params.skillIds ?? []);
+  const scope = scopeOf(params);
+  // 새 문제가 모자라면 오래전에 푼 문제로 채운다 (복습이라 하루 한도에 들어가지 않는다)
+  const withRepeats = (fresh: readonly Question[]): Item[] => [
+    ...fresh.map((question) => ({ question, context: 'practice' as const })),
+    ...repeatable(
+      pool.filter((q) => inScope(q, scope)),
+      lastAnswered,
+      localDate(),
+    )
+      .slice(0, Math.max(0, wanted - fresh.length))
+      .map((question) => ({
+        question,
+        context: 'review' as const,
+        reviewRow: reviewById.get(question.id),
+      })),
+  ];
+  if (params.kind === 'custom') {
+    return withRepeats(pickCustomItems(pool, scope, { seen, mastery, count }));
+  }
   const picked = pickPracticeItems(pool, {
     seen,
     focusSkillIds: focus,
@@ -109,7 +153,7 @@ function buildQueue(
   // 스킬 연습은 그 스킬만
   const filtered =
     params.kind === 'skill' ? picked.filter((q) => q.skillId === params.skillId) : picked;
-  return filtered.map((question) => ({ question, context: 'practice' as const }));
+  return withRepeats(filtered);
 }
 
 /** 새 문제를 만들 수 있는 스킬: AI가 꺼져 있으면 서버 템플릿이 있는 스킬만 */
@@ -155,7 +199,10 @@ export function PracticeSession({ params }: { params: SessionParams }) {
       );
     }
     setRequests(
-      params.kind === 'review' || params.kind === 'ids' || remaining === 0
+      params.kind === 'review' ||
+        params.kind === 'ids' ||
+        params.kind === 'custom' ||
+        remaining === 0
         ? []
         : planTopUp(progress.pool, {
             seen: progress.data.seen,
@@ -168,7 +215,7 @@ export function PracticeSession({ params }: { params: SessionParams }) {
             supportsTwin: (id) => TWIN_SKILL_IDS.has(id),
             allowPool: AI_ENABLED,
             candidateSkillIds: listSkills(exam)
-              .filter((p) => params.kind !== 'section' || p.sectionId === params.sectionId)
+              .filter((p) => !params.sectionId || p.sectionId === params.sectionId)
               .map((p) => p.skill.id),
           }),
     );
@@ -227,29 +274,41 @@ export function PracticeSession({ params }: { params: SessionParams }) {
   const left = remainingNewQuestions(usage.data);
   const waitingNew = [...waiting].filter((id) => !progress.data?.seen.has(id)).length;
   const remaining = left === null ? null : Math.max(0, left - waitingNew);
+  const initialQueue = buildQueue(
+    params,
+    progress.pool,
+    progress.allQuestions,
+    seen,
+    progress.data.mastery,
+    review.data.filter((r) => !waiting.has(r.question_id)),
+    remaining,
+    variants,
+    progress.data.lastAnswered,
+  );
   return (
     <SessionRunner
       params={params}
       pool={progress.pool}
-      initialQueue={buildQueue(
-        params,
-        progress.pool,
-        progress.allQuestions,
-        seen,
-        progress.data.mastery,
-        review.data.filter((r) => !waiting.has(r.question_id)),
-        remaining,
-        variants,
-      )}
+      initialQueue={initialQueue}
       seen={seen}
       mastery={progress.data.mastery}
       weakestSkillId={weakestMakeable(
         listSkills(exam)
-          .filter((p) => params.kind !== 'section' || p.sectionId === params.sectionId)
+          .filter(
+            (p) =>
+              (!params.sectionId || p.sectionId === params.sectionId) &&
+              (!params.domainIds?.length || params.domainIds.includes(p.domainId)),
+          )
           .map((p) => p.skill.id),
         progress.data.mastery,
       )}
-      limitReachedAtStart={params.kind !== 'review' && params.kind !== 'ids' && remaining === 0}
+      limitReachedAtStart={
+        params.kind !== 'review' &&
+        params.kind !== 'ids' &&
+        remaining === 0 &&
+        // 직접 고르기는 한도를 다 써도 오래전에 푼 문제로 할 수 있다
+        (params.kind !== 'custom' || initialQueue.length === 0)
+      }
     />
   );
 }
@@ -286,6 +345,17 @@ function SessionRunner({
   const saved = useSavedQuestions();
   const [limitReached, setLimitReached] = useState(limitReachedAtStart);
   const [done, setDone] = useState(false);
+  // 시간제한: 답을 고르는 동안만 시간이 간다 (해설을 읽는 동안은 멈춘다)
+  const [budgetMs] = useState(() =>
+    params.timed
+      ? timeBudgetMs(
+          initialQueue.map((i) => i.question),
+          pacingTargets(exam),
+        )
+      : null,
+  );
+  const [timedOut, setTimedOut] = useState(false);
+  const usedMs = outcomes.reduce((sum, o) => sum + o.elapsedMs, 0);
   const generate = useGenerateMore();
 
   const exit = () => {
@@ -413,8 +483,9 @@ function SessionRunner({
     const ratio = total ? correct / total : 0;
     const totalMs = checked.reduce((sum, o) => sum + o.elapsedMs, 0);
     const wrongIds = checked.filter((o) => !o.correct).map((o) => o.questionId);
-    const headline =
-      total === 0
+    const headline = timedOut
+      ? t('custom.timeUpTitle')
+      : total === 0
         ? t('offline.allSaved')
         : ratio >= 0.8
           ? t('practice.summaryGreat')
@@ -448,6 +519,16 @@ function SessionRunner({
             </Appear>
           </View>
 
+          {budgetMs !== null ? (
+            <Text className="text-center text-base leading-6 text-neutral-600 dark:text-neutral-300">
+              {t(timedOut ? 'custom.timeUp' : 'custom.inTime', {
+                done: outcomes.length,
+                total: queue.length,
+                used: formatDuration(Math.min(usedMs, budgetMs)),
+                budget: formatDuration(budgetMs),
+              })}
+            </Text>
+          ) : null}
           {queuedCount > 0 ? (
             <Text className="text-center text-base leading-6 text-neutral-600 dark:text-neutral-300">
               {t('offline.pending', { count: queuedCount })}
@@ -591,13 +672,15 @@ function SessionRunner({
   const current = queue[index];
   const isLast = index === queue.length - 1;
 
+  const finish = () => {
+    if (params.kind === 'review') track('review_completed', { count: outcomes.length });
+    setDone(true);
+    haptic.success();
+    void invalidate();
+  };
   const next = () => {
-    if (isLast) {
-      if (params.kind === 'review') track('review_completed', { count: outcomes.length });
-      setDone(true);
-      haptic.success();
-      void invalidate();
-    } else setIndex(index + 1);
+    if (isLast) finish();
+    else setIndex(index + 1);
   };
 
   const similar = () => {
@@ -670,14 +753,21 @@ function SessionRunner({
             });
             if (saved.isSaved(id) !== on) saved.toggle(id);
           }}
+          timeLeftMs={budgetMs === null ? undefined : Math.max(0, budgetMs - usedMs)}
+          onTimeUp={() => {
+            setTimedOut(true);
+            finish();
+          }}
           onFinished={(o) => setOutcomes((prev) => [...prev, o])}
           onNext={next}
           onSimilar={
-            unseenSimilarExists
-              ? similar
-              : !AI_ENABLED && canMake(current.question.skillId)
-                ? aiSimilar
-                : undefined
+            budgetMs !== null
+              ? undefined
+              : unseenSimilarExists
+                ? similar
+                : !AI_ENABLED && canMake(current.question.skillId)
+                  ? aiSimilar
+                  : undefined
           }
           onAiSimilar={AI_ENABLED ? aiSimilar : undefined}
           aiBusy={generate.isPending}

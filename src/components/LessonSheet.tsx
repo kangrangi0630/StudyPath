@@ -1,10 +1,11 @@
-import { getLesson } from '@exam-content/lessons';
+import { getLesson, getSummary } from '@exam-content/lessons';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
+import { SkillSummary } from '@/components/SkillSummary';
 import { colors } from '@/components/theme';
 import { examEnglish, examName } from '@/lib/examNames';
 
@@ -68,6 +69,13 @@ export function LessonSheet({
               {lesson.walk}
             </Text>
           </View>
+
+          {skillId && getSummary(skillId, language).length > 0 ? (
+            <View className="gap-3">
+              <Heading label={t('lesson.mustKnow')} />
+              <SkillSummary skillIds={[skillId]} language={language} />
+            </View>
+          ) : null}
 
           <View className="flex-row gap-3 rounded-3xl bg-amber-50 p-5 dark:bg-amber-950">
             <Icon name="lightbulb" size={18} color={colors.warning} />

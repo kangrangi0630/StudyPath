@@ -131,6 +131,10 @@ export function useProgress(selected?: ExamDef) {
             trend: scoreTrend(responses, exam.sections, exam.score),
             mastery: new Map(estimate?.skills.map((s) => [s.skillId, s.mastery]) ?? []),
             seen: new Set(attempts.data.map((a) => a.question_id)),
+            /** 문제마다 마지막으로 푼 날 (기록은 오래된 순이라 뒤의 것이 남는다) */
+            lastAnswered: new Map(
+              attempts.data.map((a) => [a.question_id, localDate(new Date(a.created_at))]),
+            ),
           };
         })()
       : undefined;

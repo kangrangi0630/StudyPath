@@ -9,9 +9,13 @@ import { Card, Pill } from '@/components/Card';
 import { ExplanationBody } from '@/components/ExplanationBody';
 import { Icon } from '@/components/Icon';
 import { MathText } from '@/components/MathText';
-import { CountUp } from '@/components/motion';
-import { colors } from '@/components/theme';
+import { CountUp, GrowBar } from '@/components/motion';
+import { Panel, PanelRow, Section } from '@/components/Section';
+import { colors, sectionColor } from '@/components/theme';
 import { WindowControlsSpace } from '@/components/WindowControlsSpace';
+import { skillsToReview } from '@/domain/mock';
+import type { DomainSummary } from '@/domain/scoring';
+import { useLayout } from '@/hooks/useLayout';
 import { analyzePacing } from '@/domain/pacing';
 import { GistCard } from '@/features/guide/ReadingHelp';
 import { MistakeReasonPicker } from '@/features/insights/MistakeReasonPicker';
@@ -55,6 +59,11 @@ export default function MockResultScreen() {
     }),
     pacingTargets(exam),
   );
+  const answers = review.data.flatMap((r) => {
+    const q = byId.get(r.question_id);
+    return q ? [{ skillId: q.skillId, sectionId: q.sectionId, correct: r.is_correct }] : [];
+  });
+  const weakest = skillsToReview(answers);
   const missedIds = review.data.filter((r) => !r.is_correct).map((r) => r.question_id);
 
   return (
@@ -118,6 +127,29 @@ export default function MockResultScreen() {
           <Text className="text-xs text-indigo-100">{t('mock.approximate')}</Text>
         </Card>
 
+        {weakest.length > 0 ? (
+          <Section title={t('mock.studyNext')} caption={t('mock.studyNextBody')}>
+            <Panel>
+              {weakest.map((s) => (
+                <PanelRow
+                  key={s.skillId}
+                  icon="target"
+                  title={examName(s.skillId)}
+                  subtitle={t('mock.correctOf', { correct: s.correct, total: s.total })}
+                  onPress={() =>
+                    router.push({
+                      pathname: '/practice/session',
+                      params: { kind: 'skill', skillId: s.skillId },
+                    })
+                  }
+                />
+              ))}
+            </Panel>
+          </Section>
+        ) : null}
+
+        <DomainResults domains={result.domains} />
+
         <PacingCard pacing={pacing} />
 
         {missedIds.length > 0 ? (
@@ -167,6 +199,58 @@ export default function MockResultScreen() {
         })}
       </ScrollView>
     </SafeAreaView>
+  );
+}
+
+/** 분야마다 몇 개를 맞혔는지 막대로 */
+function DomainResults({ domains }: { domains: readonly DomainSummary[] }) {
+  const { t } = useTranslation();
+  const exam = useExam();
+  const { isSplit } = useLayout();
+  const sectionIds = exam.sections.map((s) => s.id);
+  if (domains.length === 0) return null;
+  return (
+    <Card icon="chart" title={t('mock.byDomain')}>
+      <View className={isSplit ? 'flex-row gap-8' : 'gap-5'}>
+        {exam.sections.map((section) => (
+          <View key={section.id} className={isSplit ? 'flex-1 gap-3' : 'gap-3'}>
+            <Text className="text-sm font-bold text-neutral-600 dark:text-neutral-300">
+              {examName(section.id)}
+            </Text>
+            {domains
+              .filter((d) => d.sectionId === section.id)
+              .map((d) => (
+                <View
+                  key={d.domainId}
+                  accessible
+                  accessibilityLabel={`${examName(d.domainId)}. ${t('mock.correctOf', {
+                    correct: d.correct,
+                    total: d.attempts,
+                  })}`}
+                  className="gap-1.5"
+                >
+                  <View className="flex-row justify-between gap-3">
+                    <Text className="flex-1 text-[15px] text-ink dark:text-white">
+                      {examName(d.domainId)}
+                    </Text>
+                    <Text
+                      style={{ fontVariant: ['tabular-nums'] }}
+                      className="text-[15px] font-bold text-ink dark:text-white"
+                    >
+                      {d.correct}/{d.attempts}
+                    </Text>
+                  </View>
+                  <GrowBar
+                    value={d.attempts ? d.correct / d.attempts : 0}
+                    color={sectionColor(section.id, sectionIds)}
+                    height={6}
+                  />
+                </View>
+              ))}
+          </View>
+        ))}
+      </View>
+    </Card>
   );
 }
 

@@ -642,7 +642,10 @@
     "breakOver": "休息结束",
     "breakLeft": "休息还剩 {{time}}",
     "breakBody": "像考试当天一样，让眼睛休息一下，喝点水。接下来是{{section}}。",
-    "breakEnd": "继续考试"
+    "breakEnd": "继续考试",
+    "studyNext": "接下来学什么",
+    "studyNextBody": "这是你在本次考试中错得最多的题型。点按即可阅读要点并练习。",
+    "byDomain": "各领域结果"
   },
   "tools": {
     "calculatorTitle": "计算器",
@@ -850,7 +853,14 @@
     "trap": "常见陷阱",
     "practice": "练习这个技能",
     "reviewSkill": "复习概念：{{skill}}",
-    "beforeStart": "先读一下概念（2–3 分钟）"
+    "beforeStart": "先读一下概念（2–3 分钟）",
+    "summaryTitle": "要点总结",
+    "summaryBody": "只收录考前需要记住的规则和公式。",
+    "summaryOf": "{{section}}总结",
+    "summaryCount": "需要记住的 {{count}} 点",
+    "mustKnow": "需要记住",
+    "rightExample": "正确的句子",
+    "wrongExample": "错误的句子"
   },
   "listening": {
     "play": "播放音频",
@@ -925,5 +935,27 @@
     "done": "已加入全部单词。继续复习以长期记忆。",
     "body": "每天用卡片学 10 个，会在 1、3、7、14、30 天后再次出现。",
     "failed": "无法加载单词。请检查网络连接后重试。"
+  },
+  "custom": {
+    "title": "自选练习",
+    "section": "部分",
+    "domain": "领域",
+    "level": "难度",
+    "count": "题数",
+    "all": "全部",
+    "band": {
+      "easy": "简单",
+      "medium": "中等",
+      "hard": "困难"
+    },
+    "timed": "按考试速度计时",
+    "timedBody": "按考试速度约{{minutes}}分钟。没有提示，阅读解析时计时会暂停。",
+    "available": "今天可做的新题 {{fresh}} 道 · 很久以前做过的题 {{old}} 道",
+    "none": "没有符合条件的题目，请扩大范围。",
+    "start": "开始 {{count}} 题",
+    "timeLeft": "剩余时间 {{time}}",
+    "timeUp": "你在{{budget}}内完成了{{total}}题中的{{done}}题。",
+    "inTime": "按时完成。共{{budget}}，用了{{used}}。",
+    "timeUpTitle": "时间到"
   }
 }

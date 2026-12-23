@@ -642,7 +642,10 @@
     "breakOver": "The break is over",
     "breakLeft": "{{time}} of break left",
     "breakBody": "Rest your eyes and drink some water, like on test day. Next: {{section}}.",
-    "breakEnd": "Continue the test"
+    "breakEnd": "Continue the test",
+    "studyNext": "What to study next",
+    "studyNextBody": "The question types you missed most on this test. Tap one to read the concept and practice.",
+    "byDomain": "Results by topic"
   },
   "tools": {
     "calculatorTitle": "Calculator",
@@ -850,7 +853,14 @@
     "trap": "Common trap",
     "practice": "Practice this skill",
     "reviewSkill": "Review the concept: {{skill}}",
-    "beforeStart": "Read the concept first (2–3 min)"
+    "beforeStart": "Read the concept first (2–3 min)",
+    "summaryTitle": "Quick review sheets",
+    "summaryBody": "Only the rules and formulas to know by heart before the test.",
+    "summaryOf": "{{section}} review sheet",
+    "summaryCount": "{{count}} things to remember",
+    "mustKnow": "Know by heart",
+    "rightExample": "Correct",
+    "wrongExample": "Incorrect"
   },
   "listening": {
     "play": "Play audio",
@@ -925,5 +935,27 @@
     "done": "You have added every word. Keep reviewing to remember them.",
     "body": "Learn 10 a day with cards. They come back after 1, 3, 7, 14, and 30 days.",
     "failed": "Could not load the words. Check your connection and try again."
+  },
+  "custom": {
+    "title": "Build your own set",
+    "section": "Section",
+    "domain": "Topic",
+    "level": "Difficulty",
+    "count": "Number of questions",
+    "all": "All",
+    "band": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "timed": "Test-pace timer",
+    "timedBody": "About {{minutes}} min at real test pace. No hints. The clock stops while you read explanations.",
+    "available": "{{fresh}} new questions left today · {{old}} answered long ago",
+    "none": "No questions match. Try a wider range.",
+    "start": "Start {{count}} questions",
+    "timeLeft": "Time left {{time}}",
+    "timeUp": "You answered {{done}} of {{total}} questions in {{budget}}.",
+    "inTime": "Finished in time. You used {{used}} of {{budget}}.",
+    "timeUpTitle": "Time is up"
   }
 }

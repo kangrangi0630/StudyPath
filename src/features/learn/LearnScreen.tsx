@@ -1,4 +1,5 @@
 import { listSkills } from '@exam-content/index';
+import { getSummary } from '@exam-content/lessons';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,6 +10,7 @@ import { Card, Pill } from '@/components/Card';
 import { LessonSheet } from '@/components/LessonSheet';
 import { Screen } from '@/components/Screen';
 import { Panel, PanelRow, Section } from '@/components/Section';
+import { SummarySheet } from '@/components/SummarySheet';
 import { skillPriorities } from '@/domain/priority';
 import { WEAK_MASTERY } from '@/domain/scoring';
 import { useExam, useProgress, useStudyLanguage } from '@/features/study/api';
@@ -24,8 +26,17 @@ export function LearnScreen() {
   const progress = useProgress();
   const { isSplit } = useLayout();
   const [skillId, setSkillId] = useState<string | null>(null);
+  const [summaryId, setSummaryId] = useState<string | null>(null);
   const mastery = progress.data?.mastery ?? new Map<string, number>();
   const first = skillPriorities(exam.sections, mastery, { limit: 1, rule: exam.score })[0];
+
+  const summaries = exam.sections.flatMap((section) => {
+    const count = section.domains
+      .flatMap((d) => d.skills)
+      .reduce((sum, skill) => sum + getSummary(skill.id, language).length, 0);
+    const isMath = section.tools?.includes('calculator') ?? false;
+    return count > 0 ? [{ id: section.id, count, isMath }] : [];
+  });
 
   return (
     <Screen wide title={t('basic.learnTab')} subtitle={t('basic.learnSubtitle')}>
@@ -45,6 +56,21 @@ export function LearnScreen() {
             onPress={() => setSkillId(first.skillId)}
           />
         </Card>
+      ) : null}
+      {summaries.length > 0 ? (
+        <Section title={t('lesson.summaryTitle')} caption={t('lesson.summaryBody')}>
+          <Panel columns={isSplit ? 2 : 1}>
+            {summaries.map((s) => (
+              <PanelRow
+                key={s.id}
+                icon={s.isMath ? 'math' : 'text'}
+                title={t('lesson.summaryOf', { section: examName(s.id) })}
+                subtitle={t('lesson.summaryCount', { count: s.count })}
+                onPress={() => setSummaryId(s.id)}
+              />
+            ))}
+          </Panel>
+        </Section>
       ) : null}
       {exam.sections.map((section) => (
         <Section key={section.id} title={examName(section.id)}>
@@ -70,6 +96,7 @@ export function LearnScreen() {
           </Panel>
         </Section>
       ))}
+      <SummarySheet sectionId={summaryId} language={language} onClose={() => setSummaryId(null)} />
       <LessonSheet
         skillId={skillId}
         language={language}

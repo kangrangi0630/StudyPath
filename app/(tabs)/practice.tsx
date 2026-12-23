@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -9,6 +10,7 @@ import { GrowBar, PressScale } from '@/components/motion';
 import { colors, sectionColor } from '@/components/theme';
 import { planMock } from '@/domain/mock';
 import { masteryLevel } from '@/domain/scoring';
+import { CustomPracticeSheet } from '@/features/practice/CustomPracticeSheet';
 import { remainingNewQuestions, useExam, useProgress, useUsage } from '@/features/study/api';
 import { useLayout } from '@/hooks/useLayout';
 import { examEnglish, examName } from '@/lib/examNames';
@@ -31,6 +33,7 @@ export default function PracticeScreen() {
   const seen = progress.data?.seen ?? new Set<string>();
   const sectionIds = exam.sections.map((s) => s.id);
   const mockPlan = pool.length > 0 ? planMock(exam.sections, pool, exam.mockStages) : null;
+  const [customOpen, setCustomOpen] = useState(false);
   const start = (params: Record<string, string>) =>
     router.push({ pathname: '/practice/session', params });
   const tileWidth = isWide ? '33.333%' : isSplit ? '50%' : '100%';
@@ -101,6 +104,12 @@ export default function PracticeScreen() {
 
         {/* ② 다른 방법: 영역만 · 복습 (알약 버튼 한 줄) */}
         <View className="flex-row flex-wrap gap-2">
+          <Chip
+            icon="target"
+            tint={colors.brand}
+            label={t('custom.title')}
+            onPress={() => setCustomOpen(true)}
+          />
           {exam.sections.map((section) => (
             <Chip
               key={section.id}
@@ -197,6 +206,14 @@ export default function PracticeScreen() {
           );
         })}
       </ScrollView>
+      <CustomPracticeSheet
+        visible={customOpen}
+        onClose={() => setCustomOpen(false)}
+        onStart={(params) => {
+          setCustomOpen(false);
+          start(params);
+        }}
+      />
     </SafeAreaView>
   );
 }

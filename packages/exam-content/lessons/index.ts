@@ -9,6 +9,7 @@ import { MORE_LESSONS_JA } from './more/ja';
 import { MORE_LESSONS_KO } from './more/ko';
 import { MORE_LESSONS_VI } from './more/vi';
 import { MORE_LESSONS_ZH_HANS } from './more/zh-Hans';
+import { SUMMARY, type SummaryItem, type SummaryLanguage } from './summary';
 import type { LessonDictionary, LessonText } from './types';
 import { LESSONS_VI } from './vi';
 import { LESSONS_ZH_HANS } from './zh-Hans';
@@ -72,4 +73,15 @@ export function getLesson(skillId: string, language: string): Lesson | null {
   const example = EXAMPLES[id];
   if (!text || !example) return null;
   return { ...text, example, language: lang, reviewed: !UNREVIEWED_LESSON_LANGUAGES.has(lang) };
+}
+
+export type SummaryLine = { text: string; formula?: string; right?: string; wrong?: string };
+
+/** 스킬의 총정리 (외워 둘 규칙과 공식). 외울 것이 없는 스킬은 빈 배열 */
+export function getSummary(skillId: string, language: string): SummaryLine[] {
+  const items: readonly SummaryItem[] = SUMMARY[LESSON_OF[skillId] ?? skillId] ?? [];
+  return items.map(({ text, ...rest }) => ({
+    ...rest,
+    text: text[language as SummaryLanguage] ?? text.en,
+  }));
 }

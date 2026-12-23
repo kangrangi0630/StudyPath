@@ -236,3 +236,44 @@ function compareRank(a: readonly number[], b: readonly number[]): number {
   }
   return 0;
 }
+
+export type SkillReview = {
+  skillId: string;
+  sectionId: string;
+  correct: number;
+  total: number;
+};
+
+/**
+ * 시험 뒤에 먼저 공부할 스킬: 틀린 문항이 많은 순, 같으면 정답률이 낮은 순.
+ * 문항 수가 시험 비중을 따르므로 틀린 개수가 곧 잃은 점수의 크기에 가깝다.
+ */
+export function skillsToReview(
+  responses: readonly { skillId: string; sectionId: string; correct: boolean }[],
+  limit = 3,
+): SkillReview[] {
+  const bySkill = new Map<string, SkillReview>();
+  for (const r of responses) {
+    const row = bySkill.get(r.skillId) ?? {
+      skillId: r.skillId,
+      sectionId: r.sectionId,
+      correct: 0,
+      total: 0,
+    };
+    bySkill.set(r.skillId, {
+      ...row,
+      correct: row.correct + (r.correct ? 1 : 0),
+      total: row.total + 1,
+    });
+  }
+  const missed = (s: SkillReview) => s.total - s.correct;
+  return [...bySkill.values()]
+    .filter((s) => missed(s) > 0)
+    .sort(
+      (a, b) =>
+        missed(b) - missed(a) ||
+        a.correct / a.total - b.correct / b.total ||
+        a.skillId.localeCompare(b.skillId),
+    )
+    .slice(0, limit);
+}

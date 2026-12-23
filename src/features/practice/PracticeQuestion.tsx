@@ -1,6 +1,6 @@
 import { listeningMode } from '@exam-content/index';
 import { useRouter } from 'expo-router';
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -77,6 +77,9 @@ type Props = {
   aiBusy?: boolean;
   onLimitReached: () => void;
   isLast: boolean;
+  /** 시간제한 연습: 이 문제를 시작할 때 남은 시간. 힌트 없이 풀고, 다 쓰면 onTimeUp */
+  timeLeftMs?: number;
+  onTimeUp?: () => void;
 };
 
 function formatElapsed(ms: number) {
@@ -98,7 +101,10 @@ export function PracticeQuestion({
   aiBusy,
   onLimitReached,
   isLast,
+  timeLeftMs,
+  onTimeUp,
 }: Props) {
+  const timed = timeLeftMs !== undefined;
   const { t } = useTranslation();
   const router = useRouter();
   const language = useStudyLanguage();
@@ -151,6 +157,8 @@ export function PracticeQuestion({
     return () => clearInterval(id);
   }, [phase]);
 
+  const left = timed ? Math.max(0, timeLeftMs - (now - startedAt)) : null;
+  const timeUp = left === 0 && (phase === 'answering' || phase === 'retry') && !submitting;
   const revealed = phase === 'revealed';
   const { base: explanation, localized } = useLocalizedExplanation(
     question.id,
@@ -168,7 +176,16 @@ export function PracticeQuestion({
   // 같은 문제를 다시 만났을 때 지난번 힌트 기록이 남지 않게
   useEffect(() => clearHints(question.id), [question.id]);
 
-  const submit = async () => {
+  const finishAsWrong = (elapsedMs: number) =>
+    onFinished({
+      questionId: question.id,
+      skillId: question.skillId,
+      correct: false,
+      firstTryCorrect: false,
+      elapsedMs,
+    });
+
+  const submit = async (atTimeUp = false) => {
     if (!answer.trim() || submitting) return;
     setSubmitting(true);
     setError(null);
@@ -184,6 +201,7 @@ export function PracticeQuestion({
         setEliminated((prev) => new Set(prev).add(answer));
         setAnswer('');
         setPhase('retry');
+        if (atTimeUp) finishAsWrong(Date.now() - startedAt);
       } else {
         setPhase('revealed');
         setHintOpen(false);
@@ -229,8 +247,25 @@ export function PracticeQuestion({
       } else setError(t('auth.genericError'));
     } finally {
       setSubmitting(false);
+      if (atTimeUp) onTimeUp?.();
     }
   };
+
+  // 시간이 끝나면 실제 시험처럼 골라 둔 답은 내고, 다시 풀던 문제는 오답으로 센 뒤 세트를 마친다
+  const ended = useRef(false);
+  useEffect(() => {
+    if (!timeUp || ended.current) return;
+    const id = setTimeout(() => {
+      ended.current = true;
+      if (phase === 'answering' && answer.trim()) {
+        void submit(true);
+        return;
+      }
+      if (phase === 'retry') finishAsWrong(Date.now() - startedAt);
+      onTimeUp?.();
+    }, 0);
+    return () => clearTimeout(id);
+  });
 
   const openTutor = (mode: 'hint' | 'explain', level?: number) => {
     // iPad(넓은 화면): 문제 오른쪽에 튜터 패널을 연다
@@ -413,18 +448,27 @@ export function PracticeQuestion({
             {timerVisible ? (
               <Text
                 style={{ fontVariant: ['tabular-nums'] }}
-                className="text-[15px] font-semibold text-neutral-600 dark:text-neutral-300"
+                accessibilityLabel={
+                  left === null ? undefined : t('custom.timeLeft', { time: formatElapsed(left) })
+                }
+                className={`text-[15px] font-semibold ${
+                  left !== null && left < 60_000
+                    ? 'text-red-600 dark:text-red-400'
+                    : 'text-neutral-600 dark:text-neutral-300'
+                }`}
               >
-                {formatElapsed(now - startedAt)}
+                {formatElapsed(left ?? now - startedAt)}
               </Text>
             ) : null}
           </Pressable>
-          <ToolButton
-            icon="lightbulb"
-            label={t('lesson.title')}
-            active={lessonOpen}
-            onPress={() => setLessonOpen(true)}
-          />
+          {timed && !revealed ? null : (
+            <ToolButton
+              icon="lightbulb"
+              label={t('lesson.title')}
+              active={lessonOpen}
+              onPress={() => setLessonOpen(true)}
+            />
+          )}
           {AI_ENABLED && !question.passage && !revealed ? (
             <ToolButton
               icon="text"
@@ -579,21 +623,23 @@ export function PracticeQuestion({
             </>
           ) : (
             <View className="flex-row gap-2">
-              <View className="flex-[0.9]">
-                <Button
-                  variant="secondary"
-                  size="lg"
-                  icon={AI_ENABLED && hintLevel >= 3 ? 'bubble' : 'lightbulb'}
-                  label={
-                    hintLevel < 3
-                      ? t('practice.hint', { level: hintLevel + 1 })
-                      : t(AI_ENABLED ? 'practice.askTutor' : 'basic.hintAgain')
-                  }
-                  onPress={
-                    hintLevel < 3 ? askHint : AI_ENABLED ? () => openTutor('hint', 3) : openHints
-                  }
-                />
-              </View>
+              {timed ? null : (
+                <View className="flex-[0.9]">
+                  <Button
+                    variant="secondary"
+                    size="lg"
+                    icon={AI_ENABLED && hintLevel >= 3 ? 'bubble' : 'lightbulb'}
+                    label={
+                      hintLevel < 3
+                        ? t('practice.hint', { level: hintLevel + 1 })
+                        : t(AI_ENABLED ? 'practice.askTutor' : 'basic.hintAgain')
+                    }
+                    onPress={
+                      hintLevel < 3 ? askHint : AI_ENABLED ? () => openTutor('hint', 3) : openHints
+                    }
+                  />
+                </View>
+              )}
               <View className="flex-[1.1]">
                 <Button
                   size="lg"

@@ -3,11 +3,12 @@ import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 
 import { LessonSheet } from '@/components/LessonSheet';
+import { LEVEL_BANDS, type LevelBand } from '@/domain/custom';
 import { WEAK_MASTERY } from '@/domain/scoring';
 import { PracticeSession, type SessionKind } from '@/features/practice/PracticeSession';
 import { useProgress, useStudyLanguage } from '@/features/study/api';
 
-const KINDS: SessionKind[] = ['today', 'section', 'skill', 'review', 'ids'];
+const KINDS: SessionKind[] = ['today', 'section', 'skill', 'review', 'ids', 'custom'];
 
 export default function PracticeSessionScreen() {
   const params = useLocalSearchParams<{
@@ -17,6 +18,9 @@ export default function PracticeSessionScreen() {
     skillIds?: string;
     ids?: string;
     count?: string;
+    domainIds?: string;
+    band?: string;
+    timed?: string;
   }>();
   const kind = KINDS.includes(params.kind as SessionKind) ? (params.kind as SessionKind) : 'today';
   const split = (v?: string) => (v ? v.split(',').filter(Boolean) : undefined);
@@ -31,6 +35,9 @@ export default function PracticeSessionScreen() {
           skillId: params.skillId,
           skillIds: split(params.skillIds),
           ids: split(params.ids),
+          domainIds: split(params.domainIds),
+          band: params.band && params.band in LEVEL_BANDS ? (params.band as LevelBand) : undefined,
+          timed: params.timed === '1',
           count: count && count > 0 && count <= 50 ? count : undefined,
         }}
       />

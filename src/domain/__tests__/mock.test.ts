@@ -8,6 +8,7 @@ import {
   routeModule2,
   scoreMock,
   secondsPerQuestion,
+  skillsToReview,
   timeLeftMs,
 } from '../mock';
 
@@ -159,5 +160,28 @@ describe('scoreMock', () => {
     );
     expect(high.sections[0].score.estimate).toBeGreaterThan(low.sections[0].score.estimate);
     expect(low.sections).toHaveLength(1);
+  });
+});
+
+describe('skillsToReview', () => {
+  const answers = (skillId: string, right: number, wrong: number) =>
+    Array.from({ length: right + wrong }, (_, i) => ({
+      skillId,
+      sectionId: 'rw',
+      correct: i < right,
+    }));
+  it('틀린 문항이 많은 순, 같으면 정답률이 낮은 순. 다 맞힌 스킬은 뺀다', () => {
+    const rows = skillsToReview([
+      ...answers('a', 5, 2),
+      ...answers('b', 0, 2),
+      ...answers('c', 1, 4),
+      ...answers('d', 3, 0),
+      ...answers('e', 9, 1),
+    ]);
+    expect(rows.map((r) => r.skillId)).toEqual(['c', 'b', 'a']);
+    expect(rows[0]).toMatchObject({ correct: 1, total: 5 });
+  });
+  it('모두 맞히면 비어 있다', () => {
+    expect(skillsToReview(answers('a', 3, 0))).toEqual([]);
   });
 });

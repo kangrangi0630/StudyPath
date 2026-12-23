@@ -642,7 +642,10 @@
     "breakOver": "Hết giờ nghỉ",
     "breakLeft": "Còn {{time}} giờ nghỉ",
     "breakBody": "Hãy cho mắt nghỉ và uống nước như trong ngày thi. Tiếp theo: {{section}}.",
-    "breakEnd": "Tiếp tục bài thi"
+    "breakEnd": "Tiếp tục bài thi",
+    "studyNext": "Nên học gì tiếp",
+    "studyNextBody": "Đây là các dạng câu bạn sai nhiều nhất trong bài thi này. Chạm để đọc khái niệm và luyện tập.",
+    "byDomain": "Kết quả theo chủ đề"
   },
   "tools": {
     "calculatorTitle": "Máy tính",
@@ -850,7 +853,14 @@
     "trap": "Bẫy thường gặp",
     "practice": "Luyện kỹ năng này",
     "reviewSkill": "Ôn lại khái niệm: {{skill}}",
-    "beforeStart": "Đọc khái niệm trước (2–3 phút)"
+    "beforeStart": "Đọc khái niệm trước (2–3 phút)",
+    "summaryTitle": "Tổng hợp nhanh",
+    "summaryBody": "Chỉ gồm các quy tắc và công thức cần thuộc trước kỳ thi.",
+    "summaryOf": "Tổng hợp {{section}}",
+    "summaryCount": "{{count}} điều cần nhớ",
+    "mustKnow": "Cần thuộc",
+    "rightExample": "Câu đúng",
+    "wrongExample": "Câu sai"
   },
   "listening": {
     "play": "Phát âm thanh",
@@ -925,5 +935,27 @@
     "done": "Bạn đã thêm tất cả các từ. Hãy tiếp tục ôn tập để nhớ lâu.",
     "body": "Học 10 từ mỗi ngày bằng thẻ. Chúng sẽ quay lại sau 1, 3, 7, 14 và 30 ngày.",
     "failed": "Không tải được từ vựng. Hãy kiểm tra kết nối và thử lại."
+  },
+  "custom": {
+    "title": "Tự chọn bài",
+    "section": "Phần thi",
+    "domain": "Chủ đề",
+    "level": "Độ khó",
+    "count": "Số câu hỏi",
+    "all": "Tất cả",
+    "band": {
+      "easy": "Dễ",
+      "medium": "Vừa",
+      "hard": "Khó"
+    },
+    "timed": "Giới hạn giờ như thi thật",
+    "timedBody": "Khoảng {{minutes}} phút theo tốc độ thi thật. Không có gợi ý. Đồng hồ dừng khi bạn đọc lời giải.",
+    "available": "Hôm nay còn {{fresh}} câu mới · {{old}} câu đã làm từ lâu",
+    "none": "Không có câu hỏi phù hợp. Hãy mở rộng phạm vi.",
+    "start": "Bắt đầu {{count}} câu",
+    "timeLeft": "Còn lại {{time}}",
+    "timeUp": "Bạn đã làm {{done}}/{{total}} câu trong {{budget}}.",
+    "inTime": "Hoàn thành đúng giờ. Bạn dùng {{used}} trong {{budget}}.",
+    "timeUpTitle": "Hết giờ"
   }
 }

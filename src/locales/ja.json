@@ -642,7 +642,10 @@
     "breakOver": "休憩が終わりました",
     "breakLeft": "休憩の残り {{time}}",
     "breakBody": "本番と同じように目を休めて、水を飲みましょう。次は{{section}}です。",
-    "breakEnd": "テストを続ける"
+    "breakEnd": "テストを続ける",
+    "studyNext": "次に勉強すること",
+    "studyNextBody": "このテストで最も間違えたタイプです。タップすると要点を読んで練習できます。",
+    "byDomain": "分野別の結果"
   },
   "tools": {
     "calculatorTitle": "電卓",
@@ -850,7 +853,14 @@
     "trap": "よくある落とし穴",
     "practice": "このスキルを練習する",
     "reviewSkill": "考え方を復習：{{skill}}",
-    "beforeStart": "まず考え方を読みましょう（2〜3分）"
+    "beforeStart": "まず考え方を読みましょう（2〜3分）",
+    "summaryTitle": "まとめシート",
+    "summaryBody": "試験前に覚えておく規則と公式だけを集めました。",
+    "summaryOf": "{{section}}のまとめ",
+    "summaryCount": "覚えること {{count}}個",
+    "mustKnow": "覚えておくこと",
+    "rightExample": "正しい文",
+    "wrongExample": "間違った文"
   },
   "listening": {
     "play": "音声を再生",
@@ -925,5 +935,27 @@
     "done": "用意された単語をすべて追加しました。復習で定着させましょう。",
     "body": "1日10語ずつカードで覚えると、1・3・7・14・30日後にまた出ます。",
     "failed": "単語を読み込めませんでした。接続を確認してもう一度お試しください。"
+  },
+  "custom": {
+    "title": "自分で選ぶ",
+    "section": "セクション",
+    "domain": "分野",
+    "level": "難易度",
+    "count": "問題数",
+    "all": "すべて",
+    "band": {
+      "easy": "やさしい",
+      "medium": "ふつう",
+      "hard": "難しい"
+    },
+    "timed": "本番ペースの制限時間",
+    "timedBody": "本番と同じペースで約{{minutes}}分です。ヒントなしで解き、解説を読む間は時計が止まります。",
+    "available": "今日解ける新しい問題 {{fresh}}問 · 以前に解いた問題 {{old}}問",
+    "none": "条件に合う問題がありません。範囲を広げてください。",
+    "start": "{{count}}問を始める",
+    "timeLeft": "残り時間 {{time}}",
+    "timeUp": "{{budget}}で{{total}}問中{{done}}問を解きました。",
+    "inTime": "時間内に終わりました。{{budget}}のうち{{used}}を使いました。",
+    "timeUpTitle": "時間切れです"
   }
 }
