@@ -32,7 +32,7 @@ K Text 2는 잉크가 적은 카드를 고르는 벌도 수를 세는 것처럼 
 = 노르빅의 얼음 동굴은 녹고 있고, / 방문객도 그 원인의 하나이다. / 한 무리가 들어갈 때마다 안의 공기가 따뜻해진다. / 동굴을 아끼는 가장 좋은 방법은 / 밖에 머무는 것이다
 w cave=동굴; shrink=줄어들다; melt=녹다; visitor=방문객; respect=아끼다, 존중하다
 ? Based on the texts, how would the author of Text 2 most likely respond to the advice in Text 1?
-A By saying that the caves are not actually shrinking #ignores-qualifier ~ Text 2도 동굴이 녹고 있다고 해요.
+A By saying that the caves are not actually shrinking as quickly as people think #ignores-qualifier ~ Text 2도 동굴이 녹고 있다고 해요.
 B By saying that the caves are not beautiful enough to visit ~ 아름다움은 말하지 않아요.
 *C By saying that following the advice would make the problem worse
 D By saying that visitors should come in winter instead ~ 겨울에 오라는 말은 없고, 밖에 머물라고 해요.
@@ -74,7 +74,7 @@ w comet=혜성; terrify=겁에 질리게 하다; attendance=참석자 수; diary
 ? Based on the texts, the author of Text 2 would most likely agree with Vail about which statement?
 A The comet frightened most people in Lorne. #merges-texts ~ 베일만의 해석이에요. Text 2는 호기심을 들어요.
 B Church records from 1682 are inaccurate. ~ 어느 글도 기록이 틀렸다고 하지 않아요.
-C People in Lorne did not know what a comet was. ~ 사람들이 무엇을 알았는지는 나오지 않아요.
+C People in Lorne went to church because they did not know what a comet was. ~ 사람들이 무엇을 알았는지는 나오지 않아요.
 *D More people than usual went to the church while the comet was visible.
 g 교회에 사람이 늘었다는 사실에는 동의하지만, 그 까닭을 두려움이 아니라 호기심으로 봐요.
 E Text 2 does not deny that attendance rose; it explains the full church differently, through curiosity. Both accept the rise and disagree about the cause.
@@ -112,10 +112,10 @@ K Text 2는 진짜 작가가 빠져 있어도 프로그램이 "the list"에서 �
 = 연구자들은 자원자들에게 두 종류의 빵을 주었다 / 어느 것이 어느 것인지 말하지 않고. / 하나는 네 시간 동안 부풀린 것이고 / 다른 하나는 스물네 시간 동안이었다. / 자원자들은 두 번째 빵을 먹은 뒤 속이 덜 불편했다고 했다, / 천연 발효종으로 만들었든 포장된 효모로 만들었든
 w starter=발효종; digest=소화하다; yeast=효모; rise=부풀다; volunteer=자원자; stomach=위, 속
 ? Based on the texts, how do the findings in Text 2 relate to the bakers' explanation in Text 1?
-A They show that packaged yeast is healthier than natural starter. ~ 두 가지의 결과가 같았으니 어느 쪽이 낫다고 할 수 없어요.
+A They show that bread made with packaged yeast is healthier than bread made with natural starter. ~ 두 가지의 결과가 같았으니 어느 쪽이 낫다고 할 수 없어요.
 *B They support the idea that slow rising helps, but not the idea that natural starter is needed.
-C They show that rising time has no effect on digestion. #ignores-qualifier ~ 오래 부풀린 빵이 속에 더 편했으니 시간은 영향이 있어요.
-D They support every part of what the bakers have said. #merges-texts ~ 효모로 만든 빵도 같은 결과였으니 발효종이 꼭 필요하지는 않아요.
+C They show that the time bread spends rising has no effect at all on how easy the bread is to digest. #ignores-qualifier ~ 오래 부풀린 빵이 속에 더 편했으니 시간은 영향이 있어요.
+D They support every part of what the bakers have said about natural starter, slow rising, and digestion. #merges-texts ~ 효모로 만든 빵도 같은 결과였으니 발효종이 꼭 필요하지는 않아요.
 g 속이 편한 까닭은 천연 발효종이 아니라 오래 부풀리는 시간일 수 있어요.
 E The longer rise led to fewer problems, which fits the bakers' point about a slow rise. But it did not matter which starter was used, so the finding does not support the claim about natural starter.
 K 오래 부풀린 빵이 문제가 적었으니 천천히 부푸는 것에 대한 제빵사들의 말과 맞아요. 하지만 어떤 발효종을 썼는지는 상관없었으므로, 천연 발효종에 대한 주장은 뒷받침하지 않아요.
@@ -132,8 +132,8 @@ K 오래 부풀린 빵이 문제가 적었으니 천천히 부푸는 것에 대�
 = 일상의 물건에는 / 쉬움이 올바른 목표다. / 하지만 투표 기계나 약병은 / 때로 우리를 늦추어야 한다. / 열기 힘든 뚜껑은 / 아이들의 목숨을 구해 왔다. / 디자이너는 물어야 한다 / 어떤 행동이 쉬운지뿐 아니라 / 쉬워야 하는지도
 w invisible=눈에 보이지 않는; user=사용자; ease=쉬움; vote=투표하다; cap=뚜껑; effort=힘, 노력
 ? Which choice best describes the view of the author of Text 2 toward the principle in Text 1?
-A Full rejection, because easy objects are always dangerous #ignores-qualifier ~ 일상의 물건에는 쉬움이 맞다고 인정해요.
-B Full agreement, because users should never have to think #merges-texts ~ 때로는 늦추어야 한다고 하니 완전히 동의하지 않아요.
+A Full rejection, because objects that are easy to use are always dangerous to someone #ignores-qualifier ~ 일상의 물건에는 쉬움이 맞다고 인정해요.
+B Full agreement, because the users of any object should never have to stop and think #merges-texts ~ 때로는 늦추어야 한다고 하니 완전히 동의하지 않아요.
 C Confusion, because the principle is not clearly stated ~ 원칙이 불분명하다는 말은 없어요.
 *D Partial agreement, because the principle suits some objects but not others
 g 쉬운 디자인은 대체로 좋지만, 약병처럼 일부러 어렵게 만들어야 할 물건도 있어요.
@@ -153,9 +153,9 @@ K Text 2는 일상의 물건에는 쉬움이 "is the right goal"이라고 하면
 w dance hall=무도장; dockworker=부두 노동자; banker=은행가; ticket=표; surviving=남아 있는; newspaper=신문
 ? Based on the texts, what does the information in Text 2 suggest about the photographs mentioned in Text 1?
 *A They may show only the part of the evening when both groups were present.
-B They were probably taken after nine o'clock. ~ 신문은 여덟 시에 마감했으니 사진은 그 전에 찍혔을 거예요.
+B They were probably taken after nine o'clock, once the holders of cheap tickets had left. ~ 신문은 여덟 시에 마감했으니 사진은 그 전에 찍혔을 거예요.
 C They show people who had not bought tickets. ~ 표를 사지 않은 사람 이야기는 없어요.
-D They prove that rich and poor paid the same price. #merges-texts ~ 표값은 두 가지였어요.
+D They prove that rich and poor visitors to the dance halls paid the same price for a ticket. #merges-texts ~ 표값은 두 가지였어요.
 g 신문 사진은 이른 저녁에 찍혀서, 아홉 시 뒤에 갈라진 모습은 담지 못했을 수 있어요.
 E Newspapers closed at eight, so their photographs were taken before nine, when holders of the cheaper ticket had to stop dancing. The pictures may therefore miss the later hours, when the groups were separated.
 K 신문은 여덟 시에 마감했으므로 사진은 싼 표를 산 사람이 춤을 멈춰야 하는 아홉 시 전에 찍혔어요. 그래서 두 무리가 갈라진 늦은 시간은 사진에 없을 수 있어요.
@@ -174,7 +174,7 @@ w eruption=분화; earthquake=지진; triple=세 배가 되다; instrument=기�
 ? Based on the texts, the information in Text 2 most directly challenges Idris's assumption that
 A Mount Kerem erupted in 1893. ~ 1893년의 분화는 의심받지 않아요.
 B small earthquakes can happen before an eruption. ~ 분화 전에 지진이 있을 수 있다는 점은 다루지 않아요.
-C instruments on Mount Kerem are working correctly. ~ 기구가 고장 났다는 말은 없어요. 수가 늘었을 뿐이에요.
+C the instruments that were placed on Mount Kerem after 2018 are working correctly. ~ 기구가 고장 났다는 말은 없어요. 수가 늘었을 뿐이에요.
 *D the rise in recorded earthquakes reflects a real rise in earthquakes.
 g 지진이 늘어난 것이 아니라 기구가 늘어 더 많이 기록된 것일 수 있어요.
 E Idris treats the tripled count as a real change in the mountain. Text 2 shows that the number of instruments grew at the same time, so the count could rise without more earthquakes.
@@ -214,8 +214,8 @@ w wolf=늑대; pack=무리; captive=갇힌; pen=우리; offspring=새끼; rare=�
 ? Based on the texts, what would the author of Text 2 most likely say about the picture of wolf behavior described in Text 1?
 A It is accurate for wild packs but not for captive ones. #merges-texts ~ 거꾸로예요. 이 모습은 갇힌 늑대에게서 나왔어요.
 *B It reflects unusual conditions rather than the way packs normally form.
-C It shows that wolves in families fight more than strangers do. ~ 가족 무리에서는 싸움이 드물다고 해요.
-D It was based on careful study of parents and their young. ~ 서로 모르는 늑대를 한 우리에 넣은 연구였어요.
+C It shows that wolves living in families fight more often than wolves that are strangers do. ~ 가족 무리에서는 싸움이 드물다고 해요.
+D It was based on careful, long-term study of wolf parents living with their young. ~ 서로 모르는 늑대를 한 우리에 넣은 연구였어요.
 g 싸워서 우두머리가 된다는 모습은 갇힌 낯선 늑대들의 것이고, 야생의 무리는 가족이에요.
 E The old picture came from strangers placed together in a pen. Text 2 says wild packs are families led by parents, with few fights. So the picture reflects an unusual situation.
 K 예전 모습은 한 우리에 넣어진 서로 낯선 늑대에게서 나왔어요. Text 2는 야생의 무리가 부모가 이끄는 가족이고 싸움이 드물다고 해요. 그러니 그 모습은 특별한 조건을 반영한 거예요.
@@ -232,8 +232,8 @@ K 예전 모습은 한 우리에 넣어진 서로 낯선 늑대에게서 나왔�
 = 휴일이 많은 나라는 / 이미 그것을 감당할 만큼 부유할지도 모른다. / 휴일을 늘리면 어떻게 되는지 알려면 / 같은 나라를 지켜보아야 한다 / 바꾸기 전과 후에. / 오스터란트가 2004년에 휴일 사흘을 늘렸을 때 / 생산량은 이 년 동안 조금 줄었다가 / 회복되었다
 w public holiday=공휴일; produce=생산하다; afford=감당하다; output=생산량; slightly=조금; recover=회복하다
 ? Based on the texts, the author of Text 2 would most likely criticize Lomax for
-A studying only one country for a short time. ~ 로맥스는 여러 나라를 견주었어요. 한 나라를 지켜본 것은 Text 2의 방법이에요.
-B claiming that holidays always reduce output. #merges-texts ~ 로맥스는 줄지 않는다고 했어요.
+A studying only one country for a short time instead of comparing it with many others. ~ 로맥스는 여러 나라를 견주었어요. 한 나라를 지켜본 것은 Text 2의 방법이에요.
+B claiming that adding public holidays always reduces what a country is able to produce. #merges-texts ~ 로맥스는 줄지 않는다고 했어요.
 C ignoring the opinions of workers. ~ 노동자의 의견은 나오지 않아요.
 *D comparing different countries instead of following one country through a change.
 g 휴일의 효과를 알려면 여러 나라를 비교하지 말고 한 나라의 전과 후를 보아야 한다고 해요.
@@ -272,10 +272,10 @@ K Text 2는 되풀이한 수리에 새 다리의 두 배가 든 사례를 들어
 = 홀트의 공책은 정직하다 / 그녀가 적은 것에 대해서는, / 그리고 거의 말이 없다 / 적지 않은 것에 대해서는. / 한 편지에서 그녀는 지나가는 말로 / 노래는 '굳이 다루지 않았다'고 한다 / 유랑 극단에서 배운. / 마을 사람들은, 이제 우리가 알기로, / 그 노래들을 가장 좋아했다
 w collect=모으다; evidence=증거; villager=마을 사람; notebook=공책; silent=말이 없는; in passing=지나가는 말로
 ? Based on the texts, how would the author of Text 2 most likely respond to the claim about Holt's collection in Text 1?
-A The collection is unreliable because Holt changed the words she heard. #ignores-qualifier ~ 적은 것에 대해서는 정직하다고 해요.
-B The collection is valuable because it includes songs from traveling shows. ~ 홀트는 그런 노래를 뺐어요.
+A The collection is unreliable because Holt often changed the words she heard before writing them down. #ignores-qualifier ~ 적은 것에 대해서는 정직하다고 해요.
+B The collection is valuable because it includes the traveling-show songs that villagers loved best of all. ~ 홀트는 그런 노래를 뺐어요.
 *C The collection is accurate in what it includes but misleading about what villagers sang overall.
-D The collection is unimportant because villagers rarely sang. ~ 마을 사람들은 유랑 극단의 노래를 아주 좋아했어요.
+D The collection is unimportant because mountain villagers rarely sang and knew only a small number of songs. ~ 마을 사람들은 유랑 극단의 노래를 아주 좋아했어요.
 g 홀트가 적은 노래는 정확하지만, 마을 사람들이 가장 좋아한 노래는 빠져 있어요.
 E Text 2 calls the notebooks "honest" about what Holt wrote but says she left out the songs villagers loved best. So the collection is accurate yet gives an incomplete, misleading picture.
 K Text 2는 홀트가 적은 것에 대해서는 "honest"라고 하지만, 마을 사람들이 가장 좋아한 노래를 뺐다고 해요. 그러니 정확하지만 전체 모습을 잘못 알게 할 수 있어요.

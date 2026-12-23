@@ -31,9 +31,9 @@ K 굵은 문장은 이 자국이라는 물리적 사실을 말하는데, 이것�
 = 타리크 나세르의 회고록을 평한 사람들은 / 빠진 세월을 결점이라고 불렀다, / 책이 1971년에서 1979년으로 건너뛴다는 것이다 / 설명 한마디 없이. / 하지만 그 쪽을 생각해 보라 / 건너뛰는 일이 일어나는. / 나세르는 현관문을 잠그는 모습을 그리고, / 다음 문장은 낯선 사람이 그 문을 여는 모습을 그린다. / 그 사이에 일어난 일은 / 잊힌 것이 아니라, / 말하기를 거부당한 것이다
 w memoir=회고록; flaw=결점; explanation=설명; occur=일어나다; stranger=낯선 사람; refuse=거부하다
 ? !purpose
-A To summarize the events of Nasser's life from 1971 to 1979 ~ 그 시기의 일은 책에도 이 글에도 나오지 않아요.
+A To summarize the main events of Nasser's life between the years 1971 and 1979 ~ 그 시기의 일은 책에도 이 글에도 나오지 않아요.
 B To agree with reviewers that the memoir is incomplete #misreads-stance ~ 글쓴이는 "But"으로 평론가들과 다른 의견을 내요.
-C To explain why Nasser decided to leave his home ~ 집을 떠난 이유는 말하지 않아요.
+C To explain why Nasser decided to lock his front door and leave his home for good ~ 집을 떠난 이유는 말하지 않아요.
 *D To argue that a feature seen as a mistake is a deliberate choice
 g 회고록에서 빠진 세월은 실수가 아니라 작가가 일부러 말하지 않은 것이라고 주장해요.
 E Reviewers call the gap a flaw, but the author points to the careful wording around the jump and says the events are "refused," not forgotten. The purpose is to argue that the gap is deliberate.
@@ -47,7 +47,7 @@ w install=설치하다; giant=거대한; mirror=거울; square=광장; gather=�
 *A It describes a difficulty and then explains how a town responded to it.
 B It describes an invention and then lists its disadvantages. #misreads-stance ~ 단점은 나오지 않아요.
 C It compares winter in two cities. ~ 도시는 하나만 나와요.
-D It gives the history of a town from its founding to today. ~ 마을이 세워진 때부터의 역사는 나오지 않아요.
+D It gives the history of a northern town from its founding in the mountains to today. ~ 마을이 세워진 때부터의 역사는 나오지 않아요.
 g 겨울에 햇빛이 부족한 마을이 거울을 달아 광장에 빛을 보냈어요.
 E The first sentence gives the difficulty, very little winter sunlight. The rest explains the response: mirrors that send light to the square.
 K 첫 문장은 겨울에 햇빛이 아주 적다는 어려움을 말해요. 나머지는 거울로 광장에 빛을 보낸 대응을 설명해요.
@@ -57,8 +57,8 @@ K 첫 문장은 겨울에 햇빛이 아주 적다는 어려움을 말해요. 나
 = 물리학자 하나 돌레잘은 때때로 묘사된다 / 자기 이름이 붙은 효과를 발견한 사람으로. / 1954년의 편지에서 / 그녀는 다르게 설명했다. / 그 효과는, 그녀의 글에 따르면, / 적어도 세 명의 이전 과학자의 공책에 나타났고, / 저마다 그것에 줄을 그어 지웠다 / 측정 오류라고. / 자신이 한 일은 / 줄 긋기를 그만둔 것이었다
 w physicist=물리학자; discover=발견하다; account=설명; cross out=줄을 그어 지우다; measuring error=측정 오류; contribution=기여
 ? Which choice best describes the function of the last sentence in the text as a whole?
-A It admits that Doležal's measurements contained errors. #misreads-stance ~ 오류라고 본 것은 이전 과학자들이고, 돌레잘은 그 판단이 틀렸다고 봤어요.
-B It accuses earlier scientists of hiding their results. ~ 숨긴 것이 아니라 오류로 여겨 지웠다고 해요.
+A It admits that the measurements Doležal had taken in 1954 contained errors that she never corrected. #misreads-stance ~ 오류라고 본 것은 이전 과학자들이고, 돌레잘은 그 판단이 틀렸다고 봤어요.
+B It accuses at least three earlier scientists of hiding their results from Doležal and from the public. ~ 숨긴 것이 아니라 오류로 여겨 지웠다고 해요.
 *C It sums up what Doležal believed set her apart from those who saw the effect before her.
 D It explains how the effect works. #content-vs-function ~ 효과의 원리는 나오지 않아요.
 g 돌레잘은 자신이 효과를 처음 본 것이 아니라, 처음으로 무시하지 않은 사람이라고 말했어요.
@@ -113,7 +113,7 @@ K 첫 문장은 솔깃한 생각을 말해요. 굵은 문장은 "But"으로 시�
 w board=널빤지; gull=갈매기; pier=부두; stamp=도장; signature=서명; neat=깔끔한
 ? !purpose
 A To explain how Jonah learned to build boats ~ 배 만들기를 배운 과정은 나오지 않아요.
-B To show that Jonah does not trust the man who brought the letter #misreads-stance ~ 남자를 의심한다는 말은 없어요.
+B To show that Jonah does not trust the well-dressed man who has just brought the letter to him #misreads-stance ~ 남자를 의심한다는 말은 없어요.
 C To describe the weather on the day a letter arrived #content-vs-function ~ 폭풍은 조나가 아는 것의 예일 뿐, 그날의 날씨가 아니에요.
 *D To contrast Jonah's skill in one kind of knowledge with his difficulty in another
 g 조나는 나무와 날씨는 잘 읽지만, 손에 든 편지는 읽지 못해요.
@@ -125,10 +125,10 @@ K 조나는 나무와 날씨는 쉽게 알아보지만, 편지에 대해서는 �
 = 어떤 식물은 이웃에게 위험을 알린다. / 애벌레가 산쑥의 잎을 갉아 먹으면 / 그 식물은 특정한 화학 물질을 공기 중에 내보낸다. / 이 물질을 받은 근처 식물은 / 물질을 만들기 시작한다 / 곤충에게 맛이 없는. / 한 연구에서 / 경고를 받은 식물은 / 그 계절에 잎을 훨씬 덜 잃었다 / 받지 않은 식물보다
 w warn=경고하다; caterpillar=애벌레; chew=씹다, 갉아 먹다; release=내보내다; chemical=화학 물질; substance=물질
 ? !structure
-A It asks a question that scientists have not been able to answer. ~ 글에는 질문이 없고, 과정과 결과가 나와요.
+A It asks a question about sagebrush that scientists have studied for years but have not been able to answer. ~ 글에는 질문이 없고, 과정과 결과가 나와요.
 *B It makes a general claim, explains how the process works, and gives evidence of its effect.
 C It describes a disease of plants and recommends a cure. ~ 병이나 치료법은 나오지 않아요.
-D It contrasts plants that help insects with plants that harm them. ~ 곤충을 돕는 식물은 나오지 않아요.
+D It contrasts plants that help insects with plants that harm them, and it explains which kind is more common. ~ 곤충을 돕는 식물은 나오지 않아요.
 g 산쑥은 화학 물질로 이웃에게 위험을 알리고, 경고를 받은 식물은 잎을 덜 잃었어요.
 E The first sentence is a general claim. The middle explains the process with chemicals, and the last sentence gives a study result that shows the warning works.
 K 첫 문장은 일반적인 주장이에요. 가운데는 화학 물질로 일어나는 과정을 설명하고, 마지막 문장은 경고가 효과가 있다는 연구 결과를 보여 줘요.
@@ -139,9 +139,9 @@ K 첫 문장은 일반적인 주장이에요. 가운데는 화학 물질로 일�
 w disagree=서로 다르다; valley=골짜기; noon=정오; mind=신경 쓰다; railway=철도
 ? !purpose
 *A To explain how a new form of transportation led to a shared standard
-B To argue that villages should have kept their own time #misreads-stance ~ 어느 쪽이 좋았는지 주장하지 않아요.
+B To argue that the villages of the valley should have kept their own local time #misreads-stance ~ 어느 쪽이 좋았는지 주장하지 않아요.
 C To describe how church bells were made ~ 종을 만드는 방법은 나오지 않아요.
-D To compare the speed of trains in different villages ~ 기차의 속도는 견주지 않아요.
+D To compare the speed of the trains that ran between different villages before 1900 ~ 기차의 속도는 견주지 않아요.
 g 철도가 들어오면서 마을마다 다르던 시간이 하나로 통일되었어요.
 E Villages kept different times and did not care until the railway came, which needed one time. The purpose is to explain how the railway led to a shared standard.
 K 마을마다 시간이 달라도 신경 쓰지 않다가, 하나의 시간이 필요한 철도가 들어왔어요. 철도가 공통 기준을 만든 과정을 설명하는 것이 목적이에요.
@@ -177,9 +177,9 @@ K "does not simply"라는 말은 뼈가 낫는 일이 단순히 붙이는 것 �
 = 경력의 대부분 동안 / 사진가 에밀 사토는 자기 사진에 제목 붙이기를 거부했다. / 제목은 사람들에게 무엇을 볼지 말해 버린다고 그는 말했다. / 1988년에 / 한 박물관 경비원이 말해 주었다 / 방문객들이 흔히 사토의 사진 앞을 빨리 지나친다고, / 설명표를 찾으면서. / 사토는 집으로 가서 / 가지고 있는 모든 사진에 제목을 썼다, / 하나하나가 / 질문이었다
 w career=경력; refuse=거부하다; title=제목; mention=말하다; guard=경비원; label=설명표
 ? !structure
-A It lists the photographer's best-known works in order. ~ 작품 목록은 나오지 않아요.
+A It lists the photographer's best-known works in the order in which he made them and explains each title. ~ 작품 목록은 나오지 않아요.
 *B It describes an artist's principle, an event that challenged it, and the artist's creative response.
-C It presents a debate between an artist and a museum. #misreads-stance ~ 경비원은 다투지 않고 본 것을 말해 줬을 뿐이에요.
+C It presents a debate between an artist and a museum, explains both sides, and suggests which side was right. #misreads-stance ~ 경비원은 다투지 않고 본 것을 말해 줬을 뿐이에요.
 D It describes a mistake and explains how to avoid it. ~ 실수를 피하는 방법을 알려 주는 글이 아니에요.
 g 제목을 싫어하던 사토는 관람객 이야기를 듣고 질문으로 된 제목을 붙였어요.
 E First comes Sato's principle of using no titles, then the guard's comment, and then Sato's solution: titles that are questions, which invite looking without telling people what to see.
@@ -190,8 +190,8 @@ K 먼저 제목을 쓰지 않는다는 사토의 원칙, 다음에 경비원의 
 = 다른 사람이 하품할 때 왜 따라 하품하는지에 대한 이론은 / 보통 공감에서 시작한다, / 우리는 감정을 함께 나누는 사람을 따라 한다는 것이다. / 2014년에 성인 삼백 명을 조사한 결과 / 둘 사이에 거의 관련이 없었다. / 공감 검사에서 점수가 높은 사람이 / 남들보다 하품이 더 잘 옮는 것은 아니었다. / 나이가 더 중요했지만, / 나이조차 / 차이의 작은 부분만 설명했다
 w theory=이론; yawn=하품하다; empathy=공감; survey=조사; link=관련; matter=중요하다
 ? !purpose
-A To prove that age is the main cause of yawning #misreads-stance ~ 나이도 작은 부분만 설명한다고 해요.
-B To explain how empathy is measured in adults #partial-purpose ~ 공감 검사는 잠깐 나올 뿐 방법은 설명하지 않아요.
+A To prove that a person's age, rather than empathy, is the main cause of yawning when others yawn #misreads-stance ~ 나이도 작은 부분만 설명한다고 해요.
+B To explain how empathy is measured in adults and why some people score higher on the tests than others #partial-purpose ~ 공감 검사는 잠깐 나올 뿐 방법은 설명하지 않아요.
 C To describe the health effects of yawning ~ 건강 이야기는 없어요.
 *D To present findings that weaken a common explanation without fully replacing it
 g 하품이 옮는 까닭이 공감이라는 설명은 약해졌지만, 나이도 충분한 답은 아니에요.

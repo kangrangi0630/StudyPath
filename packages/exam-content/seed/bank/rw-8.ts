@@ -6,9 +6,9 @@ export const RW_8 = String.raw`
 w acacia=아카시아; attack=공격하다; hollow=속이 빈; thorn=가시; shelter=살 곳; hypothesize=가설을 세우다; protection=보호
 ? Which finding, if true, would most directly support Farouk's hypothesis?
 A Ants on the acacia trees attack insects as well as large animals. #topic-match-only ~ 개미의 행동을 말할 뿐, 나무가 언제 먹이를 주는지는 알려 주지 않아요.
-B Acacia trees with many ants grow taller than trees with few ants. ~ 나무의 키는 보호가 필요 없을 때 어떻게 하는지 보여 주지 않아요.
+B Acacia trees that are home to many ants usually grow taller and live longer than trees that are home to few ants or none. ~ 나무의 키는 보호가 필요 없을 때 어떻게 하는지 보여 주지 않아요.
 *C Trees fenced off from plant-eating animals for ten years produced far less sweet liquid and fewer hollow thorns.
-D Trees fenced off from plant-eating animals for ten years produced as much sweet liquid as before. #weakens-instead ~ 보호가 필요 없는데도 똑같이 준다면 가설이 약해져요.
+D Trees that were fenced off from plant-eating animals for ten years produced just as much sweet liquid and as many hollow thorns as before. #weakens-instead ~ 보호가 필요 없는데도 똑같이 준다면 가설이 약해져요.
 g 초식 동물이 없을 때 나무가 개미에게 주는 것을 줄인다면 가설이 맞는 거예요.
 E The hypothesis says the tree gives food and shelter only when it needs protection. If animals are kept away and the tree gives much less, that matches the word "only."
 K 가설은 보호가 필요할 때만 나무가 먹이와 집을 준다는 거예요. 동물을 막아 놓았을 때 나무가 훨씬 덜 준다면 "only"라는 말과 맞아요.
@@ -18,9 +18,9 @@ K 가설은 보호가 필요할 때만 나무가 먹이와 집을 준다는 거�
 = 2015년의 책에서 / 역사가 클라라 포이크트는 주장한다 / 렌츠 마을에서 1848년에 일어난 직조공 파업이 / 낮은 임금보다는 독립성을 잃은 것 때문이었다고. / 여러 세대 동안 / 직조공들은 집에서 일하며 스스로 일하는 시간을 정했다. / 1846년에 / 마을의 상인들은 베틀을 건물 하나로 옮겼다
 w weaver=직조공; strike=파업; wage=임금; independence=독립성; merchant=상인; loom=베틀
 ? Which quotation from a weaver's letter would best support Voigt's argument?
-A "The merchants grow rich while the price of bread climbs every month." ~ 돈과 물가에 대한 불만이라 독립성을 잃었다는 주장과 맞지 않아요.
+A "The merchants of Lenz grow rich while the price of our bread climbs every month." ~ 돈과 물가에 대한 불만이라 독립성을 잃었다는 주장과 맞지 않아요.
 *B "They pay us somewhat more than before, but a bell now tells me when I may eat."
-C "We ask only for the two coins a day that our fathers were paid." #weakens-instead ~ 임금을 요구하는 말이라 오히려 포이크트의 주장을 약하게 해요.
+C "We ask only for the two coins a day that our fathers were paid for the very same cloth." #weakens-instead ~ 임금을 요구하는 말이라 오히려 포이크트의 주장을 약하게 해요.
 D "The new building stands beside the river and holds forty looms." #topic-match-only ~ 건물을 묘사할 뿐, 파업한 까닭은 말하지 않아요.
 g 돈은 더 받지만 종소리에 맞춰 살아야 한다는 불만은 독립성을 잃은 것이 원인이었음을 보여 줘요.
 E Voigt says independence mattered more than wages. A weaver who is paid more but complains that a bell controls the day shows exactly that.
@@ -45,8 +45,8 @@ K 주장에는 예전에 크게 느낀 것과 지금 작아 보이는 것이 모
 w reminder=알림; annoy=귀찮게 하다; habit=습관; delete=지우다; propose=제안하다
 ? Which finding, if true, would most strongly support Tanabe's proposal?
 *A When reminders were turned off, new users quit more often, but long-term users quit less often.
-B When reminders were turned off, both new and long-term users quit more often. #weakens-instead ~ 오래 쓴 사람에게도 알림이 도움이 되었다는 뜻이라 제안과 어긋나요.
-C Most people who delete exercise apps say that they are too busy to exercise. ~ 다른 까닭을 말하므로 알림에 대한 제안을 뒷받침하지 않아요.
+B When reminders were turned off, both new users and long-term users of the app quit more often than before. #weakens-instead ~ 오래 쓴 사람에게도 알림이 도움이 되었다는 뜻이라 제안과 어긋나요.
+C Most of the people who delete their exercise apps say that they are simply too busy with work to exercise. ~ 다른 까닭을 말하므로 알림에 대한 제안을 뒷받침하지 않아요.
 D New users open exercise apps more often than long-term users do. #topic-match-only ~ 얼마나 자주 여는지는 알림의 효과를 보여 주지 않아요.
 g 알림을 끄면 새 사용자는 더 그만두고 오래 쓴 사람은 덜 그만둔다면 제안이 맞는 거예요.
 E The proposal has two parts: reminders help new users and hurt long-term users. Turning reminders off should then have opposite effects on the two groups, which is what this finding shows.
@@ -70,10 +70,10 @@ K 페로는 강이 옮겨 가기 전에 쇠퇴가 시작되었다고 봐요. 강
 = 음악사학자 에바 린달은 주장한다 / 작곡가 오토 브레너가 5번 소나타를 쓴 것은 / 흔히 생각하듯 전문 연주자가 아니라 / 자기 학생들을 위해서였다고
 w sonata=소나타; professional=전문의; performer=연주자; assume=(사실이라고) 생각하다; composer=작곡가
 ? Which finding, if true, would most directly support Lindahl's argument?
-A The Fifth Sonata has been recorded by many famous pianists. #weakens-instead ~ 유명 연주자들이 녹음했다는 것은 전문 연주자를 위한 곡이라는 쪽에 가까워요.
+A The Fifth Sonata has been recorded by many famous pianists and is still often played in concerts. #weakens-instead ~ 유명 연주자들이 녹음했다는 것은 전문 연주자를 위한 곡이라는 쪽에 가까워요.
 B Brenner taught piano for most of his adult life. #topic-match-only ~ 학생이 있었다는 것만 알려 줄 뿐, 이 곡이 그들을 위한 것인지는 몰라요.
 *C The original manuscript contains Brenner's notes telling a learner which fingers to use.
-D Brenner's other sonatas were first played in large concert halls. ~ 다른 소나타의 이야기예요.
+D Several of Brenner's other sonatas were first played by famous performers in large concert halls. ~ 다른 소나타의 이야기예요.
 g 악보 원본에 배우는 사람을 위한 손가락 번호 설명이 있다면 학생을 위해 쓴 곡이라는 근거가 돼요.
 E Notes that tell "a learner which fingers to use" would be written for students, not professionals. The fact is also about the Fifth Sonata itself, so it supports the argument directly.
 K "a learner which fingers to use"를 알려 주는 메모는 전문가가 아니라 학생을 위한 것이에요. 게다가 5번 소나타 자체에 대한 사실이라 주장을 직접 뒷받침해요.
@@ -83,7 +83,7 @@ K "a learner which fingers to use"를 알려 주는 메모는 전문가가 아�
 = 생물학자 세파 멘사는 주장한다 / 줄무늬 바닷가 게가 색이 짙어지는 것은 / 배경에 섞이기 위해서이지, / 몸을 따뜻하게 하기 위해서가 아니라고
 w striped=줄무늬가 있는; crab=게; blend in=섞여 들다; background=배경; in order to=~하기 위해
 ? Which finding, if true, would most strongly support Mensah's claim?
-A Dark crabs warm up faster in the sun than pale crabs do. #weakens-instead ~ 짙은 색이 몸을 데운다는 내용이라 반대쪽 설명을 도와요.
+A Dark crabs that are placed in the sun warm up faster than pale crabs of the same size do. #weakens-instead ~ 짙은 색이 몸을 데운다는 내용이라 반대쪽 설명을 도와요.
 *B Crabs placed on dark sand became darker whether the sand was warm or cold.
 C Crabs of this species are active mostly at night. ~ 언제 움직이는지는 색이 변하는 까닭을 보여 주지 않아요.
 D Young crabs are usually paler than adult crabs. #topic-match-only ~ 색에 대한 사실이지만 배경이나 온도와 관계가 없어요.
@@ -96,7 +96,7 @@ K 온도와 상관없이 어두운 모래에서 색이 짙어진다면 중요한
 = *Harvest of Salt*는 이케르 수비리의 1958년 소설이다. / 한 비평가는 주장한다 / 수비리가 바다 묘사를 사용해 / 주인공 네레아가 어떻게 / 다른 사람들에게 분노를 숨기는지 보여 준다고
 w critic=비평가; description=묘사; main character=주인공; anger=분노; hide=숨기다
 ? Which quotation from the novel most effectively illustrates the critic's claim?
-A "The waves struck the wall all night, and Nerea shouted back at them until her voice was gone." #weakens-instead ~ 네레아가 소리를 질러 분노를 드러내므로 숨긴다는 말과 반대예요.
+A "The waves struck the wall all night, and Nerea stood at the window and shouted back at them until her voice was gone." #weakens-instead ~ 네레아가 소리를 질러 분노를 드러내므로 숨긴다는 말과 반대예요.
 B "Nerea said nothing of the quarrel, though her sister asked about it twice." #ignores-claim-scope ~ 분노를 숨기는 모습은 있지만 바다 묘사가 없어요.
 C "The sea was gray that morning, and the boats stayed close to shore." ~ 바다 묘사만 있고 네레아의 마음이 없어요.
 *D "Nerea smiled and poured the coffee; outside, the bay lay flat and bright above its pulling current."
@@ -112,7 +112,7 @@ w claim=주장하다; remember=기억하다; draw=그리다; quiz=쪽지 시험
 *A On a quiz, students knew more of the words they had drawn than the words they had only copied.
 B Most students in the class enjoy drawing pictures. #topic-match-only ~ 그리기를 좋아하는 것과 단어를 기억하는 것은 달라요.
 C Students learned ten new words each week. ~ 단어의 수는 그림의 효과를 보여 주지 않아요.
-D On a quiz, students forgot most of the words they had drawn. #weakens-instead ~ 그린 단어를 잊었다면 주장과 반대예요.
+D On a quiz at the end of the week, students forgot most of the words they had drawn a picture of. #weakens-instead ~ 그린 단어를 잊었다면 주장과 반대예요.
 g 그린 단어를 베껴 쓴 단어보다 더 많이 기억했다면 그림이 도움이 된 거예요.
 E The claim compares remembering with and without drawing. A quiz on which students knew more of the drawn words shows that difference.
 K 주장은 그림을 그렸을 때와 그리지 않았을 때의 기억을 견줘요. 그린 단어를 더 많이 알았다는 시험 결과가 그 차이를 보여 줘요.
@@ -125,7 +125,7 @@ w neighborhood=동네; active=활동적인; choose=선택하다; researcher=연�
 A People who live near small shops say that they enjoy walking. ~ 걷기를 좋아하는 사람이 그곳을 골랐다는 설명과도 맞아서 구별해 주지 못해요.
 B Neighborhoods with small shops have wider sidewalks than others do. #topic-match-only ~ 가게가 아니라 인도의 이야기예요.
 *C After small shops opened in one neighborhood, the people already living there began to walk more.
-D Many people move to neighborhoods with shops because they like to walk. #weakens-instead ~ 에케가 충분하지 않다고 한 설명을 오히려 도와요.
+D Many people who already like to walk say that they moved to their neighborhoods because of the small shops there. #weakens-instead ~ 에케가 충분하지 않다고 한 설명을 오히려 도와요.
 g 이미 살던 사람들이 가게가 생긴 뒤 더 걷게 되었다면, 가게가 원인이라는 거예요.
 E To show that shops cause walking, the residents must stay the same while the shops change. People "already living there" who walked more after shops opened fit this exactly.
 K 가게가 걷기의 원인임을 보이려면 주민은 그대로이고 가게만 바뀌어야 해요. "already living there"인 사람들이 가게가 생긴 뒤 더 걸었다는 것이 꼭 맞아요.
@@ -138,7 +138,7 @@ w object=사물; action=행동; in view=눈에 보이는; moment=순간; propose
 A Children in many countries learn names of objects before names of actions. #ignores-claim-scope ~ 사물 이름이 쉽다는 사실만 보여 줄 뿐, 그 까닭은 보여 주지 않아요.
 *B Children learned names of actions as easily as names of objects when the actions were repeated continuously in front of them.
 C Children learned names of small objects as easily as names of large objects. ~ 크기의 이야기라 행동과 관계가 없어요.
-D Children learned names of actions slowly even when the actions went on for several minutes. #weakens-instead ~ 행동이 오래 보여도 어려웠다면 제안한 까닭이 틀린 거예요.
+D Children learned names of actions slowly even when they could watch the same actions go on without stopping for several minutes. #weakens-instead ~ 행동이 오래 보여도 어려웠다면 제안한 까닭이 틀린 거예요.
 g 행동을 계속 보여 주었을 때 사물만큼 쉽게 배웠다면, 눈에 보이는 시간이 까닭이라는 뜻이에요.
 E Aziz's reason is that actions end quickly. If actions are kept in view by repeating them and the difference disappears, that supports the reason itself, not only the fact that object names are easier.
 K 아지즈가 든 까닭은 행동이 빨리 끝난다는 거예요. 행동을 되풀이해 계속 보이게 했을 때 차이가 사라진다면, 사물 이름이 쉽다는 사실만이 아니라 그 까닭을 뒷받침해요.
@@ -162,8 +162,8 @@ K 상대가 고개를 들면 사진이 "already gone"이라고 하니, 오카포
 w policy=방침; output=생산량; experienced=숙련된; quit=그만두다; rather than=~보다는
 ? Which finding, if true, would most strongly support Oy's claim?
 *A After the policy began, far fewer long-time workers left, while the speed of individual workers did not change.
-B After the policy began, individual workers finished toys more quickly than before. #weakens-instead ~ 직원이 빨라졌다면 오이가 아니라고 한 설명이 맞게 돼요.
-C Workers at the company said that they were happier after the policy began. #topic-match-only ~ 만족도는 생산량이 는 까닭을 보여 주지 않아요.
+B After the policy began, individual workers finished toys more quickly than before, and about as many long-time workers left. #weakens-instead ~ 직원이 빨라졌다면 오이가 아니라고 한 설명이 맞게 돼요.
+C Workers at the company said in a survey that they were happier and less tired after they began to choose their own hours. #topic-match-only ~ 만족도는 생산량이 는 까닭을 보여 주지 않아요.
 D The company sold more toys in winter than in summer. ~ 계절에 따른 판매는 방침과 관계가 없어요.
 g 오래 일한 직원이 덜 떠나고 각자의 속도는 그대로였다면 오이의 설명이 맞아요.
 E The claim favors one cause, keeping experienced workers, over another, faster work. The finding shows the first happening and the second not happening.
@@ -202,7 +202,7 @@ w astronomer=천문학자; dim=어두운, 흐릿한; patch=부분, 조각; plane
 ? Which observation, if true, would most directly support Sato's suggestion?
 A The dim patch is about the size of a small ocean. ~ 크기만으로는 구름인지 땅인지 가릴 수 없어요.
 *B The dim patch moved a third of the way around the planet in ten days, while nearby mountains stayed in place.
-C The dim patch has been seen in the same place in every photograph for forty years. #weakens-instead ~ 사십 년 동안 같은 자리라면 땅의 지형일 가능성이 커요.
+C The dim patch has been seen in exactly the same place, next to the same mountains, in every photograph for forty years. #weakens-instead ~ 사십 년 동안 같은 자리라면 땅의 지형일 가능성이 커요.
 D Clouds have been observed on several other planets. #topic-match-only ~ 다른 행성의 이야기라 코라의 어두운 부분을 알려 주지 않아요.
 g 어두운 부분이 산과 따로 움직였다면 땅이 아니라 구름이라는 뜻이에요.
 E A feature of the ground keeps its position relative to mountains. A patch that moves while the mountains stay in place behaves like a cloud.
@@ -213,8 +213,8 @@ K 땅의 지형은 산과의 위치 관계가 변하지 않아요. 산은 그대
 = 사회학자 잉그리드 모에는 자원봉사자 두 집단을 연구했다. / 그녀는 주장한다 / 공개적으로 감사를 받은 사람이 / 따로 감사를 받은 사람보다 더 자주 다시 봉사한다고, / 단, 이미 그 집단에 속한다고 느꼈을 때만
 w volunteer=자원봉사자, 봉사하다; in public=공개적으로; in private=따로, 사적으로; belong=속하다; newcomer=새로 온 사람
 ? Which finding, if true, would most strongly support Moe's argument?
-A Both long-time members and newcomers returned more often after being thanked in public. #ignores-claim-scope ~ 새로 온 사람에게도 효과가 있다면 'only if'라는 조건과 맞지 않아요.
-B Long-time members volunteered more hours than newcomers did. #topic-match-only ~ 감사받은 방식에 따른 차이를 보여 주지 않아요.
+A Both long-time members and newcomers to the group returned more often after being thanked in public than after being thanked in private. #ignores-claim-scope ~ 새로 온 사람에게도 효과가 있다면 'only if'라는 조건과 맞지 않아요.
+B Long-time members volunteered for more hours than newcomers did, whether they had been thanked in public, in private, or not at all. #topic-match-only ~ 감사받은 방식에 따른 차이를 보여 주지 않아요.
 C Newcomers returned more often after being thanked in public than long-time members did. #weakens-instead ~ 조건과 반대로 새로 온 사람에게 효과가 더 컸다는 내용이에요.
 *D Public thanks brought back more long-time members than private thanks did, but made no difference among newcomers.
 g 공개적인 감사가 소속감이 있는 사람에게만 효과가 있었다면 모에의 주장과 맞아요.

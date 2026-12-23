@@ -743,7 +743,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
       ['B', 'It is plausible that between 58% and 66% of all adults in the city support the park.'],
       [
         'C',
-        'Between 58% and 66% of adults in the whole country support the park.',
+        'It is plausible that between 58% and 66% of adults in the whole country support the park.',
         'generalizes-beyond-population',
       ],
       ['D', 'At least 66% of adults in the city support the park.'],
@@ -833,7 +833,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
       ],
       [
         'B',
-        'Everyone in the city would feel less stress by attending more classes.',
+        'Everyone in the city, not only class members, would feel less stress by attending more classes.',
         'generalization-without-random-sample',
       ],
       [
@@ -877,7 +877,7 @@ export const MORE_MATH_DRAFTS: Draft[] = [
     choices: [
       [
         'A',
-        'Eating more vegetables causes adults in the country to sleep better.',
+        'Eating more vegetables is what causes adults throughout the country to get better sleep.',
         'causation-without-random-assignment',
       ],
       ['B', 'Among adults in the country, eating more vegetables is associated with better sleep.'],

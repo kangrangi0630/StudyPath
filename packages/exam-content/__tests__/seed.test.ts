@@ -46,6 +46,18 @@ describe('SAT 시드 문제', () => {
     }
   });
 
+  it('선택지 길이로 답을 짐작할 수 없다: 스킬마다 가장 긴 선택지가 정답인 비율이 45% 이하', () => {
+    for (const skillId of skillPaths.keys()) {
+      const list = SAT_SEED_QUESTIONS.filter((q) => q.skillId === skillId && q.choices);
+      if (list.length < 20) continue;
+      const longest = list.filter((q) => {
+        const answer = q.choices!.find((c) => c.id === q.answer)!.text.length;
+        return q.choices!.every((c) => c.id === q.answer || c.text.length < answer);
+      });
+      expect({ skillId, ok: longest.length / list.length <= 0.45 }).toEqual({ skillId, ok: true });
+    }
+  });
+
   it('키가 유일하다', () => {
     const keys = SAT_SEED_QUESTIONS.map((q) => q.key);
     expect(new Set(keys).size).toBe(keys.length);

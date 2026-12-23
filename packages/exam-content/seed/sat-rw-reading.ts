@@ -24,7 +24,7 @@ export const READING_RW_DRAFTS: Draft[] = [
       ],
       [
         'C',
-        'Most public libraries in the 1880s were paid for by workers rather than by governments.',
+        'Most public libraries in the 1880s were paid for by dockworkers and other laborers rather than by governments.',
         'too-broad',
       ],
       [
@@ -48,12 +48,12 @@ export const READING_RW_DRAFTS: Draft[] = [
       ['A', 'Data centers use more electricity at night than during the day.', 'outside-knowledge'],
       [
         'B',
-        "Reyna's program did not cause any equipment in the data center to overheat.",
+        "The program that Reyna wrote did not cause any equipment in his company's data center to overheat at night.",
         'detail-as-main-idea',
       ],
       [
         'C',
-        'Any company could cut its electricity use by 18 percent by changing its cooling fans.',
+        'Any company could cut its electricity use by 18 percent by changing the way that it uses its cooling fans.',
         'too-broad',
       ],
       [
@@ -76,7 +76,7 @@ export const READING_RW_DRAFTS: Draft[] = [
       ['A', 'The river did not contain enough fish for the otters to eat.', 'outside-knowledge'],
       [
         'B',
-        'Volunteers planted shrubs along only a two-mile stretch of the river.',
+        'Volunteers had planted shrubs and placed logs along only a two-mile stretch of the river.',
         'detail-as-main-idea',
       ],
       ['C', 'The riverbanks lacked the logs and dense plants that otters use for shelter.'],
@@ -101,12 +101,12 @@ export const READING_RW_DRAFTS: Draft[] = [
       ],
       [
         'C',
-        'The earliest glass from Varenna was made with an unusual method.',
+        'The earliest pieces of glass that were found at Varenna were made with an unusual method not seen anywhere else at that time.',
         'detail-as-main-idea',
       ],
       [
         'D',
-        'Traveling artisans from the east taught glassmaking in many other medieval towns.',
+        'Traveling artisans from the east taught glassmaking in medieval Varenna as well as in many other towns during the same period.',
         'outside-knowledge',
       ],
     ],
@@ -122,9 +122,17 @@ export const READING_RW_DRAFTS: Draft[] = [
       "Choreographer Lena Okafor's dance *Low Tide* was performed for years without music; the dancers kept time by listening to one another's breathing. When a theater asked Okafor to add a recorded score for a 2021 tour, she agreed, but only for the opening and closing sections. She explained that the silent middle section is where the audience notices the dancers' breathing most clearly, and that sound would hide the very thing the piece is about.",
     stem: 'According to the text, why did Okafor keep the middle section of *Low Tide* silent?',
     choices: [
-      ['A', 'She believes audiences generally prefer dances performed without music.', 'too-broad'],
+      [
+        'A',
+        'She believes that audiences in most theaters generally prefer dances that are performed without music.',
+        'too-broad',
+      ],
       ['B', 'The theater asked her to keep the middle section silent.', 'outside-knowledge'],
-      ['C', 'The dancers had performed *Low Tide* without music for years.', 'detail-as-main-idea'],
+      [
+        'C',
+        'The dancers had performed *Low Tide* without music for years and did not want to learn a new version.',
+        'detail-as-main-idea',
+      ],
       [
         'D',
         "She thought music would cover up the dancers' breathing, which is central to the piece.",
@@ -151,8 +159,15 @@ export const READING_RW_DRAFTS: Draft[] = [
         'The number of silk farms in the Corran Valley tripled during the 1850s.',
         'detail-as-main-idea',
       ],
-      ['C', 'Economic booms usually help merchants more than they help farmers.', 'too-broad'],
-      ['D', 'Pellam argues that the Corran Valley silk boom never actually happened.'],
+      [
+        'C',
+        'Economic booms such as the one in the Corran Valley usually help merchants more than they help farmers.',
+        'too-broad',
+      ],
+      [
+        'D',
+        'Pellam argues that the silk boom never actually happened, because the number of silk farms in the Corran Valley did not grow.',
+      ],
     ],
     answer: 'A',
     explanation:
@@ -174,7 +189,7 @@ export const READING_RW_DRAFTS: Draft[] = [
       ],
       [
         'C',
-        'Garden spiders rebuild their webs more quickly than most other kinds of spiders do.',
+        'Garden spiders of the kind that Hollis studies rebuild their webs more quickly than most other kinds of spiders do.',
         'ignores-claim-scope',
       ],
       [
@@ -200,12 +215,12 @@ export const READING_RW_DRAFTS: Draft[] = [
       ],
       [
         'B',
-        '"The lighthouse stood on a rock so small that the waves sometimes reached its door."',
+        '"The lighthouse stood on a rock so small that the waves sometimes reached its door, and in winter the ice made even the shortest walk outside a dangerous one."',
         'topic-match-only',
       ],
       [
         'C',
-        '"Martin often abandoned his chores to walk the shore, unable to bear another day of the same tasks."',
+        '"By spring Martin often abandoned his chores to walk the shore for hours, unable to bear another day of the same stairs, the same lamp, and the same small tasks."',
         'weakens-instead',
       ],
       ['D', '"Like all lighthouse keepers of his time, Martin was paid very little for his work."'],
@@ -224,7 +239,7 @@ export const READING_RW_DRAFTS: Draft[] = [
     choices: [
       [
         'A',
-        'Residents who borrowed tools spent, on average, \\$150 less per year on tools than residents who did not.',
+        'Residents who borrowed ladders, drills, and other tools spent, on average, \\$150 less per year on tools than residents of the same neighborhoods who did not.',
         'ignores-claim-scope',
       ],
       [
@@ -238,7 +253,7 @@ export const READING_RW_DRAFTS: Draft[] = [
       ],
       [
         'D',
-        'Residents who used a tool library reported knowing fewer of their neighbors by name than nonusers did.',
+        'Residents who regularly borrowed tools from a tool library reported knowing fewer of their neighbors by name than residents who never used one did.',
         'weakens-instead',
       ],
     ],
@@ -257,7 +272,7 @@ export const READING_RW_DRAFTS: Draft[] = [
       ['A', 'Several Mareth towers were built on hills far from any river.'],
       [
         'B',
-        'Records show that floods along the rivers near the towers were frequent and severe.',
+        'Records show that floods along the rivers near the Mareth towers were both frequent and severe in ancient times.',
         'weakens-instead',
       ],
       [
@@ -321,12 +336,12 @@ export const READING_RW_DRAFTS: Draft[] = [
       ],
       [
         'B',
-        'In letters, Brez said she rewrote poems until their rhythm was flawless, even when readers would not notice the difference.',
+        'In letters, Brez said that she rewrote her poems until their rhythm was flawless, even when ordinary readers would not notice the difference.',
         'weakens-instead',
       ],
       [
         'C',
-        "Brez's most widely read poem first appeared in a newspaper with many working-class readers.",
+        "Brez's most widely read poem, which she revised several times, first appeared in a newspaper that had a large number of working-class readers.",
       ],
       [
         'D',
@@ -368,7 +383,11 @@ export const READING_RW_DRAFTS: Draft[] = [
     choices: [
       ['A', '92% of seeds stored at 5°C sprouted, compared with only 28% of seeds stored at 35°C.'],
       ['B', '85% of seeds stored at 15°C sprouted.', 'true-but-irrelevant'],
-      ['C', 'Seeds stored at 25°C sprouted more often than seeds stored at 15°C.', 'misreads-axis'],
+      [
+        'C',
+        'Seeds stored at 25°C sprouted more often than seeds stored at 15°C, which sprouted 85% of the time.',
+        'misreads-axis',
+      ],
       ['D', 'Seeds stored at 25°C and at 35°C sprouted at similar rates.', 'wrong-comparison'],
     ],
     answer: 'A',
@@ -385,12 +404,12 @@ export const READING_RW_DRAFTS: Draft[] = [
     choices: [
       [
         'A',
-        'Dunmore had the highest share of bike commuters after adding lanes.',
+        'Dunmore, which built its lanes on busy main roads, had the highest share of bike commuters of the four cities after adding lanes, at 6.2% of commuters.',
         'true-but-irrelevant',
       ],
       [
         'B',
-        'the share of bike commuters in Bellmore fell after the city added lanes.',
+        'the share of bike commuters in Bellmore, which built its lanes mostly on quiet side streets, fell after the city added the lanes, while it rose in every other city.',
         'misreads-axis',
       ],
       ['C', "Arden's share of bike commuters rose more than Dunmore's did.", 'wrong-comparison'],
@@ -413,7 +432,7 @@ export const READING_RW_DRAFTS: Draft[] = [
     choices: [
       [
         'A',
-        'Among adults aged 18–29, 64% first learned about local news from social media.',
+        'Among adults aged 18–29, 64% first learned about local news from social media, compared with only 19% who named television and 6% who named a printed newspaper as their first source.',
         'true-but-irrelevant',
       ],
       [
@@ -422,7 +441,7 @@ export const READING_RW_DRAFTS: Draft[] = [
       ],
       [
         'C',
-        'Among adults aged 65 and older, more people named newspapers than named social media.',
+        'Among adults aged 65 and older, 29% named newspapers while only 12% named social media; among adults aged 50–64, 17% named newspapers and 28% named social media instead.',
         'wrong-comparison',
       ],
       ['D', 'Among adults aged 30–49, 47% named television.', 'misreads-axis'],
@@ -445,7 +464,7 @@ export const READING_RW_DRAFTS: Draft[] = [
       ],
       [
         'B',
-        'plot 1, which received fertilizer and 40 cm of rain, produced the most strawberries of any plot.',
+        'plot 1, which received both fertilizer and 40 cm of rain, produced the most strawberries of any plot, with a yield of 31 kg, which was 9 kg more than plot 2 produced.',
         'true-but-irrelevant',
       ],
       [
@@ -455,7 +474,7 @@ export const READING_RW_DRAFTS: Draft[] = [
       ],
       [
         'D',
-        'plots that received 25 cm of rain produced more strawberries than plots that received 40 cm of rain.',
+        'plots that received 25 cm of rain produced more strawberries than plots that received 40 cm of rain, both when they had fertilizer and when they did not have it.',
         'misreads-axis',
       ],
     ],
@@ -553,7 +572,7 @@ export const READING_RW_DRAFTS: Draft[] = [
       ['C', 'the streams in the logged area had become too polluted for Nalu frogs.', 'overreach'],
       [
         'D',
-        'the absence of Nalu frogs led loggers to remove the overhanging trees.',
+        'the absence of Nalu frogs from the streams led loggers to remove most of the overhanging trees in that area.',
         'reverses-relationship',
       ],
     ],
@@ -752,11 +771,15 @@ export const READING_RW_DRAFTS: Draft[] = [
     choices: [
       [
         'A',
-        'It describes a lake and then explains why the lake attracts visitors.',
+        'It describes the scenery around a lake and then explains why the lake attracts visitors.',
         'content-vs-function',
       ],
       ['B', 'It argues that the county should build more walking trails.', 'misreads-stance'],
-      ['C', 'It explains how volunteers posted signs along a trail.', 'partial-purpose'],
+      [
+        'C',
+        'It explains how volunteers posted signs along a trail, one of three jobs that they did.',
+        'partial-purpose',
+      ],
       ['D', 'It presents a problem with a trail and then describes how volunteers solved it.'],
     ],
     answer: 'D',
@@ -771,12 +794,20 @@ export const READING_RW_DRAFTS: Draft[] = [
       'Many people think of honeybees as the main pollinators of crops. But in a three-year study of apple orchards, ecologist Sara Lind found that wild bees, such as mining bees and mason bees, visited apple flowers more often than honeybees did and carried more pollen with each visit. Lind suggests that farmers protect the patches of wild land near their orchards, where these bees nest.',
     stem: 'Which choice best describes the main purpose of the text?',
     choices: [
-      ['A', 'To argue that honeybees are harmful to apple orchards', 'misreads-stance'],
+      [
+        'A',
+        'To argue that honeybees are harmful to apple orchards and should be kept away from them by farmers',
+        'misreads-stance',
+      ],
       [
         'B',
         'To present research showing that wild bees play an important role in pollinating apple orchards',
       ],
-      ['C', 'To explain where mining bees and mason bees build their nests', 'partial-purpose'],
+      [
+        'C',
+        'To explain where mining bees and mason bees build their nests and how many eggs they lay each year',
+        'partial-purpose',
+      ],
       ['D', 'To compare the sizes of different kinds of bees', 'content-vs-function'],
     ],
     answer: 'B',
@@ -814,7 +845,7 @@ export const READING_RW_DRAFTS: Draft[] = [
     choices: [
       [
         'A',
-        "It lists the natural images in Valdés's poems and then ranks them by importance.",
+        "It lists the natural images that appear in Valdés's poems, ranks them by importance, and then explains which one he used first.",
         'content-vs-function',
       ],
       ['B', 'It argues that Valdés was not interested in nature at all.', 'misreads-stance'],
@@ -822,7 +853,11 @@ export const READING_RW_DRAFTS: Draft[] = [
         'C',
         'It presents a common view of Valdés, acknowledges evidence for that view, and then offers a different interpretation.',
       ],
-      ['D', "It describes how Valdés's village changed during his lifetime.", 'partial-purpose'],
+      [
+        'D',
+        "It describes how Valdés's village changed during his lifetime, and then it explains how each change affected the people there.",
+        'partial-purpose',
+      ],
     ],
     answer: 'C',
     explanation:
@@ -836,13 +871,20 @@ export const READING_RW_DRAFTS: Draft[] = [
       'Engineers have long struggled to build robots that can walk across rocky ground. Most designs rely on cameras and computers to plan each step, which makes them slow. A team at Halden University took a different approach, modeling its robot\'s legs on those of goats, whose flexible hooves adjust to uneven surfaces without the animal having to "think" about each step. In tests, the goat-inspired robot crossed a field of loose rocks twice as fast as a camera-guided robot.',
     stem: 'Which choice best describes the main purpose of the text?',
     choices: [
-      ['A', 'To explain why cameras are an essential part of walking robots', 'misreads-stance'],
+      [
+        'A',
+        'To explain why cameras and computers are an essential part of any robot that walks on rocky ground',
+        'misreads-stance',
+      ],
       [
         'B',
         'To describe a new robot design that addresses a problem in a way earlier designs did not',
       ],
       ['C', "To describe how goats' hooves adjust to uneven ground", 'partial-purpose'],
-      ['D', 'To argue that engineers should stop studying animals when designing robots'],
+      [
+        'D',
+        'To argue that engineers should stop studying the bodies of animals when they are designing robots',
+      ],
     ],
     answer: 'B',
     explanation:
@@ -887,13 +929,13 @@ export const READING_RW_DRAFTS: Draft[] = [
       ['A', 'By claiming that street trees do not cool neighborhoods', 'assumes-disagreement'],
       [
         'B',
-        'By agreeing that all street trees cool the air by about the same amount',
+        'By agreeing that all street trees, whatever their type, cool the air by about the same amount',
         'ignores-qualifier',
       ],
       ['C', 'By noting that the cooling benefit depends on choosing trees with wide, dense crowns'],
       [
         'D',
-        'By pointing out that the water released by trees is what cools the air',
+        'By pointing out that the water released by trees, not their shade, is what cools the air',
         'merges-texts',
       ],
     ],
@@ -911,7 +953,7 @@ export const READING_RW_DRAFTS: Draft[] = [
     choices: [
       [
         'A',
-        'He would argue that students should never learn to read sheet music.',
+        'He would argue that students should never learn to read sheet music, since playing by ear teaches them everything they need.',
         'ignores-qualifier',
       ],
       [
@@ -919,7 +961,10 @@ export const READING_RW_DRAFTS: Draft[] = [
         'He would agree that students should read music before playing by ear.',
         'merges-texts',
       ],
-      ['C', 'He would say that playing by ear is less useful than reading music.'],
+      [
+        'C',
+        'He would say that playing by ear is much less useful than reading music, and that beginners should therefore avoid it.',
+      ],
       [
         'D',
         'He would suggest that the belief may be mistaken, since students who began by ear progressed faster in his study.',
@@ -948,7 +993,7 @@ export const READING_RW_DRAFTS: Draft[] = [
       ],
       [
         'C',
-        'The circles were most likely built by a single community over a few decades.',
+        'The circles were most likely built by a single community over a few decades, since the stones in all the circles are so similar in size.',
         'merges-texts',
       ],
       ['D', 'Radiocarbon dating cannot show when stone circles were built.'],
@@ -967,7 +1012,7 @@ export const READING_RW_DRAFTS: Draft[] = [
     choices: [
       [
         'A',
-        'She would agree that afternoon naps leave adults more tired the next day.',
+        'She would agree that afternoon naps, however short they are, leave most healthy adults more tired the next day.',
         'merges-texts',
       ],
       [
@@ -981,7 +1026,7 @@ export const READING_RW_DRAFTS: Draft[] = [
       ],
       [
         'D',
-        'She would say that the researchers in Text 1 are wrong about every effect of napping.',
+        'She would say that the researchers in Text 1 are wrong about every effect of napping, including its effect on falling asleep at night.',
         'assumes-disagreement',
       ],
     ],
@@ -1000,10 +1045,13 @@ export const READING_RW_DRAFTS: Draft[] = [
       ['A', "He would agree that Strand's early novels are his best work.", 'merges-texts'],
       [
         'B',
-        "He would deny that Strand's later novels are more restrained than his early ones.",
+        "He would deny that Strand's later novels are more restrained than the first three novels that he wrote.",
         'assumes-disagreement',
       ],
-      ['C', "He would argue that Strand's early novels lacked any energy or inventiveness."],
+      [
+        'C',
+        "He would argue that Strand's early novels lacked the energy and inventiveness that Mabry finds in them.",
+      ],
       [
         'D',
         'He would accept her description of the later novels but dispute her judgment that they are weaker.',
@@ -1023,12 +1071,12 @@ export const READING_RW_DRAFTS: Draft[] = [
     choices: [
       [
         'A',
-        'She would argue that removing invasive plants never helps native plants recover.',
+        'She would argue that removing invasive plants never helps native plants recover, because a second invasive species always arrives.',
         'assumes-disagreement',
       ],
       [
         'B',
-        'She would agree that removing invasive plants always helps native plants recover.',
+        'She would agree that removing invasive plants always helps native plants recover, because they regain light, water, and soil.',
         'ignores-qualifier',
       ],
       [
@@ -1078,10 +1126,14 @@ export const READING_RW_DRAFTS: Draft[] = [
         'A',
         'Mae Lin Harada, a Japanese American botanist, studied mosses that grow on volcanic rock and identified 41 new species.',
       ],
-      ['B', "Harada's field notebooks are kept at the Halvorsen Museum.", 'ignores-goal'],
+      [
+        'B',
+        "Harada's field notebooks, which describe the mosses she found growing on volcanic rock, are kept at the Halvorsen Museum.",
+        'ignores-goal',
+      ],
       [
         'C',
-        "As most readers already know, Harada's 41 moss species are her best-known achievement.",
+        "As most readers already know, Harada's greatest achievement was identifying 41 new species of moss that grow on volcanic rock.",
         'wrong-audience',
       ],
       ['D', 'Harada identified 41 new species.', 'missing-element'],
@@ -1128,7 +1180,7 @@ export const READING_RW_DRAFTS: Draft[] = [
     choices: [
       [
         'A',
-        'Ruth Abara and Leo Mintz are sociologists who studied public libraries in 12 cities.',
+        'Ruth Abara and Leo Mintz are sociologists who studied public libraries in 12 cities, some of which closed at 5 p.m. and some of which stayed open until 9 p.m. on weekdays.',
         'ignores-goal',
       ],
       ['B', 'Most people who visit public libraries are adults who work during the day.'],
@@ -1138,7 +1190,7 @@ export const READING_RW_DRAFTS: Draft[] = [
       ],
       [
         'D',
-        'As fellow researchers will recall, Abara and Mintz counted weekday visitors at libraries.',
+        'As fellow researchers will recall, Abara and Mintz used the familiar method of counting weekday visitors at each library in order to compare public libraries in 12 cities.',
         'wrong-audience',
       ],
     ],
@@ -1165,10 +1217,14 @@ export const READING_RW_DRAFTS: Draft[] = [
       ],
       [
         'C',
-        'Roman builders mixed volcanic ash with lime and seawater to make concrete.',
+        'Roman builders, who built many structures with concrete, mixed volcanic ash with lime and seawater, and some of the sea walls that they made can still be seen today, 2,000 years later.',
         'missing-element',
       ],
-      ['D', 'As every engineer knows, Roman concrete is greatly admired.', 'wrong-audience'],
+      [
+        'D',
+        'As every engineer knows, Roman concrete, which was made with volcanic ash, lime, and seawater, is greatly admired and has often been compared with the kinds of concrete used today.',
+        'wrong-audience',
+      ],
     ],
     answer: 'B',
     explanation:
@@ -1188,12 +1244,12 @@ export const READING_RW_DRAFTS: Draft[] = [
       ],
       [
         'B',
-        '*The Glass Orchard* is set in a small fishing village, while *North of Winter* is set in a large industrial city.',
+        '*The Glass Orchard*, a 1961 novel by Selma Varga, is set in a small fishing village, while *North of Winter*, a 1974 novel by Teodor Lind, is set in a large industrial city.',
         'ignores-goal',
       ],
       [
         'C',
-        "Selma Varga's *The Glass Orchard* was published in 1961, thirteen years before Teodor Lind's *North of Winter*.",
+        "Selma Varga's *The Glass Orchard*, which is set in a small fishing village, was published in 1961, thirteen years before Teodor Lind's *North of Winter*, which is set in a large city.",
       ],
       [
         'D',

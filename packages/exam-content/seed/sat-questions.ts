@@ -62,7 +62,7 @@ const drafts: Draft[] = [
     choices: [
       [
         'A',
-        'Rooftop hives are an effective way to produce honey in cities.',
+        'Rooftop hives, which have become common in many cities, are an effective way to produce honey for people who live there.',
         'detail-as-main-idea',
       ],
       [
@@ -70,7 +70,11 @@ const drafts: Draft[] = [
         'Although urban beekeeping is popular, it may harm wild bees by increasing competition for flowers.',
       ],
       ['C', 'Wild bee species cannot survive in cities.', 'too-broad'],
-      ['D', 'Honeybees are more important pollinators than wild bees are.', 'outside-knowledge'],
+      [
+        'D',
+        'Although wild bees also live in cities, honeybees are the more important pollinators and should be protected first.',
+        'outside-knowledge',
+      ],
     ],
     answer: 'B',
     explanation:
@@ -95,12 +99,12 @@ const drafts: Draft[] = [
       ],
       [
         'C',
-        '"At dinner, Tomas admitted to everyone that he dreaded the long road ahead."',
+        '"At dinner, Tomas pushed his plate away and admitted to everyone at the table that he dreaded the long road ahead of him and wished he could stay."',
         'weakens-instead',
       ],
       [
         'D',
-        '"The road to the coast was longer than any Tomas had traveled before."',
+        '"The road to the coast was longer than any Tomas had traveled before, and for the first two days he saw no one but a man leading a string of mules."',
         'ignores-claim-scope',
       ],
     ],
@@ -125,11 +129,15 @@ const drafts: Draft[] = [
     ].join('\n'),
     stem: 'Which choice most effectively uses data from the table to support the researcher’s conclusion?',
     choices: [
-      ['A', 'Students aged 10–12 read for 4.1 hours per week in 2015.', 'true-but-irrelevant'],
+      [
+        'A',
+        'Students aged 10–12 read for 4.1 hours per week in 2015, the highest figure in the table.',
+        'true-but-irrelevant',
+      ],
       ['B', 'Students aged 16–18 read more in 2025 (2.4 hours) than in 2015 (2.2 hours).'],
       [
         'C',
-        'In 2025, students aged 13–15 read less than students aged 10–12 did.',
+        'In 2025, students aged 13–15 read less (2.6 hours) than students aged 10–12 did (3.2 hours).',
         'wrong-comparison',
       ],
       ['D', 'In 2025, students aged 16–18 read more than any other age group.', 'misreads-axis'],
@@ -152,10 +160,14 @@ const drafts: Draft[] = [
       ],
       [
         'B',
-        'the plants take in more carbon dioxide at night than during the day in every environment.',
+        'the plants take in more carbon dioxide at night than they do during the day, whatever the temperature or humidity around them.',
         'overreach',
       ],
-      ['C', 'cooler air reduces the amount of water the plants lose.', 'restates-premise'],
+      [
+        'C',
+        'cooler air at night reduces the amount of water that the plants lose, which is why they do well in dry regions.',
+        'restates-premise',
+      ],
       [
         'D',
         'opening stomata during the day causes the air to become more humid.',
@@ -212,8 +224,16 @@ const drafts: Draft[] = [
     choices: [
       ['A', 'It presents a common assumption that the rest of the text challenges.'],
       ['B', 'It describes the main finding of the laboratory studies.', 'content-vs-function'],
-      ['C', 'It explains why octopuses are able to learn quickly.', 'partial-purpose'],
-      ['D', 'It expresses the author’s doubt about the researchers’ argument.', 'misreads-stance'],
+      [
+        'C',
+        'It explains why octopuses are able to learn quickly in spite of a short life.',
+        'partial-purpose',
+      ],
+      [
+        'D',
+        "It expresses the author's own doubt about the argument that the researchers make.",
+        'misreads-stance',
+      ],
     ],
     answer: 'A',
     explanation:
@@ -238,13 +258,17 @@ const drafts: Draft[] = [
       ],
       [
         'B',
-        'By rejecting the claim that newspaper subscriptions were expensive',
+        'By rejecting the claim that newspaper subscriptions were expensive and pointing out how little most papers cost to buy',
         'ignores-qualifier',
       ],
-      ['C', 'By arguing that coffeehouses were mainly visited by wealthy readers', 'merges-texts'],
+      [
+        'C',
+        'By arguing that coffeehouses and taverns were visited mainly by wealthy readers who already owned newspapers at home',
+        'merges-texts',
+      ],
       [
         'D',
-        'By claiming that literacy rates were much higher than Whitfield believes',
+        'By claiming that literacy rates in the 1700s were in fact much higher than Whitfield believes, even among the poor',
         'assumes-disagreement',
       ],
     ],
@@ -270,7 +294,7 @@ const drafts: Draft[] = [
     choices: [
       [
         'A',
-        'The Atacama Desert, located in Chile, is one of the driest places on Earth.',
+        'The Atacama Desert, located in Chile, is one of the driest places on Earth and is also known for its high altitude.',
         'ignores-goal',
       ],
       [
@@ -280,7 +304,7 @@ const drafts: Draft[] = [
       ['C', 'Several major telescopes are located in Chile.', 'missing-element'],
       [
         'D',
-        'Some weather stations in the Atacama Desert have recorded almost no rain for decades.',
+        'Some weather stations in the Atacama Desert, one of the driest places on Earth, have recorded almost no rain for decades.',
       ],
     ],
     answer: 'B',

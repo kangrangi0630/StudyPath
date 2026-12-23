@@ -19,8 +19,8 @@ K 글은 사람들이 흔히 떠올리는 모습에서 시작해 "But"으로 강
 w seawall=방파제; harbor=항구; flood=침수시키다; block=막다; disappear=사라지다
 ? !bold
 A It gives the reason the town decided to build the wall. #content-vs-function ~ 지은 이유는 첫 문장에 나와요. 굵은 문장은 지은 뒤의 결과예요.
-B It presents a problem that the rest of the text solves. ~ 굵은 문장은 문제가 아니라 성공을 말해요.
-C It supports the claim that the wall destroyed the beach. ~ 해변이 사라진 것은 다음 문장의 내용이고, 굵은 문장이 뒷받침하지 않아요.
+B It presents a new problem in the harbor that the rest of the text then solves. ~ 굵은 문장은 문제가 아니라 성공을 말해요.
+C It supports the claim that the wall destroyed the beach beside the harbor. ~ 해변이 사라진 것은 다음 문장의 내용이고, 굵은 문장이 뒷받침하지 않아요.
 *D It acknowledges a success before the text turns to an unintended cost.
 g 방파제는 항구를 지키는 데 성공했지만 해변을 잃는 뜻밖의 대가가 따랐어요.
 E The bolded sentence says the wall did its job. The next sentence, starting with "Yet," describes a harm no one planned. So the bolded sentence grants the success before the text turns to the cost.
@@ -32,9 +32,9 @@ K 굵은 문장은 벽이 제 역할을 했다고 말해요. "Yet"으로 시작�
 w critic=비평가; accurate=정확한; mislead=오해하게 하다; canvas=캔버스; version=판, 버전; detailed=자세한
 ? !purpose
 *A To refine a common description of an artist's work by revealing how the work was made
-B To challenge critics who claim that Boateng's late work is not simple #misreads-stance ~ 비평가들은 단순하다고 칭찬해요. 단순하지 않다고 한 비평가는 나오지 않아요.
+B To challenge critics who claim that the late work of the painter Osei Boateng is not simple at all #misreads-stance ~ 비평가들은 단순하다고 칭찬해요. 단순하지 않다고 한 비평가는 나오지 않아요.
 C To explain how X-rays are used to study damaged paintings ~ 엑스레이는 증거로만 나오고, 손상된 그림 이야기는 없어요.
-D To argue that Boateng's early paintings are better than his late ones ~ 초기 작품과 우열을 비교하지 않아요.
+D To argue that the detailed paintings Boateng made early in his career are better than his late ones ~ 초기 작품과 우열을 비교하지 않아요.
 g '단순하다'는 평가는 맞지만, 그 단순함은 많은 것을 덜어 내며 만들어진 결과예요.
 E The author accepts the word "simplicity" as accurate but adds that it may mislead, then uses X-ray evidence to show the process behind it. That refines, rather than rejects, the common description.
 K 글쓴이는 "simplicity"라는 말이 정확하다고 인정하면서도 오해를 부를 수 있다고 하고, 엑스레이 증거로 만드는 과정을 보여 줘요. 흔한 설명을 버리는 것이 아니라 더 정교하게 다듬는 거예요.
@@ -44,10 +44,10 @@ K 글쓴이는 "simplicity"라는 말이 정확하다고 인정하면서도 오�
 = 바다거북은 어떻게 길을 찾을까 / 수천 마일의 넓은 바다를 건너? / 여러 해 동안 / 과학자들은 거북이 냄새를 따라간다고 짐작했다 / 또는 태양의 위치를. / 그러나 수조에서 어린 거북으로 한 실험은 / 거북이 방향을 바꾼다는 것을 보여 주었다 / 수조 주위의 자기장이 바뀔 때마다. / 거북은 지니고 있는 것 같다 / 일종의 나침반을
 w sea turtle=바다거북; suspect=짐작하다; tank=수조; magnetic field=자기장; compass=나침반
 ? !structure
-A It describes an experiment and then lists its weaknesses. ~ 실험의 약점은 나오지 않아요.
-B It tells the life story of an animal from birth to old age. ~ 거북의 일생을 시간순으로 말하지 않아요.
+A It describes an experiment with young turtles in tanks and then lists the weaknesses of the experiment. ~ 실험의 약점은 나오지 않아요.
+B It tells the life story of an animal from birth to old age, with a focus on its long journeys. ~ 거북의 일생을 시간순으로 말하지 않아요.
 *C It raises a question, mentions early ideas, and presents findings that suggest an answer.
-D It compares two groups of scientists who still disagree. #misreads-stance ~ 지금도 다투는 두 무리는 나오지 않아요. 이전 생각과 새 결과가 있을 뿐이에요.
+D It compares two groups of scientists who still disagree about how turtles use smells and the sun. #misreads-stance ~ 지금도 다투는 두 무리는 나오지 않아요. 이전 생각과 새 결과가 있을 뿐이에요.
 g 거북이 길을 찾는 방법을 묻고, 예전 추측을 말한 뒤, 자기장을 느낀다는 실험 결과를 보여 줘요.
 E The text opens with a question, gives what scientists once suspected, and then reports experiments that point to a magnetic sense. That is question, early ideas, then findings.
 K 글은 질문으로 시작해 과학자들의 예전 짐작을 말하고, 자기장을 느낀다는 실험을 소개해요. 질문, 이전 생각, 결과의 순서예요.
@@ -60,10 +60,10 @@ K 글은 질문으로 시작해 과학자들의 예전 짐작을 말하고, 자�
 = 그녀의 오빠는 헛간을 보여 주며 데리고 다녔다, / 새 펌프와 / 고친 지붕도. / 그는 하나하나의 값을 말했다, / 그리고 그 값을 다 치른 달도. / 일로나는 모두 훌륭하다고 말했다. / 그는 고개를 끄덕이고 / 기다렸다, / 그리고 그녀가 더는 말하지 않자 / 펌프 값을 다시 말했다
 w barn=헛간; repair=고치다; price=값; nod=고개를 끄덕이다; wonderful=훌륭한
 ? !purpose
-A To show that Ilona plans to buy the farm from her brother ~ 농장을 산다는 말은 없어요. 값은 오빠가 치른 돈이에요.
+A To show that Ilona has come back after ten years because she plans to buy the farm from her brother ~ 농장을 산다는 말은 없어요. 값은 오빠가 치른 돈이에요.
 *B To suggest that the brother wants Ilona to recognize what he has done in her absence
 C To explain how the farm became profitable ~ 농장이 돈을 벌었다는 내용은 없어요.
-D To describe the equipment on a modern farm #content-vs-function ~ 장비가 나오기는 하지만, 글이 보여 주려는 것은 오빠의 마음이에요.
+D To describe the equipment that is needed on a modern farm, such as a barn, a new pump, and a good roof #content-vs-function ~ 장비가 나오기는 하지만, 글이 보여 주려는 것은 오빠의 마음이에요.
 g 오빠는 자기가 애써 농장을 지킨 것을 일로나가 알아주기를 바라요.
 E The brother lists what he paid, waits after Ilona's polite reply, and then repeats a price. His waiting and repeating suggest that he wants more recognition for his work while she was away.
 K 오빠는 치른 값을 늘어놓고, 일로나의 예의 바른 대답 뒤에 기다렸다가 값을 다시 말해요. 기다리고 되풀이하는 모습은 그녀가 없는 동안 한 일을 더 알아주기를 바란다는 뜻이에요.
@@ -74,8 +74,8 @@ K 오빠는 치른 값을 늘어놓고, 일로나의 예의 바른 대답 뒤에
 w mold=곰팡이; path=길; spread=퍼지다; route=길, 경로; efficient=효율적인
 ? !bold
 A It explains why mold grows on bread. ~ 곰팡이가 생기는 까닭은 나오지 않아요.
-B It criticizes people who throw away old bread. #misreads-stance ~ 누구를 비판하는 말이 아니에요.
-C It gives a detailed description of Lund's experiment. #content-vs-function ~ 실험의 자세한 내용은 그다음 문장부터 나와요.
+B It criticizes people who throw away old bread when mold begins to grow on it. #misreads-stance ~ 누구를 비판하는 말이 아니에요.
+C It gives a detailed, step-by-step description of the experiment that Lund carries out. #content-vs-function ~ 실험의 자세한 내용은 그다음 문장부터 나와요.
 *D It introduces an unusual view that the rest of the text explains.
 g 룬드는 곰팡이를 지도로 보고, 그 길을 이용해 수도관을 계획했어요.
 E The bolded sentence contrasts with the ordinary view of mold. It does not yet explain how mold is like a map; the following sentences do that. So it introduces an unusual view.
@@ -87,9 +87,9 @@ K 굵은 문장은 곰팡이에 대한 보통의 생각과 대조돼요. 왜 지
 w widen=넓히다; avenue=큰길; traffic jam=교통 체증; lane=차선; suggest=제안하다
 ? !purpose
 *A To use one city's experience to question a common assumption
-B To show that Orlen's trains were too slow ~ 기차가 느렸다는 말은 없어요.
+B To show that the trains of Orlen were too slow for most drivers to use ~ 기차가 느렸다는 말은 없어요.
 C To describe how a road was widened #partial-purpose ~ 넓혔다는 사실만 나오고 방법은 설명하지 않아요.
-D To prove that no city should ever build roads #misreads-stance ~ 한 도시의 사례일 뿐, 모든 도로 건설에 반대하지 않아요.
+D To prove that no city should ever build new roads or widen old ones #misreads-stance ~ 한 도시의 사례일 뿐, 모든 도로 건설에 반대하지 않아요.
 g 오를렌의 사례는 도로를 넓히면 막히지 않는다는 생각이 틀릴 수 있음을 보여 줘요.
 E The text states what many planners assume, then describes Orlen, where a wider road helped only briefly. The example is used to question the assumption.
 K 글은 많은 계획가의 생각을 말한 뒤, 넓힌 도로가 잠깐만 도움이 된 오를렌을 보여 줘요. 이 사례로 그 생각에 의문을 던지는 거예요.
@@ -114,7 +114,7 @@ w geographer=지리학자; criticize=비판하다; directly=직접; government=�
 ? !purpose
 A To praise the accuracy of government maps from the 1930s #misreads-stance ~ 없는 섬이 실렸다는 이야기이니 정확하다고 칭찬하는 것이 아니에요.
 B To explain how a new island was discovered ~ 그 섬은 발견된 것이 아니라 존재하지 않아요.
-C To argue that Serrano copied her essay from other writers ~ 베낀 것은 지도 제작자들이지 세라노가 아니에요.
+C To argue that Serrano copied parts of her 1938 essay from the work of other writers ~ 베낀 것은 지도 제작자들이지 세라노가 아니에요.
 *D To show how Serrano makes a criticism indirectly through an example
 g 세라노는 없는 섬 이야기를 통해 지도 제작자들이 확인 없이 베낀다고 넌지시 비판했어요.
 E The text says Serrano never criticizes mapmakers directly, then describes her cheerful example of a copied mistake and what readers may conclude. It shows her indirect method of criticism.
@@ -138,9 +138,9 @@ K 앞 문장들은 꿀이 아주 오래간다는 관찰을 말해요. 굵은 문
 = 체스는 한때 그 지역의 몇몇 학교에서만 가르쳤다. / 그곳 교사들은 체스를 두는 학생이 수업에서 더 참을성 있어 보인다는 것을 알아차렸고, / 소문이 퍼졌다. / 오늘날 / 이백 개가 넘는 학교에 체스 동아리가 있다. / 체스가 정말 참을성을 길러 주는지는 / 아직 분명하지 않다, / 참을성 있는 학생이 그저 더 잘 ~할 수도 있기 때문이다 / 가입할
 w region=지역; patient=참을성 있는; spread=퍼지다; unclear=분명하지 않은; join=가입하다
 ? !structure
-A It states a theory and then proves that the theory is correct. #misreads-stance ~ 마지막 문장은 아직 분명하지 않다고 해요. 증명하지 않았어요.
+A It states a theory about chess and patience and then proves with evidence that the theory is correct. #misreads-stance ~ 마지막 문장은 아직 분명하지 않다고 해요. 증명하지 않았어요.
 B It explains the rules of a game and then gives its history. ~ 체스 규칙은 나오지 않아요.
-C It contrasts schools that have chess clubs with schools that do not. ~ 동아리가 없는 학교와 견주지 않아요.
+C It contrasts the results of schools that have chess clubs with those of schools that do not have them. ~ 동아리가 없는 학교와 견주지 않아요.
 *D It describes how a practice spread and then raises a doubt about the belief behind it.
 g 체스 동아리는 널리 퍼졌지만, 체스가 참을성을 길러 준다는 믿음은 확인되지 않았어요.
 E The first part tells how chess clubs spread because of a belief about patience. The last sentence questions that belief by offering another explanation.
@@ -180,10 +180,10 @@ K 첫 문장은 대나무 종이가 흔해지고 있다고 하고, 나머지는 
 = 경제학자 다라 윌스는 알아냈다 / 서점이 많은 마을일수록 / 투표율이 높은 경향이 있다는 것을. / 독자는 결론 내릴지도 모른다 / 서점이 투표를 북돋운다고. / 윌스 자신은 그런 해석을 받아들이지 않는다. / 둘 다 더 흔하다고 그녀는 말한다 / 사람들이 오래 살아온 마을에서, / 그러니 오래 사는 것이 ~일 수도 있다 / 둘 모두의 원인
 w bookstore=서점; voter turnout=투표율; conclude=결론짓다; encourage=북돋우다; resist=받아들이지 않다; residence=거주
 ? !structure
-A It presents a claim, gives evidence against it, and concludes that the claim is false. #misreads-stance ~ 발견 자체가 틀렸다고 하지 않아요. 해석을 조심할 뿐이에요.
+A It presents a claim, gives evidence against it from two different studies, and concludes that the claim is false. #misreads-stance ~ 발견 자체가 틀렸다고 하지 않아요. 해석을 조심할 뿐이에요.
 B It describes two studies that reached opposite conclusions. ~ 연구는 하나뿐이에요.
 *C It reports a finding, notes a tempting interpretation, and offers another possible explanation.
-D It defines a problem and recommends a policy to solve it. ~ 정책을 권하는 내용은 없어요.
+D It defines a problem that small towns face, explains its causes, and recommends a policy that would help solve it. ~ 정책을 권하는 내용은 없어요.
 g 서점과 투표율은 함께 높지만, 서점 때문이 아니라 오래 산 주민 때문일 수 있어요.
 E The text moves from a finding (bookstores and turnout) to a conclusion a reader might draw, and then to Wills's alternative explanation, long residence.
 K 글은 서점과 투표율에 대한 발견에서, 독자가 내릴 법한 결론으로, 그리고 오래 거주한 것이 원인일 수 있다는 윌스의 다른 설명으로 옮겨 가요.
@@ -195,7 +195,7 @@ w composer=작곡가; hearing=청력; expect=예상하다; hall=공연장; perio
 ? !purpose
 A To explain how hearing loss can be treated ~ 치료 이야기는 나오지 않아요.
 B To criticize friends who doubted Brandt #misreads-stance ~ 친구들의 예상은 배경일 뿐, 비판하지 않아요.
-C To describe the design of a concert hall ~ 공연장의 설계가 아니라 연주자의 자리를 말해요.
+C To describe how the design of a concert hall affects what listeners can hear ~ 공연장의 설계가 아니라 연주자의 자리를 말해요.
 *D To show how a personal loss led an artist to a new way of working
 g 브란트는 청력을 잃은 뒤 오히려 새로운 방식으로 음악을 만들었어요.
 E Brandt lost hearing in one ear, but the text focuses on what followed: more music, a new arrangement of musicians, and her best-known piece. It shows a loss leading to a new method.

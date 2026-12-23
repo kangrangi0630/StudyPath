@@ -73,7 +73,7 @@ w crab=게; shallow=얕은; distant=먼; wave=파도; water pressure=수압; sen
 A cause the slow waves that reach the coast. #reverses-relationship ~ 파도는 게가 아니라 먼 폭풍이 만들어요.
 *B may leave in response to pressure changes from the early waves.
 C are able to see storms that are far away. ~ 보는 것이 아니라 수압을 느낀다고 해요.
-D always return to shallow water after a storm. #overreach ~ 돌아오는 이야기는 글에 없어요.
+D always return to the same area of shallow water a day or two after a storm. #overreach ~ 돌아오는 이야기는 글에 없어요.
 g 게는 먼 폭풍이 보낸 파도의 수압 변화를 느끼고 미리 떠나는 것 같아요.
 E Two facts go together: storm waves arrive before the wind, and crabs can sense pressure changes. So the crabs may be reacting to pressure changes caused by those waves.
 K 두 사실을 합쳐 봐요. 폭풍의 파도는 바람보다 먼저 오고, 게는 수압의 변화를 느낄 수 있어요. 그러니 게는 그 파도가 일으킨 수압 변화에 반응하는 것일 수 있어요.
@@ -83,7 +83,7 @@ K 두 사실을 합쳐 봐요. 폭풍의 파도는 바람보다 먼저 오고, �
 = 화가 요룬 비크는 주장했다 / *Blue Kitchen*을 1931년 하루 만에 끝냈고 / 다시는 손대지 않았다고. / 화학 분석은 보여 준다 / 부엌 벽의 파란 물감에 / 1935년에 처음 팔린 안료가 들어 있다는 것을, / 그림의 나머지에는 / 1930년 전에 구할 수 있던 안료만 들어 있지만. / 분석이 맞다면 / 비크의 설명은 ______
 w claim=주장하다; pigment=안료; analysis=분석; available=구할 수 있는; account=설명
 ? !infer
-A is accurate, because most of the pigments are older than 1931. ~ 벽의 안료는 1935년에 처음 팔렸으니 그 설명과 맞지 않아요.
+A is accurate, because most of the pigments in the painting are older than 1931. ~ 벽의 안료는 1935년에 처음 팔렸으니 그 설명과 맞지 않아요.
 B shows that she did not paint any part of the work herself. ~ 다른 사람이 그렸다는 근거는 없어요.
 *C cannot be entirely true, since part of the work was painted in 1935 or later.
 D proves that the entire painting was made after 1935. #overreach ~ 나머지 부분의 안료는 모두 1930년 전에도 있었어요.
@@ -161,7 +161,7 @@ K 빌린 단어는 보통 새로 알게 된 것의 이름이에요. 염소, 젖,
 = 가장 심각한 환자를 치료하는 병원은 / 흔히 작은 의원보다 사망률이 높다. / 한 신문이 최근 사망률만으로 병원의 순위를 매겨 / 세인트 오다를 놓았다, / 네 군에서 가장 아픈 환자를 받는, / 거의 맨 아래에. / 이 순위를 쓴 독자는 / 세인트 오다 의사들의 실력을 판단하는 데 / 아마 ______할 것이다
 w death rate=사망률; clinic=의원; rank=순위를 매기다; patient=환자; judge=판단하다; skill=실력
 ? !infer
-A learn that small clinics treat the most serious cases. #reverses-relationship ~ 심각한 환자를 받는 쪽은 큰 병원이에요.
+A learn that small clinics treat the most serious cases from the four counties nearby. #reverses-relationship ~ 심각한 환자를 받는 쪽은 큰 병원이에요.
 *B underestimate them, because the ranking ignores how sick the patients were.
 C agree with patients who have been treated there. ~ 치료받은 환자의 의견은 나오지 않아요.
 D conclude that the newspaper invented its numbers. ~ 숫자가 거짓이라는 근거는 없어요. 문제는 견주는 방법이에요.

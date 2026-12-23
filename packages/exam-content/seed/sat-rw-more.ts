@@ -23,7 +23,11 @@ export const MORE_RW_DRAFTS: Draft[] = [
         'Desert animals are most active at night because temperatures are lower.',
         'detail-as-main-idea',
       ],
-      ['C', 'All deserts in the world contain thousands of plant and animal species.', 'too-broad'],
+      [
+        'C',
+        'All deserts in the world, including the Sonoran Desert, contain thousands of plant and animal species.',
+        'too-broad',
+      ],
       [
         'D',
         'The Sonoran Desert is full of life, even though much of it is hard to see during the day.',
@@ -43,10 +47,14 @@ export const MORE_RW_DRAFTS: Draft[] = [
     choices: [
       [
         'A',
-        'Farms near Lindhaven have struggled for decades with poor soil quality.',
+        'Farms near Lindhaven have struggled for decades with poor soil because the town used a landfill.',
         'outside-knowledge',
       ],
-      ['B', 'Composting is the most effective way for any town to reduce its trash.', 'too-broad'],
+      [
+        'B',
+        'Collecting food scraps for compost is the most effective way for any town to reduce its trash.',
+        'too-broad',
+      ],
       ['C', 'Officials from nearby towns have visited Lindhaven.', 'detail-as-main-idea'],
       ['D', 'Lindhaven’s composting program has reduced landfill waste and helped local farms.'],
     ],
@@ -90,12 +98,12 @@ export const MORE_RW_DRAFTS: Draft[] = [
       ],
       [
         'C',
-        'Economists have always disagreed about how to measure work of every kind.',
+        'Economists have always disagreed about how to measure work of every kind, including paid work outside the home.',
         'too-broad',
       ],
       [
         'D',
-        'Idris believes the government should pay people for caring for family members.',
+        'Idris believes that the government should pay people who leave their jobs to care for children or elderly parents.',
         'outside-knowledge',
       ],
     ],
@@ -113,12 +121,12 @@ export const MORE_RW_DRAFTS: Draft[] = [
     choices: [
       [
         'A',
-        'The printing press had no effect on the cost or availability of books in Europe.',
+        'The printing press had no effect on the cost or the availability of books in most of the regions of Europe.',
         'outside-knowledge',
       ],
       [
         'B',
-        'In some regions, literacy rose about a century after printed books became common.',
+        'In some regions, literacy rates rose only about a century after printed books had become widely available.',
         'detail-as-main-idea',
       ],
       [
@@ -169,12 +177,12 @@ export const MORE_RW_DRAFTS: Draft[] = [
     choices: [
       [
         'A',
-        'Residents of tree-lined streets say they enjoy walking more than residents of streets without trees.',
+        'Residents of tree-lined streets say that they enjoy walking in summer more than residents of streets without trees do, and they walk more often.',
         'topic-match-only',
       ],
       [
         'B',
-        'Summer temperatures on streets with new trees were about the same as on streets without trees.',
+        'Summer temperatures on streets where trees had recently been planted were about the same as temperatures on similar streets without any trees.',
         'weakens-instead',
       ],
       [
@@ -195,13 +203,21 @@ export const MORE_RW_DRAFTS: Draft[] = [
       'In the poem “Harbor at Evening” by the poet Celia Marsh, the speaker describes a fishing town where people work hard but find moments of rest. A student claims that the poem presents rest as something earned through labor.',
     stem: 'Which quotation from “Harbor at Evening” most effectively illustrates the student’s claim?',
     choices: [
-      ['A', '“The gulls wheel high above the gray stone pier.”', 'topic-match-only'],
+      [
+        'A',
+        '“The gulls wheel high above the gray stone pier, / and evening light lies thin and silver on the quiet bay.”',
+        'topic-match-only',
+      ],
       ['B', '“No one in this town has time to rest.”', 'weakens-instead'],
       [
         'C',
         '“The nets are mended, the catch is weighed and sold, / and only then the fishers sit to watch the tide.”',
       ],
-      ['D', '“In every town, the evening brings some peace.”', 'ignores-claim-scope'],
+      [
+        'D',
+        '“In every town along the coast, the evening brings some peace, / and every window holds a small and steady light.”',
+        'ignores-claim-scope',
+      ],
     ],
     answer: 'C',
     explanation:
@@ -221,7 +237,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
       ],
       [
         'B',
-        'Lizards with larger toe pads were more likely to be found on the ground after the hurricane than lizards with smaller toe pads.',
+        'After the hurricane, lizards with larger toe pads were more likely to be found on the ground, and less likely to be found in trees, than lizards with smaller toe pads were.',
         'weakens-instead',
       ],
       ['C', 'Hurricanes strike the island about once every six years.', 'topic-match-only'],
@@ -243,11 +259,15 @@ export const MORE_RW_DRAFTS: Draft[] = [
       'Some scholars argue that the novelist Ines Varga wrote her early novels mainly for a local audience, but that her later work was aimed at international readers. A literature student agrees and notes that Varga’s writing style changed in ways that reflect this shift.',
     stem: 'Which finding, if true, would most directly support the student’s claim?',
     choices: [
-      ['A', 'Varga’s later novels sold more copies than her early novels.', 'topic-match-only'],
+      [
+        'A',
+        'Varga’s later novels, some of which were translated into other languages, sold many more copies in her own country and abroad than her early novels did.',
+        'topic-match-only',
+      ],
       ['B', 'Many novelists change their style as they grow older.', 'ignores-claim-scope'],
       [
         'C',
-        'Varga’s early and later novels use the same regional slang and assume readers know local events.',
+        'Varga’s later novels, like her early ones, use the same regional slang and assume that readers already know about the local events they describe.',
         'weakens-instead',
       ],
       [
@@ -268,7 +288,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
     stem: 'Which choice most logically completes the text?',
     choices: [
       ['A', 'vitamin C, which is important for health.', 'true-but-irrelevant'],
-      ['B', 'about as much vitamin C per 100 grams as orange.', 'misreads-axis'],
+      ['B', 'about as much vitamin C per 100 grams as orange and strawberry do.', 'misreads-axis'],
       ['C', 'more vitamin C per 100 grams than apple.', 'wrong-comparison'],
       ['D', 'more vitamin C per 100 grams than orange, strawberry, or apple.'],
     ],
@@ -315,12 +335,12 @@ export const MORE_RW_DRAFTS: Draft[] = [
     choices: [
       [
         'A',
-        'In week 1, students who used highlighting had the highest average score.',
+        'In week 1, students who used highlighting had an average score of 69, which was higher than the averages of the students who used rereading or practice testing.',
         'true-but-irrelevant',
       ],
       [
         'B',
-        'In week 4, students who used rereading scored higher than they did in week 1.',
+        'In week 4, students who reread their notes had an average score of 70, which was 2 points higher than the average score that the same group had in week 1.',
         'wrong-comparison',
       ],
       [
@@ -342,10 +362,14 @@ export const MORE_RW_DRAFTS: Draft[] = [
     stem: 'Which choice most effectively uses data from the table to complete the statement?',
     choices: [
       ['A', 'The Coast had the largest share of solar in 2023 at 11%.', 'misreads-axis'],
-      ['B', 'The Valley had the largest share of solar in 2023 at 20%.', 'true-but-irrelevant'],
+      [
+        'B',
+        'The Valley had the largest share of electricity from solar power in 2023 at 20%, ahead of the Coast at 11% and the North at 9%.',
+        'true-but-irrelevant',
+      ],
       [
         'C',
-        'The North’s share grew from 2% to 9%, more than the Coast’s share grew.',
+        'The North’s share of electricity from solar power grew from 2% in 2015 to 9% in 2023, more than the Coast’s share grew.',
         'wrong-comparison',
       ],
       [
@@ -397,7 +421,11 @@ export const MORE_RW_DRAFTS: Draft[] = [
       'A bakery noticed that its whole-grain bread sold out by noon on weekdays but was often left over on weekends. The owner learned that most weekday buyers were office workers from a nearby building, which is closed on weekends. This suggests that ______',
     stem: 'Which choice most logically completes the text?',
     choices: [
-      ['A', 'the bakery should stop selling bread on weekends.', 'overreach'],
+      [
+        'A',
+        'the bakery should stop selling whole-grain bread on weekends to save money.',
+        'overreach',
+      ],
       ['B', 'whole-grain bread sells out by noon on weekdays.', 'restates-premise'],
       ['C', 'the office workers are a major reason the bread sells better on weekdays.'],
       [
@@ -418,7 +446,11 @@ export const MORE_RW_DRAFTS: Draft[] = [
       'Marine biologists found that a species of coral near a warm-water vent was healthy even though water temperatures there were high enough to harm the same species elsewhere. The coral near the vent had been exposed to warm water for many generations. This finding suggests that ______',
     stem: 'Which choice most logically completes the text?',
     choices: [
-      ['A', 'all coral species will survive if ocean temperatures rise.', 'overreach'],
+      [
+        'A',
+        'coral species of every kind, wherever they live, will be able to survive if ocean temperatures continue to rise.',
+        'overreach',
+      ],
       [
         'B',
         'long-term exposure to warm water may allow some coral populations to tolerate higher temperatures.',
@@ -426,7 +458,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
       ['C', 'the coral near the vent is healthy.', 'restates-premise'],
       [
         'D',
-        'healthy coral causes the water near the vent to become warmer.',
+        'the healthy coral that grows near the vent is what causes the water around it to become warmer over many generations.',
         'reverses-relationship',
       ],
     ],
@@ -452,7 +484,11 @@ export const MORE_RW_DRAFTS: Draft[] = [
         'restaurants that responded to reviews received more new customers.',
         'restates-premise',
       ],
-      ['C', 'all restaurants should hire more staff to attract customers.', 'overreach'],
+      [
+        'C',
+        'all restaurants, whatever their size, should hire more staff so that they attract customers.',
+        'overreach',
+      ],
       ['D', 'responding to negative reviews was itself the reason for the increase in customers.'],
     ],
     answer: 'D',
@@ -488,7 +524,11 @@ export const MORE_RW_DRAFTS: Draft[] = [
       'Linguist Ana Ferraz studied two neighboring villages that speak the same language. In Village A, nearly all young people move to cities for work, and older residents use many words that the young do not know. In Village B, most young people stay, and the vocabulary of young and old speakers is nearly identical. Ferraz notes that Village B has a weekly market where all generations trade and talk. Her findings suggest that ______',
     stem: 'Which choice most logically completes the text?',
     choices: [
-      ['A', 'weekly markets are the main cause of language change in every village.', 'overreach'],
+      [
+        'A',
+        'a weekly market is the main cause of change in the vocabulary of every village that has one.',
+        'overreach',
+      ],
       [
         'B',
         'young people in Village A know fewer words than older residents do.',
@@ -622,12 +662,12 @@ export const MORE_RW_DRAFTS: Draft[] = [
       ],
       [
         'B',
-        'It presents a common belief about goldfish and explains why people hold it.',
+        'It presents a common belief about goldfish, explains why people hold it, and gives several other examples of it.',
         'partial-purpose',
       ],
       [
         'C',
-        'It praises goldfish and then criticizes the researchers who studied them.',
+        'It praises the memory of goldfish and then criticizes the researchers who studied them for the methods they used.',
         'misreads-stance',
       ],
       [
@@ -647,10 +687,14 @@ export const MORE_RW_DRAFTS: Draft[] = [
       'For centuries, the Chinchorro people of what is now northern Chile preserved their dead through a complex process. **This practice began around 5000 BCE, roughly two thousand years before the earliest known Egyptian mummies.** Researchers are still debating why the Chinchorro developed mummification so early.',
     stem: 'Which choice best describes the function of the bolded sentence in the text?',
     choices: [
-      ['A', 'It explains why the Chinchorro began preserving their dead.', 'partial-purpose'],
+      [
+        'A',
+        'It explains why the Chinchorro people of what is now northern Chile first began to preserve their dead.',
+        'partial-purpose',
+      ],
       [
         'B',
-        'It argues that Egyptian mummies were less carefully made than Chinchorro mummies.',
+        'It argues that the earliest Egyptian mummies were made much less carefully than the Chinchorro mummies were.',
         'misreads-stance',
       ],
       [
@@ -673,15 +717,23 @@ export const MORE_RW_DRAFTS: Draft[] = [
     choices: [
       [
         'A',
-        'To argue that every company should adopt a four-day workweek immediately',
+        'To argue that every company, whatever its industry, should adopt a four-day workweek immediately',
         'misreads-stance',
       ],
       [
         'B',
         'To use evidence from trials to challenge an assumption about working hours and productivity',
       ],
-      ['C', 'To describe the number of sick days at sixty companies', 'content-vs-function'],
-      ['D', 'To present the economists’ argument against a shorter workweek', 'partial-purpose'],
+      [
+        'C',
+        'To describe the number of sick days that employees took during trials at more than sixty companies',
+        'content-vs-function',
+      ],
+      [
+        'D',
+        "To present the economists' argument that a shorter workweek would reduce productivity at most companies",
+        'partial-purpose',
+      ],
     ],
     answer: 'B',
     explanation:
@@ -697,10 +749,14 @@ export const MORE_RW_DRAFTS: Draft[] = [
     choices: [
       [
         'A',
-        'It suggests that the new owner did a poor job of renovating the workshop.',
+        'It suggests that the new owner did a poor job of renovating the workshop and should have replaced the old bench.',
         'misreads-stance',
       ],
-      ['B', 'It shows that Teodor worked as a watchmaker for forty years.', 'partial-purpose'],
+      [
+        'B',
+        'It shows that Teodor worked as a watchmaker for forty years and explains why he finally decided to leave the job.',
+        'partial-purpose',
+      ],
       ['C', 'It describes the condition of the workbench.', 'content-vs-function'],
       [
         'D',
@@ -719,10 +775,18 @@ export const MORE_RW_DRAFTS: Draft[] = [
       '**Text 1**\nHomework helps students practice skills they learned in class. Without it, many students forget lessons before they have a chance to use them.\n\n**Text 2**\nResearch shows that short homework assignments can help students remember lessons. But assignments that take hours each night can leave students too tired to learn the next day.',
     stem: 'Based on the texts, how would the author of Text 2 most likely respond to the claim in Text 1?',
     choices: [
-      ['A', 'By claiming that all homework, however long, improves learning', 'ignores-qualifier'],
+      [
+        'A',
+        'By claiming that all homework, however many hours it takes each night, improves learning',
+        'ignores-qualifier',
+      ],
       ['B', 'By arguing that homework should be banned completely', 'assumes-disagreement'],
       ['C', 'By agreeing that homework can help, while warning that too much of it can backfire'],
-      ['D', 'By stating that students forget lessons only when they are tired', 'merges-texts'],
+      [
+        'D',
+        'By stating that students forget their lessons only when they are too tired to pay attention',
+        'merges-texts',
+      ],
     ],
     answer: 'C',
     explanation:
@@ -736,13 +800,25 @@ export const MORE_RW_DRAFTS: Draft[] = [
       '**Text 1**\nElectric scooters have made it easier for city residents to travel short distances without a car, reducing traffic and pollution.\n\n**Text 2**\nA survey in three cities found that most scooter trips replaced walking or bus rides, not car trips. In these cities, scooters did little to reduce traffic.',
     stem: 'Based on the texts, how would the author of Text 2 most likely respond to the claim in Text 1?',
     choices: [
-      ['A', 'By agreeing that scooters have reduced pollution in every city', 'ignores-qualifier'],
+      [
+        'A',
+        'By agreeing that scooters have reduced both traffic and pollution in every city where people ride them',
+        'ignores-qualifier',
+      ],
       [
         'B',
         'By suggesting that the claim may be overstated, since scooter trips often did not replace car trips',
       ],
-      ['C', 'By arguing that scooters should replace buses', 'merges-texts'],
-      ['D', 'By claiming that scooters increase the number of car trips', 'assumes-disagreement'],
+      [
+        'C',
+        'By arguing that scooters should replace city buses, because they are faster and cost much less to run',
+        'merges-texts',
+      ],
+      [
+        'D',
+        'By claiming that scooters increase the number of car trips, since riders buy cars more often than others do',
+        'assumes-disagreement',
+      ],
     ],
     answer: 'B',
     explanation:
@@ -758,7 +834,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
     choices: [
       [
         'A',
-        'By rejecting the idea that leg shape has any connection to speed',
+        "By rejecting the idea that the shape of an animal's legs has any connection at all to its speed",
         'assumes-disagreement',
       ],
       ['B', 'By arguing that *Velocisaurus minor* walked through deep water', 'merges-texts'],
@@ -768,7 +844,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
       ],
       [
         'D',
-        'By agreeing that all animals with long, light legs are fast runners',
+        'By agreeing that all animals with long, light legs, living or extinct, are fast runners',
         'ignores-qualifier',
       ],
     ],
@@ -785,10 +861,14 @@ export const MORE_RW_DRAFTS: Draft[] = [
     stem: 'Based on the texts, how would Benz (Text 2) most likely respond to the historians in Text 1?',
     choices: [
       ['A', 'She would argue that the gold rush was entirely peaceful.', 'assumes-disagreement'],
-      ['B', 'She would agree that the diaries show only theft and disputes.', 'ignores-qualifier'],
+      [
+        'B',
+        "She would agree with them that the miners' diaries from the 1850s show nothing except theft, disputes, and chaos.",
+        'ignores-qualifier',
+      ],
       [
         'C',
-        'She would claim that the diaries were written by the historians themselves.',
+        'She would claim that the diaries were invented by the historians themselves and tell us nothing about the miners.',
         'merges-texts',
       ],
       [
@@ -808,15 +888,19 @@ export const MORE_RW_DRAFTS: Draft[] = [
       '**Text 1**\nNutrition researcher Sam Odhiambo reports that people who ate breakfast daily had lower average body weights than those who skipped it. He concludes that eating breakfast helps people manage their weight.\n\n**Text 2**\nIn a later experiment, researchers randomly assigned adults either to eat breakfast or to skip it for sixteen weeks. Weight changes in the two groups were nearly identical. The researchers suggest that earlier findings may reflect other habits common among breakfast eaters, such as exercising more.',
     stem: 'Based on the texts, how would the researchers in Text 2 most likely respond to Odhiambo’s conclusion?',
     choices: [
-      ['A', 'By arguing that skipping breakfast causes weight gain', 'merges-texts'],
+      [
+        'A',
+        'By arguing that skipping breakfast causes weight gain, especially in adults who do not exercise regularly',
+        'merges-texts',
+      ],
       [
         'B',
-        'By claiming that people who eat breakfast weigh more than those who do not',
+        'By claiming that people who eat breakfast usually weigh much more than those who do not, whatever their other habits',
         'assumes-disagreement',
       ],
       [
         'C',
-        'By agreeing that eating breakfast helps every person manage weight',
+        'By agreeing that eating breakfast helps every person manage weight, whether or not that person has other healthy habits',
         'ignores-qualifier',
       ],
       [
@@ -860,8 +944,16 @@ export const MORE_RW_DRAFTS: Draft[] = [
       'While researching a topic, a student has taken the following notes:\n\n- Hedy Lamarr (1914–2000) was a famous film actress.\n- During World War II she co-invented a radio system called frequency hopping.\n- Frequency hopping made signals harder to jam.\n- Ideas from her invention are used in modern Wi-Fi and Bluetooth.',
     stem: 'The student wants to emphasize the lasting importance of Lamarr’s invention. Which choice most effectively uses relevant information from the notes to accomplish this goal?',
     choices: [
-      ['A', 'Hedy Lamarr, who lived from 1914 to 2000, was a famous film actress.', 'ignores-goal'],
-      ['B', 'Lamarr co-invented frequency hopping during World War II.', 'missing-element'],
+      [
+        'A',
+        'Hedy Lamarr, who lived from 1914 to 2000, was a famous film actress who also worked on a radio system during World War II.',
+        'ignores-goal',
+      ],
+      [
+        'B',
+        'Lamarr co-invented a radio system called frequency hopping, which made signals harder to jam, during World War II itself.',
+        'missing-element',
+      ],
       [
         'C',
         'Frequency hopping, which Lamarr co-invented during World War II, still shapes technologies such as Wi-Fi and Bluetooth.',
@@ -891,7 +983,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
       ],
       [
         'C',
-        'Painted ladies travel between Europe and Africa over several generations.',
+        'Painted ladies travel up to 14,000 kilometers between Europe and Africa, a journey that takes several generations.',
         'missing-element',
       ],
       [
@@ -912,13 +1004,21 @@ export const MORE_RW_DRAFTS: Draft[] = [
       'While researching a topic, a student has taken the following notes:\n\n- Researchers studied 300 community gardens in five cities.\n- Gardens with shared tool sheds had 40% more active members than gardens without them.\n- Shared sheds cost about \\$2,000 to build.\n- Members said the sheds made it easier to start gardening without buying equipment.',
     stem: 'The student wants to persuade a city council to fund tool sheds for community gardens. Which choice most effectively uses relevant information from the notes to accomplish this goal?',
     choices: [
-      ['A', 'Researchers studied 300 community gardens in five different cities.', 'ignores-goal'],
+      [
+        'A',
+        'Researchers who studied 300 community gardens in five different cities compared gardens that had shared tool sheds with gardens that did not, and they also talked with the members.',
+        'ignores-goal',
+      ],
       ['B', 'A tool shed costs about \\$2,000 to build.', 'missing-element'],
       [
         'C',
         'For about \\$2,000 each, shared tool sheds could boost participation: gardens with sheds had 40% more active members, partly because newcomers did not have to buy equipment.',
       ],
-      ['D', 'Gardening is a relaxing hobby that many people enjoy on weekends.', 'wrong-audience'],
+      [
+        'D',
+        'Gardening is a relaxing hobby that many people enjoy on weekends, and a community garden gives neighbors who have no yard of their own a pleasant place to meet and spend time outdoors together.',
+        'wrong-audience',
+      ],
     ],
     answer: 'C',
     explanation:
@@ -934,14 +1034,18 @@ export const MORE_RW_DRAFTS: Draft[] = [
     choices: [
       [
         'A',
-        'Lind wanted listeners to “hear the river as music,” so she used recordings of running water.',
+        'Lind, who wrote *River Suite* in 1962, wanted listeners to “hear the river as music,” so she used recordings of running water alongside a string orchestra in the piece.',
         'ignores-goal',
       ],
       [
         'B',
         'Once dismissed by critics as noise, *River Suite* (1962), by composer Amara Lind, is now cited as an early example of mixing recorded sound with live instruments.',
       ],
-      ['C', '*River Suite* was dismissed by many critics at its 1962 premiere.', 'missing-element'],
+      [
+        'C',
+        '*River Suite*, a piece for string orchestra and recordings of running water that Amara Lind wrote, was dismissed as noise by many of the critics at its premiere in 1962.',
+        'missing-element',
+      ],
       ['D', 'Like Lind’s other works, *River Suite* uses recordings of water.', 'wrong-audience'],
     ],
     answer: 'B',

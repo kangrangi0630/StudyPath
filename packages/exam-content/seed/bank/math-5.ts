@@ -297,7 +297,7 @@ V pick({A:false,B:Math.round(.32*8000)===2797,C:Math.round(.32*8000)===2560&&Mat
 A Spray the 60 trees that are easiest to reach, and compare them with the other trees. #causation-without-random-assignment
 *B Randomly select 60 trees, randomly assign 30 of them to be sprayed, and compare the two groups of 30.
 C Randomly select 60 trees, spray all of them, and count their apples. #confuses-assignment-and-sampling
-D Survey other farmers who already use the spray about how many apples their trees produce. #generalization-without-random-sample
+D Survey a random sample of other farmers who already use the spray about how many apples their trees produce. #generalization-without-random-sample
 E Random assignment to spray or no spray makes the two groups alike in other ways, so a difference can be credited to the spray. Random selection lets the result apply to all the farm's trees. A design with no comparison group cannot show that the spray made a difference.
 K 뿌리는 나무와 뿌리지 않는 나무를 무작위로 배정하면 두 집단의 다른 조건이 비슷해져서 차이를 스프레이의 효과로 볼 수 있어요. 무작위로 뽑으면 결과를 농장의 모든 나무에 적용할 수 있어요. 비교 집단이 없는 설계로는 스프레이가 차이를 만들었는지 알 수 없어요.
 V hand

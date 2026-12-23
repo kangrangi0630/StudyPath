@@ -38,7 +38,7 @@ w license plate=번호판; cable=전선; sense=감지하다; object=반대하다
 ? The student wants to explain why Aldine's method satisfied residents' concerns. ${GOAL}
 A Aldine counts traffic with cables under the road, while many other cities use cameras. #missing-element ~ 방법의 차이만 있고 주민의 걱정이 없어요.
 *B Residents of Aldine did not want to be tracked, and the city's road cables count cars by weight without telling one car from another.
-C After residents objected to being tracked, Aldine decided to use cables that sense the weight of passing cars. ~ 걱정과 방법은 있지만, 차를 구별하지 못한다는 핵심 까닭이 없어요.
+C After residents objected to being tracked by cameras, the city of Aldine decided to use cables under the road that sense the weight of passing cars. ~ 걱정과 방법은 있지만, 차를 구별하지 못한다는 핵심 까닭이 없어요.
 D Cameras that identify license plates can count traffic in many cities. #ignores-goal ~ 올딘의 방법이 나오지 않아요.
 g 전선은 차를 세기만 하고 누구의 차인지 모르기 때문에 추적을 걱정한 주민이 만족했어요.
 E To explain why the method satisfied people, the sentence must link the worry (being tracked) to the feature that removes it (cables cannot tell cars apart). Only one choice includes that feature.
@@ -55,8 +55,8 @@ K 왜 만족했는지 설명하려면 걱정(추적당하는 것)과 그것을 �
 = 목성의 고리는 1979년에 발견되었다
 w planet=행성; ring=고리; faint=희미한; dust=먼지; discover=발견하다
 ? The student wants to contrast the rings of the two planets. ${GOAL}
-A Saturn and Jupiter, both giant planets made mostly of gas, have rings. #ignores-goal ~ 두 행성의 공통점이라 대조가 아니에요.
-B Jupiter's rings, which are faint, were not discovered until 1979. #missing-element ~ 목성만 말하고 토성의 고리가 없어요.
+A Saturn and Jupiter, two giant planets made mostly of gas, both have rings around them. #ignores-goal ~ 두 행성의 공통점이라 대조가 아니에요.
+B Jupiter's rings, which are faint and made mainly of dust, were not discovered until 1979. #missing-element ~ 목성만 말하고 토성의 고리가 없어요.
 C Saturn's rings are made mainly of ice and are bright. ~ 토성만 말하고 목성의 고리가 없어요.
 *D Saturn's rings are bright and icy, while Jupiter's are faint and made mainly of dust.
 g 토성의 고리는 밝은 얼음이고, 목성의 고리는 희미한 먼지예요.
@@ -77,8 +77,8 @@ K 대조하려면 두 고리와 서로 다른 점이 모두 필요해요. 정답
 w glue=접착제; mussel=홍합; attach=붙이다; protein=단백질; molecule=분자; surface=표면
 ? The student wants to explain how an animal helped Roque overcome a specific problem. ${GOAL}
 *A Because water gets between most glues and a surface, Roque built a molecule similar to the mussel protein that pushes water aside.
-B Mussels attach themselves to wet rocks with a protein, and Roque is a chemist who studies glue. #missing-element ~ 동물은 나오지만 어떤 문제를 어떻게 풀었는지 이어지지 않아요.
-C In 2018, Roque made a glue that holds for months in seawater, although most glues fail under water. ~ 문제와 결과는 있지만 도움을 준 동물이 없어요.
+B Mussels attach themselves to wet rocks with a special protein, and Ines Roque is a chemist who wanted to make a glue that works under water. #missing-element ~ 동물은 나오지만 어떤 문제를 어떻게 풀었는지 이어지지 않아요.
+C In 2018, chemist Ines Roque made a glue that holds for months in seawater, although most glues fail when they are used under water. ~ 문제와 결과는 있지만 도움을 준 동물이 없어요.
 D Most glues do not work under water because water gets between the glue and the surface. #ignores-goal ~ 문제만 말하고 동물도 해결책도 없어요.
 g 호케는 물을 밀어내는 홍합의 단백질을 본떠 물속에서 붙는 접착제를 만들었어요.
 E Three things must be connected: the problem (water gets in the way), the animal (the mussel), and the solution (a similar molecule). Only one choice connects all of them.
@@ -116,8 +116,8 @@ K 목표는 때를 말하는 거예요. 2009년이라는 해가 있는 선택지
 = 그 조사는 자원봉사자들이 했다
 w survey=조사; hedge=산울타리; remove=없애다; nest=둥지를 틀다; volunteer=자원봉사자
 ? The student wants to use data to support the idea that hedges matter to birds. ${GOAL}
-A Volunteers counted birds on 60 farms over a period of 20 years for the Weald Survey. #ignores-goal ~ 조사 방법의 숫자일 뿐 산울타리의 중요성을 보여 주지 않아요.
-B Hedges matter to birds because they provide food and places to nest. #missing-element ~ 까닭은 있지만 자료(숫자)가 없어요.
+A Volunteers counted birds on 60 farms over a period of 20 years for the Weald Survey, which included farms with hedges and farms without them. #ignores-goal ~ 조사 방법의 숫자일 뿐 산울타리의 중요성을 보여 주지 않아요.
+B Hedges matter to birds because they provide food and places to nest, which is why the volunteers of the Weald Survey counted birds on farms. #missing-element ~ 까닭은 있지만 자료(숫자)가 없어요.
 C Farms in the Weald Survey that kept their hedges lost 5 percent of their birds. ~ 견줄 숫자가 없어서 산울타리의 영향이 드러나지 않아요.
 *D In the Weald Survey, farms that removed their hedges lost 48 percent of their birds, while farms that kept them lost only 5 percent.
 g 산울타리를 없앤 농장은 새의 거의 절반을 잃었지만, 남긴 농장은 조금만 잃었어요.
@@ -139,8 +139,8 @@ w brickmaker=벽돌 만드는 사람; chapter=(책의) 장; sight=시력; dialog
 ? The student wants to suggest a connection between the structure of the novel and its plot. ${GOAL}
 A *The Clay Year*, a novel about a brickmaker, was praised for its realistic dialogue. #ignores-goal ~ 대화에 대한 평이라 구조가 없어요.
 *B In *The Clay Year*, the chapters grow shorter one by one, much as the brickmaker's sight fades over the course of the year.
-C Each chapter of *The Clay Year*, Ruben Asher's 1949 novel, is shorter than the one before it. #missing-element ~ 구조만 있고 줄거리와 이어지지 않아요.
-D *The Clay Year* follows a brickmaker over twelve months as he loses his sight. ~ 줄거리만 있고 구조가 없어요.
+C Each chapter of *The Clay Year*, Ruben Asher's 1949 novel about a brickmaker, is a little shorter than the chapter that comes before it. #missing-element ~ 구조만 있고 줄거리와 이어지지 않아요.
+D *The Clay Year*, a 1949 novel praised for its realistic dialogue, follows a brickmaker over twelve months as he loses his sight. ~ 줄거리만 있고 구조가 없어요.
 g 장이 점점 짧아지는 구조가 주인공의 시력이 점점 약해지는 줄거리와 닮았어요.
 E Structure means how the book is built (chapters that get shorter), and plot means what happens (the loss of sight). The words "much as" connect the two.
 K 구조는 책이 짜인 방식(점점 짧아지는 장)이고, 줄거리는 일어나는 일(시력을 잃음)이에요. "much as"라는 말이 둘을 이어 줘요.
@@ -179,10 +179,10 @@ K 견주려면 두 빵의 시간이 모두 필요해요. 약 24시간과 약 2�
 = 도심을 걷는 사람의 수는 두 배가 되었다
 w ban=금지하다; predict=예상하다; sales=매출; period=기간; double=두 배가 되다
 ? The student wants to show that the ban did not cause the harm that shop owners predicted, without overstating its benefits. ${GOAL}
-A Although shop owners predicted a loss, banning cars caused sales in the center of Bram to rise 9 percent. #missing-element ~ 금지 덕분에 올랐다고 말해 이로움을 부풀려요. 다른 지역도 비슷하게 올랐어요.
+A Although shop owners predicted that sales would fall, banning cars from the center of Bram in 2016 caused sales there to rise 9 percent, which was a great success for the city. #missing-element ~ 금지 덕분에 올랐다고 말해 이로움을 부풀려요. 다른 지역도 비슷하게 올랐어요.
 B After Bram banned cars from its center, the number of people walking there doubled. #ignores-goal ~ 걷는 사람 이야기라 매출에 대한 예상과 이어지지 않아요.
 *C Sales in the center of Bram did not fall after the 2016 ban, as shop owners had predicted; they rose 9 percent, about as much as in the rest of the city.
-D Sales rose more slowly in the center of Bram than in the rest of the city after cars were banned in 2016. ~ 오히려 해가 있었던 것처럼 들려서 목표와 반대예요.
+D Sales rose more slowly in the center of Bram than they did in the rest of the city between 2016 and 2018, which suggests that the ban on cars harmed shops just as their owners had predicted. ~ 오히려 해가 있었던 것처럼 들려서 목표와 반대예요.
 g 차를 막은 뒤에도 도심 매출은 떨어지지 않았고, 다른 지역과 비슷하게 올랐어요.
 E The predicted harm was a fall in sales, and sales rose 9 percent instead. To avoid overstating, the sentence must add that the rest of the city rose about as much (10 percent), so the ban is not given credit.
 K 예상한 해는 매출이 떨어지는 것이었지만 오히려 9퍼센트 올랐어요. 부풀리지 않으려면 나머지 지역도 비슷하게(10퍼센트) 올랐다고 덧붙여, 금지 덕분이라고 하지 않아야 해요.
@@ -198,8 +198,8 @@ K 예상한 해는 매출이 떨어지는 것이었지만 오히려 9퍼센트 �
 = 한 프랑스인 교사가 미국 최초의 농학교를 세우는 것을 도왔다 / 1817년에
 w sign language=수어; grammar=문법; related=관계가 있는; found=세우다; deaf=귀가 들리지 않는
 ? The student wants to explain why American Sign Language resembles French Sign Language. ${GOAL}
-A American Sign Language and British Sign Language are not closely related, even though both have their own grammar. #ignores-goal ~ 영국 수어와의 관계라 목표와 달라요.
-B American Sign Language is more closely related to French Sign Language than to British Sign Language. #missing-element ~ 닮았다는 사실만 있고 까닭이 없어요.
+A American Sign Language and British Sign Language are not closely related, even though both are used in English-speaking countries and both have their own grammar. #ignores-goal ~ 영국 수어와의 관계라 목표와 달라요.
+B American Sign Language, which has its own grammar, is more closely related to French Sign Language than it is to British Sign Language, even though English is spoken in both countries. #missing-element ~ 닮았다는 사실만 있고 까닭이 없어요.
 C In 1817, the first American school for deaf students was founded. ~ 프랑스와의 관계가 없어요.
 *D American Sign Language is related to French Sign Language in part because a French teacher helped found the first American school for deaf students.
 g 프랑스인 교사가 미국 최초의 농학교를 도왔기 때문에 미국 수어는 프랑스 수어와 닮았어요.
@@ -219,9 +219,9 @@ K 목표는 까닭을 묻고 있어요. 프랑스인 교사에 대한 메모가 
 = 새 구성원이 없는 작은 무리는 / 시간이 지나면서 덜 건강해진다
 w pup=(동물의) 새끼; mainland=본토; connect=잇다; reach=닿다, 이르다; healthy=건강한
 ? The student wants to explain how warm winters could affect the wolves' health over time. ${GOAL}
-A Naomi Feld, an ecologist, found that wolves on Isle Corvin had fewer pups in warm winters. #ignores-goal ~ 새끼 수의 결과일 뿐, 건강에 어떻게 영향을 주는지 설명하지 않아요.
+A Naomi Feld, an ecologist who studied wolves on Isle Corvin, found that the wolves had fewer pups in warm winters than they did in cold winters. #ignores-goal ~ 새끼 수의 결과일 뿐, 건강에 어떻게 영향을 주는지 설명하지 않아요.
 *B In warm winters, no ice forms for new wolves to cross to Isle Corvin, and a small group without new members becomes less healthy over time.
-C Isle Corvin is connected to the mainland by ice in cold winters, when new wolves can reach the island. ~ 추운 겨울 이야기라 따뜻한 겨울의 영향이 없어요.
+C Isle Corvin, where Naomi Feld studied wolves, is connected to the mainland by ice in cold winters, when new wolves are able to reach the island. ~ 추운 겨울 이야기라 따뜻한 겨울의 영향이 없어요.
 D A small group of wolves without new members becomes less healthy over time. #missing-element ~ 따뜻한 겨울과 이어지지 않아요.
 g 따뜻한 겨울에는 얼음 길이 없어 새 늑대가 못 오고, 무리는 점점 약해져요.
 E An explanation of "how" must give the chain: warm winter, no ice, no new wolves, a less healthy group. Only one choice keeps the whole chain.
@@ -261,10 +261,10 @@ K 장점은 좋은 점이에요. 나이가 들수록 튼튼해지는 것은 다�
 = 그들은 사람처럼 생겼다
 w robot=로봇; play=희곡; forced labor=강제 노동; metal=금속; human being=사람
 ? The student wants to explain the origin of the word "robot" to readers who do not know Czech. ${GOAL}
-A The robots in Karel Čapek's play look like human beings and are not made of metal. #ignores-goal ~ 로봇의 모습이라 말의 유래가 아니에요.
+A The robots in Karel Čapek's 1920 play, which was written in Czech, look like human beings and are not made of metal. #ignores-goal ~ 로봇의 모습이라 말의 유래가 아니에요.
 B The word "robot" comes from *robota*, which was used in a 1920 play by Karel Čapek. #wrong-audience ~ *robota*의 뜻을 알려 주지 않아서 체코어를 모르는 독자가 이해하기 어려워요.
 *C The word "robot," first used in Karel Čapek's 1920 play, comes from *robota*, the Czech word for forced labor.
-D In 1920, Karel Čapek wrote a play in Czech about robots that look like human beings. #missing-element ~ 희곡을 소개할 뿐, 말이 어디에서 왔는지 없어요.
+D In 1920, Karel Čapek wrote a play in Czech about robots that are not made of metal and that look like human beings. #missing-element ~ 희곡을 소개할 뿐, 말이 어디에서 왔는지 없어요.
 g 'robot'은 1920년 희곡에서 처음 쓰였고, 강제 노동을 뜻하는 체코어에서 왔어요.
 E Readers who do not know Czech need the meaning of *robota*. The correct choice gives the play, the source word, and its meaning, forced labor.
 K 체코어를 모르는 독자에게는 *robota*의 뜻이 필요해요. 정답은 희곡, 바탕이 된 말, 그리고 강제 노동이라는 뜻을 모두 말해요.
@@ -284,9 +284,9 @@ K 체코어를 모르는 독자에게는 *robota*의 뜻이 필요해요. 정답
 = 아무것도 하지 않은 바나나는 6일 동안 신선했다
 w coat=입히다; layer=층; store=보관하다; clay pot=흙 항아리; untreated=처리하지 않은
 ? The student wants to identify the more effective method and state how it compares with doing nothing. ${GOAL}
-A Bananas stored in clay pots stayed fresh for 9 days, compared with 6 days for untreated bananas. #ignores-goal ~ 덜 효과적인 방법을 말하고 있어요.
+A Bananas stored in clay pots by Team 2 stayed fresh for 9 days without plastic, compared with only 6 days for untreated bananas. #ignores-goal ~ 덜 효과적인 방법을 말하고 있어요.
 B A coating of plant oil kept bananas fresh for 14 days, longer than clay pots did. #missing-element ~ 아무것도 하지 않은 경우와 견주지 않아요.
-C Two teams found that bananas can be kept fresh without plastic for at least 9 days. ~ 어느 방법이 더 나은지 말하지 않아요.
+C Two teams that tested ways to keep fruit fresh found that bananas can be kept fresh without any plastic for at least 9 days. ~ 어느 방법이 더 나은지 말하지 않아요.
 *D The plant-oil coating worked best, keeping bananas fresh for 14 days instead of the 6 days that untreated bananas lasted.
 g 식물 기름을 입힌 바나나가 14일로 가장 오래갔고, 그냥 둔 바나나는 6일이었어요.
 E The more effective method is the oil coating (14 days, not 9). Doing nothing gave 6 days. The correct choice names the method and gives both figures.
@@ -306,8 +306,8 @@ K 더 효과적인 방법은 기름을 입히는 것이에요(9일이 아니라 
 w critic=비평가; camera=카메라; choose=고르다; doorway=문간; angle=각도; lens=렌즈
 ? The student wants to use Halloran's project to respond to Renner's argument. ${GOAL}
 *A Renner claimed that a camera "chooses nothing," but Halloran's 90 different pictures of one doorway show how many choices a photographer makes.
-B Halloran took 90 pictures of the same doorway in 1933, two years after Renner wrote about photography. #missing-element ~ 때만 이어 줄 뿐, 주장에 어떤 답이 되는지 없어요.
-C Renner believed that photographs could never be art because a camera records only what is there. ~ 레너의 주장만 있고 할로런이 없어요.
+B Halloran took 90 pictures of the same doorway in 1933, two years after Renner wrote that photographs, which record only what is there, could never be art. #missing-element ~ 때만 이어 줄 뿐, 주장에 어떤 답이 되는지 없어요.
+C Renner wrote in 1931 that photographs could never be art, because he believed that a camera records only what is there in front of it and chooses nothing. ~ 레너의 주장만 있고 할로런이 없어요.
 D Each of Halloran's 90 pictures of a doorway used a different angle, hour, or lens. #ignores-goal ~ 할로런의 작업만 설명하고 레너에게 답하지 않아요.
 g 같은 문간을 90가지로 다르게 찍은 할로런의 작업은 사진가가 많은 것을 고른다는 증거예요.
 E Renner's argument depends on the idea that a camera makes no choices. Halloran's project answers this directly, because angle, hour, and lens are choices that made all 90 pictures different.

@@ -33,9 +33,9 @@ K 그 믿음은 식물에 귀나 신경이 없다는 데 근거해요. 카스텔
 w destroy=파괴하다; flame=불길; ash=재; spending=지출; shrink=줄어들다; budget=예산
 ? Based on the texts, how would the author of Text 2 most likely regard the view presented in Text 1?
 A As false, because no fire took place at Sarem #ignores-qualifier ~ Text 2는 화재가 분명히 있었다고 인정해요.
-B As correct, because letters from the 390s describe the fire ~ 390년대의 편지는 화재가 아니라 빈 책장을 말해요.
+B As correct, because letters written in the 390s describe the fire in detail ~ 390년대의 편지는 화재가 아니라 빈 책장을 말해요.
 *C As incomplete, because it overlooks a long decline before the fire
-D As unproven, because no ash has been found at the site #merges-texts ~ 재의 층이 발견되었다고 Text 1이 말하고, Text 2는 이를 부정하지 않아요.
+D As unproven, because no layer of ash has ever been found at the site #merges-texts ~ 재의 층이 발견되었다고 Text 1이 말하고, Text 2는 이를 부정하지 않아요.
 g 화재는 있었지만, 도서관은 그 전에 이미 육십 년 동안 쇠퇴하고 있었어요.
 E Text 2 accepts the fire but says spending fell for 60 years and shelves were empty before it. So the author would find the single-night account incomplete, not false.
 K Text 2는 화재를 인정하지만, 그 전 60년 동안 지출이 줄었고 책장이 비어 있었다고 해요. 그래서 하룻밤에 파괴되었다는 설명을 거짓이 아니라 불완전하다고 볼 거예요.
@@ -73,8 +73,8 @@ K Text 1은 긴 설명이 감상을 방해한다고 해요. Text 2는 배경 설
 w linguist=언어학자; claim=주장하다; tile=타일; separate=별개의; task=과제; match=어울리다
 ? Based on the texts, what would the author of Text 2 most likely say about Lindh's evidence?
 *A It measures how quickly people name colors, not how well they see them.
-B It shows that Berinmar has more color words than Lindh believed. ~ 색 이름의 수를 두고는 다투지 않아요.
-C It would be stronger if more English speakers had been tested. ~ 인원수가 문제라고 하지 않아요. 무엇을 쟀느냐가 문제예요.
+B It shows that the language of Berinmar has more color words than Lindh believed. ~ 색 이름의 수를 두고는 다투지 않아요.
+C It would be stronger if a larger number of English speakers had been tested. ~ 인원수가 문제라고 하지 않아요. 무엇을 쟀느냐가 문제예요.
 D It proves that language has no effect on any task. #ignores-qualifier ~ 이름 말하기에서는 차이가 있었어요. Text 2도 이를 부정하지 않아요.
 g 린드의 실험은 색을 '말하는' 속도를 잰 것이지, 색을 '보는' 능력을 잰 것이 아니에요.
 E Text 2 opens by separating naming from seeing. Lindh's evidence is about being slow "to name" tiles, and with no words involved the difference vanished. So his evidence measures naming, not seeing.
@@ -132,10 +132,10 @@ K Text 1은 빠르고 흔히 쓰인다며 타자를 지지해요. Text 2도 "typ
 = 그렇다, 퀴스트의 마지막 인물들은 같은 말을 되풀이한다. / 하지만 되풀이 사이에 무엇이 바뀌는지 들어 보라, / 빠진 이름 하나, / '나'로 바뀌는 '우리'. / 초기 희곡의 격렬함은 사라지지 않았다. / 그것은 옮겨 갔다 / 말의 가장 작은 단위 속으로
 w playwright=극작가; repeat=되풀이하다; fierce=격렬한; violence=격렬함, 폭력; unit=단위
 ? Based on the texts, how would the author of Text 2 most likely respond to the author of Text 1?
-A By denying that the characters in the late plays repeat themselves #ignores-qualifier ~ Text 2는 "Yes"라며 되풀이한다는 점을 인정해요.
+A By denying that the characters in Quist's late plays ever sit still or repeat themselves #ignores-qualifier ~ Text 2는 "Yes"라며 되풀이한다는 점을 인정해요.
 B By arguing that the early plays are weaker than the late ones ~ 어느 쪽이 더 못한지 순위를 매기지 않아요.
 *C By agreeing about what the plays contain but disagreeing about what it means
-D By suggesting that Quist had grown tired of writing about conflict #merges-texts ~ 할 말이 떨어졌다는 것은 Text 1의 생각이에요. Text 2는 갈등이 남아 있다고 해요.
+D By suggesting that Quist, in her last years, had grown tired of writing about conflict #merges-texts ~ 할 말이 떨어졌다는 것은 Text 1의 생각이에요. Text 2는 갈등이 남아 있다고 해요.
 g 두 글 모두 되풀이가 많다고 보지만, Text 2는 그 속에 여전히 격렬함이 있다고 해석해요.
 E Text 2 begins with "Yes," accepting that the characters repeat themselves. It then says the repetitions hide the old violence, so the author agrees about the fact and disagrees about its meaning.
 K Text 2는 "Yes"로 시작해 인물들이 말을 되풀이한다는 점을 받아들여요. 그런 다음 되풀이 속에 예전의 격렬함이 숨어 있다고 해요. 사실에는 동의하고 그 뜻에는 반대하는 거예요.
@@ -192,9 +192,9 @@ K Text 2는 폭풍에 밀려온 사람이 심을 씨앗을 싣고 있었을 리 
 = 어디서든 살 수 있는 자유는 / 그러고 싶은 것과 같지 않다. / 사회학자 콰메 아제이는 2021년에 원격 근무를 시작한 사람들을 면담했다. / 대부분은 멀리 이사할 수도 있었다고 말했다 / 그리고 그러지 않기로 선택했다고, / 친구와 의사와 익숙한 거리를 이유로 들며
 w remote work=원격 근무; supporter=지지자; scatter=흩어지다; settle=자리 잡다; reverse=반대; familiar=익숙한
 ? Based on the texts, how would the author of Text 2 most likely respond to the reasoning in Text 1?
-A By disputing the claim that most people moved only a short distance #assumes-disagreement ~ 사람들이 가까이 이사했다는 사실은 두 글이 어긋나지 않아요.
+A By disputing the claim that most people who left the largest cities moved only a short distance #assumes-disagreement ~ 사람들이 가까이 이사했다는 사실은 두 글이 어긋나지 않아요.
 B By arguing that remote workers were forced to stay near cities ~ 면담한 사람들은 스스로 남기로 선택했다고 해요.
-C By claiming that small towns have better doctors than cities ~ 작은 마을과 도시의 의사를 견주지 않아요.
+C By claiming that small towns far from cities have better doctors than the cities do ~ 작은 마을과 도시의 의사를 견주지 않아요.
 *D By noting that where people move does not show where they were free to move
 g 가까운 곳에 살기로 했다고 해서 멀리 살 자유가 없었던 것은 아니에요.
 E Text 1 uses moving records to doubt that remote work brings freedom. Text 2 separates freedom from desire: people "could have moved far away" but chose not to. So the records do not show a lack of freedom.
@@ -215,7 +215,7 @@ w propose=제안하다; wreck=난파선; restore=되살리다; survey=조사; cr
 A is supported by surveys of the whole area. ~ Text 2는 그런 조사가 필요하다고 할 뿐, 있었다고 하지 않아요.
 B is wrong because fish avoid sunken ships. #ignores-qualifier ~ Text 2도 물고기가 배 주위에 모인다는 것은 인정해요.
 *C treats a change in location as if it were a recovery.
-D ignores the fact that ships harm healthy reefs. ~ 배가 산호초를 해친다는 말은 없어요.
+D ignores the fact that sunken ships do serious harm to healthy reefs. ~ 배가 산호초를 해친다는 말은 없어요.
 g 물고기가 난파선에 모인 것은 늘어난 것이 아니라 자리만 옮긴 것일 수 있어요.
 E Oduya sees fish near the ships as proof that something is restored. Text 2 says the fish may have moved from nearby reefs, so he may be mistaking a move for a recovery.
 K 오두야는 배 근처의 물고기를 회복의 증거로 봐요. Text 2는 근처 산호초에서 옮겨 온 것일 수 있다고 하므로, 이동을 회복으로 잘못 본 것일 수 있어요.
@@ -253,8 +253,8 @@ K Text 1은 많은 학생이 "arrive tired"라고 하고, Text 2도 "students ar
 w potter=도공; jug=항아리; credit=~의 공으로 돌리다; clay=점토; valley=골짜기; workshop=공방
 ? Based on the texts, how would Dao most likely characterize the scholars' conclusion in Text 1?
 *A It is possible, but the evidence from the clay makes it less likely.
-B It is certain, because all the jugs share the same mark. #merges-texts ~ 같은 표시가 있어 확실하다는 것은 Text 1 학자들의 생각이에요.
-C It is impossible, because no potter could have traveled so far. #ignores-qualifier ~ 다오는 한 사람이 여행했을 수도 있다고 인정해요.
+B It is certain, because all forty of the jugs share the same wavy mark beneath the handle. #merges-texts ~ 같은 표시가 있어 확실하다는 것은 Text 1 학자들의 생각이에요.
+C It is impossible, because no potter could have traveled as far as a month's walk. #ignores-qualifier ~ 다오는 한 사람이 여행했을 수도 있다고 인정해요.
 D It is unclear, because the jugs have not been tested. ~ 다오가 화학 검사를 했어요.
 g 흙이 다섯 골짜기에서 나왔으니, 한 사람보다 여러 공방이 같은 무늬를 썼을 가능성이 커요.
 E Dao allows that "a single potter might have traveled," so the scholars' view is possible. But she thinks a shared workshop pattern is "more likely" because the clay comes from five valleys.
@@ -273,9 +273,9 @@ K 다오는 "a single potter might have traveled"라며 학자들의 생각이 �
 w medieval=중세의; trust=신뢰; heroine=여주인공; record=기록; allow=허락하다; fiction=소설
 ? Based on the texts, how would Amsel (Text 2) most likely respond to the claim in Text 1?
 A She would agree that novelists should avoid historical research. ~ 어느 글도 조사를 피하라고 하지 않아요. 암젤은 조사를 많이 해요.
-B She would say that medieval records are full of modern ideas. ~ 암젤은 기록에 없는 생각이 있었을 것이라고 해요.
+B She would say that medieval records are in fact full of modern ideas about personal growth. ~ 암젤은 기록에 없는 생각이 있었을 것이라고 해요.
 *C She would question whether an idea is modern just because old records do not mention it.
-D She would argue that readers do not care about the past. ~ 독자의 관심은 말하지 않아요.
+D She would argue that most readers of historical novels do not really care about the past. ~ 독자의 관심은 말하지 않아요.
 g 기록에 없다고 해서 옛사람이 그런 생각을 하지 않았다고 할 수는 없다는 것이 암젤의 생각이에요.
 E Text 1 treats certain thoughts as belonging only to modern people. Amsel says people "have always had thoughts they could not say" and that records show only what was allowed. So silence in the records does not prove an idea is modern.
 K Text 1은 어떤 생각을 현대인만의 것으로 봐요. 암젤은 사람들이 "have always had thoughts they could not say"이고 기록은 허락된 것만 보여 준다고 해요. 그러니 기록에 없다고 그 생각이 현대의 것이라고 할 수는 없어요.
@@ -293,7 +293,7 @@ K Text 1은 어떤 생각을 현대인만의 것으로 봐요. 암젤은 사람�
 w garden=텃밭; neighbor=이웃; lend=빌려주다; create=만들다; friendly=다정한
 ? Which choice best describes how Text 2 relates to Text 1?
 A It gives another example of how gardens change neighborhoods. #merges-texts ~ 펠의 거리는 텃밭이 생기기 전부터 활발했어요.
-B It denies that neighbors who share gardens talk to one another. #assumes-disagreement ~ 이웃이 이야기한다는 사실은 부정하지 않아요.
+B It denies the claim that neighbors who share a garden talk to one another and lend tools. #assumes-disagreement ~ 이웃이 이야기한다는 사실은 부정하지 않아요.
 C It explains how to start a garden in a city. ~ 시작하는 방법은 나오지 않아요.
 *D It suggests that the cause and effect implied in Text 1 might be reversed.
 g 텃밭이 이웃을 가깝게 한 것이 아니라, 이미 가까운 이웃이 텃밭을 만들었을 수 있어요.

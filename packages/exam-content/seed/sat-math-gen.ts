@@ -1070,7 +1070,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
       ],
       [
         'B',
-        'Because 3,000 people voted, the result must be accurate for everyone.',
+        'Because as many as 3,000 people voted in the poll, the result must be accurate for all phone buyers.',
         'sample-size-effect',
       ],
       ['C', "Exactly 72% of the website's visitors would buy the phone.", 'margin-as-certainty'],
@@ -1145,7 +1145,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
     choices: [
       [
         'A',
-        'Reminder texts reduce missed pickups in every city.',
+        'Sending reminder texts would reduce missed pickups by the same amount in every other city.',
         'generalization-without-random-sample',
       ],
       [
@@ -1200,7 +1200,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
       ['B', 'The new shoe makes all runners faster.', 'generalization-without-random-sample'],
       [
         'C',
-        'The new shoe is linked to faster times, but it may not be the cause.',
+        'The new shoe is linked to faster times among these runners, but nothing suggests it may be the cause.',
         'causation-without-random-assignment',
       ],
       [
@@ -1230,7 +1230,7 @@ export const GEN_MATH_DRAFTS: Draft[] = [
       ],
       [
         'C',
-        'Daily reading is associated with lower stress for adults worldwide.',
+        'Daily reading is associated with lower reported stress among adults in every country of the world.',
         'generalization-without-random-sample',
       ],
       [
