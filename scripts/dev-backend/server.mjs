@@ -3,6 +3,7 @@
 //   node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/dev-backend/server.mjs [데이터 폴더]
 // PGlite에 이 저장소의 마이그레이션·시드를 적용하고, 앱이 쓰는 만큼만 Supabase API를 흉내 낸다.
 //  * 로그인: 아무 이메일 + 코드 000000
+//  * DEV_BACKEND_FAKE_AI=1: 튜터·풀이 분석 함수를 실제로 실행하고 AI 답만 정해 둔 글로 바꾼다
 //  * AI 함수: 부르면 기록하고 503 (AI 키가 없는 상태를 재현). GET /_calls 로 확인
 //  * generate-similar: Deno로 실제 함수를 실행한다
 // 앱 쪽은 README의 '로컬 점검 서버'를 본다. 127.0.0.1에서만 듣는다.
@@ -16,13 +17,20 @@ import { fileURLToPath } from 'node:url';
 import { PGlite, types } from '@electric-sql/pglite';
 import { vector } from '@electric-sql/pglite-pgvector';
 
+import { fakeAi } from './fake-ai.mjs';
+
 import { SUPABASE_STUB } from '../../supabase/tests/helpers.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const PORT = Number(process.env.DEV_BACKEND_PORT ?? 54321);
-const FN_PORT = PORT + 1;
 const SERVICE_KEY = 'dev-service-role';
-const REAL_FUNCTIONS = new Set(['generate-similar']);
+/** DEV_BACKEND_FAKE_AI=1 이면 튜터·풀이 분석도 Deno로 돌리고, AI 답은 fake-ai.mjs의 정해 둔 글을 쓴다 */
+const FAKE_AI = process.env.DEV_BACKEND_FAKE_AI === '1';
+const REAL_FUNCTIONS = new Map(
+  ['generate-similar', ...(FAKE_AI ? ['tutor-chat', 'check-reasoning', 'explain-choice'] : [])].map(
+    (name, i) => [name, PORT + 1 + i],
+  ),
+);
 
 const dataDir = process.argv[2];
 const db = await PGlite.create({
@@ -334,32 +342,41 @@ async function auth(url, body, who) {
 
 // ── 서버 함수 ─────────────────────────────────────────────────────
 const calls = [];
-if (REAL_FUNCTIONS.size && !process.env.DEV_BACKEND_NO_DENO) {
+if (!process.env.DEV_BACKEND_NO_DENO) {
   const dir = join(ROOT, 'supabase', 'functions');
-  const child = spawn(
-    'deno',
-    [
-      'run',
-      '--allow-net',
-      '--allow-env',
-      '--allow-read',
-      '--config',
-      join(dir, 'deno.json'),
-      join(dir, 'generate-similar', 'index.ts'),
-    ],
-    {
-      stdio: 'inherit',
-      env: {
-        PATH: process.env.PATH,
-        HOME: process.env.HOME,
-        DENO_SERVE_ADDRESS: `tcp:127.0.0.1:${FN_PORT}`,
-        SUPABASE_URL: `http://127.0.0.1:${PORT}`,
-        SUPABASE_SERVICE_ROLE_KEY: SERVICE_KEY,
+  const children = [...REAL_FUNCTIONS].map(([name, port]) => {
+    const child = spawn(
+      'deno',
+      [
+        'run',
+        '--allow-net',
+        '--allow-env',
+        '--allow-read',
+        '--config',
+        join(dir, 'deno.json'),
+        join(dir, name, 'index.ts'),
+      ],
+      {
+        stdio: 'inherit',
+        env: {
+          PATH: process.env.PATH,
+          HOME: process.env.HOME,
+          DENO_SERVE_ADDRESS: `tcp:127.0.0.1:${port}`,
+          SUPABASE_URL: `http://127.0.0.1:${PORT}`,
+          SUPABASE_SERVICE_ROLE_KEY: SERVICE_KEY,
+          SUPABASE_ANON_KEY: 'dev-anon',
+          // 진짜 AI로는 절대 나가지 않는다: 주소가 이 서버다
+          ...(FAKE_AI
+            ? { ANTHROPIC_API_KEY: 'dev-fake', ANTHROPIC_BASE_URL: `http://127.0.0.1:${PORT}` }
+            : {}),
+        },
       },
-    },
-  );
-  child.on('error', (e) => console.error('deno', e.message));
-  for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => (child.kill(), process.exit(0)));
+    );
+    child.on('error', (e) => console.error('deno', e.message));
+    return child;
+  });
+  for (const sig of ['SIGINT', 'SIGTERM'])
+    process.on(sig, () => (children.forEach((c) => c.kill()), process.exit(0)));
 }
 
 async function fn(name, req, body) {
@@ -368,11 +385,12 @@ async function fn(name, req, body) {
     console.warn(`⚠️  AI 함수 호출: ${name}`);
     return { status: 503, rows: { error: 'model_failed' } };
   }
-  const r = await fetch(`http://127.0.0.1:${FN_PORT}`, {
+  const r = await fetch(`http://127.0.0.1:${REAL_FUNCTIONS.get(name)}`, {
     method: 'POST',
     headers: { Authorization: req.headers.authorization ?? '', 'Content-Type': 'application/json' },
     body: JSON.stringify(body ?? {}),
   });
+  if (r.headers.get('content-type')?.startsWith('text/event-stream')) return { stream: r.body };
   return { status: r.status, rows: await r.json() };
 }
 
@@ -403,12 +421,18 @@ createServer(async (req, res) => {
     for await (const chunk of req) raw += chunk;
     const body = raw ? JSON.parse(raw) : null;
     const who = claimsOf(req);
+    if (FAKE_AI && url.pathname === '/v1/messages') return await fakeAi(body, res);
     let out;
     if (url.pathname.startsWith('/auth/v1/')) out = await auth(url, body, who);
     else if (url.pathname.startsWith('/functions/v1/'))
       out = await fn(url.pathname.split('/')[3], req, body);
     else if (url.pathname.startsWith('/rest/v1/')) out = await rest(req, url, body, who);
     else return send(404, { message: 'not found' });
+    if (out.stream) {
+      res.writeHead(200, { 'Content-Type': 'text/event-stream', ...cors });
+      for await (const chunk of out.stream) res.write(chunk);
+      return res.end();
+    }
     const headers = out.total != null ? { 'Content-Range': `0-0/${out.total}` } : {};
     if (
       !out.raw &&

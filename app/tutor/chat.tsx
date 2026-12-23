@@ -10,8 +10,13 @@ export default function TutorChatScreen() {
     questionId?: string;
     skillId?: string;
     hintLevel?: string;
+    text?: string;
+    sessionId?: string;
   }>();
-  const mode = params.mode === 'explain' || params.mode === 'concept' ? params.mode : 'hint';
+  const mode =
+    params.mode === 'explain' || params.mode === 'concept' || params.mode === 'chat'
+      ? params.mode
+      : 'hint';
   if (!AI_ENABLED) return <Redirect href="/(tabs)/tutor" />;
   return (
     <TutorChat
@@ -19,6 +24,8 @@ export default function TutorChatScreen() {
       questionId={params.questionId}
       skillId={params.skillId}
       initialHintLevel={Number(params.hintLevel) || 1}
+      firstMessage={params.text}
+      resumeSessionId={params.sessionId}
       onClose={() => router.back()}
     />
   );

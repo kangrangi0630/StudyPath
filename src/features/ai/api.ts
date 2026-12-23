@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { FunctionsHttpError } from '@supabase/supabase-js';
 
 import { useAuthStore } from '@/features/auth/store';
+import { useAiConsent } from '@/features/ai/consent';
 import { useExam } from '@/features/study/api';
 import { AI_ENABLED } from '@/lib/features';
 import { supabase } from '@/lib/supabase';
@@ -45,9 +46,10 @@ async function invoke<T>(name: string, body: Record<string, unknown>): Promise<T
 export function useCoachBrief(language: string) {
   const exam = useExam();
   const userId = useAuthStore((s) => s.session?.user.id);
+  const { granted } = useAiConsent();
   return useQuery({
     queryKey: ['coach-brief', userId, exam.id, language],
-    enabled: AI_ENABLED && Boolean(userId),
+    enabled: granted && Boolean(userId),
     staleTime: 60 * 60_000,
     retry: false,
     queryFn: async () =>
@@ -210,28 +212,76 @@ export function usePassageGuide(questionId: string, language: string, enabled: b
 }
 
 export type ReasoningReview = {
-  verdict: 'sound' | 'gap' | 'flawed';
+  verdict: 'sound' | 'gap' | 'flawed' | 'unreadable';
+  /** 학생이 쓴 단계를 읽은 그대로. ok가 false면 어긋난 곳 */
+  steps: { text: string; ok: boolean }[];
   summary: string;
   broke_at: string;
   why: string;
   fix: string;
+  /** 다시 볼 개념 하나 */
+  weak_concept: string;
   misconception_label: string | null;
   correct: boolean;
 };
 
-/** AI 풀이 점검: 학생이 쓴 풀이에서 어긋난 곳을 짚는다 (답을 확인한 뒤에만) */
+/** AI 풀이 점검: 학생이 쓴 글이나 손글씨 그림에서 어긋난 곳을 짚는다 (답을 확인한 뒤에만) */
 export function useCheckReasoning() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (input: { questionId: string; language: string; reasoning: string }) => {
+    mutationFn: async (input: {
+      questionId: string;
+      language: string;
+      reasoning?: string;
+      /** 손글씨 PNG (base64) */
+      image?: string;
+    }) => {
       const { review } = await invoke<{ review: ReasoningReview }>('check-reasoning', {
         question_id: input.questionId,
         language: input.language,
         reasoning: input.reasoning,
+        work_image: input.image,
       });
       void queryClient.invalidateQueries({ queryKey: ['usage'] });
-      void queryClient.invalidateQueries({ queryKey: ['mistake-patterns'] });
+      for (const key of ['mistake-patterns', 'misconceptions']) {
+        void queryClient.invalidateQueries({ queryKey: [key] });
+      }
       return review;
+    },
+  });
+}
+
+export type ChoiceInsight = {
+  tempting: string;
+  why_wrong: string;
+  /** 지문에서 그대로 옮긴 근거 (서버가 지문에 있는지 확인한다) */
+  evidence: string;
+  weak_point: string;
+  next_time: string;
+};
+
+/** 틀린 선지 분석: 왜 끌렸고 왜 틀렸는지. 문제 + 선지 + 언어마다 서버가 한 번 만들어 공유한다 */
+export function useChoiceInsight(input: {
+  questionId: string;
+  choiceId: string;
+  language: string;
+  enabled: boolean;
+}) {
+  const queryClient = useQueryClient();
+  const { granted } = useAiConsent();
+  return useQuery({
+    queryKey: ['choice-insight', input.questionId, input.choiceId, input.language],
+    enabled: granted && input.enabled,
+    staleTime: Infinity,
+    retry: false,
+    queryFn: async () => {
+      const { insight } = await invoke<{ insight: ChoiceInsight }>('explain-choice', {
+        question_id: input.questionId,
+        language: input.language,
+      });
+      // 문제에 정해 둔 실수 유형이 없으면 서버가 이번에 붙인다
+      void queryClient.invalidateQueries({ queryKey: ['misconceptions'] });
+      return insight;
     },
   });
 }
@@ -250,9 +300,10 @@ export type MistakePattern = {
 export function useMistakePatterns(language: string) {
   const exam = useExam();
   const userId = useAuthStore((s) => s.session?.user.id);
+  const { granted } = useAiConsent();
   return useQuery({
     queryKey: ['mistake-patterns', userId, exam.id, language],
-    enabled: AI_ENABLED && Boolean(userId),
+    enabled: granted && Boolean(userId),
     staleTime: 10 * 60_000,
     retry: false,
     queryFn: async () =>

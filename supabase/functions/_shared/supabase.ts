@@ -29,6 +29,16 @@ export async function hasStudyAccess(admin: SupabaseClient, userId: string): Pro
   return data?.guardian_consent === 'not_required' || data?.guardian_consent === 'granted';
 }
 
+/** 자기 글·풀이를 외부 AI로 보내는 데 동의했는가. 학생 데이터를 보내는 함수는 호출 전에 확인한다 */
+export async function hasAiConsent(admin: SupabaseClient, userId: string): Promise<boolean> {
+  const { data } = await admin
+    .from('profiles')
+    .select('ai_consent_at')
+    .eq('id', userId)
+    .maybeSingle();
+  return Boolean(data?.ai_consent_at);
+}
+
 /** 학생이 지금 준비하는 시험 (아직 고르지 않았으면 SAT). 스킬·오개념 id는 모두 `<시험 id>.`로 시작한다 */
 export async function targetExam(admin: SupabaseClient, userId: string): Promise<string> {
   const { data } = await admin

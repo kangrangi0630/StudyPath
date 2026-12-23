@@ -397,20 +397,17 @@
     "bySkillDue": "{{count}} due today"
   },
   "tutor": {
-    "subtitle": "Hints, explanations and concept help",
+    "subtitle": "Ask anything about your studies",
     "remaining": "{{count}} of {{limit}} free messages left today",
-    "conceptCardTitle": "Ask about a concept",
-    "conceptCardBody": "Pick a skill and ask anything about it. To get help with a question, use the Ask the tutor button while practicing.",
-    "pickSkill": "Choose a skill",
     "recent": "Recent conversations",
-    "noSessions": "No conversations yet.",
     "longPressDelete": "Long press to delete",
     "deleteTitle": "Delete this conversation?",
-    "privacyNote": "Only a short summary of each conversation is stored, never the full text.",
+    "privacyNote": "Our server keeps only a short summary. Full conversations stay on this device.",
     "mode": {
       "hint": "Hint",
       "explain": "Explanation",
-      "concept": "Concept"
+      "concept": "Concept",
+      "chat": "Chat"
     },
     "hintTitle": "Hint {{level}} of 3",
     "explainTitle": "Explanation",
@@ -442,9 +439,18 @@
       "summary": "Summarize the key concept",
       "conceptExample": "Explain with an example question",
       "commonMistakes": "What mistakes do students often make?",
-      "trick": "Any trick to remember this?"
+      "trick": "Any trick to remember this?",
+      "quiz": "Quiz me on this"
     },
-    "noSessionsBody": "Pick a skill above, or tap “Ask the tutor” while solving a question."
+    "chatTitle": "What do you want to know?",
+    "chatIntro": "Ask about concepts, words, grammar, math or how to study.",
+    "threadMissing": "The earlier messages aren't on this device. You can keep asking here.",
+    "starter": {
+      "today": "What should I study first today?",
+      "pattern": "What mistakes do I make most?",
+      "speed": "How can I read passages faster?",
+      "grammar": "When do I use a semicolon?"
+    }
   },
   "vocab": {
     "title": "Word list ({{count}})",
@@ -539,7 +545,12 @@
     "tag": "Related mistake",
     "again": "Write again",
     "tooShort": "Please write a little more about your steps.",
-    "failed": "Couldn't check your reasoning. Please try again shortly."
+    "failed": "Couldn't check your reasoning. Please try again shortly.",
+    "verdictUnreadable": "I couldn't read the work",
+    "steps": "Your steps",
+    "stepOk": "Correct step",
+    "stepWrong": "Wrong step",
+    "weakConcept": "Concept to review"
   },
   "patterns": {
     "eyebrow": "AI mistake analysis",
@@ -957,5 +968,55 @@
     "timeUp": "You answered {{done}} of {{total}} questions in {{budget}}.",
     "inTime": "Finished in time. You used {{used}} of {{budget}}.",
     "timeUpTitle": "Time is up"
+  },
+  "aiConsent": {
+    "title": "Before you use AI",
+    "intro": "The AI tutor and answer analysis use Claude, an AI made by Anthropic, a company in the United States. Please check what is sent before you turn it on.",
+    "sentTitle": "What is sent",
+    "sentBody": "The question you are on, your answer, the messages and steps you write, a picture of your handwritten work, and a count of the mistakes you make most often.",
+    "notSentTitle": "What is not sent",
+    "notSentBody": "Your name, email, date of birth and country. Please don't write personal details in your messages or on your work.",
+    "keepTitle": "What we keep",
+    "keepBody": "We don't store handwriting pictures or full conversations on our server, only a short summary. Conversations stay on this device. You can turn this off any time in Profile.",
+    "policy": "Privacy policy",
+    "agree": "Agree and turn on AI",
+    "later": "Not now",
+    "on": "AI is on",
+    "off": "AI is off",
+    "settingBody": "Controls whether your messages and work can be sent to the AI.",
+    "turnOffTitle": "Turn off AI?",
+    "turnOffBody": "The tutor and answer analysis will stop. Lessons, hints and explanations still work.",
+    "turnOff": "Turn off"
+  },
+  "ink": {
+    "title": "Work space",
+    "canvas": "Paper for handwriting",
+    "black": "Black pen",
+    "blue": "Blue pen",
+    "red": "Red pen",
+    "eraser": "Eraser",
+    "undo": "Undo",
+    "redo": "Redo",
+    "clear": "Clear all",
+    "finger": "Write with a finger",
+    "tipFinger": "Write with a pencil or finger. Move the paper with two fingers.",
+    "tipPen": "Write with your pencil and move the paper with a finger.",
+    "myWork": "My handwritten work"
+  },
+  "coach": {
+    "title": "Why it went wrong",
+    "weakPoint": "Your weak point here",
+    "repeated": "You missed {{count}} questions this way in the last 30 days.",
+    "firstTime": "This is the first time in the last 30 days.",
+    "offWork": "The AI can read your handwritten work and show the line where it went wrong.",
+    "offChoice": "The AI can explain why the choice you picked is wrong and what to review.",
+    "turnOn": "Turn on AI analysis",
+    "readingWork": "Reading your work line by line…",
+    "readingChoice": "Looking at why you picked {{id}}…",
+    "whyWrong": "Why {{id}} is wrong",
+    "evidence": "Evidence in the passage",
+    "tempting": "Why it looked right",
+    "nextTime": "Next time",
+    "failed": "The analysis didn't work this time. You can still read the explanation below."
   }
 }

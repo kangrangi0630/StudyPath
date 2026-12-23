@@ -116,6 +116,10 @@ EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321 npx expo start --port 8090
 ```
 
 `http://127.0.0.1:54321/_calls`에서 앱이 부른 서버 함수 목록을 볼 수 있습니다. AI 함수는 503을 돌려줍니다.
+`DEV_BACKEND_FAKE_AI=1`로 켜면 튜터·풀이 분석 함수를 실제로 실행하고 AI 답만 정해 둔 글로 바꿉니다. 이때 앱은 `EXPO_PUBLIC_AI_ENABLED=true`로 켭니다.
+
+튜터와 풀이 분석은 학생이 앱에서 동의한 뒤에만 동작합니다 (`profiles.ai_consent_at`, 서버 함수가 확인).
+배포 순서: 마이그레이션 → 함수(`tutor-chat`, `check-reasoning`, `explain-choice`, `coach-brief`, `mistake-patterns`) → `EXPO_PUBLIC_AI_ENABLED=true` 빌드.
 
 ## Google 로그인
 
@@ -132,17 +136,19 @@ EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321 npx expo start --port 8090
 
 ## 서버 함수 (Supabase Edge Functions)
 
-| 함수                    | 역할                                                                            |
-| ----------------------- | ------------------------------------------------------------------------------- |
-| `tutor-chat`            | AI 튜터 (힌트 3단계·해설·개념). 스트리밍, 프롬프트 캐싱, 오개념 태그, 일일 한도 |
-| `define-word`           | 단어 뜻 (작은 모델, 단어+언어 단위 공용 캐시)                                   |
-| `revenuecat-webhook`    | 구독 상태 → `subscriptions` 테이블 (JWT 검증 끔, 비밀 헤더로 확인)              |
-| `delete-account`        | 계정과 모든 학습 기록 삭제                                                      |
-| `generate-similar`      | 쌍둥이 문제 (서버 템플릿, AI 없음): 수학 전 스킬·문법·전환어                    |
-| `refill-pool`           | 공용 독해 문제 풀 (AI 생성 + 독립 풀이 검증). 예약 실행과 학생 요청 둘 다       |
-| `generate-question`     | 개인 맞춤 AI 문제 (오개념 집중 등, 튜터 한도 1회)                               |
-| `translate-explanation` | 해설 번역 (문제+언어 단위 공용 캐시, 수식·숫자가 다르면 버림)                   |
-| `guardian-consent`      | 보호자 동의 메일 발송(학생)과 동의·거절 처리(보호자 웹 페이지, JWT 검증 끔)     |
+| 함수                    | 역할                                                                                      |
+| ----------------------- | ----------------------------------------------------------------------------------------- |
+| `tutor-chat`            | AI 튜터 (힌트 3단계·해설·개념·공부 대화). 스트리밍, 프롬프트 캐싱, 오개념 태그, 일일 한도 |
+| `check-reasoning`       | 풀이 점검: 글로 쓴 풀이나 손글씨 그림을 읽고 틀린 단계·약한 개념을 짚는다                 |
+| `explain-choice`        | 고른 오답 선지가 왜 틀렸는지 (문제+선지+언어 단위 공용 캐시, 한도 차감 없음)              |
+| `define-word`           | 단어 뜻 (작은 모델, 단어+언어 단위 공용 캐시)                                             |
+| `revenuecat-webhook`    | 구독 상태 → `subscriptions` 테이블 (JWT 검증 끔, 비밀 헤더로 확인)                        |
+| `delete-account`        | 계정과 모든 학습 기록 삭제                                                                |
+| `generate-similar`      | 쌍둥이 문제 (서버 템플릿, AI 없음): 수학 전 스킬·문법·전환어                              |
+| `refill-pool`           | 공용 독해 문제 풀 (AI 생성 + 독립 풀이 검증). 예약 실행과 학생 요청 둘 다                 |
+| `generate-question`     | 개인 맞춤 AI 문제 (오개념 집중 등, 튜터 한도 1회)                                         |
+| `translate-explanation` | 해설 번역 (문제+언어 단위 공용 캐시, 수식·숫자가 다르면 버림)                             |
+| `guardian-consent`      | 보호자 동의 메일 발송(학생)과 동의·거절 처리(보호자 웹 페이지, JWT 검증 끔)               |
 
 ```bash
 npx supabase functions deploy tutor-chat --use-api

@@ -45,3 +45,37 @@ export function summarizeMistakes(
     top: list.length >= MIN_TAGGED && reasons.length > 0 ? reasons[0].reason : null,
   };
 }
+
+/** 오답 하나에 붙은 실수 유형 기록 (user_misconceptions) */
+export type MisconceptionRecord = {
+  attemptId: number | null;
+  misconceptionId: string;
+  label: string;
+  skillId: string;
+  questionId: string | null;
+};
+
+export type WeakPoint = {
+  misconceptionId: string;
+  label: string;
+  skillId: string;
+  /** 기록 안에서 같은 실수로 틀린 문제 수 (이번 문제 포함, 같은 문제는 한 번) */
+  questions: number;
+};
+
+/** 이번 오답이 가리키는 약점과, 같은 실수가 얼마나 반복됐는지. 붙은 유형이 없으면 null */
+export function weakPointOf(
+  records: readonly MisconceptionRecord[],
+  attemptId: number,
+): WeakPoint | null {
+  const hit = records.find((r) => r.attemptId === attemptId);
+  if (!hit) return null;
+  const same = records.filter((r) => r.misconceptionId === hit.misconceptionId);
+  const questions = new Set(same.flatMap((r) => (r.questionId ? [r.questionId] : [])));
+  return {
+    misconceptionId: hit.misconceptionId,
+    label: hit.label,
+    skillId: hit.skillId,
+    questions: Math.max(1, questions.size),
+  };
+}

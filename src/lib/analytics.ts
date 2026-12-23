@@ -17,6 +17,8 @@ export type AnalyticsEvent =
   | 'mistake_reason_tagged'
   | 'practice_answered'
   | 'reasoning_checked'
+  | 'work_analyzed'
+  | 'ai_consent'
   | 'pattern_practice_started'
   | 'tutor_first_message'
   | 'tutor_message'

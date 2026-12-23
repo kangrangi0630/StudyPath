@@ -4,7 +4,9 @@ import { fetch as streamingFetch } from 'expo/fetch';
 import { useAuthStore } from '@/features/auth/store';
 import { supabase } from '@/lib/supabase';
 
-export type TutorMode = 'hint' | 'explain' | 'concept';
+import { forgetThread, recentMessages } from './threads';
+
+export type TutorMode = 'hint' | 'explain' | 'concept' | 'chat';
 export type TutorMessage = { role: 'user' | 'assistant'; content: string };
 
 export type TutorRequest = {
@@ -79,7 +81,7 @@ export async function askTutor(request: TutorRequest, events: TutorEvents, signa
       session_id: request.sessionId ?? undefined,
       hint_level: request.hintLevel,
       language: request.language,
-      messages: request.messages,
+      messages: recentMessages(request.messages),
     }),
     signal,
   });
@@ -148,4 +150,5 @@ export function useTutorSessions() {
 export async function deleteTutorSession(id: string) {
   const { error } = await supabase.from('tutor_sessions').delete().eq('id', id);
   if (error) throw error;
+  await forgetThread(id).catch(() => undefined);
 }

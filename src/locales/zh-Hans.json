@@ -397,20 +397,17 @@
     "bySkillDue": "今天复习 {{count}} 题"
   },
   "tutor": {
-    "subtitle": "提示、讲解与概念答疑",
+    "subtitle": "学习上的问题都可以问",
     "remaining": "今天还剩 {{count}}/{{limit}} 次免费提问",
-    "conceptCardTitle": "概念提问",
-    "conceptCardBody": "选择一个技能并提问。做题时需要帮助，请点击“问辅导老师”。",
-    "pickSkill": "选择技能",
     "recent": "最近的对话",
-    "noSessions": "还没有对话。",
     "longPressDelete": "长按删除",
     "deleteTitle": "删除这段对话？",
-    "privacyNote": "每段对话只保存简短摘要，不保存全文。",
+    "privacyNote": "我们的服务器仅保留简短摘要，完整对话保存在此设备上。",
     "mode": {
       "hint": "提示",
       "explain": "讲解",
-      "concept": "概念"
+      "concept": "概念",
+      "chat": "对话"
     },
     "hintTitle": "提示 {{level}}/3",
     "explainTitle": "讲解",
@@ -442,9 +439,18 @@
       "summary": "总结一下核心概念",
       "conceptExample": "用例题讲解",
       "commonMistakes": "学生常犯哪些错误？",
-      "trick": "有什么记忆技巧吗？"
+      "trick": "有什么记忆技巧吗？",
+      "quiz": "就这个考考我"
     },
-    "noSessionsBody": "在上方选择一项技能，或在做题时点“问导师”。"
+    "chatTitle": "你想了解什么？",
+    "chatIntro": "可以询问概念、词汇、语法、数学或学习方法。",
+    "threadMissing": "之前的对话不在此设备上。你可以在这里继续提问。",
+    "starter": {
+      "today": "今天我应该先学什么？",
+      "pattern": "我最容易犯哪些错误？",
+      "speed": "怎样能更快读懂文章？",
+      "grammar": "什么时候用分号？"
+    }
   },
   "vocab": {
     "title": "单词本（{{count}}）",
@@ -539,7 +545,12 @@
     "tag": "相关错误",
     "again": "再写一次",
     "tooShort": "请多写一些你的步骤。",
-    "failed": "无法检查你的推理。请稍后再试。"
+    "failed": "无法检查你的推理。请稍后再试。",
+    "verdictUnreadable": "没能看清解题过程",
+    "steps": "你的解题步骤",
+    "stepOk": "正确步骤",
+    "stepWrong": "错误步骤",
+    "weakConcept": "需复习的概念"
   },
   "patterns": {
     "eyebrow": "AI错误分析",
@@ -957,5 +968,55 @@
     "timeUp": "你在{{budget}}内完成了{{total}}题中的{{done}}题。",
     "inTime": "按时完成。共{{budget}}，用了{{used}}。",
     "timeUpTitle": "时间到"
+  },
+  "aiConsent": {
+    "title": "使用 AI 前须知",
+    "intro": "AI 导师和解题分析使用美国公司 Anthropic 开发的 AI “Claude”。开启前请确认会发送哪些内容。",
+    "sentTitle": "发送的内容",
+    "sentBody": "你正在做的题目和你的答案、你写给导师的消息和解题步骤、手写解题过程的图片，以及你常犯错误的次数。",
+    "notSentTitle": "不发送的内容",
+    "notSentBody": "不会发送你的姓名、邮箱、出生日期和国家。请不要在消息或解题过程中填写个人信息。",
+    "keepTitle": "我们保留的内容",
+    "keepBody": "手写图片和完整对话不会存储在我们的服务器上，只保留简短摘要。对话内容只保存在此设备上。你可以随时在“个人资料”中关闭。",
+    "policy": "隐私政策",
+    "agree": "同意并开启 AI",
+    "later": "稍后再说",
+    "on": "AI 已开启",
+    "off": "AI 已关闭",
+    "settingBody": "决定是否可以把你的消息和解题过程发送给 AI。",
+    "turnOffTitle": "关闭 AI？",
+    "turnOffBody": "导师和解题分析将无法使用。课程、提示和解析仍可照常查看。",
+    "turnOff": "关闭"
+  },
+  "ink": {
+    "title": "手写解题",
+    "canvas": "手写纸张",
+    "black": "黑色笔",
+    "blue": "蓝色笔",
+    "red": "红色笔",
+    "eraser": "橡皮擦",
+    "undo": "撤销",
+    "redo": "重做",
+    "clear": "清空全部",
+    "finger": "用手指书写",
+    "tipFinger": "用触控笔或手指书写，用两根手指移动纸张。",
+    "tipPen": "用触控笔书写，用手指移动纸张。",
+    "myWork": "我的手写过程"
+  },
+  "coach": {
+    "title": "为什么做错了",
+    "weakPoint": "这道题暴露的薄弱点",
+    "repeated": "最近 30 天内，你因同样的错误做错了 {{count}} 道题。",
+    "firstTime": "这是最近 30 天内第一次出现这种错误。",
+    "offWork": "AI 可以阅读你的手写过程，指出是哪一行出了错。",
+    "offChoice": "AI 可以解释你选的选项为什么错，以及该复习什么。",
+    "turnOn": "开启 AI 分析",
+    "readingWork": "正在逐行阅读你的解题过程…",
+    "readingChoice": "正在分析你为什么选 {{id}}…",
+    "whyWrong": "{{id}} 为什么错",
+    "evidence": "原文依据",
+    "tempting": "为什么看起来像对的",
+    "nextTime": "下次这样做",
+    "failed": "这次没能完成分析。你仍可查看下方的解析。"
   }
 }

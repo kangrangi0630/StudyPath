@@ -20,7 +20,9 @@ import { Button } from '@/components/Button';
 import { MathText } from '@/components/MathText';
 import { type ReportTarget, ReportSheet } from '@/components/ReportSheet';
 import { useQuestionPool, useStudyLanguage } from '@/features/study/api';
+import { AiConsentBody, useAiConsent } from '@/features/ai/consent';
 import { askTutor, type TutorMessage, type TutorMode, TutorError } from '@/features/tutor/api';
+import { loadThread, saveThread } from '@/features/tutor/threads';
 import { recordHint } from '@/features/tutor/hintUse';
 import { track } from '@/lib/analytics';
 import { examName } from '@/lib/examNames';
@@ -36,7 +38,16 @@ const QUICK_REPLIES = {
     'tutor.quick.summary',
   ],
   concept: ['tutor.quick.conceptExample', 'tutor.quick.commonMistakes', 'tutor.quick.trick'],
+  chat: ['tutor.quick.simpler', 'tutor.quick.example', 'tutor.quick.quiz'],
 } as const;
+
+/** 공부 대화를 시작하는 질문 (튜터 탭에서도 쓴다) */
+export const CHAT_STARTERS = [
+  'tutor.starter.today',
+  'tutor.starter.pattern',
+  'tutor.starter.speed',
+  'tutor.starter.grammar',
+] as const;
 
 const FIRST_TUTOR_KEY = 'analytics.firstTutorMessage';
 
@@ -47,20 +58,74 @@ export type TutorChatProps = {
   questionId?: string;
   skillId?: string;
   initialHintLevel?: number;
+  /** 공부 대화를 이 말로 바로 시작한다 */
+  firstMessage?: string;
+  /** 이 기기에 남은 지난 대화를 이어 간다 */
+  resumeSessionId?: string;
   onClose: () => void;
   /** iPad 문제 화면 오른쪽에 붙일 때 (안전 영역은 바깥이 처리) */
   embedded?: boolean;
 };
 
-/** 튜터 대화 (모달 화면과 iPad 분할 패널 공용) */
-export function TutorChat({
+/** 튜터 대화 (모달 화면과 iPad 분할 패널 공용). 동의를 먼저 받고, 이어 갈 대화가 있으면 불러온다 */
+export function TutorChat(props: TutorChatProps) {
+  const { t } = useTranslation();
+  const consent = useAiConsent();
+  const { resumeSessionId } = props;
+  const [past, setPast] = useState<TutorMessage[] | null>(resumeSessionId ? null : []);
+
+  useEffect(() => {
+    if (!resumeSessionId) return;
+    let live = true;
+    void loadThread(resumeSessionId).then((messages) => {
+      if (live) setPast(messages);
+    });
+    return () => {
+      live = false;
+    };
+  }, [resumeSessionId]);
+
+  if (consent.granted && past) return <Conversation {...props} past={past} />;
+  return (
+    <SafeAreaView
+      edges={props.embedded ? [] : ['top', 'bottom']}
+      className="flex-1 bg-white dark:bg-neutral-950"
+    >
+      <View className="flex-row items-center border-b border-neutral-200 px-4 pb-2 dark:border-neutral-800">
+        <Text
+          accessibilityRole="header"
+          className="flex-1 text-lg font-bold text-neutral-900 dark:text-white"
+        >
+          {t(consent.granted || consent.isLoading ? 'ai.tutorName' : 'aiConsent.title')}
+        </Text>
+        <Pressable
+          accessibilityRole="button"
+          onPress={props.onClose}
+          className="min-h-touch min-w-touch items-center justify-center"
+        >
+          <Text className="text-base font-semibold text-brand">{t('common.close')}</Text>
+        </Pressable>
+      </View>
+      {consent.granted || consent.isLoading ? null : (
+        <ScrollView contentContainerClassName="p-5">
+          <AiConsentBody onLater={props.onClose} />
+        </ScrollView>
+      )}
+    </SafeAreaView>
+  );
+}
+
+function Conversation({
   mode,
   questionId,
   skillId,
   initialHintLevel,
   onClose,
   embedded,
-}: TutorChatProps) {
+  firstMessage,
+  resumeSessionId,
+  past,
+}: TutorChatProps & { past: TutorMessage[] }) {
   const params = { questionId, skillId };
   const { t } = useTranslation();
   const queryClient = useQueryClient();
@@ -71,14 +136,18 @@ export function TutorChat({
 
   const [language, setLanguage] = useState(studyLanguage);
   const [hintLevel, setHintLevel] = useState(() => Math.min(3, Math.max(1, initialHintLevel ?? 1)));
-  const starter =
-    mode === 'hint'
-      ? t('tutor.hintRequest', { level: hintLevel })
-      : mode === 'explain'
-        ? t('tutor.explainRequest')
-        : null;
+  // 이어 가는 대화는 새 요청 없이 지난 내용부터 보여 준다
+  const starter = past.length
+    ? null
+    : mode === 'chat'
+      ? firstMessage?.trim().slice(0, 2000) || null
+      : mode === 'hint'
+        ? t('tutor.hintRequest', { level: hintLevel })
+        : mode === 'explain'
+          ? t('tutor.explainRequest')
+          : null;
   const [messages, setMessages] = useState<TutorMessage[]>(() =>
-    starter ? [{ role: 'user', content: starter }] : [],
+    starter ? [{ role: 'user', content: starter }] : past,
   );
   const [streaming, setStreaming] = useState('');
   const [busy, setBusy] = useState(starter !== null);
@@ -86,7 +155,7 @@ export function TutorChat({
   const [tag, setTag] = useState<{ id: string; label: string } | null>(null);
   const [input, setInput] = useState('');
   const [report, setReport] = useState<ReportTarget | null>(null);
-  const sessionId = useRef<string | null>(null);
+  const sessionId = useRef<string | null>(resumeSessionId ?? null);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const abort = useRef<AbortController | null>(null);
 
@@ -115,7 +184,9 @@ export function TutorChat({
         },
         controller.signal,
       );
-      setMessages([...history, { role: 'assistant', content: text }]);
+      const next: TutorMessage[] = [...history, { role: 'assistant', content: text }];
+      setMessages(next);
+      if (sessionId.current) void saveThread(sessionId.current, next).catch(() => undefined);
       if (mode === 'hint' && params.questionId) recordHint(params.questionId, level);
       track('tutor_message', { mode });
       if (!(await AsyncStorage.getItem(FIRST_TUTOR_KEY))) {
@@ -125,6 +196,10 @@ export function TutorChat({
     } catch (e) {
       if (controller.signal.aborted) return;
       const code = e instanceof TutorError ? e.code : 'network';
+      // 다른 기기에서 동의를 끈 경우: 다시 확인해 안내 화면으로 돌린다
+      if (code === 'ai_consent_required') {
+        void queryClient.invalidateQueries({ queryKey: ['ai-consent'] });
+      }
       // 힌트는 AI가 안 될 때도 끊기지 않게: 그 스킬 레슨에서 같은 단계의 힌트를 보여 준다
       const basic =
         mode === 'hint' &&
@@ -145,7 +220,7 @@ export function TutorChat({
       }
       // 실패한 질문은 다시 보낼 수 있게 입력창으로 되돌린다
       const last = history.at(-1);
-      if (last?.role === 'user' && history.length > 1) {
+      if (last?.role === 'user' && (history.length > 1 || mode === 'chat' || !starter)) {
         setMessages(history.slice(0, -1));
         setInput(last.content);
       }
@@ -190,7 +265,9 @@ export function TutorChat({
       ? t('tutor.hintTitle', { level: hintLevel })
       : mode === 'explain'
         ? t('tutor.explainTitle')
-        : t('tutor.conceptTitle', { skill: skillName ?? '' });
+        : mode === 'chat'
+          ? t('ai.tutorName')
+          : t('tutor.conceptTitle', { skill: skillName ?? '' });
 
   return (
     <SafeAreaView
@@ -242,9 +319,15 @@ export function TutorChat({
               <MathText text={question.stem} fontSize={15} />
             </View>
           ) : null}
-          {mode === 'concept' && messages.length === 0 ? (
+          {(mode === 'concept' || mode === 'chat') && messages.length === 0 ? (
             <Text className="text-base text-neutral-600 dark:text-neutral-400">
-              {t('tutor.conceptIntro')}
+              {t(
+                resumeSessionId
+                  ? 'tutor.threadMissing'
+                  : mode === 'chat'
+                    ? 'tutor.chatIntro'
+                    : 'tutor.conceptIntro',
+              )}
             </Text>
           ) : null}
 
@@ -317,23 +400,28 @@ export function TutorChat({
             />
           </View>
         ) : null}
-        {!busy && (messages.length > 1 || mode === 'concept') ? (
+        {!busy && (messages.length > 1 || mode === 'concept' || mode === 'chat') ? (
           <ScrollView
             horizontal
+            className="grow-0"
             showsHorizontalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
             contentContainerClassName="gap-2 px-3 pb-2"
           >
-            {QUICK_REPLIES[mode].map((key) => (
-              <Pressable
-                key={key}
-                accessibilityRole="button"
-                onPress={() => send(t(key))}
-                className="min-h-touch justify-center rounded-full border border-violet-200 bg-ai-soft px-4 active:opacity-70 dark:border-violet-800 dark:bg-violet-950"
-              >
-                <Text className="text-sm font-semibold text-ai dark:text-violet-200">{t(key)}</Text>
-              </Pressable>
-            ))}
+            {(mode === 'chat' && messages.length === 0 ? CHAT_STARTERS : QUICK_REPLIES[mode]).map(
+              (key) => (
+                <Pressable
+                  key={key}
+                  accessibilityRole="button"
+                  onPress={() => send(t(key))}
+                  className="min-h-touch justify-center rounded-full border border-violet-200 bg-ai-soft px-4 active:opacity-70 dark:border-violet-800 dark:bg-violet-950"
+                >
+                  <Text className="text-sm font-semibold text-ai dark:text-violet-200">
+                    {t(key)}
+                  </Text>
+                </Pressable>
+              ),
+            )}
           </ScrollView>
         ) : null}
         <View className="flex-row items-end gap-2 border-t border-neutral-100 p-3 dark:border-neutral-900">

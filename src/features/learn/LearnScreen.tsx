@@ -1,7 +1,7 @@
 import { listSkills } from '@exam-content/index';
 import { getSummary } from '@exam-content/lessons';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text } from 'react-native';
 
@@ -18,7 +18,22 @@ import { useLayout } from '@/hooks/useLayout';
 import { examEnglish, examName } from '@/lib/examNames';
 
 /** 개념 탭: 스킬마다 2~3분 레슨. 모두 앱에 들어 있어 AI와 네트워크 없이 열린다 */
-export function LearnScreen() {
+export function LearnScreen({
+  title,
+  subtitle,
+  right,
+  top,
+  aside,
+  onAsk,
+}: {
+  /** 튜터 탭에서 쓸 때: 제목, 맨 위의 대화 시작 칸, 옆 단(최근 대화), 레슨에서 튜터에게 묻기 */
+  title?: string;
+  subtitle?: string;
+  right?: ReactNode;
+  top?: ReactNode;
+  aside?: ReactNode;
+  onAsk?: (skillId: string) => void;
+} = {}) {
   const { t } = useTranslation();
   const router = useRouter();
   const exam = useExam();
@@ -39,8 +54,15 @@ export function LearnScreen() {
   });
 
   return (
-    <Screen wide title={t('basic.learnTab')} subtitle={t('basic.learnSubtitle')}>
-      {first ? (
+    <Screen
+      wide
+      title={title ?? t('basic.learnTab')}
+      subtitle={subtitle ?? t('basic.learnSubtitle')}
+      right={right}
+      aside={aside}
+    >
+      {top}
+      {first && !top ? (
         <Card
           tone="brand"
           icon="lightbulb"
@@ -74,7 +96,7 @@ export function LearnScreen() {
       ) : null}
       {exam.sections.map((section) => (
         <Section key={section.id} title={examName(section.id)}>
-          <Panel columns={isSplit ? 2 : 1}>
+          <Panel columns={isSplit && !aside ? 2 : 1}>
             {listSkills(exam)
               .filter((p) => p.sectionId === section.id)
               .map((p) => {
@@ -101,6 +123,15 @@ export function LearnScreen() {
         skillId={skillId}
         language={language}
         onClose={() => setSkillId(null)}
+        onAsk={
+          onAsk
+            ? () => {
+                const id = skillId;
+                setSkillId(null);
+                if (id) onAsk(id);
+              }
+            : undefined
+        }
         onPractice={() => {
           const id = skillId;
           setSkillId(null);

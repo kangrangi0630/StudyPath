@@ -18,8 +18,12 @@ import { ReasoningSheet } from '@/components/ReasoningSheet';
 import { QuestionView } from '@/components/QuestionView';
 import { type ReportTarget, ReportSheet } from '@/components/ReportSheet';
 import { type WordLookup, WordSheet } from '@/components/WordSheet';
+import { useAiConsent } from '@/features/ai/consent';
 import { useAuthStore } from '@/features/auth/store';
 import { useOutbox } from '@/features/offline/outbox';
+import { MistakeCoach } from '@/features/coach/MistakeCoach';
+import { InkPanel, InkSheet } from '@/features/ink/InkPad';
+import { clearStrokes } from '@/features/ink/strokes';
 import { MistakeReasonPicker } from '@/features/insights/MistakeReasonPicker';
 import { type ReviewRow, saveReviewOutcome } from '@/features/review/api';
 import { clearHints, hintLevelSeen } from '@/features/tutor/hintUse';
@@ -142,10 +146,14 @@ export function PracticeQuestion({
   } | null>(null);
   const [hintOpen, setHintOpen] = useState(false);
   const [readingOpen, setReadingOpen] = useState(false);
+  // 손으로 푸는 창. 쓴 것은 ink/strokes에 남아, 닫거나 힌트로 바꿔도 사라지지 않는다
+  const [inkOpen, setInkOpen] = useState(false);
+  const [hasWork, setHasWork] = useState(false);
+  const consent = useAiConsent();
   const [readingState, setReadingState] = useState(READING_HELP_START);
   const readingGuide = useReadingGuide(question.passage ? question.id : null, language);
-  const { isSplit } = useLayout();
-  const sideOpen = panel !== null || ((hintOpen || readingOpen) && isSplit);
+  const { isSplit, isWide } = useLayout();
+  const sideOpen = panel !== null || ((hintOpen || readingOpen || inkOpen) && isSplit);
   const dockable = isSplit && hasCalculator && !question.passage;
   const showDockedCalc = dockable && calcDocked && !sideOpen;
   const [startedAt] = useState(() => Date.now());
@@ -174,7 +182,10 @@ export function PracticeQuestion({
   };
 
   // 같은 문제를 다시 만났을 때 지난번 힌트 기록이 남지 않게
-  useEffect(() => clearHints(question.id), [question.id]);
+  useEffect(() => {
+    clearHints(question.id);
+    clearStrokes(question.id);
+  }, [question.id]);
 
   const finishAsWrong = (elapsedMs: number) =>
     onFinished({
@@ -205,6 +216,7 @@ export function PracticeQuestion({
       } else {
         setPhase('revealed');
         setHintOpen(false);
+        setInkOpen(false);
         setRevealKey((k) => k + 1);
         onFinished({
           questionId: question.id,
@@ -271,6 +283,8 @@ export function PracticeQuestion({
     // iPad(넓은 화면): 문제 오른쪽에 튜터 패널을 연다
     if (isSplit) {
       setReadingOpen(false);
+      setInkOpen(false);
+      setHintOpen(false);
       setPanel((prev) => ({ mode, level: level ?? 1, key: (prev?.key ?? 0) + 1 }));
       return;
     }
@@ -287,19 +301,29 @@ export function PracticeQuestion({
   const askHint = () => {
     const level = Math.min(3, hintLevel + 1);
     setHintLevel(level);
-    if (AI_ENABLED) openTutor('hint', level);
+    // AI에 보내는 데 동의하지 않았으면 앱에 들어 있는 힌트를 쓴다
+    if (AI_ENABLED && consent.granted) openTutor('hint', level);
     else openHints();
   };
 
-  // 오른쪽 자리는 하나다: 힌트와 읽기 도움 가운데 나중에 연 것만 보인다
+  // 오른쪽 자리는 하나다: 힌트·읽기 도움·풀이 창·튜터 가운데 나중에 연 것만 보인다
   const openHints = () => {
     setReadingOpen(false);
+    setInkOpen(false);
+    setPanel(null);
     setHintOpen(true);
   };
   const toggleReading = () => {
     setHintOpen(false);
     setPanel(null);
+    setInkOpen(false);
     setReadingOpen((v) => !v);
+  };
+  const toggleInk = () => {
+    setHintOpen(false);
+    setPanel(null);
+    setReadingOpen(false);
+    setInkOpen((v) => !v);
   };
 
   const hintProps = {
@@ -321,6 +345,13 @@ export function PracticeQuestion({
         onClose: () => setReadingOpen(false),
       }
     : null;
+  // iPad 세로에서 오른쪽 창이 열리면 도구 막대가 좁다: 한 글자만 남는 스킬 이름은 감춘다 (읽어 주기는 그대로)
+  const tightHeader = isSplit && sideOpen && !isWide;
+  const inkProps = {
+    questionId: question.id,
+    onWork: setHasWork,
+    onClose: () => setInkOpen(false),
+  };
   const afterGuide = revealed ? (explanation.data?.guide ?? null) : null;
 
   const correctAnswer = result?.correct_answer ?? explanation.data?.correct_answer ?? null;
@@ -328,6 +359,20 @@ export function PracticeQuestion({
 
   const footer = (
     <View className="gap-3">
+      {/* 틀렸을 때: 내 풀이·선지가 왜 틀렸는지와 약점 → 해설 → 까닭 고르기 */}
+      {revealed && result && !result.is_correct ? (
+        <MistakeCoach
+          questionId={question.id}
+          skillId={question.skillId}
+          attemptId={result.attempt_id}
+          choiceId={question.answerFormat === 'choice' ? answer : null}
+          // 읽기·쓰기 문제는 메모를 했어도 고른 선지를 설명한다
+          hasWork={hasWork && (hasCalculator || question.answerFormat !== 'choice')}
+          language={language}
+          onLesson={() => setLessonOpen(true)}
+          onUpgrade={() => router.push('/paywall')}
+        />
+      ) : null}
       {afterGuide ? <GistCard gist={afterGuide.gist} reviewed={afterGuide.reviewed} /> : null}
       {revealed && explanationText ? (
         <View className="gap-3 rounded-3xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-900">
@@ -359,15 +404,6 @@ export function PracticeQuestion({
             </Text>
           </Pressable>
         </View>
-      ) : null}
-      {/* 틀렸을 때: 해설을 먼저 읽고, 개념을 다시 보고, 까닭을 고른다 */}
-      {revealed && result && !result.is_correct ? (
-        <Button
-          variant="secondary"
-          icon="lightbulb"
-          label={t('lesson.reviewSkill', { skill: examName(question.skillId) })}
-          onPress={() => setLessonOpen(true)}
-        />
       ) : null}
       {revealed && result && !result.is_correct ? (
         <MistakeReasonPicker attemptId={result.attempt_id} />
@@ -425,7 +461,7 @@ export function PracticeQuestion({
                 <Text className="text-xs font-bold text-brand">{t('practice.twinBadge')}</Text>
               </View>
             ) : null}
-            <View className="shrink gap-0.5">
+            <View className={tightHeader ? 'hidden' : 'shrink gap-0.5'}>
               <Text
                 numberOfLines={1}
                 maxFontSizeMultiplier={1.3}
@@ -482,9 +518,10 @@ export function PracticeQuestion({
               icon="math"
               label={t('tools.calculatorTitle')}
               active={showDockedCalc || calcOpen}
-              onPress={() => (dockable ? setCalcDocked((v) => !v) : setCalcOpen(true))}
+              onPress={() => (dockable && !sideOpen ? setCalcDocked((v) => !v) : setCalcOpen(true))}
             />
           ) : null}
+          <ToolButton icon="pencil" label={t('ink.title')} active={inkOpen} onPress={toggleInk} />
           {question.answerFormat === 'choice' && !revealed ? (
             <ToolButton
               icon="strike"
@@ -666,6 +703,22 @@ export function PracticeQuestion({
           />
         </View>
       ) : null}
+      {inkOpen && isSplit ? (
+        <View className="flex-1 border-l border-neutral-200 dark:border-neutral-800">
+          <InkPanel {...inkProps} />
+        </View>
+      ) : null}
+      {isSplit ? null : (
+        <InkSheet
+          {...inkProps}
+          visible={inkOpen}
+          stem={
+            question.choices
+              ? [question.stem, ...question.choices.map((c) => `${c.id}) ${c.text}`)].join('\n')
+              : question.stem
+          }
+        />
+      )}
       {hintOpen && isSplit ? (
         <View className="w-[360px] border-l border-neutral-200 dark:border-neutral-800">
           <HintPanel {...hintProps} />

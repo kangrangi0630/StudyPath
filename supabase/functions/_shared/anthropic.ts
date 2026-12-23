@@ -44,7 +44,8 @@ export async function askJson<T>(
   input: {
     model: string;
     system: string;
-    user: string;
+    /** 글, 또는 그림이 섞인 내용 블록 */
+    user: string | Anthropic.ContentBlockParam[];
     schema: Record<string, unknown>;
     maxTokens: number;
     effort?: 'low' | 'medium' | 'high';

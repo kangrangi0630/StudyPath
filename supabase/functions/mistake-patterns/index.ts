@@ -12,7 +12,13 @@ import {
   LANGUAGE_NAMES,
   readJson,
 } from '../_shared/http.ts';
-import { adminClient, hasStudyAccess, requireUser, targetExam } from '../_shared/supabase.ts';
+import {
+  adminClient,
+  hasAiConsent,
+  hasStudyAccess,
+  requireUser,
+  targetExam,
+} from '../_shared/supabase.ts';
 
 type Note = { title: string; why: string; checklist: string[] };
 const MIN_COUNT = 2;
@@ -27,6 +33,7 @@ Deno.serve(async (req) => {
   const user = await requireUser(req, admin);
   if (!user) return error('unauthorized', 401);
   if (!(await hasStudyAccess(admin, user.id))) return error('consent_required', 403);
+  if (!(await hasAiConsent(admin, user.id))) return error('ai_consent_required', 403);
 
   const body = await readJson<{ language?: string }>(req, 1_000);
   const language: Language = isLanguage(body?.language) ? body.language : 'en';

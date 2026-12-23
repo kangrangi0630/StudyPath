@@ -32,6 +32,7 @@ import {
   restorePurchases,
 } from '@/features/subscription/purchases';
 import { track } from '@/lib/analytics';
+import { AiConsentSheet, useAiConsent, useSetAiConsent } from '@/features/ai/consent';
 import { AI_ENABLED } from '@/lib/features';
 
 const PRIVACY_URL = process.env.EXPO_PUBLIC_PRIVACY_URL ?? '';
@@ -233,7 +234,40 @@ export default function ProfileScreen() {
           <LanguagePicker />
         </View>
       </Section>
+      {AI_ENABLED ? <AiSection /> : null}
     </Screen>
+  );
+}
+
+/** 외부 AI로 보내는 데 대한 동의를 보고, 켜고 끈다 */
+function AiSection() {
+  const { t } = useTranslation();
+  const consent = useAiConsent();
+  const set = useSetAiConsent();
+  const [asking, setAsking] = useState(false);
+  return (
+    <Section title={t('ai.tutorName')} caption={t('aiConsent.settingBody')}>
+      <Panel>
+        <PanelRow
+          icon="sparkles"
+          title={t(consent.granted ? 'aiConsent.on' : 'aiConsent.off')}
+          disabled={set.isPending || consent.isLoading}
+          onPress={() =>
+            consent.granted
+              ? Alert.alert(t('aiConsent.turnOffTitle'), t('aiConsent.turnOffBody'), [
+                  { text: t('common.cancel'), style: 'cancel' },
+                  {
+                    text: t('aiConsent.turnOff'),
+                    style: 'destructive',
+                    onPress: () => set.mutate(false),
+                  },
+                ])
+              : setAsking(true)
+          }
+        />
+      </Panel>
+      <AiConsentSheet visible={asking} onClose={() => setAsking(false)} />
+    </Section>
   );
 }
 

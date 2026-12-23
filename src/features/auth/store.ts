@@ -1,6 +1,7 @@
 import { isAuthRetryableFetchError, type Session } from '@supabase/supabase-js';
 import { create } from 'zustand';
 
+import { forgetThreads } from '@/features/tutor/threads';
 import { forgetQueries } from '@/lib/offline/queryStore';
 import { queryClient } from '@/lib/queryClient';
 import { isSupabaseConfigured, storedSession, supabase } from '@/lib/supabase';
@@ -40,6 +41,7 @@ export function startAuthListener() {
     if (event === 'SIGNED_OUT') {
       queryClient.clear();
       void forgetQueries().catch(() => undefined);
+      void forgetThreads().catch(() => undefined);
     }
   });
 }

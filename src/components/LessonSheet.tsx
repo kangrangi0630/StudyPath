@@ -18,12 +18,15 @@ export function LessonSheet({
   language,
   onClose,
   onPractice,
+  onAsk,
 }: {
   /** null이면 닫힘 */
   skillId: string | null;
   language: string;
   onClose: () => void;
   onPractice?: () => void;
+  /** 이 스킬을 AI 튜터에게 묻기 */
+  onAsk?: () => void;
 }) {
   const { t } = useTranslation();
   const lesson = skillId ? getLesson(skillId, language) : null;
@@ -94,6 +97,9 @@ export function LessonSheet({
               {t('practice.unreviewedTranslation')}
             </Text>
           )}
+          {onAsk ? (
+            <Button variant="ai" icon="bubble" label={t('practice.askTutor')} onPress={onAsk} />
+          ) : null}
           {onPractice ? (
             <Button size="lg" icon="play" label={t('lesson.practice')} onPress={onPractice} />
           ) : null}

@@ -1,7 +1,13 @@
-// AI 튜터. POST { mode, question_id?, skill_id?, session_id?, hint_level?, language, messages }
+// AI 튜터. mode: hint·explain(문제), concept(스킬), chat(공부 대화). POST { mode, question_id?, skill_id?, session_id?, hint_level?, language, messages }
 // 응답: text/event-stream. 이벤트: meta → delta* → tag? → done  (또는 error)
 // 정답 판정은 DB(attempts)로만 한다. 모델은 설명·힌트만 만든다.
-import { aiConfigured, anthropic, MIN_OUTPUT_TOKENS, MODELS, type Anthropic } from '../_shared/anthropic.ts';
+import {
+  aiConfigured,
+  anthropic,
+  MIN_OUTPUT_TOKENS,
+  MODELS,
+  type Anthropic,
+} from '../_shared/anthropic.ts';
 import {
   corsHeaders,
   error,
@@ -11,9 +17,16 @@ import {
   UUID_RE,
 } from '../_shared/http.ts';
 import { consumeTutorMessage, refundTutorMessage } from '../_shared/quota.ts';
-import { adminClient, hasStudyAccess, requireUser } from '../_shared/supabase.ts';
+import {
+  adminClient,
+  hasAiConsent,
+  hasStudyAccess,
+  requireUser,
+  targetExam,
+} from '../_shared/supabase.ts';
 import {
   type AttemptInfo,
+  chatBlock,
   conceptBlock,
   modeInstruction,
   type QuestionContext,
@@ -63,18 +76,21 @@ Deno.serve(async (req) => {
   const user = await requireUser(req, admin);
   if (!user) return error('unauthorized', 401);
   if (!(await hasStudyAccess(admin, user.id))) return error('consent_required', 403);
+  if (!(await hasAiConsent(admin, user.id))) return error('ai_consent_required', 403);
 
   const body = await readJson<Body>(req, 200_000);
   if (!body) return error('bad_request', 400);
   const mode = body.mode;
-  if (mode !== 'hint' && mode !== 'explain' && mode !== 'concept') return error('bad_mode', 400);
+  if (mode !== 'hint' && mode !== 'explain' && mode !== 'concept' && mode !== 'chat') {
+    return error('bad_mode', 400);
+  }
   const language: Language = isLanguage(body.language) ? body.language : 'en';
   if (!validMessages(body.messages)) return error('bad_messages', 400);
   const messages = body.messages;
 
   // ── 근거(문제 또는 스킬) 불러오기 ──────────────────────────────
   let contextBlock: string;
-  let skillId: string;
+  let skillId: string | null = null;
   let questionId: string | null = null;
   let attempt: (AttemptInfo & { id: number }) | null = null;
 
@@ -94,7 +110,9 @@ Deno.serve(async (req) => {
     };
   };
 
-  if (mode === 'concept') {
+  if (mode === 'chat') {
+    contextBlock = await chatContext(admin, user.id);
+  } else if (mode === 'concept') {
     if (typeof body.skill_id !== 'string' || body.skill_id.length > 100) {
       return error('skill_required', 400);
     }
@@ -277,7 +295,7 @@ Deno.serve(async (req) => {
             userId: user.id,
             attemptId: attempt.id,
             questionId: questionId!,
-            skillId,
+            skillId: skillId!,
             contextBlock,
             studentAnswer: attempt.answer,
           });
@@ -303,6 +321,44 @@ Deno.serve(async (req) => {
     },
   });
 });
+
+/** 공부 대화의 근거: 시험 구성과 최근 30일 자주 한 실수 (횟수는 DB에서 센다) */
+// deno-lint-ignore no-explicit-any
+async function chatContext(admin: any, userId: string): Promise<string> {
+  const examId = await targetExam(admin, userId);
+  const since = new Date(Date.now() - 30 * 86_400_000).toISOString();
+  const [{ data: exam }, { data: skills }, { data: mistakes }] = await Promise.all([
+    admin.from('exams').select('name').eq('id', examId).maybeSingle(),
+    admin.from('skills').select('id, name').like('id', `${examId}.%`).order('id'),
+    admin
+      .from('user_misconceptions')
+      .select('misconception_id, misconceptions(label, skill_id)')
+      .eq('user_id', userId)
+      .like('misconception_id', `${examId}.%`)
+      .gte('created_at', since)
+      .limit(300),
+  ]);
+  const names = new Map((skills ?? []).map((s: { id: string; name: string }) => [s.id, s.name]));
+  const counts = new Map<string, { label: string; skill: string; count: number }>();
+  for (const row of (mistakes ?? []) as {
+    misconception_id: string;
+    misconceptions: { label: string; skill_id: string } | null;
+  }[]) {
+    if (!row.misconceptions) continue;
+    const seen = counts.get(row.misconception_id) ?? {
+      label: row.misconceptions.label,
+      skill: String(names.get(row.misconceptions.skill_id) ?? ''),
+      count: 0,
+    };
+    seen.count += 1;
+    counts.set(row.misconception_id, seen);
+  }
+  return chatBlock(
+    (exam?.name as string) ?? 'SAT',
+    [...names.values()] as string[],
+    [...counts.values()].sort((a, b) => b.count - a.count).slice(0, 6),
+  );
+}
 
 async function classifyMisconception(
   // deno-lint-ignore no-explicit-any

@@ -397,20 +397,17 @@
     "bySkillDue": "{{count}} câu cần ôn hôm nay"
   },
   "tutor": {
-    "subtitle": "Gợi ý, giải thích và hỏi khái niệm",
+    "subtitle": "Hỏi bất cứ điều gì về việc học",
     "remaining": "Còn {{count}}/{{limit}} tin nhắn miễn phí hôm nay",
-    "conceptCardTitle": "Hỏi về khái niệm",
-    "conceptCardBody": "Chọn một kỹ năng và hỏi bất cứ điều gì. Khi cần trợ giúp một câu hỏi, hãy bấm “Hỏi gia sư” trong lúc luyện tập.",
-    "pickSkill": "Chọn kỹ năng",
     "recent": "Cuộc trò chuyện gần đây",
-    "noSessions": "Chưa có cuộc trò chuyện nào.",
     "longPressDelete": "Nhấn giữ để xóa",
     "deleteTitle": "Xóa cuộc trò chuyện này?",
-    "privacyNote": "Chỉ lưu bản tóm tắt ngắn của mỗi cuộc trò chuyện, không lưu toàn bộ nội dung.",
+    "privacyNote": "Máy chủ chỉ lưu một bản tóm tắt ngắn. Toàn bộ cuộc trò chuyện chỉ nằm trên thiết bị này.",
     "mode": {
       "hint": "Gợi ý",
       "explain": "Giải thích",
-      "concept": "Khái niệm"
+      "concept": "Khái niệm",
+      "chat": "Trò chuyện"
     },
     "hintTitle": "Gợi ý {{level}}/3",
     "explainTitle": "Giải thích",
@@ -442,9 +439,18 @@
       "summary": "Tóm tắt khái niệm chính",
       "conceptExample": "Giải thích bằng câu ví dụ",
       "commonMistakes": "Học sinh hay mắc lỗi gì?",
-      "trick": "Có mẹo nào để nhớ không?"
+      "trick": "Có mẹo nào để nhớ không?",
+      "quiz": "Đố tôi về phần này"
     },
-    "noSessionsBody": "Chọn một kỹ năng ở trên, hoặc nhấn “Hỏi gia sư” khi đang làm bài."
+    "chatTitle": "Bạn muốn biết gì?",
+    "chatIntro": "Hỏi về khái niệm, từ vựng, ngữ pháp, toán hoặc cách học.",
+    "threadMissing": "Các tin nhắn trước không có trên thiết bị này. Bạn có thể hỏi tiếp ở đây.",
+    "starter": {
+      "today": "Hôm nay mình nên học gì trước?",
+      "pattern": "Mình hay mắc lỗi gì nhất?",
+      "speed": "Làm sao để đọc đoạn văn nhanh hơn?",
+      "grammar": "Khi nào dùng dấu chấm phẩy?"
+    }
   },
   "vocab": {
     "title": "Sổ từ ({{count}})",
@@ -539,7 +545,12 @@
     "tag": "Lỗi liên quan",
     "again": "Viết lại",
     "tooShort": "Vui lòng viết thêm một chút về các bước của bạn.",
-    "failed": "Không thể kiểm tra lập luận của bạn. Vui lòng thử lại sau."
+    "failed": "Không thể kiểm tra lập luận của bạn. Vui lòng thử lại sau.",
+    "verdictUnreadable": "Không đọc được bài làm",
+    "steps": "Các bước của bạn",
+    "stepOk": "Bước đúng",
+    "stepWrong": "Bước sai",
+    "weakConcept": "Khái niệm cần ôn lại"
   },
   "patterns": {
     "eyebrow": "Phân tích lỗi AI",
@@ -957,5 +968,55 @@
     "timeUp": "Bạn đã làm {{done}}/{{total}} câu trong {{budget}}.",
     "inTime": "Hoàn thành đúng giờ. Bạn dùng {{used}} trong {{budget}}.",
     "timeUpTitle": "Hết giờ"
+  },
+  "aiConsent": {
+    "title": "Trước khi dùng AI",
+    "intro": "Gia sư AI và phần phân tích bài làm sử dụng Claude, AI của Anthropic, một công ty tại Hoa Kỳ. Hãy xem những gì sẽ được gửi trước khi bật.",
+    "sentTitle": "Những gì được gửi",
+    "sentBody": "Câu hỏi bạn đang làm và đáp án của bạn, tin nhắn và các bước giải bạn viết, hình ảnh bài làm viết tay, và số lần bạn mắc những lỗi thường gặp.",
+    "notSentTitle": "Những gì không được gửi",
+    "notSentBody": "Tên, email, ngày sinh và quốc gia của bạn. Vui lòng không viết thông tin cá nhân trong tin nhắn hay bài làm.",
+    "keepTitle": "Những gì được lưu",
+    "keepBody": "Chúng tôi không lưu hình ảnh viết tay hay toàn bộ cuộc trò chuyện trên máy chủ, chỉ lưu một bản tóm tắt ngắn. Cuộc trò chuyện chỉ nằm trên thiết bị này. Bạn có thể tắt bất kỳ lúc nào trong Hồ sơ.",
+    "policy": "Chính sách bảo mật",
+    "agree": "Đồng ý và bật AI",
+    "later": "Để sau",
+    "on": "AI đang bật",
+    "off": "AI đang tắt",
+    "settingBody": "Quyết định có gửi tin nhắn và bài làm của bạn đến AI hay không.",
+    "turnOffTitle": "Tắt AI?",
+    "turnOffBody": "Gia sư và phần phân tích bài làm sẽ ngừng hoạt động. Bài học, gợi ý và lời giải vẫn dùng được.",
+    "turnOff": "Tắt"
+  },
+  "ink": {
+    "title": "Viết bài giải",
+    "canvas": "Giấy viết tay",
+    "black": "Bút đen",
+    "blue": "Bút xanh dương",
+    "red": "Bút đỏ",
+    "eraser": "Tẩy",
+    "undo": "Hoàn tác",
+    "redo": "Làm lại",
+    "clear": "Xóa hết",
+    "finger": "Viết bằng ngón tay",
+    "tipFinger": "Viết bằng bút cảm ứng hoặc ngón tay. Di chuyển giấy bằng hai ngón tay.",
+    "tipPen": "Viết bằng bút cảm ứng và di chuyển giấy bằng ngón tay.",
+    "myWork": "Bài làm viết tay của tôi"
+  },
+  "coach": {
+    "title": "Vì sao bạn làm sai",
+    "weakPoint": "Điểm yếu ở câu này",
+    "repeated": "Trong 30 ngày qua, bạn đã sai {{count}} câu vì cùng một lỗi.",
+    "firstTime": "Đây là lần đầu bạn mắc lỗi này trong 30 ngày qua.",
+    "offWork": "AI có thể đọc bài làm viết tay của bạn và chỉ ra dòng bị sai.",
+    "offChoice": "AI có thể giải thích vì sao đáp án bạn chọn sai và cần ôn lại gì.",
+    "turnOn": "Bật phân tích AI",
+    "readingWork": "Đang đọc bài làm của bạn từng dòng…",
+    "readingChoice": "Đang xem vì sao bạn chọn {{id}}…",
+    "whyWrong": "Vì sao {{id}} sai",
+    "evidence": "Bằng chứng trong đoạn văn",
+    "tempting": "Vì sao nó có vẻ đúng",
+    "nextTime": "Lần sau",
+    "failed": "Lần này chưa phân tích được. Bạn vẫn có thể đọc lời giải bên dưới."
   }
 }

@@ -55,6 +55,11 @@ const ICONS = {
   envelope: { ios: 'envelope.fill', android: 'mail' },
   signOut: { ios: 'rectangle.portrait.and.arrow.right', android: 'logout' },
   lineReader: { ios: 'text.line.first.and.arrowtriangle.forward', android: 'format_line_spacing' },
+  pencil: { ios: 'pencil.and.outline', android: 'draw' },
+  eraser: { ios: 'eraser.fill', android: 'ink_eraser' },
+  redo: { ios: 'arrow.uturn.forward.circle', android: 'redo' },
+  trash: { ios: 'trash', android: 'delete' },
+  hand: { ios: 'hand.draw.fill', android: 'touch_app' },
   headphones: { ios: 'headphones', android: 'headphones' },
 } as const;
 

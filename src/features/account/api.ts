@@ -7,6 +7,7 @@ import { configurePurchases } from '@/features/subscription/purchases';
 import { useAuthStore } from '@/features/auth/store';
 import { forgetMockSessions } from '@/features/mock/session';
 import { useOutbox } from '@/features/offline/outbox';
+import { forgetThreads } from '@/features/tutor/threads';
 import { clearVocabCache } from '@/features/vocab/api';
 
 /** 기기에 남은 사용자 데이터 정리 */
@@ -14,6 +15,7 @@ async function clearLocal() {
   await clearVocabCache().catch(() => undefined);
   queryClient.clear();
   await forgetQueries().catch(() => undefined);
+  await forgetThreads().catch(() => undefined);
   identify(null);
   setMonitoringUser(null);
   await configurePurchases(null).catch(() => undefined);

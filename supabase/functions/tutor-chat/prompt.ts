@@ -2,7 +2,7 @@
 // 첫 블록은 모든 요청에서 같아 프롬프트 캐시가 적중한다. 문제 컨텍스트는 두 번째 블록(문제별 캐시).
 import { LANGUAGE_NAMES, type Language } from '../_shared/http.ts';
 
-export type TutorMode = 'hint' | 'explain' | 'concept';
+export type TutorMode = 'hint' | 'explain' | 'concept' | 'chat';
 
 export const TUTOR_RULES = `You are the AI tutor inside Study On, a study app for high-school students in Asia who are preparing for English-language tests (such as the Digital SAT, ACT, TOEIC, or EIKEN) and are not native English speakers.
 
@@ -69,6 +69,19 @@ Skill the student asks about: ${skillName}
 Common mistakes for this skill: ${misconceptions.join('; ') || 'n/a'}`;
 }
 
+/** 공부 대화: 시험의 스킬 목록과 이 학생이 최근 자주 한 실수 */
+export function chatBlock(
+  examName: string,
+  skillNames: string[],
+  mistakes: { label: string; skill: string; count: number }[],
+) {
+  return `Exam the student is preparing for: ${examName}
+Skills on this exam: ${skillNames.join('; ') || 'n/a'}
+This student's most frequent mistakes in the last 30 days (counted by the app): ${
+    mistakes.map((m) => `${m.label} [${m.skill}] ×${m.count}`).join('; ') || 'none recorded yet'
+  }`;
+}
+
 export type AttemptInfo = { answer: string; correct: boolean; revealed: boolean };
 
 export function modeInstruction(
@@ -92,6 +105,9 @@ export function modeInstruction(
     return `${lang} ${result} Now give the full explanation: why the correct answer is right, ${
       a && !a.correct ? 'what thinking likely led to the student’s choice and why it fails, ' : ''
     }and one short takeaway to remember. For follow-up questions, answer them directly.`;
+  }
+  if (mode === 'chat') {
+    return `${lang} This is an open study conversation; no app question is attached. Answer the student's latest message directly, using at most about 200 words. You can explain concepts, vocabulary, grammar, math, and test strategy, and help plan what to study. Use the mistake list only when it is relevant, and never invent scores, results or habits that are not in it. If the student brings a problem of their own, start with a guiding question or the first step instead of the final answer, and walk through the rest once they have tried. If they ask about a specific question in the app, tell them to open that question and tap the tutor button there.`;
   }
   return `${lang} The student wants to understand this skill. Explain the concept with one short original example (never copy official test questions), then ask one quick check question. Only discuss this skill or closely related study topics.`;
 }

@@ -1,7 +1,12 @@
 import type { ExamDef } from '@exam-content/types';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { isMistakeReason, type MistakeReason, type TaggedMistake } from '@/domain/mistakes';
+import {
+  isMistakeReason,
+  type MistakeReason,
+  type TaggedMistake,
+  weakPointOf,
+} from '@/domain/mistakes';
 import { secondsPerQuestion } from '@/domain/mock';
 import { analyzePacing, type TimedResponse } from '@/domain/pacing';
 import { useAuthStore } from '@/features/auth/store';
@@ -80,5 +85,44 @@ export function useSetMistakeReason() {
       track('mistake_reason_tagged', { reason });
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['mistake-reasons'] }),
+  });
+}
+
+const WEAK_POINT_DAYS = 30;
+
+/** 이번 오답에 붙은 실수 유형과 최근 30일 반복 횟수. 답을 낼 때 서버가 붙인 기록이라 AI 없이도 나온다 */
+export function useWeakPoint(attemptId: number, enabled: boolean) {
+  const userId = useAuthStore((s) => s.session?.user.id);
+  return useQuery({
+    queryKey: ['misconceptions', userId, 'attempt', attemptId],
+    enabled: enabled && Boolean(userId),
+    queryFn: async () => {
+      const since = new Date(Date.now() - WEAK_POINT_DAYS * 86_400_000).toISOString();
+      const { data, error } = await supabase
+        .from('user_misconceptions')
+        .select(
+          'attempt_id, misconception_id, misconceptions(label, skill_id), attempts(question_id)',
+        )
+        .gte('created_at', since)
+        .order('id', { ascending: false })
+        .limit(500);
+      if (error) throw error;
+      const rows = data as unknown as {
+        attempt_id: number | null;
+        misconception_id: string;
+        misconceptions: { label: string; skill_id: string } | null;
+        attempts: { question_id: string } | null;
+      }[];
+      return weakPointOf(
+        rows.map((r) => ({
+          attemptId: r.attempt_id,
+          misconceptionId: r.misconception_id,
+          label: r.misconceptions?.label ?? r.misconception_id,
+          skillId: r.misconceptions?.skill_id ?? '',
+          questionId: r.attempts?.question_id ?? null,
+        })),
+        attemptId,
+      );
+    },
   });
 }

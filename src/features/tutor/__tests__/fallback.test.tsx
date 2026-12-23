@@ -24,6 +24,11 @@ jest.mock('@/components/MathText', () => {
   const { Text } = jest.requireActual('react-native');
   return { MathText: ({ text }: { text: string }) => <Text>{text}</Text> };
 });
+jest.mock('@/features/ai/consent', () => ({
+  useAiConsent: () => ({ granted: true, isLoading: false }),
+  AiConsentBody: () => null,
+}));
+jest.mock('@/features/tutor/threads', () => ({ loadThread: jest.fn(), saveThread: jest.fn() }));
 jest.mock('@/features/study/api', () => ({
   useStudyLanguage: () => 'ko',
   useQuestionPool: () => ({ data: [{ id: 'q1', skillId: mockSkill, stem: 'stem' }] }),
