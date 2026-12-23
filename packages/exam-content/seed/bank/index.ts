@@ -4,6 +4,7 @@ import { MATH_3 } from './math-3.ts';
 import { MATH_4 } from './math-4.ts';
 import { MATH_5 } from './math-5.ts';
 import { MATH_6 } from './math-6.ts';
+import { MATH_7 } from './math-7.ts';
 import { mergeBanks, parseBank } from './parse.ts';
 import { RW_1 } from './rw-1.ts';
 import { RW_2 } from './rw-2.ts';
@@ -21,6 +22,7 @@ import { RW_13 } from './rw-13.ts';
 import { RW_14 } from './rw-14.ts';
 import { RW_15 } from './rw-15.ts';
 import { RW_16 } from './rw-16.ts';
+import { RW_17 } from './rw-17.ts';
 
 /** 2026-12-22부터 늘린 SAT 문제. 직접 작성, 공식 문제 아님, 검수 전 */
 export const BANK = mergeBanks([
@@ -30,6 +32,7 @@ export const BANK = mergeBanks([
   parseBank('math', MATH_4),
   parseBank('math', MATH_5),
   parseBank('math', MATH_6),
+  parseBank('math', MATH_7),
   parseBank('rw', RW_1),
   parseBank('rw', RW_2),
   parseBank('rw', RW_3),
@@ -46,4 +49,5 @@ export const BANK = mergeBanks([
   parseBank('rw', RW_14),
   parseBank('rw', RW_15),
   parseBank('rw', RW_16),
+  parseBank('rw', RW_17),
 ]);
