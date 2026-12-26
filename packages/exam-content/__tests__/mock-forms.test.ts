@@ -15,8 +15,8 @@ describe('SAT 모의고사 회차', () => {
     Object.values(f.sections).flatMap((s) => STAGES.flatMap((stage) => s[stage])),
   );
 
-  it('8회이고, 한 문제도 겹치지 않으며, 모두 있는 문제다', () => {
-    expect(SAT_MOCK_FORMS.map((f) => f.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+  it('9회이고, 한 문제도 겹치지 않으며, 모두 있는 문제다', () => {
+    expect(SAT_MOCK_FORMS.map((f) => f.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
     expect(new Set(all).size).toBe(all.length);
     expect(all.filter((key) => !byKey.has(key))).toEqual([]);
   });

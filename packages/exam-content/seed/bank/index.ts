@@ -25,6 +25,10 @@ import { MOCK_8_MATH } from './mock-8-math.ts';
 import { MOCK_8_RW_1 } from './mock-8-rw-1.ts';
 import { MOCK_8_RW_2 } from './mock-8-rw-2.ts';
 import { MOCK_8_RW_3 } from './mock-8-rw-3.ts';
+import { MOCK_9_MATH } from './mock-9-math.ts';
+import { MOCK_9_RW_1 } from './mock-9-rw-1.ts';
+import { MOCK_9_RW_2 } from './mock-9-rw-2.ts';
+import { MOCK_9_RW_3 } from './mock-9-rw-3.ts';
 import { mergeBanks, parseBank } from './parse.ts';
 import { RW_1 } from './rw-1.ts';
 import { RW_2 } from './rw-2.ts';
@@ -91,4 +95,8 @@ export const BANK = mergeBanks([
   parseBank('rw', MOCK_8_RW_1),
   parseBank('rw', MOCK_8_RW_2),
   parseBank('rw', MOCK_8_RW_3),
+  parseBank('math', MOCK_9_MATH),
+  parseBank('rw', MOCK_9_RW_1),
+  parseBank('rw', MOCK_9_RW_2),
+  parseBank('rw', MOCK_9_RW_3),
 ]);
