@@ -170,7 +170,7 @@ function TodayReview({ onSeeMisconceptions }: { onSeeMisconceptions: () => void 
         <ReviewBySkill
           rows={queue.data ?? []}
           skillOf={(id) => byId.get(id)?.skillId}
-          today={today}
+          todayIds={new Set(due.slice(0, count).map((r) => r.question_id))}
         />
       </>
       <>
@@ -188,11 +188,12 @@ function TodayReview({ onSeeMisconceptions }: { onSeeMisconceptions: () => void 
 function ReviewBySkill({
   rows,
   skillOf,
-  today,
+  todayIds,
 }: {
-  rows: { question_id: string; due_on: string }[];
+  rows: { question_id: string }[];
   skillOf: (questionId: string) => string | undefined;
-  today: string;
+  /** 오늘 분량에 든 문제 (밀린 문제 전체가 아니다) */
+  todayIds: ReadonlySet<string>;
 }) {
   const { t } = useTranslation();
   const { push } = useRouter();
@@ -209,7 +210,7 @@ function ReviewBySkill({
 
     const group = groups.get(skillId)!;
     group.ids.push(row.question_id);
-    if (row.due_on <= today) {
+    if (todayIds.has(row.question_id)) {
       group.due += 1;
     }
   }
