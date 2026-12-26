@@ -15,7 +15,7 @@ import { Feedback, haptic, PopIn } from '@/components/motion';
 import { colors } from '@/components/theme';
 import { PassageGuideSheet } from '@/components/PassageGuideSheet';
 import { ReasoningSheet } from '@/components/ReasoningSheet';
-import { QuestionView } from '@/components/QuestionView';
+import { passageIsLong, QuestionView } from '@/components/QuestionView';
 import { type ReportTarget, ReportSheet } from '@/components/ReportSheet';
 import { type WordLookup, WordSheet } from '@/components/WordSheet';
 import { useAiConsent } from '@/features/ai/consent';
@@ -442,8 +442,8 @@ export function PracticeQuestion({
       <View className="flex-1">
         {/* 도구 막대: 스킬·난이도 · 타이머 · 선지 지우기 · 나중에 보기 */}
         <View
-          className={`flex-row items-center gap-1.5 border-b border-neutral-100 pb-2 dark:border-neutral-900 ${
-            isSplit ? 'px-6' : 'px-3'
+          className={`flex-row items-center border-b border-neutral-100 pb-2 dark:border-neutral-900 ${
+            isSplit ? 'gap-2 px-6' : 'gap-1.5 px-3'
           }`}
         >
           <View
@@ -601,7 +601,11 @@ export function PracticeQuestion({
         </View>
 
         <ResultPanel
-          split={isSplit && !sideOpen && (!!question.passage || showDockedCalc)}
+          split={
+            isSplit &&
+            !sideOpen &&
+            ((!!question.passage && passageIsLong(question.passage)) || showDockedCalc)
+          }
           phase={phase}
           correct={result?.is_correct ?? null}
           correctAnswer={correctAnswer}
@@ -783,6 +787,33 @@ function ToolButton({
   disabled?: boolean;
   onPress: () => void;
 }) {
+  // iPad: 아이콘만으로는 무슨 도구인지 알기 어렵다. 이름을 함께 쓴 알약 버튼으로
+  const labeled = useLayout().isSplit;
+  if (labeled) {
+    return (
+      <Pressable
+        accessibilityRole="togglebutton"
+        accessibilityLabel={label}
+        accessibilityState={{ checked: active, disabled }}
+        disabled={disabled}
+        onPress={onPress}
+        style={active ? { backgroundColor: activeColor } : undefined}
+        className={`min-h-touch flex-row items-center gap-1.5 rounded-full px-3.5 active:opacity-70 ${
+          active ? '' : 'bg-neutral-100 dark:bg-neutral-800'
+        } ${disabled ? 'opacity-40' : ''}`}
+      >
+        <Icon name={icon} size={16} color={active ? colors.white : colors.muted} />
+        <Text
+          maxFontSizeMultiplier={1.3}
+          className={`text-sm font-semibold ${
+            active ? 'text-white' : 'text-neutral-700 dark:text-neutral-200'
+          }`}
+        >
+          {label}
+        </Text>
+      </Pressable>
+    );
+  }
   return (
     <Pressable
       accessibilityRole="togglebutton"
@@ -842,6 +873,7 @@ function ResultPanel({
 }) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
+  const wide = useLayout().isSplit;
   const tone =
     phase === 'retry' ? 'retry' : phase === 'revealed' ? (correct ? 'correct' : 'wrong') : null;
   const surface = {
@@ -865,7 +897,7 @@ function ResultPanel({
       }`}
     >
       {tone ? (
-        <View className={split ? 'flex-1' : undefined}>
+        <View className={split ? 'flex-1' : wide ? 'w-full max-w-[640px] self-center' : undefined}>
           <Feedback feedback={tone === 'correct' ? 'correct' : 'wrong'}>
             <View
               accessibilityLiveRegion="polite"
@@ -913,7 +945,13 @@ function ResultPanel({
       ) : split ? (
         <View className="flex-1" />
       ) : null}
-      {split ? <View className="w-[46%] max-w-[560px] gap-3">{children}</View> : children}
+      {split ? (
+        <View className="w-[46%] max-w-[560px] gap-3">{children}</View>
+      ) : wide ? (
+        <View className="w-full max-w-[640px] gap-3 self-center">{children}</View>
+      ) : (
+        children
+      )}
     </View>
   );
 }

@@ -2,7 +2,14 @@ import { examById, SAT } from '@exam-content/index';
 import { useRouter } from 'expo-router';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  Text,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 import Animated, { FadeInLeft, FadeInRight } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -12,6 +19,7 @@ import { ExamScopeNote } from '@/components/ExamScopeNote';
 import { Icon, type IconName } from '@/components/Icon';
 import { GrowBar, haptic, PopIn } from '@/components/motion';
 import { colors } from '@/components/theme';
+import { useLayout } from '@/hooks/useLayout';
 import { TextField } from '@/components/TextField';
 import { signOut } from '@/features/auth/api';
 import { addDays } from '@/domain/dates';
@@ -44,6 +52,8 @@ const STEP_ICONS: IconName[] = ['book', 'target', 'bubble', 'clock'];
 
 export default function OnboardingScreen() {
   const { t } = useTranslation();
+  const { isSplit } = useLayout();
+  const { height } = useWindowDimensions();
   const router = useRouter();
   const profile = useProfile();
   const uiLanguage = useSettingsStore((s) => s.language);
@@ -255,61 +265,67 @@ export default function OnboardingScreen() {
       >
         <ScrollView
           keyboardShouldPersistTaps="handled"
-          contentContainerClassName="mx-auto w-full max-w-md grow gap-6 p-6"
+          contentContainerClassName="mx-auto w-full max-w-md grow p-6"
         >
-          <View className="gap-3">
-            <Text className="text-sm font-medium text-brand">
-              {t('onboarding.stepOf', { current: step + 1, total: STEPS })}
-            </Text>
-            <View
-              accessibilityRole="progressbar"
-              accessibilityValue={{ min: 0, max: STEPS, now: step + 1 }}
-            >
-              <GrowBar value={(step + 1) / STEPS} height={6} />
-            </View>
-          </View>
-
-          <Animated.View
-            key={step}
-            entering={(forward ? FadeInRight : FadeInLeft).duration(360).springify().damping(18)}
-            style={{ flexGrow: 1 }}
+          {/* iPad: 버튼이 화면 맨 아래로 떨어지지 않게 내용 바로 아래에 둔다.
+              가운데 정렬은 선택을 바꿀 때 내용이 위아래로 흔들려서 위쪽 여백으로 맞춘다 */}
+          <View
+            style={{ flexGrow: 1, gap: 24, paddingTop: isSplit ? Math.round(height * 0.14) : 0 }}
           >
-            <View className="gap-5">
-              <PopIn>
-                <View className="h-14 w-14 items-center justify-center rounded-2xl bg-brand-soft dark:bg-indigo-950">
-                  <Icon name={STEP_ICONS[step]} size={26} color={colors.brand} />
-                </View>
-              </PopIn>
-              {content}
+            <View className="gap-3">
+              <Text className="text-sm font-medium text-brand">
+                {t('onboarding.stepOf', { current: step + 1, total: STEPS })}
+              </Text>
+              <View
+                accessibilityRole="progressbar"
+                accessibilityValue={{ min: 0, max: STEPS, now: step + 1 }}
+              >
+                <GrowBar value={(step + 1) / STEPS} height={6} />
+              </View>
             </View>
-          </Animated.View>
 
-          {error ? (
-            <Text accessibilityLiveRegion="polite" className="text-sm text-red-600">
-              {error}
-            </Text>
-          ) : null}
+            <Animated.View
+              key={step}
+              entering={(forward ? FadeInRight : FadeInLeft).duration(360).springify().damping(18)}
+              style={isSplit ? undefined : { flexGrow: 1 }}
+            >
+              <View className="gap-5">
+                <PopIn>
+                  <View className="h-14 w-14 items-center justify-center rounded-2xl bg-brand-soft dark:bg-indigo-950">
+                    <Icon name={STEP_ICONS[step]} size={26} color={colors.brand} />
+                  </View>
+                </PopIn>
+                {content}
+              </View>
+            </Animated.View>
 
-          <View className="gap-2">
-            <Button
-              size="lg"
-              label={step === STEPS - 1 ? t('onboarding.finish') : t('common.next')}
-              onPress={next}
-              loading={complete.isPending}
-            />
-            {step > 0 ? (
+            {error ? (
+              <Text accessibilityLiveRegion="polite" className="text-sm text-red-600">
+                {error}
+              </Text>
+            ) : null}
+
+            <View className="gap-2">
               <Button
-                variant="secondary"
-                label={t('common.back')}
-                onPress={() => {
-                  setError(null);
-                  setForward(false);
-                  setStep(step - 1);
-                }}
+                size="lg"
+                label={step === STEPS - 1 ? t('onboarding.finish') : t('common.next')}
+                onPress={next}
+                loading={complete.isPending}
               />
-            ) : (
-              <Button variant="link" label={t('common.signOut')} onPress={() => void signOut()} />
-            )}
+              {step > 0 ? (
+                <Button
+                  variant="secondary"
+                  label={t('common.back')}
+                  onPress={() => {
+                    setError(null);
+                    setForward(false);
+                    setStep(step - 1);
+                  }}
+                />
+              ) : (
+                <Button variant="link" label={t('common.signOut')} onPress={() => void signOut()} />
+              )}
+            </View>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>

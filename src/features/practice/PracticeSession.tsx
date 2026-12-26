@@ -789,9 +789,20 @@ function SummaryStat({ label, children }: { label: string; children: ReactNode }
 }
 
 function Centered({ children }: { children: ReactNode }) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  // 불러오는 중이거나 오류가 나도 나갈 길이 있어야 한다
   return (
-    <SafeAreaView className="flex-1 items-center justify-center gap-5 bg-canvas p-6 dark:bg-black">
-      {children}
+    <SafeAreaView className="flex-1 bg-canvas dark:bg-black">
+      <View className="flex-row px-3">
+        <Button
+          variant="link"
+          icon="close"
+          label={t('common.close')}
+          onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)/home'))}
+        />
+      </View>
+      <View className="flex-1 items-center justify-center gap-5 p-6">{children}</View>
     </SafeAreaView>
   );
 }

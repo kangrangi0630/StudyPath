@@ -90,6 +90,11 @@ type QuestionViewProps = {
  * 문제 본문 + 답 입력 (진단·연습 공용).
  * 태블릿(가로 768pt 이상)에서 지문이 있으면 지문/문항을 좌우로, 폰은 위아래로 스크롤.
  */
+/** 좌우 분할할 만큼 긴 지문인가: 글자 수 또는 여러 문단·표 */
+export function passageIsLong(text: string): boolean {
+  return text.length > 320 || text.includes('\n') || text.includes('|');
+}
+
 export function QuestionView({
   question,
   answer,
@@ -334,7 +339,9 @@ export function QuestionView({
     </View>
   );
 
-  if (isSplit && !single && passage) {
+  // 짧은 지문(한두 문장)은 좌우로 나누면 양쪽이 텅 빈다. 긴 지문·대본만 나눈다
+  const longPassage = Boolean(question.passage && passageIsLong(question.passage));
+  if (isSplit && !single && passage && longPassage) {
     return (
       <View className="flex-1 flex-row">
         <View className="flex-1 border-r border-neutral-200 dark:border-neutral-800">
@@ -369,8 +376,9 @@ export function QuestionView({
         }`}
         keyboardShouldPersistTaps="handled"
       >
-        {passage}
-        {passage ? <View className="h-px bg-neutral-200 dark:bg-neutral-800" /> : null}
+        {passage ? (
+          <View className="rounded-3xl bg-neutral-50 p-5 dark:bg-neutral-900">{passage}</View>
+        ) : null}
         <View onLayout={(e) => (bodyY.current = e.nativeEvent.layout.y)}>{body}</View>
       </ScrollView>
       {tools?.lineReader && passage ? <LineReader lineHeight={size.passage * 1.6} /> : null}
