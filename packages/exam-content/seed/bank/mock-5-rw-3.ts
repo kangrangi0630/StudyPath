@@ -46,7 +46,7 @@ w violinist=바이올린 연주자; deaf=듣지 못하는; vibration=떨림; flo
 > Percussionist Greta Holm has been almost completely deaf since childhood. / She performs barefoot, / feeling low notes through the floor of the stage / and high ones in her face and hands. / Interviewers, / she says, / always ask how she manages without hearing. / She would rather they asked / why everyone else pays so little attention / to what music does to the rest of the body.
 = 타악기 연주자 그레타 홀름은 어린 시절부터 거의 듣지 못한다. / 그는 맨발로 연주하며, / 무대 마루를 통해 낮은 음을, / 얼굴과 손으로 높은 음을 느낀다. / 인터뷰하는 사람들은, / 그는 말한다, / 듣지 못하면서 어떻게 해내느냐고 늘 묻는다고. / 그는 차라리 그들이 물어 주기를 바란다 / 다른 사람들은 왜 그렇게 관심이 적은지 / 음악이 몸의 나머지 부분에 하는 일에
 ? !purpose
-A To explain how low notes and high notes travel through a stage floor #partial-purpose ~ 음을 느끼는 방법은 글의 일부일 뿐이에요.
+A To explain how low notes and high notes travel in different ways through a stage floor #partial-purpose ~ 음을 느끼는 방법은 글의 일부일 뿐이에요.
 *B To present a musician's way of working and her view of what others overlook
 C To criticize interviewers for asking musicians about their private lives #misreads-stance ~ 사생활을 묻는다고 나무라지 않아요.
 D To show that musicians perform better when they are barefoot #content-vs-function ~ 맨발이 더 낫다고 견주지 않아요.
@@ -114,7 +114,7 @@ K 므왕기는 신청한 가정에 이미 사업이나 계획이 있었다는 �
 = 학자 필리파 로는 처음에 매주 나누어 찍은 소설 마흔 편을 / 처음부터 통째로 찍은 마흔 편과 견주었다. / 두 무리는 길이가 같았다. / 갑작스러운 위험은 양쪽에 똑같이 흔했고, / 매주 찍은 소설은 그것을 일정한 간격으로 두었을 뿐이다. / 일정은, / 로는 말한다, / 작가에게 언제 독자를 놀라게 할지를 알려 주었지, / 놀라게 할지 말지를 알려 준 것이 아니라고
 w novel=소설; weekly=매주의; part=(나누어 찍은) 회; schedule=일정; danger=위험; magazine=잡지; scholar=학자; regular=일정한
 ? Based on the texts, which statement best describes how Rowe's findings (Text 2) bear on the argument in Text 1?
-A They confirm that weekly novels were longer than other novels but offer a new reason for the difference. #merges-texts ~ 두 무리의 길이는 같았어요.
+A They confirm that weekly novels were longer than other novels but offer a new reason for the difference, which is that writers were paid for each part. #merges-texts ~ 두 무리의 길이는 같았어요.
 *B They support the idea that the schedule affected where dangers appeared but not the idea that it explains how long or how eventful the novels were.
 C They show that printing a novel in weekly parts had no influence of any kind on the way it was written. #ignores-qualifier ~ 위험을 두는 자리에는 영향을 주었다고 해요.
 D They suggest that weekly novels contained fewer sudden dangers than readers at the time believed. #assumes-disagreement ~ 위험은 양쪽에 똑같이 흔했어요.
@@ -153,7 +153,7 @@ w portrait=초상화; merchant=상인; glove=장갑; wealth=부; sitter=초상�
 > Portraits of merchants in seventeenth-century Harlow / often show the sitter holding a pair of fine gloves. / Most historians take the gloves as a sign of the sitter's own wealth. / Art historian Colm Reddy disagrees. / He argues / that the gloves usually belonged to the painter, / who lent the same few pairs / to one customer after another.
 = 17세기 할로의 상인 초상화에는 / 주인공이 고급 장갑 한 켤레를 들고 있는 모습이 많다. / 대부분의 역사학자는 그 장갑을 주인공의 부를 보여 주는 표시로 여긴다. / 미술사학자 콤 레디는 생각이 다르다. / 그는 주장한다 / 장갑은 보통 화가의 것이었다고, / 화가가 똑같은 몇 켤레를 / 손님마다 차례로 빌려주었다고
 ? Which finding, if true, would most strongly support Reddy's argument?
-A Lists of the merchants' property show that many of the men in the portraits owned several pairs of gloves. #weakens-instead ~ 상인이 장갑을 가지고 있었다면 레디의 주장이 약해져요.
+A Lists of the merchants' property show that many of the men in the portraits owned several pairs of gloves, some of them quite expensive. #weakens-instead ~ 상인이 장갑을 가지고 있었다면 레디의 주장이 약해져요.
 B Gloves appear in portraits by nearly all of the painters who worked in Harlow during the seventeenth century. #topic-match-only ~ 장갑이 흔했다는 것일 뿐, 누구의 것인지 알려 주지 않아요.
 *C In portraits of different merchants by any one painter, the gloves often have identical stitching and the same small stain.
 D Merchants who were painted holding gloves usually paid more for their portraits than merchants who were not. ~ 돈을 더 냈다는 것은 오히려 부와 이어지고, 장갑의 주인은 알려 주지 않아요.
@@ -202,7 +202,7 @@ w salmon=연어; river=강; bear=곰; forest=숲; nitrogen=질소; carry=나르�
 > Trees beside the Tarn River grow quickly, / fed by nitrogen of a kind that comes only from the sea. / Salmon carry it upstream in their bodies, / and bears drag the fish into the woods and leave half of each one uneaten. / Above a high waterfall, / which salmon cannot pass, / the soil, the light, and the bears are the same, / yet the trees grow slowly / and contain almost no nitrogen from the sea. / It is reasonable to conclude that ______
 = 탄강 옆의 나무들은 빨리 자라는데, / 바다에서만 오는 종류의 질소를 양분으로 삼는다. / 연어가 몸속에 그것을 담아 상류로 나르고, / 곰이 물고기를 숲으로 끌고 가서 반쯤 먹다 남긴다. / 높은 폭포 위쪽은 / 연어가 넘지 못하는데, / 흙과 빛과 곰이 똑같은데도 / 나무가 느리게 자라고 / 바다에서 온 질소가 거의 들어 있지 않다. / ______고 결론짓는 것이 타당하다
 ? !infer
-A bears above the waterfall eat more of each fish than bears below it do. ~ 폭포 위에는 연어가 없고, 먹는 양을 견주지 않아요.
+A bears above the waterfall eat more of each fish that they catch than bears below it do. ~ 폭포 위에는 연어가 없고, 먹는 양을 견주지 않아요.
 *B the quick growth of the trees below the waterfall depends partly on salmon.
 C trees cannot grow at all in places that salmon are unable to reach. #overreach ~ 폭포 위의 나무도 느리지만 자라요.
 D salmon choose the Tarn River because of the trees that grow along it. #reverses-relationship ~ 나무가 연어를 부르는 것이 아니라 연어가 나무를 돕는 것이에요.

@@ -102,7 +102,7 @@ w bee=벌; flower=꽃; color=색; sugar=설탕; electric charge=전하; sense=�
 A It is right, because bees cannot sense an electric charge. ~ 두 번째 글은 벌이 전하를 느낀다고 해요.
 *B It is not complete, because bees use other information as well.
 C It is wrong, because bees cannot see the color blue. #assumes-disagreement ~ 벌이 파란색을 못 본다는 말은 없어요.
-D It is true only of flowers that no other bee has visited. #ignores-qualifier ~ 그런 꽃에서는 색만으로 고른다고 하지 않아요.
+D It is true only of flowers that no other bee has visited that day. #ignores-qualifier ~ 그런 꽃에서는 색만으로 고른다고 하지 않아요.
 g 벌은 색뿐만 아니라 꽃의 약한 전하도 느껴서 꽃을 골라요.
 E Text 2 describes a second kind of information, the electric charge. Bees use it even when the color is perfect, so color is only part of the answer.
 K 두 번째 글은 둘째 정보인 전하를 설명해요. 색이 완벽할 때도 벌은 전하를 써요. 그러니 색은 답의 일부일 뿐이에요.
@@ -135,7 +135,7 @@ w giraffe=기린; neck=목; heart=심장; blood=피; brain=뇌; drink=마시다;
 *A A giraffe's body has special ways to control blood flow because of its long neck.
 B A giraffe must bend down in order to drink water. #detail-as-main-idea ~ 맞는 말이지만 문제를 보여 주는 세부 내용이에요.
 C Animals with long necks are stronger than other animals. #too-broad ~ 기린만 다루고 힘을 견주지 않아요.
-D A giraffe's long neck helps it to reach leaves on tall trees. #outside-knowledge ~ 알려진 사실이지만 글에 나오지 않아요.
+D A giraffe's long neck helps it to reach leaves on tall trees that other animals cannot reach. #outside-knowledge ~ 알려진 사실이지만 글에 나오지 않아요.
 g 기린은 목이 길어서, 튼튼한 심장과 목의 판막으로 피의 흐름을 조절해요.
 E The text gives two problems caused by the long neck (pushing blood up, slowing it on the way down) and the body's answer to each.
 K 글은 긴 목 때문에 생기는 두 문제(피를 올리는 일, 내려갈 때 늦추는 일)와 몸이 그것을 푸는 방법을 말해요.

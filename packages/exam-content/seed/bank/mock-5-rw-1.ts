@@ -49,7 +49,7 @@ w kite=연; string=줄; wind=바람; tail=꼬리; spin=빙빙 돌다; add=더하
 A To describe the history of kites and their tails ~ 연의 역사는 나오지 않아요.
 *B To help readers fix a problem with the way a kite flies
 C To explain why ribbon is better than string for a tail #partial-purpose ~ 리본은 쓰는 재료일 뿐, 줄과 견주지 않아요.
-D To encourage readers to buy a kite with a long tail ~ 연을 사라고 권하지 않아요.
+D To encourage readers to buy a new kite that has a longer tail ~ 연을 사라고 권하지 않아요.
 g 연이 잘 날지 않을 때 꼬리 길이를 맞추는 방법을 알려 주는 글이에요.
 E The text names a problem (a spinning or falling kite) and tells readers how to correct it by changing the tail.
 K 글은 연이 돌거나 떨어지는 문제를 말하고, 꼬리를 바꿔 고치는 방법을 알려 줘요.
@@ -117,7 +117,7 @@ w curator=학예사; undated=날짜가 없는; youth=젊은 시절; reason=추�
 A She would argue that Weber used less yellow in her old age than Klein believes. #assumes-disagreement ~ 노년의 그림에 노란색이 적다는 말은 없어요.
 *B She would warn that the dated works may not represent everything that Weber painted at each stage of her life.
 C She would agree that color reveals a picture's date but recommend using brown rather than yellow. #merges-texts ~ 사이드는 색으로 날짜를 정하는 일 자체를 의심해요.
-D She would point out that Klein has mistaken the dates on some of the works that Weber sold. ~ 날짜를 잘못 읽었다는 말은 없어요.
+D She would point out that Klein has mistaken the dates on some of the works that Weber sold, which were painted in her youth. ~ 날짜를 잘못 읽었다는 말은 없어요.
 g 날짜는 팔린 그림에만 있으므로, 날짜 있는 그림만 보고 화가의 색이 어떻게 변했는지 알 수 없어요.
 E Klein takes the dated works as a guide to all of Weber's painting. Said notes that only sold pictures were dated, and that Weber painted yellow at twenty-three. So the dated group may show what sold, not what she painted.
 K 클라인은 날짜 있는 작품을 베버의 모든 그림을 알려 주는 길잡이로 삼아요. 사이드는 팔린 그림에만 날짜가 있고, 베버가 스물세 살에도 노란 그림을 그렸다고 짚어요. 그러니 날짜 있는 그림은 그린 것이 아니라 팔린 것을 보여 줄지도 몰라요.
@@ -127,7 +127,7 @@ w mushroom=버섯; root=뿌리; thread=실; forest=숲; seedling=어린나무; s
 > A tree seedling in deep shade / gets too little sunlight to make its own food. / Many survive anyway. / Beneath the soil, / threads of fungus join the roots of neighboring trees, / and through these threads / sugar made by tall trees in the sun / can reach a small one in the dark. / When researchers cut the threads around a group of shaded seedlings, / most of the seedlings died within a year.
 = 짙은 그늘 속의 어린나무는 / 햇빛을 너무 적게 받아 제 양분을 만들지 못한다. / 그래도 많은 나무가 살아남는다. / 흙 밑에서 / 균류의 실이 이웃 나무들의 뿌리를 잇고, / 이 실을 통해 / 햇빛을 받는 큰 나무가 만든 당분이 / 어둠 속의 작은 나무에 닿을 수 있다. / 연구자들이 그늘진 어린나무들 둘레의 실을 끊자 / 대부분의 어린나무가 일 년 안에 죽었다
 ? !main
-A Tall trees in a forest always make more sugar than they need. #too-broad ~ 숲의 모든 큰 나무가 늘 그렇다는 말은 없어요.
+A Tall trees in a forest always make more sugar in their leaves than they need for themselves. #too-broad ~ 숲의 모든 큰 나무가 늘 그렇다는 말은 없어요.
 B Researchers cut the threads of fungus around a group of seedlings. #detail-as-main-idea ~ 맞는 말이지만 증거로 나온 세부 내용이에요.
 C Seedlings grow best when they are planted in full sunlight. #outside-knowledge ~ 어디에서 가장 잘 자라는지 견주지 않아요.
 *D Shaded seedlings can survive on sugar that reaches them through fungus in the soil.
@@ -143,7 +143,7 @@ w pedestrian=보행자; crosswalk=횡단보도; driver=운전자; paint=칠하�
 *A Cars came within ten meters of the crosswalk at lower speeds after the repainting than before, while speeds on nearby streets stayed the same.
 B Most of the drivers in Vessa said that the repainted crosswalk was more attractive than the old one. #topic-match-only ~ 보기 좋다는 것은 속도와 달라요.
 C More children walked to the school after the crosswalk was repainted than had walked there before. ~ 걷는 아이의 수이지 자동차의 속도가 아니에요.
-D Cars slowed down by the same amount near a crosswalk with ordinary stripes in the next town. #weakens-instead ~ 보통 줄무늬에서도 똑같이 느려진다면 착시의 효과라고 할 수 없어요.
+D Cars slowed down by the same amount near a crosswalk with ordinary white stripes, which was painted at about the same time as this one in the next town. #weakens-instead ~ 보통 줄무늬에서도 똑같이 느려진다면 착시의 효과라고 할 수 없어요.
 g 떠 보이는 횡단보도가 운전자의 속도를 줄이게 하는지 묻는 문제예요.
 E The hypothesis is about speed before the crosswalk. Lower speeds after the change, with no change on nearby streets, connect the slowing to the new paint.
 K 가설은 횡단보도에 닿기 전의 속도에 관한 것이에요. 가까운 길은 그대로인데 칠한 뒤 이곳에서만 속도가 낮아졌다면, 속도가 줄어든 것이 새 페인트와 이어져요.
@@ -171,7 +171,7 @@ K 이 구절에서 누이는 다른 색을 기억하고, 말하는 이는 자기
 = 졸렌 골짜기의 농민 모임은 물을 덜 써야 하지만 / 수확이 크게 줄어드는 것은 감당할 수 없다. / 조언자 투이 팜은 그 모임에 권한다 / 물을 채운 논을 / 번갈아 적시고 말리는 방법으로 바꾸라고, / 마른 논에 씨를 뿌리면 물을 더 아낄 수 있는데도. / 그는 ______고 설명한다
 w rice=쌀; flooded=물을 채운; alternate=번갈아 하는; wetting=적시기; seeding=씨뿌리기; yield=수확량; labor=노동; hectare=헥타르
 ? Which choice most effectively uses data from the table to complete the statement?
-A alternate wetting and drying uses 1,750 liters of water per kilogram, which is more than dry seeding uses. #true-but-irrelevant ~ 맞는 숫자지만 이 방법을 권할 까닭이 되지 않아요.
+A alternate wetting and drying uses 1,750 liters of water per kilogram, which is more than the amount that dry seeding uses per kilogram. #true-but-irrelevant ~ 맞는 숫자지만 이 방법을 권할 까닭이 되지 않아요.
 B dry seeding yields 6.0 tons per hectare, about the same as the 6.1 tons from flooded fields. #misreads-axis ~ 6.0톤은 번갈아 적시고 말리는 방법의 수확량이에요. 마른 논은 4.4톤이에요.
 C dry seeding needs only 190 hours of labor per hectare, far fewer than either of the other two methods needs. #wrong-comparison ~ 노동 시간은 모임이 걱정하는 물이나 수확이 아니에요.
 *D alternate wetting and drying cuts water use by 750 liters per kilogram while the yield falls by only 0.1 ton per hectare.
@@ -367,7 +367,7 @@ K 글은 짐이 실마리를 주기도 한다고 해요. 다음 문장은 정말
 w square=광장; brass=놋쇠; tube=관; hand=(시계) 바늘; tell the time=시간을 알다; count=세다
 ? The student wants to explain how the Humber Clock shows the time. ${GOAL}
 *A The Humber Clock drops a brass ball into a glass tube every hour, and visitors count the balls to tell the time.
-B Built by Ivy Humber in 1902, the Humber Clock can be seen by visitors in the main square of Ridley. #ignores-goal ~ 누가 언제 지었는지일 뿐, 시간을 어떻게 보여 주는지 없어요.
+B Built by Ivy Humber in 1902, the Humber Clock, which has twelve glass tubes, can be seen by visitors in the main square of Ridley. #ignores-goal ~ 누가 언제 지었는지일 뿐, 시간을 어떻게 보여 주는지 없어요.
 C Unlike most clocks, the Humber Clock, which was built in 1902, has neither hands nor numbers. #missing-element ~ 무엇이 없는지만 말하고 시간을 알리는 방법이 없어요.
 D The Humber Clock has twelve glass tubes and is located in the main square of the town of Ridley. ~ 관이 있다고만 하고 어떻게 쓰이는지 없어요.
 g 험버 시계는 한 시간마다 떨어지는 공의 수로 시간을 알려 줘요.

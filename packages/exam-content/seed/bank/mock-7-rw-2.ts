@@ -61,7 +61,7 @@ w grandfather=할아버지; watch=시계; wind=(태엽을) 감다; tick=똑딱�
 > Every morning my grandfather wound his watch, / though it had not ticked in years. / I told him once that there was a shop in town / that could repair it. / "Repair it?" he said. / **"There is nothing wrong with it. / Your grandmother gave it to me."** / And he put it back in his pocket / as if it had just told him the time.
 = 할아버지는 아침마다 시계태엽을 감았다, / 여러 해 동안 똑딱거린 적이 없는데도. / 나는 한번 읍내에 가게가 있다고 말했다 / 그것을 고칠 수 있는. / “고친다고?” 할아버지가 말했다. / “아무 문제도 없단다. / 네 할머니가 준 것이거든.” / 그러고는 시계를 다시 주머니에 넣었다 / 마치 방금 시간을 알려 주기라도 한 것처럼
 ? !bold
-A It shows that the grandfather does not know that the watch has stopped. #misreads-stance ~ 소중한 까닭이 시간이 아니라고 말하는 것이지, 모르는 것이 아니에요.
+A It shows that the grandfather does not know that the watch has stopped telling the time. #misreads-stance ~ 소중한 까닭이 시간이 아니라고 말하는 것이지, 모르는 것이 아니에요.
 *B It shows that the grandfather values the watch because of who gave it to him.
 C It explains why the grandfather does not trust the shop in town. #content-vs-function ~ 가게를 믿지 못한다는 말은 없어요.
 D It describes how the grandmother was able to buy the watch. ~ 어떻게 샀는지는 나오지 않아요.
@@ -103,7 +103,7 @@ w teenager=십대; sleep=잠; tired=피곤한; class=수업; job=일자리; prac
 ? Based on the texts, both authors would most likely agree with which statement?
 *A Many students are tired during their first class of the day.
 B Schools should not allow students to have jobs. #merges-texts ~ 일자리를 막자는 말은 어느 글에도 없어요.
-C The school day should start and end one hour later. #assumes-disagreement ~ 두 번째 글쓴이는 늦게 끝나는 것을 걱정해요.
+C The school day should both start and end one hour later than now. #assumes-disagreement ~ 두 번째 글쓴이는 늦게 끝나는 것을 걱정해요.
 D Students learn more in the afternoon than in the morning. ~ 오후에 더 잘 배운다는 말은 없어요.
 g 두 사람 모두 학생들이 아침에 피곤하다는 점은 인정하지만, 해결 방법에는 뜻이 달라요.
 E Text 1 says many students are "half awake" in the first class. Text 2 says that tired students are "a real problem" and that the author sees them every morning.
@@ -134,7 +134,7 @@ w pencil=연필; eraser=지우개; yellow=노란; China=중국; quality=품질; 
 > Why are so many pencils yellow? / In the 1890s, / the best graphite in the world came from near the border of China. / In China, / yellow was the color of kings. / A pencil company painted its finest pencils yellow / to tell buyers that they held this special graphite. / Other companies soon copied the color, / even for cheap pencils.
 = 왜 그렇게 많은 연필이 노란색인가? / 1890년대에 / 세계에서 가장 좋은 흑연은 중국의 국경 근처에서 났다. / 중국에서 / 노란색은 왕의 색이었다. / 한 연필 회사는 가장 좋은 연필을 노랗게 칠했다 / 이 특별한 흑연이 들어 있음을 사는 사람에게 알리려고. / 다른 회사들도 곧 그 색을 따라 했고, / 값싼 연필에도 그렇게 했다
 ? !main
-A Pencils made in the 1890s were better than the pencils made today. #outside-knowledge ~ 오늘날의 연필과 견주지 않아요.
+A Pencils that were made in the 1890s were of much better quality than the pencils made today. #outside-knowledge ~ 오늘날의 연필과 견주지 않아요.
 *B Pencils came to be yellow because the color was once a sign of quality.
 C Kings in China used only yellow pencils. #detail-as-main-idea ~ 노란색이 왕의 색이었다고만 해요.
 D Companies choose colors to make people buy more things. #too-broad ~ 연필의 노란색에 대해서만 말해요.
@@ -208,7 +208,7 @@ w moth=나방; light=불빛; lamp=등; moon=달; fly=날다; back=등; sky=하�
 ? !infer
 A flies toward the lamp in order to get warm. #overreach ~ 따뜻함에 대한 말은 없어요.
 B cannot see a lamp until it is very close. ~ 언제 보이는지는 나오지 않아요.
-C has learned to use lamps to find its way at night. #reverses-relationship ~ 가로등은 길을 찾는 데 도움이 아니라 방해가 돼요.
+C has learned over time to use lamps to find its way at night. #reverses-relationship ~ 가로등은 길을 찾는 데 도움이 아니라 방해가 돼요.
 *D is confused by the lamp rather than attracted to it.
 g 나방은 불빛을 좋아해서가 아니라, 등을 밝은 쪽으로 돌리는 습성 때문에 맴돌아요.
 E The moth is following an old habit that worked under the sky. Near a lamp the habit makes it tilt and circle, so the lamp mixes it up. The text never says that the moth wants to reach the light.
@@ -219,7 +219,7 @@ w ring=나이테; tree=나무; roof=지붕; beam=들보; barn=헛간; cut=베다
 > A tree adds one ring each year, / wide in wet years and narrow in dry ones. / Trees from the same valley show the same pattern of rings. / In Hollis Valley, / the pattern is known for every year since 1400. / An old barn there has a roof beam / whose last ring matches the year 1652. / A sign on the door says that the barn was built in 1610. / The sign most likely ______
 = 나무는 해마다 나이테를 하나씩 더하는데, / 비가 많은 해에는 넓고 메마른 해에는 좁다. / 같은 골짜기의 나무는 똑같은 나이테 무늬를 보인다. / 홀리스 골짜기에서는 / 1400년 이후 모든 해의 무늬가 알려져 있다. / 그곳의 오래된 헛간에는 지붕 들보가 있는데 / 마지막 나이테가 1652년과 맞는다. / 문에 걸린 표지판에는 헛간이 1610년에 지어졌다고 되어 있다. / 그 표지판은 아마도 ______
 ? !infer
-A was made from the same tree as the beam. #overreach ~ 표지판의 나무에 대한 말은 없어요.
+A was made from the wood of the same tree as the roof beam. #overreach ~ 표지판의 나무에 대한 말은 없어요.
 *B is wrong about when the barn's present roof was built.
 C shows that the valley was very dry in 1610. #reverses-relationship ~ 표지판은 날씨를 알려 주지 않아요.
 D is older than any other sign in the valley. ~ 다른 표지판과 견주지 않아요.
@@ -393,7 +393,7 @@ w office=사무실; walk=산책; mistake=실수; desk=책상; worker=일하는 �
 ? The student wants to present the main result of the test. ${GOAL}
 A In 2021, Dr. Amal Reddy led a test with 90 office workers that lasted a month. #ignores-goal ~ 시험을 소개할 뿐 결과가 없어요.
 B Half of the workers took a walk after lunch, and the other half sat at their desks. #missing-element ~ 어떻게 했는지만 있고 결과가 없어요.
-C Dr. Amal Reddy wanted to know whether a walk after lunch would help office workers. ~ 알고 싶던 것이지 결과가 아니에요.
+C Dr. Amal Reddy, who led the test in 2021, wanted to know whether a walk after lunch would help office workers in the afternoon. ~ 알고 싶던 것이지 결과가 아니에요.
 *D Workers who took a ten-minute walk after lunch made 30% fewer mistakes in the afternoon than those who did not.
 g 점심 뒤에 십 분 걸은 사람들은 오후에 실수를 덜 했어요.
 E The result is what the test found: the walkers made 30% fewer mistakes. The other choices describe who did the test or how it was done.

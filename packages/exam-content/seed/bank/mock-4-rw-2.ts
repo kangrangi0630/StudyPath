@@ -49,7 +49,7 @@ w school garden=학교 텃밭; soil=흙; worm=지렁이; peel=껍질; bin=통; c
 A To argue that schools should serve more fruit at lunch ~ 급식에 과일을 늘리자는 주장은 없어요.
 B To explain why worms are helpful to wild plants #partial-purpose ~ 지렁이는 과정의 한 부분이고, 야생 식물 이야기는 없어요.
 *C To describe how a school turns food scraps into soil for its garden
-D To compare the plants that grow in spring and in fall ~ 가을 식물은 나오지 않아요.
+D To compare the plants that grow in the garden in spring and those that grow in fall ~ 가을 식물은 나오지 않아요.
 g 학교에서 음식 찌꺼기를 지렁이로 흙으로 바꿔 텃밭에 쓰는 과정을 알려 주는 글이에요.
 E The text follows the scraps from the cafeteria bin to the worm box to the garden. Its purpose is to describe that process.
 K 글은 찌꺼기가 급식실 통에서 지렁이 상자를 거쳐 텃밭으로 가는 길을 따라가요. 글의 목적은 그 과정을 설명하는 것이에요.
@@ -60,7 +60,7 @@ w map=지도; coast=해안; sailor=선원; stick=막대; shell=조개껍데기; 
 = '지도'라는 말을 들으면 / 사람들은 보통 종이에 인쇄한 선을 떠올린다. / 마셜 제도의 선원들은 / 다른 종류의 지도를 만들었다. / 그들은 가는 막대를 함께 묶어 / 바다의 파도가 섬 둘레에서 어떻게 휘는지 나타냈고, / 작은 조개껍데기를 써서 / 섬 자체를 표시했다. / 선원들은 이 지도를 육지에서 익히고, / 외운 다음, / 바다에 나갈 때는 집에 두었다
 ? !structure
 A It asks a question about maps and then gives several possible answers. ~ 질문도, 여러 답도 없어요.
-B It describes a problem that sailors had and then explains how paper maps solved it. #misreads-stance ~ 종이 지도가 해결책으로 나오지 않아요.
+B It describes a problem that many sailors had and then explains how paper maps finally solved it. #misreads-stance ~ 종이 지도가 해결책으로 나오지 않아요.
 C It tells the story of one sea voyage from its beginning to its end. #content-vs-function ~ 한 번의 항해 이야기가 아니라 지도에 대한 설명이에요.
 *D It mentions a common idea of what a map is and then describes a map that is different.
 g 마셜 제도의 선원들은 종이가 아니라 막대와 조개껍데기로 지도를 만들었어요.
@@ -82,7 +82,7 @@ w feed=먹이를 주다; walk=산책시키다; exercise=운동; parent=부모; j
 *A Text 1 describes what children can gain from caring for a dog, while Text 2 warns that children may not keep doing the work.
 B Text 1 says that dogs need exercise, while Text 2 says that they do not. #assumes-disagreement ~ 두 번째 글도 개를 산책시켜야 한다고 봐요.
 C Text 1 is about large dogs, while Text 2 is about small dogs. ~ 개의 크기는 두 글 어디에도 없어요.
-D Text 1 says that parents should walk the dog, while Text 2 says that children should. #merges-texts ~ 두 글의 내용이 뒤섞였어요.
+D Text 1 says that parents and not children should be the ones who walk the dog, while Text 2 says that children should do that work. #merges-texts ~ 두 글의 내용이 뒤섞였어요.
 g 첫 번째 글은 개를 돌보며 얻는 좋은 점을, 두 번째 글은 아이가 계속 돌보지 않을 수 있다는 점을 말해요.
 E Text 1 lists benefits for children who feed and walk a dog. Text 2 says that parents often end up doing these jobs after a few weeks.
 K 첫 번째 글은 개에게 먹이를 주고 산책시키는 아이가 얻는 좋은 점을 말해요. 두 번째 글은 몇 주 뒤에는 부모가 그 일을 하게 되는 일이 많다고 해요.
@@ -119,7 +119,7 @@ K 첫 번째 글은 생각을 고르는 일이 "is already a kind of studying"�
 = 기후 과학자 메이링 쉬는 탬버 언덕을 견주었다 / 가까운 숲과, / 작은 불을 늘 타게 놓아둔. / 그곳에는 죽은 나무가 드물지만, / 산불은 역시 커졌다, / 그만큼 많이는 아니어도. / 두 숲의 여름은 / 쉬는 짚는다, / 이제 기록이 있는 어느 때보다 덥고 메마르다고
 w forester=산림 관리인; put out=(불을) 끄다; pile up=쌓이다; escape=벗어나다; scarce=드문; climate=기후; on record=기록에 있는
 ? Based on the texts, Hsu (Text 2) would most likely say that Navarro's argument in Text 1
-A is wrong, because the amount of dead wood in a forest has no effect on its fires. #assumes-disagreement ~ 죽은 나무가 적은 숲은 산불이 덜 커졌으므로 효과가 없다고 할 수 없어요.
+A is wrong, because the amount of dead wood in a forest has no effect at all on the size of its fires. #assumes-disagreement ~ 죽은 나무가 적은 숲은 산불이 덜 커졌으므로 효과가 없다고 할 수 없어요.
 *B leaves out an important cause, because fires have also grown in a forest with little dead wood.
 C is supported by the fact that fires have grown equally in both forests. #ignores-qualifier ~ "not by as much"라고 했으니 똑같이 커진 것이 아니에요.
 D applies to the nearby forest better than it does to the Tamber Hills. #merges-texts ~ 가까운 숲은 작은 불을 끄지 않았으니 나바로의 설명과 맞지 않아요.
@@ -133,7 +133,7 @@ w hummingbird=벌새; heartbeat=심장 박동; energy=에너지; temperature=체
 = 벌새의 날개는 일 초에 약 오십 번 치고, / 벌새는 하루 종일 단 꿀을 마셔야 한다 / 날개를 움직이려고. / 먹을 수 없는 밤에는 / 특별한 방법으로 에너지를 아낀다. / 심장 박동이 느려지고, / 체온이 뚝 떨어지며, / 거의 살아 있지 않은 것처럼 보인다. / 이 깊은 휴식이 없다면 / 아침이 되기 전에 에너지를 다 써 버릴 수도 있다
 ? !main
 A Hummingbirds beat their wings about fifty times each second. #detail-as-main-idea ~ 맞는 말이지만 배경이 되는 세부 내용이에요.
-B Most birds slow their hearts at night in order to save energy. #too-broad ~ 벌새 이야기를 대부분의 새로 넓혔어요.
+B Most kinds of birds slow their hearts down at night in order to save energy until morning. #too-broad ~ 벌새 이야기를 대부분의 새로 넓혔어요.
 C Hummingbirds feed at night when flowers are full of nectar. #outside-knowledge ~ 글은 밤에 먹을 수 없다고 해요.
 *D Hummingbirds survive the night by resting so deeply that they use very little energy.
 g 벌새는 밤에 몸의 움직임을 크게 늦춰서 에너지를 아껴요.
@@ -161,7 +161,7 @@ w nurse=간호사; plant=식물; patient=환자; hospital room=병실; window=�
 = 간호사 올가 브란트는 병원에서 일한다 / 어떤 병실에서는 정원이 보이고 / 다른 병실에서는 벽돌 벽이 보이는. / 그는 환자가 더 빨리 회복한다고 주장한다 / 침대에서 정원을 볼 수 있을 때
 ? Which finding, if true, would most directly support Brandt's claim?
 A Patients in the garden rooms said that they liked flowers. #topic-match-only ~ 꽃을 좋아한다는 것은 회복 속도와 달라요.
-B Patients in both kinds of rooms went home after the same number of days. #weakens-instead ~ 차이가 없다면 주장을 약하게 해요.
+B Patients in both kinds of rooms went home after exactly the same number of days in the hospital. #weakens-instead ~ 차이가 없다면 주장을 약하게 해요.
 C The hospital has more rooms with a view of the wall than of the garden. ~ 병실의 수는 회복과 관계가 없어요.
 *D Patients with the same illness went home two days sooner from the garden rooms.
 g 정원이 보이는 병실의 환자가 더 빨리 낫는다는 주장이에요.
@@ -176,7 +176,7 @@ w weaver=베 짜는 사람; loom=베틀; pattern=무늬; region=지역; trade ro
 A Weavers in both regions made cloth in several other patterns, including stripes, squares, and circles. #topic-match-only ~ 흔한 무늬라 사람들이 옮겨 갔다는 증거가 되지 않아요.
 *B In the region where the pattern appeared later, the oldest cloth with it was found beside looms built in the style of the other region.
 C Traders who traveled between the two regions carried salt and metal tools but no cloth. ~ 교역 이야기일 뿐, 베 짜는 사람이 옮겨 갔다는 증거가 아니에요.
-D The pattern appeared in the two regions in the same year, although their threads, dyes, and looms were different. #weakens-instead ~ 도구까지 다르다면 따로 발명했다는 쪽에 가까워요.
+D The pattern appeared in the two regions in the same year, although the threads, the dyes, and the looms that weavers used there were quite different. #weakens-instead ~ 도구까지 다르다면 따로 발명했다는 쪽에 가까워요.
 g 한 지역의 베 짜는 사람들이 다른 지역으로 옮겨 가 무늬를 가르쳤다는 주장이에요.
 E If weavers moved, they would bring their own way of working. Looms in the style of one region, found with the first examples in the other, are a sign that people, not just an idea, traveled.
 K 베 짜는 사람들이 옮겨 갔다면 자기들의 작업 방식도 가져갔을 거예요. 한 지역 방식의 베틀이 다른 지역의 첫 천과 함께 나왔다면, 생각만이 아니라 사람이 옮겨 왔다는 신호예요.

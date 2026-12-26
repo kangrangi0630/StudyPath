@@ -61,7 +61,7 @@ w subway=지하철; map=지도; designer=디자이너; distance=거리; straight
 ? !bold
 *A It admits a weakness of the map that the sentences after it show to be unimportant.
 B It gives the reason that Beck decided to draw a second map of the city. ~ 둘째 지도는 나오지 않아요.
-C It reports an opinion about the map that the author goes on to defend at length. #misreads-stance ~ 글쓴이는 지도를 칭찬하는 쪽으로 이어 가요.
+C It reports an opinion about the map that the author goes on to defend at length in the next sentences. #misreads-stance ~ 글쓴이는 지도를 칭찬하는 쪽으로 이어 가요.
 D It describes one of the rules that Beck followed in drawing the map. #content-vs-function ~ 규칙은 앞 문장에 나와요.
 g 벡의 지도는 실제 거리와 맞지 않지만, 승객에게는 그것이 문제가 되지 않아요.
 E The sentence says that the map was a poor guide to the streets. Then "But" explains that passengers do not need distances, so this weakness does not matter.
@@ -96,7 +96,7 @@ w stone=돌; quarry=채석장; sled=썰매; drag=끌다; rope=밧줄; upright=�
 ? Based on the texts, how would Kealoha (Text 2) most likely respond to Aster's conclusion in Text 1?
 A The heads weighed much less than eighty tons when they were first carved. #merges-texts ~ 5톤은 복제품의 무게이지, 머리의 무게를 다투지 않아요.
 B The population of the island was once much larger than Aster believes. #assumes-disagreement ~ 인구에 대해서는 다투지 않아요.
-C People from across the sea taught the islanders how to move the heads. ~ 바깥의 도움이 있었다고 하지 않아요.
+C People from across the sea taught the islanders how to move the heads, as Aster would have known if he had asked the islanders themselves. ~ 바깥의 도움이 있었다고 하지 않아요.
 *D Aster assumed a method that needs many people, but the heads could have been moved in another way that needs far fewer.
 g 돌 머리를 세운 채 흔들어 옮기면 적은 사람으로도 되므로, 바깥의 도움이 없어도 되었어요.
 E Aster's number comes from dragging the heads on sleds. Kealoha shows that eighteen people can "walk" a five-ton copy upright. If the method needs far fewer people, outside help is not necessary.
@@ -142,7 +142,7 @@ w bat=박쥐; pup=새끼; babble=옹알이하다; mother=어미; syllable=음절
 ? Which finding, if true, would most directly support Kolb's argument?
 *A Pups that babble alone repeat syllables from the adult song, and those that babble most later sing it most accurately.
 B Pups babble more loudly when their mothers are away than when their mothers are beside them. #weakens-instead ~ 어미를 부르는 소리라는 쪽의 증거예요.
-C Pups of other kinds of bats that live in the same trees make no long strings of sounds at all. ~ 다른 박쥐가 옹알이하지 않는다는 것은 이 박쥐가 왜 하는지 알려 주지 않아요.
+C Pups of other kinds of bats that live in the same trees make no long strings of sounds at all, although their parents are quite noisy. ~ 다른 박쥐가 옹알이하지 않는다는 것은 이 박쥐가 왜 하는지 알려 주지 않아요.
 D Pups begin to babble at about the same age at which they first learn to fly. #topic-match-only ~ 나는 것과 노래 연습은 달라요.
 g 새끼 박쥐가 혼자서 어른 노래의 음절을 되풀이한다면 연습한다는 증거가 돼요.
 E Kolb claims practice, not calling. Pups that babble alone are not calling anyone, the syllables come from the adult song, and more babbling leads to better singing. All three points fit practice.
@@ -171,7 +171,7 @@ K 두 설명은 한 가지에서 갈려요. 첫째 후보가 처음부터 더 �
 = 사십 년 동안 / 한 지역의 사람들은 정원에 새 모이통을 점점 더 많이 걸었다. / 부리가 더 길면 새가 안의 씨에 닿는 데 도움이 된다. / 생태학자 리스 캐드웰은 주장한다 / 모이통이 정원박새의 몸을 바꾸어 왔다고, / 그리고 모이통에 오지 않는 가까운 두 종을 견줄 대상으로 쓴다. / 그의 주장은 ______는 사실로 뒷받침된다
 w beak=부리; feeder=모이통; seed=씨; insect=곤충; species=종; garden=정원; marsh=늪; compare=견주다; average=평균
 ? Which choice most effectively uses data from the table to complete the statement?
-A the average beak of the garden tit was 13.7 millimeters long in 2020, longer than that of either other species. #true-but-irrelevant ~ 한 해의 길이만으로는 바뀌었다는 것을 보여 주지 못해요.
+A the average beak of the garden tit was 13.7 millimeters long in 2020, which was longer than the average beak of either of the other species. #true-but-irrelevant ~ 한 해의 길이만으로는 바뀌었다는 것을 보여 주지 못해요.
 B the garden tit already had the longest average beak in 1980, before many feeders had been put up. #wrong-comparison ~ 모이통이 많아지기 전의 일이라 모이통의 효과가 아니에요.
 *C the garden tit's average beak grew by 0.6 millimeter from 1980 to 2020, while those of the other two species hardly changed.
 D the average beaks of all three species became longer from 1980 to 2020, but the garden tit's grew the most. #misreads-axis ~ 숲박새는 그대로이고 늪박새는 조금 짧아졌어요.
@@ -366,7 +366,7 @@ K 브랜드는 먼저 흔한 조언에 동의하고("indeed worthless"), 그다�
 = 2023년까지 / 그곳의 잘피는 40퍼센트 넓어졌다
 w seagrass=잘피; carbon=탄소; anchor=닻; dock=선착장; shallow=얕은; recover=회복되다; store=저장하다; harbor=항구
 ? The student wants to persuade the officials of another harbor to put in floating docks. ${GOAL}
-A Seagrass, a flowering plant that grows in shallow seawater, can be torn up by boat anchors and then recovers only slowly. #missing-element ~ 떠 있는 선착장에 대한 말이 없어요.
+A Seagrass, a flowering plant that grows in shallow seawater, can be torn up by boat anchors and then recovers only slowly from the damage. #missing-element ~ 떠 있는 선착장에 대한 말이 없어요.
 B By 2023, the seagrass in Port Ellery had spread by 40 percent, though a hectare of forest covers just as much ground. ~ 선착장이 까닭이라는 말이 없고, 뒤의 말은 설득에 도움이 되지 않아요.
 *C After Port Ellery put in floating docks, its seagrass, which can store twice as much carbon as forest, spread by 40 percent.
 D In 2019, Port Ellery put in floating docks so that boats entering the harbor would no longer need to drop anchor there. #wrong-audience ~ 다른 항구의 공무원을 설득할 좋은 결과가 없어요.

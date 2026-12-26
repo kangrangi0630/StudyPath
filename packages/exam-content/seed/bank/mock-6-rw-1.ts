@@ -61,7 +61,7 @@ w piano=피아노; teacher=선생님; practice=연습하다; wrong note=틀린 �
 > He practiced only when the trams were running, / so that their noise might cover his mistakes. / For a month he believed the street had heard nothing. / Then the trams stopped for repairs, / and on the first silent evening / he sat at the piano and did not touch it. / **From the balcony below came a woman's voice: / "Is it the hard part again, sir? / You nearly had it on Tuesday."**
 = 그는 전차가 다닐 때만 연습했다, / 전차의 소음이 자기 실수를 가려 주도록. / 한 달 동안 그는 거리가 아무것도 듣지 못했다고 믿었다. / 그러다 전차가 수리 때문에 멈추었고, / 처음으로 조용한 저녁에 / 그는 피아노 앞에 앉아 손을 대지 않았다. / 아래층 발코니에서 한 여자의 목소리가 들려왔다: / "또 어려운 부분인가요, 선생님? / 화요일에는 거의 다 되셨는데요."
 ? !bold
-A It shows that Teodor's neighbors want him to practice at a different hour. #misreads-stance ~ 이웃은 불평하지 않고 응원해요.
+A It shows that Teodor's neighbors want him to practice the piano at a different hour of the day. #misreads-stance ~ 이웃은 불평하지 않고 응원해요.
 *B It reveals that someone has been listening to Teodor all along and wishes him well.
 C It explains why the trams on Teodor's street have stopped running. #content-vs-function ~ 전차는 수리 때문에 멈추었다고 앞에서 말해요.
 D It suggests that Teodor played the piano better when he was a young man. ~ 젊은 시절의 이야기는 없어요.
@@ -96,7 +96,7 @@ w handwriting=손 글씨; type=타자를 치다; keyboard=자판; copy down=받�
 ? Based on the texts, how would the author of Text 2 most likely respond to the author of Text 1?
 *A By arguing that the slowness of handwriting can help students think about ideas
 B By arguing that typing a page takes longer than writing one by hand #assumes-disagreement ~ 두 번째 글도 손 글씨가 느리다고 해요.
-C By arguing that students should write down every word that a teacher says #merges-texts ~ 모두 받아 적지 않는 것이 좋다고 해요.
+C By arguing that students should write down every single word that a teacher says in class #merges-texts ~ 모두 받아 적지 않는 것이 좋다고 해요.
 D By arguing that adults need to write by hand more often than they do now ~ 어른에 대한 말은 없어요.
 g 손 글씨는 느리지만, 그 느림 때문에 학생이 더 깊이 생각하게 된다는 것이에요.
 E Text 1 says that typing saves time for ideas. Text 2 agrees that handwriting is slow but says that this makes students choose what matters, so they understand the lesson better.
@@ -129,7 +129,7 @@ w clock=시계; railroad=철도; noon=정오; town=마을; local=지역의; sche
 ? !main
 A Noon came earlier in Boston than it did in New York before 1883. #detail-as-main-idea ~ 예로 든 세부 내용이에요.
 *B The needs of railroads led to the creation of shared time zones in the United States.
-C Travel by train was more dangerous than travel by horse in the nineteenth century. #outside-knowledge ~ 기차와 말의 위험을 견주지 않아요.
+C In the nineteenth century, travel by train was a good deal more dangerous than travel by horse. #outside-knowledge ~ 기차와 말의 위험을 견주지 않아요.
 D Every country in the world once set its clocks by the position of the sun. #too-broad ~ 미국의 마을만 다루어요.
 g 철도가 안전하게 다니려면 같은 시각이 필요해서 시간대가 생겼어요.
 E The text describes the old system of local noon, explains why it did not work for railroads, and ends with the result: the railroads created time zones.
@@ -142,7 +142,7 @@ w nurse=간호사; hospital=병원; garden=정원; patient=환자; surgery=수�
 ? Which finding, if true, would most directly support Sorensen's belief?
 A Patients in both kinds of rooms said that they would rather have a view of the garden. #topic-match-only ~ 좋아하는 것과 빨리 회복하는 것은 달라요.
 B Patients who had visited the garden before their surgery asked more questions about their care. ~ 질문의 수는 회복 속도를 알려 주지 않아요.
-C Patients in rooms facing the wall went home at the same time as patients in rooms facing the garden. #weakens-instead ~ 차이가 없다면 풍경이 도움이 되지 않는다는 뜻이에요.
+C Patients who had the same surgery went home at the same time, on average, whether their rooms faced the garden or faced the wall across the yard. #weakens-instead ~ 차이가 없다면 풍경이 도움이 되지 않는다는 뜻이에요.
 *D Patients who had the same surgery went home a day earlier, on average, from rooms facing the garden than from rooms facing the wall.
 g 정원이 보이는 방의 환자가 더 빨리 집에 간다면 쇠렌센의 생각이 맞아요.
 E The belief is that seeing plants speeds recovery. The finding must compare the two views for the same surgery and show faster recovery with the garden view.
@@ -191,7 +191,7 @@ w village=마을; straw=짚; soil=흙; harvest=수확; rain=비; dry=메마른; 
 ? Which choice most effectively uses data from the table to complete the text?
 A Kesi and Dara had nearly equal rain and nearly equal harvests in 2015, before either village had used any straw. #true-but-irrelevant ~ 두 마을이 비슷했다는 배경일 뿐, 짚의 효과를 보여 주지 않아요.
 B Omo's harvest rose from 33 to 51 tons as its rain increased from 420 to 610 millimeters, without any straw. #wrong-comparison ~ 비가 늘어 수확이 는 경우라서 짚과 상관이 없어요.
-C Kesi's harvest of 48 tons in 2016 was greater than the 31 tons that it had harvested in 2015, a much wetter year. #misreads-axis ~ 31톤은 2016년 다라의 수확이에요. 케시는 2015년에 50톤이었어요.
+C Kesi's harvest of 48 tons in 2016 was greater than the 31 tons that it had harvested in 2015, which was a much wetter year for the village. #misreads-axis ~ 31톤은 2016년 다라의 수확이에요. 케시는 2015년에 50톤이었어요.
 *D rain fell by about the same amount in Dara and Kesi in 2016, but Dara's harvest dropped by 21 tons and Kesi's by only 2.
 g 비가 똑같이 줄었는데도 짚을 덮은 케시의 수확은 거의 줄지 않았어요.
 E The best evidence compares two villages with the same loss of rain, one with straw and one without. Rain fell by 220 millimeters in both, but the harvest fell by 21 tons in Dara and only 2 in Kesi.

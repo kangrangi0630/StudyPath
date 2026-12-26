@@ -63,7 +63,7 @@ w letter=편지; grandmother=할머니; village=마을; drawer=서랍; stamp=우
 ? !bold
 A It explains why the letter was sent to the wrong post office. ~ 편지가 잘못 갔다는 말은 없어요.
 *B It shows that the grandmother stays hopeful in spite of disappointment.
-C It suggests that the clerk is hiding the letter from the grandmother. #misreads-stance ~ 직원이 무언가를 숨긴다는 말은 없어요.
+C It suggests that the clerk has been hiding the letter from the grandmother for days. #misreads-stance ~ 직원이 무언가를 숨긴다는 말은 없어요.
 D It describes how letters are usually brought to the village. #content-vs-function ~ 버스는 빗대어 한 말일 뿐이에요.
 g 할머니는 편지가 오지 않아도 희망을 버리지 않고 금요일마다 우체국에 가요.
 E The clerk shakes his head, so no letter has come. The grandmother still answers "brightly" and plans to return next week. The sentence shows her hope.
@@ -124,7 +124,7 @@ w wall=성벽; enemy=적; tower=탑; soldier=병사; gate=문; scale=저울; rec
 A is wrong to believe that there were ever soldiers on the wall. #assumes-disagreement ~ 누리는 병사들이 성벽 위에 있었다는 데 동의해요.
 *B has overlooked evidence that the wall was used mainly to collect taxes.
 C has given the wrong height for the wall and its towers. ~ 높이에 관한 다툼은 없어요.
-D is right that the wall's many gates helped keep armies out. #merges-texts ~ 문이 많은 것은 누리가 말한 것이고, 요새에 맞지 않는 증거예요.
+D is right that the wall's many gates helped soldiers to keep foreign armies out. #merges-texts ~ 문이 많은 것은 누리가 말한 것이고, 요새에 맞지 않는 증거예요.
 g 누리는 테신의 성벽이 적보다 상인을 멈춰 세금을 걷는 데 주로 쓰였다고 봐요.
 E Text 1 mentions only height, towers, and songs. Nouri points to many gates, scales, and tax receipts, which suggest that collecting money from merchants was the wall's main use.
 K 첫 번째 글은 높이와 탑과 노래만 말해요. 누리는 많은 문과 저울과 세금 영수증을 들며, 상인에게서 돈을 걷는 것이 성벽의 주된 쓰임이었다고 봐요.
@@ -147,7 +147,7 @@ w map=지도; road=길; trap=함정; copy=베끼다; street=거리; company=회�
 > Making a street map takes years of careful work, / and copying one takes an afternoon. / To catch copiers, / some map companies in the last century / drew a small street that did not exist. / If the same false street appeared on another company's map, / the first company knew what had happened. / Drivers rarely noticed, / since the invented streets were short / and always led nowhere.
 = 거리 지도를 만드는 데는 여러 해의 꼼꼼한 일이 들고, / 그것을 베끼는 데는 한나절이 든다. / 베끼는 사람을 잡으려고 / 지난 세기의 몇몇 지도 회사는 / 있지도 않은 작은 거리를 그려 넣었다. / 같은 가짜 거리가 다른 회사의 지도에 나타나면 / 첫 회사는 무슨 일이 있었는지 알았다. / 운전자들은 거의 알아차리지 못했는데, / 지어낸 거리는 짧고 / 늘 어디로도 이어지지 않았기 때문이다
 ? !main
-A Street maps made in the last century contained many careless mistakes. ~ 실수가 아니라 일부러 넣은 것이에요.
+A Street maps that were made in the last century contained many careless mistakes about small streets. ~ 실수가 아니라 일부러 넣은 것이에요.
 B Drivers seldom noticed streets that were short and led nowhere. #detail-as-main-idea ~ 끝에 덧붙인 세부 내용이에요.
 C Drawing an accurate map of a city takes years of careful work. #too-broad ~ 첫 문장의 배경 설명일 뿐이에요.
 *D Some companies added false streets to their maps to find out who was copying them.
@@ -175,7 +175,7 @@ w beaver=비버; dam=둑; stream=개울; drought=가뭄; meadow=풀밭; pond=못
 ? Which finding from the study, if true, would most directly support Reyl's argument?
 A Valleys with beaver dams were home to more kinds of birds than valleys without dams were. #topic-match-only ~ 새의 종류는 땅이 푸르게 남았는지 알려 주지 않아요.
 *B Land beside streams with beaver dams stayed green in 2021, while similar land beside streams without dams turned brown.
-C Land beside streams was greener in all twelve valleys before the summer of 2021 than it was during that summer. #ignores-claim-scope ~ 비버의 둑이 있는 곳과 없는 곳을 견주지 않아요.
+C Land beside streams was greener in all twelve valleys before the summer of 2021 than it was at any time during that dry summer. #ignores-claim-scope ~ 비버의 둑이 있는 곳과 없는 곳을 견주지 않아요.
 D Several beaver dams broke in 2021 because the streams behind them had become too dry. #weakens-instead ~ 둑이 가뭄에 소용없었다는 내용이라 주장을 약하게 해요.
 g 비버의 둑이 가뭄 때 땅을 푸르게 지켜 주는지 묻는 문제예요.
 E Reyl claims that dams keep land green in a drought. The best support compares similar land with and without dams in the dry summer and finds green only beside the dams.

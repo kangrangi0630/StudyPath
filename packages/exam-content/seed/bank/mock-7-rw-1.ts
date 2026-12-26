@@ -62,7 +62,7 @@ w sailor=선원; captain=선장; map=해도; fog=안개; proud=자존심이 센;
 = 조나는 정오에 선장에게 동쪽에 바위가 있다고 말했고, / 선장은 조나에게 감자나 깎으라고 했다. / 이제 안개가 걷히자 / 바위들이 거기 서 있었다, / 검고 물을 줄줄 흘리며, / 뱃머리에서 백 야드 앞에. / 선장은 목소리를 높이지 않고 명령을 내렸다. / 배가 안전해지자 / 그는 조리실로 내려와 / 칼을 집어 들고 / 어두워질 때까지 소년 곁에서 감자를 깎았다
 ? !bold
 A It shows that the ship did not have enough sailors to prepare the food. ~ 일손이 모자란다는 말은 없어요.
-B It suggests that the captain still believes Jonah was wrong about the rocks. #misreads-stance ~ 바위가 정말 나타났으니 조나가 옳았음을 알아요.
+B It suggests that the captain still believes Jonah was wrong about where the rocks were on that day. #misreads-stance ~ 바위가 정말 나타났으니 조나가 옳았음을 알아요.
 C It explains how the ship was able to pass the rocks without being damaged. #content-vs-function ~ 배가 안전해진 뒤의 일이에요.
 *D It shows the captain admitting his mistake through what he does rather than what he says.
 g 선장은 말로 사과하지 않고, 소년 곁에서 감자를 깎으며 잘못을 인정해요.
@@ -115,7 +115,7 @@ K 두 번째 글은 길이 "would be lovely"라고 하면서도 철길에는 "ha
 w dementia=치매; bilingual=두 언어를 쓰는; reserve=여유, 비축; immigrant=이민자; patient=환자; delay=늦추다; illness=병; sign=징후
 ? Based on the texts, how would Lindgren (Text 2) most likely interpret the four-year difference reported by Mertens (Text 1)?
 A It shows that switching between languages helps immigrants more than it helps other people. #merges-texts ~ 이민자에게 언어가 도움이 되었다고 하지 않아요.
-B It cannot be real, because bilingual patients in her study were younger at their first visit. #assumes-disagreement ~ 첫 진료 때 나이가 더 많았다고 해요.
+B It cannot be real, because bilingual patients in her study were younger than others when they made their first visit. #assumes-disagreement ~ 첫 진료 때 나이가 더 많았다고 해요.
 *C It may reflect when patients came to a doctor rather than when the disease began to affect them.
 D It would have been larger if Mertens had studied only people born in the same city. #ignores-qualifier ~ 그 도시에서 태어난 사람들 사이에는 차이가 없었어요.
 g 사 년의 차이는 병이 늦게 온 것이 아니라 병원에 늦게 간 것일 수 있어요.
@@ -366,7 +366,7 @@ K 뇌가 끝나지 않은 노래로 자꾸 돌아간다면, 끝까지 듣는 것
 = 2015년에 문을 열었다
 w hostel=숙소; railway car=기차 칸; guest=손님; original=원래의; dining car=식당 칸; breakfast=아침 식사; serve=(음식을) 내다
 ? The student wants to emphasize what makes the Night Train unusual. ${GOAL}
-A The Night Train, which opened in 2015, is a hostel where guests can eat breakfast. #missing-element ~ 아침을 주는 숙소는 흔해서 특별한 점이 아니에요.
+A The Night Train, which opened in 2015, is a hostel in the city of Oslo where guests can eat breakfast in the morning. #missing-element ~ 아침을 주는 숙소는 흔해서 특별한 점이 아니에요.
 B The Night Train is one of the places where visitors to Oslo can spend the night. #ignores-goal ~ 다른 숙소와 다른 점이 없어요.
 *C The Night Train is a hostel made from old railway cars, where guests sleep in the original beds.
 D The Night Train opened in Oslo in 2015 and has served its guests breakfast ever since. ~ 문을 연 때와 아침 식사뿐이에요.
@@ -385,7 +385,7 @@ K 아침을 주고 침대가 있는 숙소는 많아요. 이 숙소의 특별한
 = 두 곳 모두 흙이 있다 / 생명이 아주 적은
 w desert=사막; valley=골짜기; Antarctica=남극 대륙; Mars=화성; robot=로봇; soil=흙; dry=메마른; test=시험하다
 ? The student wants to explain why the two places are useful to scientists who study Mars. ${GOAL}
-A The Atacama Desert gets about 15 millimeters of rain a year, but the valleys of McMurdo get almost none. #ignores-goal ~ 두 곳의 차이일 뿐, 화성 연구에 왜 쓸모 있는지가 없어요.
+A The Atacama Desert gets about 15 millimeters of rain a year, but the dry valleys of McMurdo get almost no snow or rain at all. #ignores-goal ~ 두 곳의 차이일 뿐, 화성 연구에 왜 쓸모 있는지가 없어요.
 *B Because both places are extremely dry and have little life in their soil, scientists use them to test Mars robots.
 C Scientists who build robots for Mars travel to a desert in Chile and to valleys in Antarctica. #missing-element ~ 가는 곳만 말하고 까닭이 없어요.
 D The Atacama Desert and the dry valleys of McMurdo are on two different continents. ~ 화성 연구와 상관이 없어요.

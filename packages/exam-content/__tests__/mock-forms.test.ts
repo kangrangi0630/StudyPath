@@ -29,6 +29,23 @@ describe('SAT 모의고사 회차', () => {
     expect(new Set(ids).size).toBe(all.length);
   });
 
+  it('4회부터: 스킬마다 가장 긴 선택지가 정답인 비율이 45% 이하 (길이로 찍을 수 없다)', () => {
+    const written = SAT_MOCK_FORMS.filter((f) => f.id >= 4).flatMap((f) =>
+      Object.values(f.sections).flatMap((sec) =>
+        STAGES.flatMap((stage) => sec[stage].map(question)),
+      ),
+    );
+    for (const skillId of path.keys()) {
+      const list = written.filter((q) => q.skillId === skillId && q.choices);
+      if (list.length < 12) continue;
+      const longest = list.filter((q) => {
+        const answer = q.choices!.find((c) => c.id === q.answer)!.text.length;
+        return q.choices!.every((c) => c.id === q.answer || c.text.length < answer);
+      });
+      expect({ skillId, ok: longest.length / list.length <= 0.45 }).toEqual({ skillId, ok: true });
+    }
+  });
+
   const modules = SAT_MOCK_FORMS.flatMap((form) =>
     SAT.sections.flatMap((section) =>
       STAGES.map((stage) => ({

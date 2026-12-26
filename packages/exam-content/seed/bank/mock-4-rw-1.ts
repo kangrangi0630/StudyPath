@@ -61,7 +61,7 @@ w piano tuner=피아노 조율사; tuning fork=소리굽쇠; string=줄; audienc
 > From the last row, / Bernat did not hear the music / as other people heard it. / **Where they heard a storm and then a calm sea, / he heard the G above middle C, / which had begun to drift.** / Around him / people leaned forward, smiling. / He sat with his hands pressed between his knees, / waiting for the note to come again, / and each time it came / he winced / as though someone had called him by the wrong name.
 = 맨 뒷줄에서 / 베르나트는 음악을 듣지 않았다 / 다른 사람들이 듣는 것처럼. / 그들이 폭풍과 뒤이은 잔잔한 바다를 듣는 곳에서 / 그는 가온 다 위의 '솔'을 들었다, / 어긋나기 시작한 그 음을. / 그의 둘레에서 / 사람들은 웃으며 몸을 앞으로 기울였다. / 그는 두 손을 무릎 사이에 끼운 채 앉아서 / 그 음이 다시 나오기를 기다렸고, / 음이 나올 때마다 / 움찔했다 / 누군가 그를 틀린 이름으로 부른 것처럼
 ? !bold
-A It explains why the audience is enjoying the performance less than Bernat is. #misreads-stance ~ 반대예요. 청중은 웃고 있고, 움찔하는 사람은 베르나트예요.
+A It explains why the audience is enjoying the performance so much less than Bernat himself is. #misreads-stance ~ 반대예요. 청중은 웃고 있고, 움찔하는 사람은 베르나트예요.
 *B It gives a specific contrast that illustrates the general claim made just before it.
 C It describes the sounds that Bernat hopes the audience will notice. #content-vs-function ~ 베르나트가 청중이 알아채기를 바란다는 말은 없어요.
 D It introduces a memory that Bernat returns to later in the text. ~ 지금 듣는 소리이지 떠올린 기억이 아니에요.
@@ -143,7 +143,7 @@ w bilingual=두 언어를 쓰는; sign=표지판; hospital=병원; patient=환�
 *A After the signs were added, Portuguese-speaking patients asked staff for directions less often in the east wing, while nothing changed in the west wing.
 B After the signs were added, more Portuguese-speaking patients chose Weller Hospital over other hospitals in the city. #topic-match-only ~ 병원을 고른 것이지 길을 찾은 것이 아니에요.
 C Portuguese-speaking patients in both wings said that the hospital's signs were easy to see. ~ 두 병동이 같다면 새 표지판의 효과를 알 수 없어요.
-D Patients in the east wing asked staff for directions more often after the signs were added than they had before. #weakens-instead ~ 도움을 더 청했다면 주장과 반대예요.
+D Patients in the east wing, including those who spoke Portuguese, asked staff for directions more often after the signs were added than they had asked before. #weakens-instead ~ 도움을 더 청했다면 주장과 반대예요.
 g 포르투갈어 표지판이 환자가 혼자 길을 찾는 데 도움이 되는지 묻는 문제예요.
 E The claim is that the new signs reduce the need for help. A drop in requests for directions only in the wing with new signs links the signs to that result.
 K 주장은 새 표지판 덕분에 도움이 덜 필요하다는 것이에요. 새 표지판이 있는 병동에서만 길을 묻는 일이 줄었다면 표지판과 그 결과가 이어져요.

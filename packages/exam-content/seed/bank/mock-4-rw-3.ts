@@ -46,7 +46,7 @@ w lichen=지의류(바위에 붙어 자라는 생물); rock=바위; rate=속도;
 > Lichens grow on bare rock, / and some kinds spread outward / at a slow and steady rate. / **By measuring lichens on gravestones, / whose ages are carved on them, / scientists can learn / how much a certain lichen grows in a century.** / They can then measure the same lichen / on rocks left behind by a retreating glacier / and estimate / when the ice uncovered them.
 = 지의류는 맨바위에서 자라고, / 어떤 종류는 바깥쪽으로 퍼진다 / 느리고 일정한 속도로. / 묘비에 붙은 지의류를 재면, / 나이가 새겨져 있는, / 과학자들은 알 수 있다 / 어떤 지의류가 백 년에 얼마나 자라는지. / 그다음 같은 지의류를 재어 / 물러나는 빙하가 남긴 바위에서, / 어림할 수 있다 / 얼음이 언제 바위를 드러냈는지
 ? !bold
-A It gives a reason to doubt that lichens grow at a steady rate. #misreads-stance ~ 일정하게 자란다는 사실을 이용하는 문장이지 의심하는 문장이 아니에요.
+A It gives a reason to doubt that lichens really grow at a steady rate from year to year. #misreads-stance ~ 일정하게 자란다는 사실을 이용하는 문장이지 의심하는 문장이 아니에요.
 *B It explains how scientists obtain information that a later step depends on.
 C It states the conclusion that the rest of the text supports. ~ 결론은 빙하가 물러난 때를 어림한다는 것이에요.
 D It notes that the ages of gravestones are carved on them. #content-vs-function ~ 문장에 나오는 내용일 뿐, 글에서 맡은 역할이 아니에요.
@@ -61,7 +61,7 @@ w novelist=소설가; chapter=장(章); publisher=출판사; reader=독자; maga
 ? !purpose
 A To argue that novels were better when they were published in magazines #misreads-stance ~ 더 좋았다고 평가하지 않아요.
 B To describe the letters that readers wrote to nineteenth-century novelists #partial-purpose ~ 편지는 한 가지 예일 뿐이에요.
-C To explain why magazines stopped publishing novels one chapter at a time ~ 그만둔 까닭은 나오지 않아요.
+C To explain why most magazines stopped publishing novels one chapter at a time in the end ~ 그만둔 까닭은 나오지 않아요.
 *D To show how publication in weekly parts influenced the way novels were written
 g 잡지에 매주 실리는 형식이 십구 세기 소설의 줄거리와 결말을 바꾸었어요.
 E "The form shaped the stories" states the point, and the examples (chapter endings, disappearing characters, changed endings) all show the effect of weekly publication.
@@ -92,7 +92,7 @@ K 첫 질문 뒤에 두 가지 답, 곧 약한 통치자와 가뭄이 나와요.
 = 복원가 오타비아 콘티는 망가진 곳을 가는 평행선으로 채운다. / 방 건너편에서 보면 / 선들은 그림에 섞여 들고 / 눈은 그 위를 그냥 지나간다. / 가까이에서 보면 / 누구나 그의 작업과 화가의 것을 구별할 수 있다. / 콘티는 이것이 꼭 필요하다고 본다, / 완전히 숨는 수리는 / 그는 말한다, / 보는 사람에게 짐작을 감탄하라고 하는 것이라고 / 마치 사실인 것처럼
 w restorer=복원가; damaged=망가진; repair=수리; flaw=흠; parallel=평행한; blend=섞이다; guess=짐작
 ? Based on the texts, how would Conti (Text 2) most likely respond to the view presented in Text 1?
-A She would argue that a repair should be the first thing that a viewer notices in a painting. #assumes-disagreement ~ 콘티의 선은 멀리서 보면 눈에 띄지 않아요.
+A She would argue that a repair should always be the very first thing that a viewer notices in a painting. #assumes-disagreement ~ 콘티의 선은 멀리서 보면 눈에 띄지 않아요.
 B She would agree that no viewer should ever be able to detect a repair. #merges-texts ~ 가까이에서 구별할 수 있어야 한다고 해요.
 *C She would accept that a repair should not distract viewers but object to hiding it completely.
 D She would claim that restorers can know exactly how the artist meant a missing part to look. ~ 콘티는 채워 넣은 부분을 "a guess"라고 불러요.
@@ -138,7 +138,7 @@ w songbird=노래하는 새; migrate=철 따라 옮겨 가다; magnetic field=�
 > Many songbirds migrate at night / and can sense the earth's magnetic field. / Biologist Femi Adeleke proposes, / however, / that this magnetic sense must be corrected every evening: / the birds look at the place where the sun goes down / and use it / to set their inner compass / before they take off.
 = 노래하는 새 가운데 많은 종이 밤에 옮겨 가고 / 지구의 자기장을 느낄 수 있다. / 생물학자 페미 아델레케는 내놓는다, / 그러나, / 이 자기 감각을 저녁마다 바로잡아야 한다는 생각을, / 새들이 해가 지는 곳을 보고 / 그것을 써서 / 몸속의 나침반을 맞춘다는 것이다 / 날아오르기 전에
 ? Which finding, if true, would most directly support Adeleke's proposal?
-A Birds that were kept in a windowless room for a month were still able to sense changes in a magnetic field. #topic-match-only ~ 자기장을 느낀다는 사실일 뿐, 해넘이로 맞춘다는 증거가 아니에요.
+A Birds that were kept in a windowless room for a month, without any view of the sky, were still able to sense small changes in a magnetic field. #topic-match-only ~ 자기장을 느낀다는 사실일 뿐, 해넘이로 맞춘다는 증거가 아니에요.
 *B Birds that were shown a false sunset in the east at dusk flew in the wrong direction that night, even under a normal magnetic field.
 C Birds of the same species began their migration on different evenings in cloudy years and in clear years. ~ 언제 떠나는지일 뿐, 방향을 어떻게 맞추는지가 아니에요.
 D Birds that could not see the sunset flew in the same direction as birds that had watched it. #weakens-instead ~ 해넘이를 보지 않아도 같다면 생각을 약하게 해요.

@@ -62,7 +62,7 @@ w piano=피아노; neighbor=이웃; wall=벽; practice=연습하다; song=곡; m
 = 육 년 동안 / 아바라 부인은 옆집의 피아노에 대해 불평했다. / 집주인에게, 우체부에게 불평했고, / 한번은 길을 물으려고 멈춘 경찰관에게까지 불평했다. / 그러다 피아노 치던 사람이 이사를 갔다. / 조용한 첫 저녁에 / 부인은 바느질감을 무릎에 놓고 앉아 / 바느질을 하지 않았다. / 아홉 시에, / 언제나 중간에 막히던 느린 곡이 나오던 시간에, / 부인은 그 곡을 끝까지 흥얼거렸다
 ? !purpose
 A To criticize people who play music late in the evening #misreads-stance ~ 부인이 그리워하는 모습을 보여 줄 뿐, 연주자를 탓하지 않아요.
-B To explain why the pianist decided to move to another place #content-vs-function ~ 왜 이사했는지는 나오지 않아요.
+B To explain why the pianist finally decided to move out and live in another place #content-vs-function ~ 왜 이사했는지는 나오지 않아요.
 C To describe how Mrs. Abara learned to play a difficult piece ~ 흥얼거렸을 뿐, 피아노를 배우지 않았어요.
 *D To show that Mrs. Abara misses something she had claimed to dislike
 g 부인은 피아노 소리를 싫다고 했지만, 사라지고 나니 그리워해요.
@@ -95,7 +95,7 @@ K "It seems obvious"는 우리가 예상하는 것을 이끌어요. "But by Augu
 w traffic=교통; lane=차로; driver=운전자; widen=넓히다; speed=속도; overeating=과식; belt=허리띠; trip=이동
 ? Based on the texts, how would the author of Text 2 most likely respond to Novak's findings in Text 1?
 A By disputing the claim that new lanes attract additional drivers #assumes-disagreement ~ 운전자가 늘어난다는 점은 받아들여요.
-B By agreeing that roads should not be widened unless trips become shorter #merges-texts ~ 이동이 짧아지지 않아도 도로가 쓸모 있다고 해요.
+B By agreeing that roads should not be widened unless the trips that people make become shorter #merges-texts ~ 이동이 짧아지지 않아도 도로가 쓸모 있다고 해요.
 *C By accepting that new lanes fill up but arguing that this shows the road is useful
 D By suggesting that Novak should have studied cities with faster traffic #ignores-qualifier ~ 어떤 도시를 연구해야 하는지는 말하지 않아요.
 g 새 도로가 다시 막히더라도, 더 많은 사람이 다닐 수 있게 된 것은 이로운 일이라고 봐요.
@@ -128,7 +128,7 @@ w translation=번역; joke=농담; audience=청중; interpreter=통역사; laugh
 = 연설자가 옮길 수 없는 농담을 하면, / 어떤 통역사들은 마이크에 대고 말한다, / “연설자가 방금 농담을 했습니다. 웃어 주세요.” / 이 요령은 흔히 실패의 표시로 이야기된다. / 하지만 연설자가 무엇을 바랐는지 생각해 보라. / 농담은 누구에게 무엇을 알려 주려던 것이 아니라; / 분위기를 따뜻하게 하려던 것이었다. / 낱말을 버리고 / 웃음을 얻어 낸 통역사는 / 중요한 부분을 옮긴 것이다
 ? !main
 *A Asking listeners to laugh may look like a failure to translate, but it can carry over what a joke is meant to do.
-B Interpreters should not try to translate jokes, because jokes never contain useful information. #too-broad ~ 농담을 옮기려 하지 말라는 주장은 아니에요.
+B Interpreters should not try to translate jokes, because jokes never contain any information that listeners could find useful. #too-broad ~ 농담을 옮기려 하지 말라는 주장은 아니에요.
 C Some interpreters tell the audience to laugh when a speaker makes a joke. #detail-as-main-idea ~ 맞는 말이지만 이야기의 시작일 뿐이에요.
 D Speakers who address foreign audiences should avoid jokes that depend on a single language. #outside-knowledge ~ 연설자에게 주는 충고는 없어요.
 g 농담의 말은 못 옮겨도 웃음을 끌어냈다면 농담의 할 일은 옮긴 것이에요.
@@ -143,7 +143,7 @@ w spider=거미; web=거미줄; vibration=떨림; prey=먹이; memory=기억; th
 A Spiders whose flies were taken soon caught new flies and wrapped them in the same way. #topic-match-only ~ 새 먹이를 싸는 것은 기억과 상관이 없어요.
 B Spiders ate the wrapped flies that were near the center before those that were farther away. #ignores-claim-scope ~ 가까운 것을 먼저 만났을 뿐일 수 있어요.
 *C Spiders searched longer in webs from which more flies had been taken, though those webs now held nothing.
-D Spiders returned to the center at once and rested there, whether or not any flies had been taken. #weakens-instead ~ 없어진 것을 모르는 셈이니 반대되는 결과예요.
+D Spiders returned to the center of the web at once and rested there, whether or not any flies had been taken. #weakens-instead ~ 없어진 것을 모르는 셈이니 반대되는 결과예요.
 g 아무것도 없는 그물에서 없어진 만큼 더 오래 찾는다면, 저장한 것을 기억한다는 뜻이에요.
 E Petrov must rule out that spiders only notice what they touch. In an empty web there is nothing to touch, so a longer search after a greater loss must come from memory.
 K 페트로프는 거미가 건드린 것만 알아차릴 가능성을 없애야 해요. 빈 그물에는 건드릴 것이 없으니, 많이 잃었을 때 더 오래 찾는 것은 기억에서 나온 것이에요.
@@ -173,7 +173,7 @@ K 캘러웨이는 조합이 작고 싼 빵을 파는 경쟁자를 막으려고 �
 w pond=연못; frog=개구리; fish=물고기; weather=날씨; decline=줄어들다; release=풀어놓다; club=모임; number=수
 ? Which choice most effectively uses data from the table to complete the text?
 *A frog numbers fell by about 80% in Alder and Cedar, which received fish, but hardly changed in Birch and Dogwood, which did not.
-B in 2010 there were more frogs in Alder, which received fish, than there were in any of the other three ponds. #true-but-irrelevant ~ 물고기를 풀기 전의 수일 뿐이에요.
+B in 2010, before any fish were released, there were more frogs in Alder, which later received fish, than there were in any of the other ponds. #true-but-irrelevant ~ 물고기를 풀기 전의 수일 뿐이에요.
 C frog numbers fell in Alder, Birch, and Cedar between 2010 and 2020, and they rose only slightly in Dogwood. #wrong-comparison ~ 물고기가 있는 연못과 없는 연못을 견주지 않아요.
 D by 2020 there were fewer frogs in Birch, which did not receive fish, than there were in Alder, which did. #misreads-axis ~ 2020년에 버치는 175마리, 앨더는 40마리로 버치가 더 많아요.
 g 물고기를 푼 연못에서만 개구리가 크게 줄었으니 날씨 탓이 아니에요.
@@ -203,7 +203,7 @@ w bird=새; song=노래; island=섬; mainland=본토; predator=포식자; fear=�
 > On the mainland, / robins fall silent when they hear a recording of a hawk. / Robins on Tarn Island, / where no hawk has lived for 9,000 years, / keep singing. / Researchers moved eggs from the island to mainland nests, / where mainland robins raised the chicks. / As adults, / these birds ignored the hawk as well, / even though the birds around them went quiet. / The results suggest that the island robins' lack of fear ______
 = 본토에서 / 울새는 매의 녹음을 들으면 조용해진다. / 탄섬의 울새는, / 9,000년 동안 매가 살지 않은 곳인데, / 계속 노래한다. / 연구자들은 섬에서 본토의 둥지로 알을 옮겼고, / 본토의 울새가 새끼를 길렀다. / 다 자란 뒤 / 이 새들도 매를 무시했다, / 둘레의 새들이 조용해졌는데도. / 이 결과는 섬 울새에게 두려움이 없는 것이 ______는 것을 내비친다
 ? !infer
-A disappears when the birds see how others behave. #reverses-relationship ~ 둘레의 새들이 조용해져도 그대로였어요.
+A disappears when the birds see how the others around them behave. #reverses-relationship ~ 둘레의 새들이 조용해져도 그대로였어요.
 *B is inherited rather than learned from other birds.
 C will cause them to die out on the mainland. #overreach ~ 살아남을지는 나오지 않아요.
 D is shared by most of the birds on the island. ~ 다른 새에 대한 말은 없어요.
@@ -388,7 +388,7 @@ K 목표는 증거를 묻고 있어요. 메모에는 두 가지가 있어요. �
 = 생물학자들은 예상했다 / 도시 여우가 퍼즐을 더 잘 풀 것이라고
 w fox=여우; puzzle=퍼즐; object=물건; react=반응하다; expect=예상하다; bold=대담한; solve=풀다; country=시골
 ? The student wants to contrast what the biologists expected with what they found. ${GOAL}
-A City foxes were more likely than country foxes to come close to the puzzle box, but few foxes of either kind opened it. #missing-element ~ 알아낸 것만 있고 예상한 것이 없어요.
+A City foxes were more likely than country foxes to come close to the puzzle box, but few foxes of either kind were able to open it. #missing-element ~ 알아낸 것만 있고 예상한 것이 없어요.
 B Biologists left puzzle boxes in 200 places because they expected city foxes to be better at solving puzzles. #ignores-goal ~ 예상만 있고 알아낸 것이 없어요.
 C As the biologists had expected, city foxes were better than country foxes at getting food from a puzzle box. #wrong-audience ~ 상자를 연 여우는 거의 없었으니 사실과 달라요.
 *D The biologists expected city foxes to be better at solving puzzles, but the foxes proved only bolder, and few opened the box.
