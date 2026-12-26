@@ -99,7 +99,7 @@ SQL 파일을 직접 고치지 말고 원본을 고친 뒤 `npm run db:build`를
 ## 환경 변수
 
 앱에서 읽는 값은 `EXPO_PUBLIC_` 접두사가 붙고 앱 번들에 포함되므로 공개 키만 넣습니다.
-`ANTHROPIC_API_KEY` 같은 비밀값은 Supabase secrets에만 저장합니다. `.env`는 커밋하지 않습니다.
+`OPENAI_API_KEY` 같은 비밀값은 Supabase secrets에만 저장합니다. `.env`는 커밋하지 않습니다.
 
 ### AI 기능 스위치
 
@@ -156,10 +156,11 @@ npx supabase functions deploy revenuecat-webhook --use-api --no-verify-jwt
 npx supabase functions deploy refill-pool --use-api
 npx supabase functions deploy translate-explanation --use-api
 npx supabase functions deploy guardian-consent --use-api --no-verify-jwt
-npx supabase secrets set ANTHROPIC_API_KEY=... REVENUECAT_WEBHOOK_SECRET=... POOL_CRON_SECRET=... \
+npx supabase secrets set OPENAI_API_KEY=... REVENUECAT_WEBHOOK_SECRET=... POOL_CRON_SECRET=... \
   RESEND_API_KEY=... GUARDIAN_FROM_EMAIL='Study On <noreply@your-domain>' \
   GUARDIAN_CONSENT_PAGE_URL=https://your-domain/guardian-consent.html
-# 선택: CLAUDE_MODEL_SMALL (기본 claude-haiku-5-5), CLAUDE_MODEL_LARGE (기본 claude-sonnet-5-5),
+# 선택: OPENAI_MODEL_SMALL (기본 gpt-6-luna), OPENAI_MODEL_LARGE (기본 gpt-6.2-sol),
+#       AI_PROVIDER=anthropic + ANTHROPIC_API_KEY (Claude로 되돌리기. 앱 동의 문구와 개인정보처리방침의 회사 이름도 함께 바꾼다),
 #       POOL_DAILY_CAP (공용 독해 풀 하루 최대 생성 수, 기본 200)
 ```
 
@@ -190,7 +191,7 @@ select cron.schedule(
 튜터 품질 점검 (실제 API 호출, 약 15회):
 
 ```bash
-ANTHROPIC_API_KEY=... deno run --sloppy-imports -A --config supabase/functions/deno.json scripts/tutor-eval.ts ko
+OPENAI_API_KEY=... deno run --sloppy-imports -A --config supabase/functions/deno.json scripts/tutor-eval.ts ko
 ```
 
 ## E2E 테스트 (Maestro)
@@ -217,7 +218,8 @@ Sentry 소스맵 업로드가 필요하면 `@sentry/react-native` 설정 플러�
 - [ ] App Store Connect / Google Play Console 앱 생성, 구독 상품 3종(월간·3개월·연간)과 국가별 가격
 - [ ] RevenueCat: 상품 연결, `premium` entitlement, 오퍼링, 웹훅(URL: `.../functions/v1/revenuecat-webhook`, Authorization 헤더 = `REVENUECAT_WEBHOOK_SECRET`)
 - [ ] `.env`/EAS: RevenueCat 키, Sentry DSN, PostHog 키, 개인정보처리방침·이용약관 URL, 고객지원 이메일
-- [ ] Supabase secrets: `ANTHROPIC_API_KEY`, `REVENUECAT_WEBHOOK_SECRET`, `POOL_CRON_SECRET`
+- [ ] Supabase secrets: `OPENAI_API_KEY`, `REVENUECAT_WEBHOOK_SECRET`, `POOL_CRON_SECRET`
+- [ ] OpenAI: 13세 미만이나 디지털 동의 연령 미만 학생의 데이터는 데이터 미보관(zero data retention) 승인 전에는 보낼 수 없음. 승인을 받거나 그 학생에게 AI를 끄기
 - [ ] 보호자 동의: `docs/web/guardian-consent.html`의 `API`를 실제 주소로 바꿔 개인정보처리방침과 같은 곳에 게시, Resend 키·발신 주소·페이지 URL을 secrets에
 - [ ] `docs/legal/*.md`의 `[[…]]` 자리(운영 주체, 주소, 고객지원 이메일, 준거법) 채우고 법률 검토
 - [ ] 공용 독해 풀 예약 실행 등록 (위 SQL), 출시 전에 한 번 수동 실행해 풀을 미리 채우기

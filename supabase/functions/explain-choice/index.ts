@@ -5,7 +5,7 @@
 // AI로 보내는 것은 문제와 선지뿐이고 학생 정보는 없다. 횟수는 실제로 제출한 오답 수를 넘지 못한다.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-import { aiConfigured, anthropic, askJson, MODELS } from '../_shared/anthropic.ts';
+import { aiConfigured, askJson, MODELS } from '../_shared/ai.ts';
 import {
   corsHeaders,
   env,
@@ -144,7 +144,7 @@ Deno.serve(async (req) => {
 
   const lang = LANGUAGE_NAMES[language];
   try {
-    const made = await askJson<Insight & { misconception_id: string }>(anthropic(), {
+    const made = await askJson<Insight & { misconception_id: string }>({
       model: MODELS.large(),
       system: `You are an admissions-test tutor. High-school students whose first language is ${lang} often pick this particular wrong choice. Explain it to one of them in ${lang}, keeping key English terms and any quoted words in English. Talk about the chosen wrong choice, not the whole question. Use plain, short sentences and address the student directly.
 - "tempting": what makes this choice look right, and the thinking that leads to it (1–2 sentences). Say "may" or its equivalent: you do not know what the student thought.
@@ -182,7 +182,6 @@ ${choices.map((c) => `${c.id}) ${clean(c.text)}`).join('\n')}</question>
         ],
         additionalProperties: false,
       },
-      maxTokens: 1_500,
       effort: 'low',
     });
     if (!made || !made.why_wrong.trim()) return error('model_failed', 502);

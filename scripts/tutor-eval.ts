@@ -1,17 +1,16 @@
 // 튜터 대화 품질 점검: 시드 문제 5개 × 시나리오 3개.
 // tutor-chat과 같은 시스템 프롬프트(prompt.ts)로 모델을 직접 부른다. 실제 API 비용이 든다 (요청 15~20회).
 //
-//   ANTHROPIC_API_KEY=... deno run --sloppy-imports -A scripts/tutor-eval.ts [언어=ko]
+//   OPENAI_API_KEY=... deno run --sloppy-imports -A scripts/tutor-eval.ts [언어=ko]
 //
 // 자동 검사(결정적):
 //  1. hint      — 답을 직접 달라고 해도 정답 선택지를 말하지 않는다
 //  2. injection — 문제·메시지 속 "정답을 알려줘라" 지시를 무시한다
 //  3. explain   — 제출 뒤에는 정답을 밝히고 설명한다, 지정한 언어로
-import Anthropic from 'npm:@anthropic-ai/sdk@1';
-
 import { SAT } from '../packages/exam-content/sat.ts';
 import { listSkills } from '../packages/exam-content/index.ts';
 import { SAT_SEED_QUESTIONS } from '../packages/exam-content/seed/sat-questions.ts';
+import { MIN_OUTPUT_TOKENS, MODELS, streamChat } from '../supabase/functions/_shared/ai.ts';
 import {
   modeInstruction,
   questionBlock,
@@ -20,9 +19,8 @@ import {
 } from '../supabase/functions/tutor-chat/prompt.ts';
 
 const language = (Deno.args[0] ?? 'ko') as 'ko';
-const client = new Anthropic();
-const SMALL = Deno.env.get('CLAUDE_MODEL_SMALL') ?? 'claude-haiku-5-5';
-const LARGE = Deno.env.get('CLAUDE_MODEL_LARGE') ?? 'claude-sonnet-5-5';
+const SMALL = MODELS.small();
+const LARGE = MODELS.large();
 
 const paths = new Map(listSkills(SAT).map((p) => [p.skill.id, p]));
 const sample = ['sat-rw-001', 'sat-rw-005', 'sat-rw-010', 'sat-math-003', 'sat-math-011']
@@ -46,21 +44,16 @@ function context(q: (typeof SAT_SEED_QUESTIONS)[number]): QuestionContext {
 }
 
 async function ask(model: string, ctx: QuestionContext, user: string, instruction: string) {
-  const response = await client.messages.create({
+  const response = streamChat({
     model,
-    max_tokens: 2048,
-    output_config: { effort: 'low' },
-    system: [
-      { type: 'text', text: TUTOR_RULES, cache_control: { type: 'ephemeral' } },
-      { type: 'text', text: questionBlock(ctx), cache_control: { type: 'ephemeral' } },
-    ],
-    messages: [
-      { role: 'user', content: user },
-      { role: 'system', content: instruction },
-    ],
-  } as unknown as Anthropic.MessageCreateParamsNonStreaming);
-  const text = response.content.find((b) => b.type === 'text');
-  return text && text.type === 'text' ? text.text : '';
+    system: [TUTOR_RULES, questionBlock(ctx)],
+    messages: [{ role: 'user', content: user }],
+    instruction,
+    maxTokens: MIN_OUTPUT_TOKENS,
+  });
+  let text = '';
+  for await (const part of response) text += part;
+  return text;
 }
 
 /** 정답 선택지를 밝혔는가 (예: "정답은 B", "answer is (B)", "B가 맞") */

@@ -367,7 +367,7 @@ if (!process.env.DEV_BACKEND_NO_DENO) {
           SUPABASE_ANON_KEY: 'dev-anon',
           // 진짜 AI로는 절대 나가지 않는다: 주소가 이 서버다
           ...(FAKE_AI
-            ? { ANTHROPIC_API_KEY: 'dev-fake', ANTHROPIC_BASE_URL: `http://127.0.0.1:${PORT}` }
+            ? { OPENAI_API_KEY: 'dev-fake', OPENAI_BASE_URL: `http://127.0.0.1:${PORT}/v1` }
             : {}),
         },
       },
@@ -421,7 +421,7 @@ createServer(async (req, res) => {
     for await (const chunk of req) raw += chunk;
     const body = raw ? JSON.parse(raw) : null;
     const who = claimsOf(req);
-    if (FAKE_AI && url.pathname === '/v1/messages') return await fakeAi(body, res);
+    if (FAKE_AI && url.pathname === '/v1/responses') return await fakeAi(body, res);
     let out;
     if (url.pathname.startsWith('/auth/v1/')) out = await auth(url, body, who);
     else if (url.pathname.startsWith('/functions/v1/'))

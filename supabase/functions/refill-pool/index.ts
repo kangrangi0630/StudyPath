@@ -6,7 +6,7 @@
 //    그 스킬에서 아직 안 푼 공용 문제를 돌려주고, 없으면 하나 만들어 돌려준다. 튜터 한도를 쓰지 않는다.
 //
 // 비용 상한: 서버 전체 하루 POOL_DAILY_CAP(기본 200)문제, 한 사람이 부른 생성은 하루 USER_DAILY_CAP문제.
-import { aiConfigured, anthropic } from '../_shared/anthropic.ts';
+import { aiConfigured } from '../_shared/ai.ts';
 import {
   generateVerified,
   loadSkillContext,
@@ -66,7 +66,7 @@ async function makeOne(
     pickBaseQuestion(admin, skillId, difficulty),
   ]);
   if (!ctx || !base) return null;
-  const q = await generateVerified(anthropic(), ctx, base, { difficulty });
+  const q = await generateVerified(ctx, base, { difficulty });
   if (!q) return null;
   const id = await saveGenerated(admin, q, { skillId, difficulty, source: 'pool', ownerId: null });
   if (id && requestedBy) {

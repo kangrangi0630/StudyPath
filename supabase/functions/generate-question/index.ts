@@ -2,7 +2,7 @@
 // 큰 모델이 새 문제를 만들고, 다른 호출이 정답을 모른 채 직접 풀어 정답이 일치할 때만 저장한다.
 // 저장된 문제는 만든 사용자에게만 보이고, 채점은 question_keys(DB 값)로 한다.
 // (독해 스킬의 공용 문제는 refill-pool이 만든다. 이 함수는 오개념 집중 문제처럼 개인 맞춤일 때 쓴다.)
-import { aiConfigured, anthropic } from '../_shared/anthropic.ts';
+import { aiConfigured } from '../_shared/ai.ts';
 import {
   type BaseQuestion,
   generateVerified,
@@ -79,7 +79,7 @@ Deno.serve(async (req) => {
 
   let accepted;
   try {
-    accepted = await generateVerified(anthropic(), ctx, base, { difficulty, misconceptionId });
+    accepted = await generateVerified(ctx, base, { difficulty, misconceptionId });
   } catch (e) {
     console.error('generation failed', e);
     return await fail('model_failed', 502);

@@ -1,11 +1,11 @@
-// 화면 점검용 가짜 Claude 응답. 진짜 AI가 아니라 정해 둔 글이다: 품질은 이것으로 확인할 수 없다.
+// 화면 점검용 가짜 AI 응답 (OpenAI Responses API 모양). 진짜 AI가 아니라 정해 둔 글이다: 품질은 이것으로 확인할 수 없다.
 // 요청의 JSON 스키마를 보고 어떤 함수가 불렀는지 알아낸다.
 const between = (text, tag) => text.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`))?.[1];
 
 function answer(body) {
-  const props = body.output_config?.format?.schema?.properties;
+  const props = body.text?.format?.schema?.properties;
   if (!props) return CHAT;
-  const content = body.messages.at(-1).content;
+  const content = body.input.at(-1).content;
   const text = typeof content === 'string' ? content : content.map((b) => b.text ?? '').join('');
   const tag = props.misconception_id?.enum?.[0] ?? 'none';
   if (props.steps) {
@@ -49,40 +49,39 @@ const CHAT = `[점검용 답] 좋은 질문이에요. **세미콜론(semicolon)*
 
 앞뒤를 각각 읽어 보고 둘 다 완전한 문장이면 쓸 수 있어요. 이 문장은 어떨까요? *She studied all night; and passed.*`;
 
-const usage = { input_tokens: 1, output_tokens: 1 };
-
 export async function fakeAi(body, res) {
   const text = answer(body);
   if (text === null) {
-    res.writeHead(500, { 'Content-Type': 'application/json' });
-    return res.end('{"type":"error","error":{"type":"api_error","message":"no fake answer"}}');
+    res.writeHead(400, { 'Content-Type': 'application/json' });
+    return res.end('{"error":{"type":"invalid_request_error","message":"no fake answer"}}');
   }
-  const message = { id: 'msg_dev', type: 'message', role: 'assistant', model: body.model };
+  const part = { type: 'output_text', text, annotations: [] };
+  const item = { id: 'msg_dev', type: 'message', role: 'assistant', status: 'completed' };
+  const response = {
+    id: 'resp_dev',
+    object: 'response',
+    model: body.model,
+    status: 'completed',
+    output: [{ ...item, content: [part] }],
+  };
   if (!body.stream) {
     await new Promise((r) => setTimeout(r, 1200));
     res.writeHead(200, { 'Content-Type': 'application/json' });
-    const content = [{ type: 'text', text }];
-    return res.end(
-      JSON.stringify({ ...message, content, stop_reason: 'end_turn', stop_sequence: null, usage }),
-    );
+    return res.end(JSON.stringify(response));
   }
   res.writeHead(200, { 'Content-Type': 'text/event-stream' });
   const send = (data) => res.write(`event: ${data.type}\ndata: ${JSON.stringify(data)}\n\n`);
-  send({
-    type: 'message_start',
-    message: { ...message, content: [], stop_reason: null, stop_sequence: null, usage },
-  });
-  send({ type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } });
-  for (const part of text.match(/[\s\S]{1,12}/g)) {
-    send({ type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: part } });
+  send({ type: 'response.created', response: { ...response, status: 'in_progress', output: [] } });
+  for (const delta of text.match(/[\s\S]{1,12}/g)) {
+    send({
+      type: 'response.output_text.delta',
+      item_id: item.id,
+      output_index: 0,
+      content_index: 0,
+      delta,
+    });
     await new Promise((r) => setTimeout(r, 30));
   }
-  send({ type: 'content_block_stop', index: 0 });
-  send({
-    type: 'message_delta',
-    delta: { stop_reason: 'end_turn', stop_sequence: null },
-    usage: { output_tokens: 1 },
-  });
-  send({ type: 'message_stop' });
+  send({ type: 'response.completed', response });
   res.end();
 }

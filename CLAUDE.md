@@ -14,7 +14,7 @@ iPhone, iPad, Android에서 하나의 코드베이스로 동작한다.
 - UI: NativeWind. iPad(가로 768pt 이상)에서는 문제/튜터 좌우 분할 레이아웃
 - 상태: Zustand / 서버 데이터: TanStack Query
 - 백엔드: Supabase (Postgres, Auth, Storage, Edge Functions, pgvector), 모든 테이블 RLS 필수
-- AI: Anthropic Claude API — Supabase Edge Function에서만 호출. 앱 번들에 API 키 절대 금지
+- AI: OpenAI GPT API (2026-12-26부터. `AI_PROVIDER`로 Claude 전환 가능) — Supabase Edge Function에서만 호출. 앱 번들에 API 키 절대 금지
 - 결제: RevenueCat / 다국어: i18next + expo-localization (en, ko, zh-Hans, ja, vi)
 - 수식: KaTeX 렌더링 / 오프라인 캐시: expo-sqlite
 - 테스트: Jest + React Native Testing Library, E2E는 Maestro
@@ -58,7 +58,7 @@ packages/exam-content/  # 시험별 스킬 트리·태그 정의 (sat.ts, toefl.
 - 보호자 동의: MVP는 보호자 이메일 인증 링크. 국가별 기준 연령은 상수 테이블.
 - '하루' 기준: 사용자 기기 시간대 (서버에 저장). 일일 한도·스트릭 모두 적용.
 - 언어별 해설: 영어 원본만 사람 검수. 다른 언어는 첫 요청 시 생성해 jsonb에 캐시하고 '검수 전' 표시.
-- 모델 ID 기본값(환경변수): 작은 모델 `claude-haiku-5-5`, 큰 모델 `claude-sonnet-5-5`.
+- 모델 ID 기본값(환경변수): 작은 모델 `gpt-6-luna`, 큰 모델 `gpt-6.2-sol`. Claude로 바꾸면 `claude-haiku-5-5`, `claude-sonnet-5-5`.
 
 ## AI 튜터 규칙 (Edge Function 시스템 프롬프트에 반영)
 
