@@ -11,6 +11,8 @@ import { track } from '@/lib/analytics';
 import { AI_ENABLED } from '@/lib/features';
 import { supabase } from '@/lib/supabase';
 
+import { isCurrentConsent } from './consentSince';
+
 const PRIVACY_URL = process.env.EXPO_PUBLIC_PRIVACY_URL ?? '';
 
 /**
@@ -30,7 +32,7 @@ export function useAiConsent() {
         .eq('id', userId!)
         .single();
       if (error) throw error;
-      return Boolean((data as { ai_consent_at: string | null }).ai_consent_at);
+      return isCurrentConsent((data as { ai_consent_at: string | null }).ai_consent_at);
     },
   });
   return { granted: AI_ENABLED && query.data === true, isLoading: query.isLoading };
@@ -41,10 +43,15 @@ export function useSetAiConsent() {
   const userId = useAuthStore((s) => s.session?.user.id);
   return useMutation({
     mutationFn: async (granted: boolean) => {
+      // 서버는 처음 동의한 시각을 지킨다. 예전 동의가 남아 있으면 지우고 새로 적는다
+      if (granted) {
+        const cleared = await supabase.rpc('set_ai_consent', { p_granted: false });
+        if (cleared.error) throw cleared.error;
+      }
       const { data, error } = await supabase.rpc('set_ai_consent', { p_granted: granted });
       if (error) throw error;
       // 서버에 적힌 값을 따른다
-      return data !== null;
+      return isCurrentConsent(data as string | null);
     },
     onSuccess: (granted) => {
       queryClient.setQueryData(['ai-consent', userId], granted);

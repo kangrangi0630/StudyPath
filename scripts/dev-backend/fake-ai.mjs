@@ -47,6 +47,8 @@ const CHAT = `[점검용 답] 좋은 질문이에요. **세미콜론(semicolon)*
 - 맞음: *The lab closed early; the storm had arrived.*
 - 틀림: *Because the storm had arrived; the lab closed.*
 
+수식도 볼게요: $3(x-4)=18$이면 $x-4=6$이고, 그래서 $x=10$이에요.
+
 앞뒤를 각각 읽어 보고 둘 다 완전한 문장이면 쓸 수 있어요. 이 문장은 어떨까요? *She studied all night; and passed.*`;
 
 export async function fakeAi(body, res) {

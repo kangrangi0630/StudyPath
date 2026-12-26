@@ -342,7 +342,8 @@ function Conversation({
             ) : (
               <View
                 key={i}
-                className="max-w-[92%] gap-1 self-start rounded-3xl rounded-tl-md bg-ai-soft px-4 py-3 dark:bg-violet-950"
+                // 수식이 있는 답은 WebView라 스스로 너비를 갖지 못한다: 폭을 정해 두지 않으면 세로로 길어진다
+                className="w-[92%] gap-1 self-start rounded-3xl rounded-tl-md bg-ai-soft px-4 py-3 dark:bg-violet-950"
               >
                 <MathText text={m.content} fontSize={16} />
                 <Pressable
@@ -368,7 +369,7 @@ function Conversation({
           {busy ? (
             <View
               accessibilityLiveRegion="polite"
-              className="max-w-[92%] self-start rounded-3xl rounded-tl-md bg-ai-soft px-4 py-3 dark:bg-violet-950"
+              className="w-[92%] self-start rounded-3xl rounded-tl-md bg-ai-soft px-4 py-3 dark:bg-violet-950"
             >
               <Text className="text-base text-neutral-900 dark:text-neutral-100">
                 {streaming || t('tutor.thinking')}

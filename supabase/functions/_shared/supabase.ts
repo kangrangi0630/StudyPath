@@ -29,6 +29,12 @@ export async function hasStudyAccess(admin: SupabaseClient, userId: string): Pro
   return data?.guardian_consent === 'not_required' || data?.guardian_consent === 'granted';
 }
 
+/**
+ * 이 시각보다 먼저 한 동의는 다른 회사(Anthropic)로 보내는 데 한 동의라 쓰지 않는다.
+ * AI 회사를 바꾸면 앱의 AI_CONSENT_SINCE(src/features/ai/consentSince.ts)와 함께 바꾼다.
+ */
+const AI_CONSENT_SINCE = Date.parse('2026-12-26T02:10:00Z');
+
 /** 자기 글·풀이를 외부 AI로 보내는 데 동의했는가. 학생 데이터를 보내는 함수는 호출 전에 확인한다 */
 export async function hasAiConsent(admin: SupabaseClient, userId: string): Promise<boolean> {
   const { data } = await admin
@@ -36,7 +42,8 @@ export async function hasAiConsent(admin: SupabaseClient, userId: string): Promi
     .select('ai_consent_at')
     .eq('id', userId)
     .maybeSingle();
-  return Boolean(data?.ai_consent_at);
+  const at = data?.ai_consent_at as string | null | undefined;
+  return Boolean(at) && Date.parse(at!) >= AI_CONSENT_SINCE;
 }
 
 /** 학생이 지금 준비하는 시험 (아직 고르지 않았으면 SAT). 스킬·오개념 id는 모두 `<시험 id>.`로 시작한다 */
