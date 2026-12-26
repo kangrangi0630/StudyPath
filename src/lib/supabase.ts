@@ -1,7 +1,7 @@
 import 'react-native-url-polyfill/auto';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createClient, type Session } from '@supabase/supabase-js';
+import { createClient, FunctionRegion, type Session } from '@supabase/supabase-js';
 import { AppState, Platform } from 'react-native';
 
 import { fetchWithTimeout } from '@/lib/offline/network';
@@ -13,6 +13,12 @@ const publishableKey = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '';
 export const isSupabaseConfigured =
   (url.startsWith('https://') || (__DEV__ && url.startsWith('http://127.0.0.1:'))) &&
   publishableKey.length > 0;
+
+/**
+ * AI 함수를 돌릴 지역. 데이터베이스가 있는 곳과 같아야 한다: 학생과 가까운 곳에서 돌면
+ * 함수가 데이터베이스를 여러 번 오가느라 답이 시작되기까지 몇 초가 더 걸린다.
+ */
+export const FUNCTION_REGION = FunctionRegion.ApSoutheast2;
 
 /** supabase-js가 쓰는 기본 이름과 같다 (이미 로그인한 사용자의 세션을 그대로 읽기 위해) */
 const SESSION_KEY = `sb-${isSupabaseConfigured ? new URL(url).hostname.split('.')[0] : 'none'}-auth-token`;

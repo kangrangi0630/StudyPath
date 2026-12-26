@@ -84,6 +84,7 @@ export const openaiProvider: Provider = {
   keyName: 'OPENAI_API_KEY',
   small: () => env('OPENAI_MODEL_SMALL', 'gpt-6-luna'),
   large: () => env('OPENAI_MODEL_LARGE', 'gpt-6.2-sol'),
+  chat: () => env('OPENAI_MODEL_CHAT', 'gpt-6.1-terra'),
   json,
   stream,
   describe: (e) =>

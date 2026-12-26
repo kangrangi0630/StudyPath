@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { fetch as streamingFetch } from 'expo/fetch';
 
 import { useAuthStore } from '@/features/auth/store';
-import { supabase } from '@/lib/supabase';
+import { FUNCTION_REGION, supabase } from '@/lib/supabase';
 
 import { forgetThread, recentMessages } from './threads';
 
@@ -73,6 +73,7 @@ export async function askTutor(request: TutorRequest, events: TutorEvents, signa
       apikey: process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '',
       'Content-Type': 'application/json',
       Accept: 'text/event-stream',
+      'x-region': FUNCTION_REGION,
     },
     body: JSON.stringify({
       mode: request.mode,

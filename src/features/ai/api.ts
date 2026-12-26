@@ -5,7 +5,7 @@ import { useAuthStore } from '@/features/auth/store';
 import { useAiConsent } from '@/features/ai/consent';
 import { useExam } from '@/features/study/api';
 import { AI_ENABLED } from '@/lib/features';
-import { supabase } from '@/lib/supabase';
+import { FUNCTION_REGION, supabase } from '@/lib/supabase';
 
 export type CoachBrief = {
   headline: string;
@@ -29,7 +29,10 @@ export class AiError extends Error {
 }
 
 async function invoke<T>(name: string, body: Record<string, unknown>): Promise<T> {
-  const { data, error } = await supabase.functions.invoke<T>(name, { body });
+  const { data, error } = await supabase.functions.invoke<T>(name, {
+    body,
+    region: FUNCTION_REGION,
+  });
   if (error) {
     if (error instanceof FunctionsHttpError) {
       const payload = (await error.context.json().catch(() => ({}))) as {

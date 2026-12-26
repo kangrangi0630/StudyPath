@@ -65,6 +65,7 @@ function validMessages(messages: unknown): messages is ChatMessage[] {
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (req.method !== 'POST') return error('method_not_allowed', 405);
+  const startedAt = Date.now();
 
   const admin = adminClient();
   const user = await requireUser(req, admin);
@@ -230,8 +231,10 @@ Deno.serve(async (req) => {
   }
 
   // ── 모델 호출 (스트리밍) ──────────────────────────────────────
+  const model =
+    mode === 'hint' ? MODELS.small() : mode === 'explain' ? MODELS.large() : MODELS.chat();
   const response = streamChat({
-    model: mode === 'hint' ? MODELS.small() : MODELS.large(),
+    model,
     system: [TUTOR_RULES, contextBlock],
     messages: messages.map((m) => ({ role: m.role, content: m.content })),
     instruction: modeInstruction(mode, language, {
@@ -249,13 +252,24 @@ Deno.serve(async (req) => {
         controller.enqueue(encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`));
       send('meta', { session_id: sessionId, used: usage.used, limit: usage.limit, mode });
       let full = '';
+      const readyMs = Date.now() - startedAt;
+      let firstMs: number | null = null;
       try {
         let part = await response.next();
         while (!part.done) {
+          firstMs ??= Date.now() - startedAt;
           full += part.value;
           send('delta', { text: part.value });
           part = await response.next();
         }
+        // 속도 확인용 (내용은 남기지 않는다): 준비 끝 → 첫 글자 → 답 끝
+        console.log('tutor timing', {
+          mode,
+          model,
+          ready_ms: readyMs,
+          first_ms: firstMs,
+          total_ms: Date.now() - startedAt,
+        });
         if (part.value.refused) {
           // 아무것도 보여 주지 못한 거절이면 차감을 되돌린다
           if (!full) await refundTutorMessage(admin, user.id, usage);

@@ -58,7 +58,7 @@ packages/exam-content/  # 시험별 스킬 트리·태그 정의 (sat.ts, toefl.
 - 보호자 동의: MVP는 보호자 이메일 인증 링크. 국가별 기준 연령은 상수 테이블.
 - '하루' 기준: 사용자 기기 시간대 (서버에 저장). 일일 한도·스트릭 모두 적용.
 - 언어별 해설: 영어 원본만 사람 검수. 다른 언어는 첫 요청 시 생성해 jsonb에 캐시하고 '검수 전' 표시.
-- 모델 ID 기본값(환경변수): 작은 모델 `gpt-6-luna`, 큰 모델 `gpt-6.2-sol`. Claude로 바꾸면 `claude-haiku-5-5`, `claude-sonnet-5-5`.
+- 모델 ID 기본값(환경변수): 작은 모델 `gpt-6-luna`, 큰 모델 `gpt-6.2-sol`, 튜터 대화 `gpt-6.1-terra`. Claude로 바꾸면 `claude-haiku-5-5`, `claude-sonnet-5-5`.
 
 ## AI 튜터 규칙 (Edge Function 시스템 프롬프트에 반영)
 

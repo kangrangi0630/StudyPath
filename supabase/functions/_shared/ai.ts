@@ -31,6 +31,8 @@ export type Provider = {
   keyName: string;
   small: () => string;
   large: () => string;
+  /** 바로 답이 시작돼야 하는 대화 */
+  chat: () => string;
   /** 스키마에 맞는 JSON 글. 거절되거나 잘렸으면 null */
   json: (input: JsonRequest) => Promise<string | null>;
   /** 글 조각을 차례로 내보내고, 끝나면 거절 여부를 돌려준다 */
@@ -57,6 +59,8 @@ export const MODELS = {
   small: () => provider().small(),
   /** 해설·개념 설명 */
   large: () => provider().large(),
+  /** 공부 대화·개념 질문 */
+  chat: () => provider().chat(),
 };
 
 /** API 키가 설정됐는지. 없으면 한도를 차감하기 전에 ai_unavailable로 돌려보낸다 */

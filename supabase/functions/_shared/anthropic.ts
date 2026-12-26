@@ -89,6 +89,7 @@ export const anthropicProvider: Provider = {
   keyName: 'ANTHROPIC_API_KEY',
   small: () => env('CLAUDE_MODEL_SMALL', 'claude-haiku-5-5'),
   large: () => env('CLAUDE_MODEL_LARGE', 'claude-sonnet-5-5'),
+  chat: () => env('CLAUDE_MODEL_LARGE', 'claude-sonnet-5-5'),
   json,
   stream,
   describe: (e) => {

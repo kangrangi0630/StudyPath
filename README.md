@@ -159,7 +159,7 @@ npx supabase functions deploy guardian-consent --use-api --no-verify-jwt
 npx supabase secrets set OPENAI_API_KEY=... REVENUECAT_WEBHOOK_SECRET=... POOL_CRON_SECRET=... \
   RESEND_API_KEY=... GUARDIAN_FROM_EMAIL='Study On <noreply@your-domain>' \
   GUARDIAN_CONSENT_PAGE_URL=https://your-domain/guardian-consent.html
-# 선택: OPENAI_MODEL_SMALL (기본 gpt-6-luna), OPENAI_MODEL_LARGE (기본 gpt-6.2-sol),
+# 선택: OPENAI_MODEL_SMALL (기본 gpt-6-luna), OPENAI_MODEL_LARGE (기본 gpt-6.2-sol), OPENAI_MODEL_CHAT (튜터 대화, 기본 gpt-6.1-terra),
 #       AI_PROVIDER=anthropic + ANTHROPIC_API_KEY (Claude로 되돌리기. 앱 동의 문구와 개인정보처리방침의 회사 이름도 함께 바꾼다),
 #       POOL_DAILY_CAP (공용 독해 풀 하루 최대 생성 수, 기본 200)
 ```
