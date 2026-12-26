@@ -8,6 +8,7 @@ import { Button } from '@/components/Button';
 import { Appear } from '@/components/motion';
 import { NotAffiliatedNotice } from '@/components/NotAffiliatedNotice';
 import { TextField } from '@/components/TextField';
+import { MIN_APP_AGE } from '@/domain/consent';
 import {
   fetchSocialProviders,
   isNativeAppleSignInAvailable,
@@ -16,13 +17,49 @@ import {
   signInWithAppleNative,
   signInWithBrowser,
 } from '@/features/auth/api';
+import { isAgeBlocked, useAgeBlock } from '@/features/auth/ageBlock';
 import { WelcomeHero } from '@/features/auth/WelcomeHero';
 import { isValidEmail } from '@/features/auth/validation';
+import { LegalLink } from '@/features/legal/LegalSheet';
+import { OPERATOR } from '@/features/legal/operator';
 import { isSupabaseConfigured } from '@/lib/supabase';
 
 type Pending = 'email' | 'google' | 'apple' | null;
 
 export default function SignInScreen() {
+  const blockedAt = useAgeBlock((s) => s.at);
+  const [now] = useState(() => Date.now());
+  // 막힌 직후에는 blockedAt이 now보다 늦다
+  return isAgeBlocked(blockedAt, Math.max(now, blockedAt ?? 0)) ? <AgeBlocked /> : <SignIn />;
+}
+
+/** 이 기기에서 방금 나이 때문에 가입이 막혔을 때 */
+function AgeBlocked() {
+  const { t } = useTranslation();
+  return (
+    <SafeAreaView className="flex-1 bg-canvas dark:bg-black">
+      <View className="mx-auto w-full max-w-md grow justify-center gap-4 p-6">
+        <Text
+          accessibilityRole="header"
+          className="text-2xl font-extrabold text-ink dark:text-white"
+        >
+          {t('underage.title', { age: MIN_APP_AGE })}
+        </Text>
+        <Text className="text-base leading-6 text-neutral-600 dark:text-neutral-300">
+          {t('underage.deleted')}
+        </Text>
+        <Text className="text-base leading-6 text-neutral-600 dark:text-neutral-300">
+          {OPERATOR.email
+            ? t('underage.mistakeEmail', { email: OPERATOR.email })
+            : t('underage.mistake')}
+        </Text>
+        <LegalLink kind="privacy" />
+      </View>
+    </SafeAreaView>
+  );
+}
+
+function SignIn() {
   const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -149,6 +186,10 @@ export default function SignInScreen() {
             ) : null}
           </View>
 
+          <View className="flex-row justify-center gap-5">
+            <LegalLink kind="terms" />
+            <LegalLink kind="privacy" />
+          </View>
           <NotAffiliatedNotice />
         </ScrollView>
       </KeyboardAvoidingView>

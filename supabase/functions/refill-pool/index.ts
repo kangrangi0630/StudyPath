@@ -14,7 +14,7 @@ import {
   saveGenerated,
 } from '../_shared/generate.ts';
 import { corsHeaders, env, error, json, readJson } from '../_shared/http.ts';
-import { adminClient, hasStudyAccess, requireUser } from '../_shared/supabase.ts';
+import { adminClient, hasStudyAccess, mayUseAi, requireUser } from '../_shared/supabase.ts';
 import { supportsTwin } from '../_shared/twins.ts';
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2';
 
@@ -165,6 +165,7 @@ Deno.serve(async (req) => {
 
   // 없으면 하나 만든다
   if (!aiConfigured()) return error('ai_unavailable', 503);
+  if (!(await mayUseAi(admin, user.id))) return error('ai_unavailable', 503);
   if ((await createdToday(admin)) >= dailyCap()) return error('pool_cap', 429);
   if ((await createdToday(admin, user.id)) >= USER_DAILY_CAP) return error('pool_cap', 429);
   try {

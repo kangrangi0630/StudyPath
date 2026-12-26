@@ -357,7 +357,7 @@ describe('보호자 동의', () => {
     const id = await createUser(db);
     await asUser(db, id, () =>
       db.query(`select public.set_age_info($1, 'KR', 'Asia/Seoul')`, [
-        `${new Date().getUTCFullYear() - 10}-03-03`,
+        `${new Date().getUTCFullYear() - 13}-01-01`,
       ]),
     );
     return id;

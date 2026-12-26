@@ -2,7 +2,7 @@
 // 단어 + 설명 언어 단위로 전 사용자 공용 캐시(vocab_definitions)에 저장한다.
 import { askJson, MODELS } from '../_shared/ai.ts';
 import { corsHeaders, error, isLanguage, json, LANGUAGE_NAMES, readJson } from '../_shared/http.ts';
-import { adminClient, hasStudyAccess, requireUser } from '../_shared/supabase.ts';
+import { adminClient, hasStudyAccess, mayUseAi, requireUser } from '../_shared/supabase.ts';
 
 const WORD_RE = /^[A-Za-z][A-Za-z'’-]{0,40}$/;
 
@@ -37,6 +37,7 @@ Deno.serve(async (req) => {
     .eq('language', language)
     .maybeSingle();
   if (cached) return json({ ...cached, cached: true });
+  if (!(await mayUseAi(admin, user.id))) return error('ai_unavailable', 503);
 
   const context = typeof body.context === 'string' ? body.context.slice(0, 500) : '';
   try {

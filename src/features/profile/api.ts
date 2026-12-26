@@ -3,6 +3,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import type { GuardianConsentStatus } from '@/features/auth/entry';
 import { useAuthStore } from '@/features/auth/store';
+import { useAgeBlock } from '@/features/auth/ageBlock';
+import { LEGAL_VERSION } from '@/features/legal/content';
 import { supabase } from '@/lib/supabase';
 
 export type Profile = {
@@ -11,6 +13,8 @@ export type Profile = {
   ui_language: string | null;
   native_language: string | null;
   guardian_consent: GuardianConsentStatus;
+  /** 동의한 약관·개인정보 처리방침의 판 */
+  legal_version?: string | null;
   country_code: string | null;
   target_exam_id: string | null;
   target_score: number | null;
@@ -20,7 +24,7 @@ export type Profile = {
 };
 
 const PROFILE_COLUMNS =
-  'id, display_name, ui_language, native_language, guardian_consent, country_code, target_exam_id, target_score, test_date, daily_minutes, onboarding_completed_at';
+  'id, display_name, ui_language, native_language, guardian_consent, legal_version, country_code, target_exam_id, target_score, test_date, daily_minutes, onboarding_completed_at';
 
 export const profileKey = (userId: string | undefined) => ['profile', userId] as const;
 
@@ -41,6 +45,13 @@ export function useProfile() {
   });
 }
 
+/**
+ * 지금 판의 약관에 동의했는가. 이 값이 생기기 전에 기기에 남은 프로필(undefined)은
+ * 새로 받을 때까지 막지 않는다 (인터넷 없이 앱을 열었을 때 동의 화면에 갇히지 않게).
+ */
+export const acceptedLegal = (profile: Profile) =>
+  profile.legal_version === undefined || profile.legal_version === LEGAL_VERSION;
+
 type AgeInfo = { birthDate: string; countryCode: string; timezone: string; language: string };
 
 /** 생년월일·국가 저장 (서버가 보호자 동의 필요 여부를 판정) */
@@ -55,6 +66,10 @@ export function useSetAgeInfo() {
         p_timezone: timezone,
       });
       if (error) throw error;
+      if (data === 'underage') {
+        useAgeBlock.getState().block();
+        return data as GuardianConsentStatus;
+      }
       await supabase
         .from('profiles')
         .update({ ui_language: language, native_language: language })
@@ -63,6 +78,35 @@ export function useSetAgeInfo() {
       return data as GuardianConsentStatus;
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: profileKey(userId) }),
+  });
+}
+
+/** 이용약관과 개인정보 수집·이용에 동의한 사실을 서버에 남긴다 */
+export function useAcceptLegal() {
+  const queryClient = useQueryClient();
+  const userId = useAuthStore((s) => s.session?.user.id);
+  return useMutation({
+    mutationFn: async (language: string) => {
+      const { error } = await supabase.rpc('accept_legal', {
+        p_version: LEGAL_VERSION,
+        p_language: language,
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: profileKey(userId) }),
+  });
+}
+
+/** 보호자 승인을 기다리는 사이 결정이 났거나 기준 나이가 됐는지 다시 본다 */
+export function useRecheckGuardian() {
+  const queryClient = useQueryClient();
+  const userId = useAuthStore((s) => s.session?.user.id);
+  return useMutation({
+    mutationFn: async () => {
+      const { error } = await supabase.rpc('recheck_guardian_need');
+      if (error) throw error;
+      await queryClient.invalidateQueries({ queryKey: profileKey(userId) });
+    },
   });
 }
 

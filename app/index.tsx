@@ -6,7 +6,7 @@ import { ActivityIndicator, Text, View } from 'react-native';
 import { Button } from '@/components/Button';
 import { resolveEntryRoute } from '@/features/auth/entry';
 import { useAuthStore } from '@/features/auth/store';
-import { useProfile } from '@/features/profile/api';
+import { acceptedLegal, useProfile } from '@/features/profile/api';
 
 /** 진입점: 로그인·연령 확인 상태에 맞는 화면으로 보낸다 */
 export default function Index() {
@@ -19,6 +19,7 @@ export default function Index() {
     initialized,
     signedIn,
     consent: profile.data?.guardian_consent ?? null,
+    legal: profile.data ? acceptedLegal(profile.data) : null,
     onboarded: profile.data ? profile.data.onboarding_completed_at !== null : null,
   });
 

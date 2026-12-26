@@ -11,7 +11,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { getAccess } from '@/features/auth/entry';
 import { startAuthListener, useAuthStore } from '@/features/auth/store';
 import { useOutboxSync } from '@/features/offline/useOutboxSync';
-import { useProfile } from '@/features/profile/api';
+import { acceptedLegal, useProfile } from '@/features/profile/api';
 import { configurePurchases } from '@/features/subscription/purchases';
 import { identify } from '@/lib/analytics';
 import { setMonitoringUser, wrapRoot } from '@/lib/monitoring';
@@ -27,6 +27,7 @@ function RootStack() {
     initialized,
     signedIn,
     consent: profile.data?.guardian_consent ?? null,
+    legal: profile.data ? acceptedLegal(profile.data) : null,
     onboarded: profile.data ? profile.data.onboarding_completed_at !== null : null,
   });
 

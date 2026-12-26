@@ -1,11 +1,10 @@
-import * as WebBrowser from 'expo-web-browser';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, Linking, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
-import { Icon, type IconName } from '@/components/Icon';
+import { Icon } from '@/components/Icon';
 import { GrowBar } from '@/components/motion';
 import { colors } from '@/components/theme';
 import { daysBetween, localDate } from '@/domain/dates';
@@ -33,10 +32,10 @@ import {
 } from '@/features/subscription/purchases';
 import { track } from '@/lib/analytics';
 import { AiConsentSheet, useAiConsent, useSetAiConsent } from '@/features/ai/consent';
+import type { LegalKind } from '@/features/legal/content';
+import { LegalSheet } from '@/features/legal/LegalSheet';
 import { AI_ENABLED } from '@/lib/features';
 
-const PRIVACY_URL = process.env.EXPO_PUBLIC_PRIVACY_URL ?? '';
-const TERMS_URL = process.env.EXPO_PUBLIC_TERMS_URL ?? '';
 const SUPPORT_EMAIL = process.env.EXPO_PUBLIC_SUPPORT_EMAIL ?? '';
 
 export default function ProfileScreen() {
@@ -48,6 +47,7 @@ export default function ProfileScreen() {
   const streak = useStreak();
   const progress = useProgress();
   const [busy, setBusy] = useState<'restore' | 'delete' | null>(null);
+  const [legal, setLegal] = useState<LegalKind | null>(null);
   const premium = usage.data?.tier === 'premium';
 
   const restore = async () => {
@@ -102,8 +102,12 @@ export default function ProfileScreen() {
 
           <Section title={t('profile.about')}>
             <Panel>
-              <LinkRow icon="lock" label={t('profile.privacy')} url={PRIVACY_URL} />
-              <LinkRow icon="doc" label={t('profile.terms')} url={TERMS_URL} />
+              <PanelRow
+                icon="lock"
+                title={t('profile.privacy')}
+                onPress={() => setLegal('privacy')}
+              />
+              <PanelRow icon="doc" title={t('profile.terms')} onPress={() => setLegal('terms')} />
               {SUPPORT_EMAIL ? (
                 <PanelRow
                   icon="envelope"
@@ -118,6 +122,7 @@ export default function ProfileScreen() {
                 onPress={() => void signOutEverywhere()}
               />
             </Panel>
+            <LegalSheet kind={legal} onClose={() => setLegal(null)} />
             <NotAffiliatedNotice />
           </Section>
           <Button
@@ -385,18 +390,5 @@ function BadgeGrid() {
         ))}
       </View>
     </Section>
-  );
-}
-
-function LinkRow({ icon, label, url }: { icon: IconName; label: string; url: string }) {
-  const { t } = useTranslation();
-  return (
-    <PanelRow
-      icon={icon}
-      title={label}
-      subtitle={url ? undefined : t('profile.comingSoon')}
-      disabled={!url}
-      onPress={() => void WebBrowser.openBrowserAsync(url)}
-    />
   );
 }

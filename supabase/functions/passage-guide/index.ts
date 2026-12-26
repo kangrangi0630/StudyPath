@@ -17,7 +17,7 @@ import {
   UUID_RE,
 } from '../_shared/http.ts';
 import { consumeTutorMessage, refundTutorMessage } from '../_shared/quota.ts';
-import { adminClient, hasStudyAccess, requireUser } from '../_shared/supabase.ts';
+import { adminClient, hasStudyAccess, mayUseAi, requireUser } from '../_shared/supabase.ts';
 
 type Guide = {
   kind?: 'passage' | 'math';
@@ -79,6 +79,7 @@ Deno.serve(async (req) => {
 
   // 새로 만들 때만 튜터 메시지 1회로 센다 (캐시는 무료)
   if (!aiConfigured()) return error('ai_unavailable', 503);
+  if (!(await mayUseAi(admin, user.id))) return error('ai_unavailable', 503);
   const quota = await consumeTutorMessage(admin, user.id);
   if (!quota) return error('server_error', 500);
   if (!quota.allowed) {

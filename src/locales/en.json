@@ -32,7 +32,6 @@
     "privacy": "Privacy policy",
     "terms": "Terms of use",
     "support": "Contact support",
-    "comingSoon": "coming soon",
     "statStreak": "Day streak",
     "statSolved": "Answered",
     "goalScore": "Target score",
@@ -42,7 +41,8 @@
     "goalDate": "Test date"
   },
   "legal": {
-    "notAffiliated": "SAT® is a trademark of the College Board, ACT® of ACT Education Corp., TOEIC® of ETS, and EIKEN of the Eiken Foundation of Japan. None of these organizations is affiliated with, or endorses, this app."
+    "notAffiliated": "SAT® is a trademark of the College Board, ACT® of ACT Education Corp., TOEIC® of ETS, and EIKEN of the Eiken Foundation of Japan. None of these organizations is affiliated with, or endorses, this app.",
+    "englishOnly": "This document is available in English and Korean only."
   },
   "common": {
     "signOut": "Sign out",
@@ -114,6 +114,35 @@
       "mail_failed": "We couldn’t send the email. Check the address and try again.",
       "generic": "Something went wrong. Please try again."
     }
+  },
+  "legalConsent": {
+    "title": "Terms and privacy",
+    "subtitle": "Please read and agree before you start studying. Read it with a parent or guardian if anything is hard to understand.",
+    "collectTitle": "What we collect",
+    "collect": "Your email, date of birth, country, goals and study records, and the start of your first message in each tutor chat. When needed, we also ask for a parent or guardian’s email.",
+    "purposeTitle": "Why",
+    "purpose": "To create your account, check your age, score your work and build your study plan.",
+    "keepTitle": "How long",
+    "keep": "Until you delete your account. You can do that at any time in Profile.",
+    "abroadTitle": "Where",
+    "abroad": "On a Supabase server in Australia. We ask separately before anything is sent to the AI.",
+    "refuseTitle": "If you don’t agree",
+    "refuse": "You may say no. We need this information to run the app, so you can’t use it without agreeing.",
+    "agree": {
+      "terms": "(Required) I agree to the Terms of Use",
+      "privacy": "(Required) I agree to the collection and use of my data and its storage abroad"
+    },
+    "read": "Read",
+    "submit": "Agree and continue"
+  },
+  "underage": {
+    "title": "Study On is for ages {{age}} and up",
+    "deleting": "We didn’t save the date of birth you entered. We are deleting the account you just made.",
+    "deleteFailed": "We couldn’t delete the account. Check your internet connection and try again.",
+    "retry": "Delete account",
+    "deleted": "We deleted the account and its information. See you when you’re old enough.",
+    "mistake": "If you entered the wrong date of birth, you can sign up again in a day.",
+    "mistakeEmail": "If you entered the wrong date of birth, sign up again in a day or tell us at {{email}}."
   },
   "onboarding": {
     "stepOf": "Step {{current}} of {{total}}",
@@ -402,7 +431,7 @@
     "recent": "Recent conversations",
     "longPressDelete": "Long press to delete",
     "deleteTitle": "Delete this conversation?",
-    "privacyNote": "Our server keeps only a short summary. Full conversations stay on this device.",
+    "privacyNote": "Our server keeps only the start of your first message. Full conversations stay on this device.",
     "mode": {
       "hint": "Hint",
       "explain": "Explanation",
@@ -977,8 +1006,7 @@
     "notSentTitle": "What is not sent",
     "notSentBody": "Your name, email, date of birth and country. Please don't write personal details in your messages or on your work.",
     "keepTitle": "What we keep",
-    "keepBody": "We don't store handwriting pictures or full conversations on our server, only a short summary. Conversations stay on this device. You can turn this off any time in Profile. OpenAI may keep what is sent for up to 30 days to check for misuse.",
-    "policy": "Privacy policy",
+    "keepBody": "We don't store handwriting pictures or full conversations on our server, only the start of your first message. Conversations stay on this device. You can turn this off any time in Profile. OpenAI may keep what is sent for up to 30 days to check for misuse.",
     "agree": "Agree and turn on AI",
     "later": "Not now",
     "on": "AI is on",
@@ -987,6 +1015,28 @@
     "turnOffTitle": "Turn off AI?",
     "turnOffBody": "The tutor and answer analysis will stop. Lessons, hints and explanations still work.",
     "turnOff": "Turn off"
+  },
+  "aiAge": {
+    "guardian_required": {
+      "title": "A parent or guardian needs to agree",
+      "body": "If you are under {{age}}, a parent or guardian must agree before you can use AI. Enter their email and we’ll send them a link."
+    },
+    "guardian_pending": {
+      "title": "Waiting for your parent or guardian",
+      "body": "After they agree using the link in the email, tap “Check again”. If the email didn’t arrive, you can send it again."
+    },
+    "guardian_denied": {
+      "title": "Your parent or guardian said no to AI",
+      "body": "You can still use lessons, hints, explanations and practice."
+    },
+    "too_young": {
+      "title": "You can’t use AI yet",
+      "body": "You can use AI when you reach the age set for your country. Lessons, hints, explanations and practice all work now."
+    },
+    "unavailable": {
+      "title": "We couldn’t check whether you can use AI",
+      "body": "Check your internet connection and try again."
+    }
   },
   "ink": {
     "title": "Work space",

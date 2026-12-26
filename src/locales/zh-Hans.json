@@ -32,7 +32,6 @@
     "privacy": "隐私政策",
     "terms": "使用条款",
     "support": "联系客服",
-    "comingSoon": "即将推出",
     "statStreak": "连续天数",
     "statSolved": "已答题",
     "goalScore": "目标分数",
@@ -42,7 +41,8 @@
     "goalDate": "考试日期"
   },
   "legal": {
-    "notAffiliated": "SAT® 是 College Board 的商标，ACT® 是 ACT Education Corp. 的商标，TOEIC® 是 ETS 的商标，EIKEN（英检）是日本英语检定协会的商标。这些机构与本应用均无关联，也未对本应用表示认可。"
+    "notAffiliated": "SAT® 是 College Board 的商标，ACT® 是 ACT Education Corp. 的商标，TOEIC® 是 ETS 的商标，EIKEN（英检）是日本英语检定协会的商标。这些机构与本应用均无关联，也未对本应用表示认可。",
+    "englishOnly": "本文件仅提供英文和韩文版本，现以英文显示。"
   },
   "common": {
     "signOut": "退出登录",
@@ -114,6 +114,35 @@
       "mail_failed": "邮件发送失败。请检查地址后重试。",
       "generic": "出现问题，请重试。"
     }
+  },
+  "legalConsent": {
+    "title": "条款与隐私",
+    "subtitle": "开始学习前请阅读并同意。如有不懂的地方，请和家长或监护人一起阅读。",
+    "collectTitle": "我们收集的信息",
+    "collect": "你的邮箱、出生日期、国家、目标和学习记录，以及每次导师对话中第一条消息的开头。必要时还会收集家长或监护人的邮箱。",
+    "purposeTitle": "用途",
+    "purpose": "用于创建账号、确认年龄、批改答案和制定学习计划。",
+    "keepTitle": "保存时间",
+    "keep": "保存到你删除账号为止。你可以随时在“个人资料”中删除账号。",
+    "abroadTitle": "存储地点",
+    "abroad": "存储在位于澳大利亚的 Supabase 服务器上。向 AI 发送内容前，我们会另行征求你的同意。",
+    "refuseTitle": "如果不同意",
+    "refuse": "你可以不同意。但这些信息是运行应用所必需的，不同意则无法使用。",
+    "agree": {
+      "terms": "（必选）我同意使用条款",
+      "privacy": "（必选）我同意收集和使用我的个人信息，并存储在境外"
+    },
+    "read": "查看全文",
+    "submit": "同意并继续"
+  },
+  "underage": {
+    "title": "Study On 仅供年满 {{age}} 岁的用户使用",
+    "deleting": "我们没有保存你输入的出生日期，正在删除刚创建的账号。",
+    "deleteFailed": "账号删除失败。请检查网络连接后重试。",
+    "retry": "删除账号",
+    "deleted": "我们已删除该账号及其信息。等你到了年龄再来吧。",
+    "mistake": "如果出生日期填错了，可以在一天后重新注册。",
+    "mistakeEmail": "如果出生日期填错了，可以在一天后重新注册，或发邮件至 {{email}} 告诉我们。"
   },
   "onboarding": {
     "stepOf": "第 {{current}} 步，共 {{total}} 步",
@@ -402,7 +431,7 @@
     "recent": "最近的对话",
     "longPressDelete": "长按删除",
     "deleteTitle": "删除这段对话？",
-    "privacyNote": "我们的服务器仅保留简短摘要，完整对话保存在此设备上。",
+    "privacyNote": "我们的服务器只保留第一条消息的开头，完整对话只保存在此设备上。",
     "mode": {
       "hint": "提示",
       "explain": "讲解",
@@ -977,8 +1006,7 @@
     "notSentTitle": "不发送的内容",
     "notSentBody": "不会发送你的姓名、邮箱、出生日期和国家。请不要在消息或解题过程中填写个人信息。",
     "keepTitle": "我们保留的内容",
-    "keepBody": "手写图片和完整对话不会存储在我们的服务器上，只保留简短摘要。对话内容只保存在此设备上。你可以随时在“个人资料”中关闭。OpenAI 可能会将收到的内容保留最多 30 天，用于检查滥用行为。",
-    "policy": "隐私政策",
+    "keepBody": "手写图片和完整对话不会存储在我们的服务器上，只保留第一条消息的开头。对话内容只保存在此设备上。你可以随时在“个人资料”中关闭。OpenAI 可能会将收到的内容保留最多 30 天，用于检查滥用行为。",
     "agree": "同意并开启 AI",
     "later": "稍后再说",
     "on": "AI 已开启",
@@ -987,6 +1015,28 @@
     "turnOffTitle": "关闭 AI？",
     "turnOffBody": "导师和解题分析将无法使用。课程、提示和解析仍可照常查看。",
     "turnOff": "关闭"
+  },
+  "aiAge": {
+    "guardian_required": {
+      "title": "需要家长或监护人同意",
+      "body": "未满 {{age}} 岁的用户需要家长或监护人同意后才能使用 AI。输入他们的邮箱，我们会发送同意链接。"
+    },
+    "guardian_pending": {
+      "title": "正在等待家长或监护人答复",
+      "body": "对方通过邮件中的链接同意后，请点击“重新检查”。如果没有收到邮件，可以重新发送。"
+    },
+    "guardian_denied": {
+      "title": "家长或监护人不同意使用 AI",
+      "body": "你仍可使用课程、提示、解析和练习。"
+    },
+    "too_young": {
+      "title": "你还未到可以使用 AI 的年龄",
+      "body": "达到你所在国家规定的年龄后即可使用 AI。课程、提示、解析和练习现在都可以使用。"
+    },
+    "unavailable": {
+      "title": "无法确认你是否可以使用 AI",
+      "body": "请检查网络连接后重试。"
+    }
   },
   "ink": {
     "title": "手写解题",

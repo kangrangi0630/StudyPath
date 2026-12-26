@@ -32,7 +32,6 @@
     "privacy": "Chính sách quyền riêng tư",
     "terms": "Điều khoản sử dụng",
     "support": "Liên hệ hỗ trợ",
-    "comingSoon": "sắp có",
     "statStreak": "Chuỗi ngày",
     "statSolved": "Đã làm",
     "goalScore": "Điểm mục tiêu",
@@ -42,7 +41,8 @@
     "goalDate": "Ngày thi"
   },
   "legal": {
-    "notAffiliated": "SAT® là nhãn hiệu của College Board, ACT® của ACT Education Corp., TOEIC® của ETS, và EIKEN của Eiken Foundation of Japan. Các tổ chức này không liên kết với và không ủng hộ ứng dụng này."
+    "notAffiliated": "SAT® là nhãn hiệu của College Board, ACT® của ACT Education Corp., TOEIC® của ETS, và EIKEN của Eiken Foundation of Japan. Các tổ chức này không liên kết với và không ủng hộ ứng dụng này.",
+    "englishOnly": "Tài liệu này chỉ có tiếng Anh và tiếng Hàn. Đang hiển thị bản tiếng Anh."
   },
   "common": {
     "signOut": "Đăng xuất",
@@ -114,6 +114,35 @@
       "mail_failed": "Không gửi được email. Hãy kiểm tra địa chỉ và thử lại.",
       "generic": "Đã xảy ra lỗi. Vui lòng thử lại."
     }
+  },
+  "legalConsent": {
+    "title": "Điều khoản và quyền riêng tư",
+    "subtitle": "Hãy đọc và đồng ý trước khi bắt đầu học. Nếu có phần khó hiểu, hãy đọc cùng phụ huynh hoặc người giám hộ.",
+    "collectTitle": "Thông tin chúng tôi thu thập",
+    "collect": "Email, ngày sinh, quốc gia, mục tiêu và quá trình học của bạn, cùng phần đầu của tin nhắn đầu tiên trong mỗi cuộc trò chuyện với gia sư. Khi cần, chúng tôi cũng hỏi email của phụ huynh hoặc người giám hộ.",
+    "purposeTitle": "Mục đích",
+    "purpose": "Để tạo tài khoản, kiểm tra độ tuổi, chấm bài và lập kế hoạch học.",
+    "keepTitle": "Thời gian lưu",
+    "keep": "Cho đến khi bạn xóa tài khoản. Bạn có thể xóa bất cứ lúc nào trong Hồ sơ.",
+    "abroadTitle": "Nơi lưu",
+    "abroad": "Trên máy chủ Supabase tại Úc. Chúng tôi sẽ hỏi riêng trước khi gửi bất cứ nội dung nào đến AI.",
+    "refuseTitle": "Nếu bạn không đồng ý",
+    "refuse": "Bạn có quyền không đồng ý. Tuy nhiên, ứng dụng cần những thông tin này để hoạt động nên bạn sẽ không thể sử dụng.",
+    "agree": {
+      "terms": "(Bắt buộc) Tôi đồng ý với Điều khoản sử dụng",
+      "privacy": "(Bắt buộc) Tôi đồng ý cho thu thập, sử dụng dữ liệu của tôi và lưu ở nước ngoài"
+    },
+    "read": "Xem toàn văn",
+    "submit": "Đồng ý và tiếp tục"
+  },
+  "underage": {
+    "title": "Study On dành cho người từ {{age}} tuổi trở lên",
+    "deleting": "Chúng tôi không lưu ngày sinh bạn đã nhập và đang xóa tài khoản vừa tạo.",
+    "deleteFailed": "Không xóa được tài khoản. Hãy kiểm tra kết nối internet và thử lại.",
+    "retry": "Xóa tài khoản",
+    "deleted": "Chúng tôi đã xóa tài khoản và thông tin liên quan. Hẹn gặp lại khi bạn đủ tuổi.",
+    "mistake": "Nếu bạn nhập sai ngày sinh, bạn có thể đăng ký lại sau một ngày.",
+    "mistakeEmail": "Nếu bạn nhập sai ngày sinh, hãy đăng ký lại sau một ngày hoặc báo cho chúng tôi qua {{email}}."
   },
   "onboarding": {
     "stepOf": "Bước {{current}}/{{total}}",
@@ -402,7 +431,7 @@
     "recent": "Cuộc trò chuyện gần đây",
     "longPressDelete": "Nhấn giữ để xóa",
     "deleteTitle": "Xóa cuộc trò chuyện này?",
-    "privacyNote": "Máy chủ chỉ lưu một bản tóm tắt ngắn. Toàn bộ cuộc trò chuyện chỉ nằm trên thiết bị này.",
+    "privacyNote": "Máy chủ chỉ lưu phần đầu tin nhắn đầu tiên của bạn. Toàn bộ cuộc trò chuyện chỉ nằm trên thiết bị này.",
     "mode": {
       "hint": "Gợi ý",
       "explain": "Giải thích",
@@ -977,8 +1006,7 @@
     "notSentTitle": "Những gì không được gửi",
     "notSentBody": "Tên, email, ngày sinh và quốc gia của bạn. Vui lòng không viết thông tin cá nhân trong tin nhắn hay bài làm.",
     "keepTitle": "Những gì được lưu",
-    "keepBody": "Chúng tôi không lưu hình ảnh viết tay hay toàn bộ cuộc trò chuyện trên máy chủ, chỉ lưu một bản tóm tắt ngắn. Cuộc trò chuyện chỉ nằm trên thiết bị này. Bạn có thể tắt bất kỳ lúc nào trong Hồ sơ. OpenAI có thể lưu nội dung được gửi tối đa 30 ngày để kiểm tra việc lạm dụng.",
-    "policy": "Chính sách bảo mật",
+    "keepBody": "Chúng tôi không lưu hình ảnh viết tay hay toàn bộ cuộc trò chuyện trên máy chủ, chỉ lưu phần đầu tin nhắn đầu tiên của bạn. Cuộc trò chuyện chỉ nằm trên thiết bị này. Bạn có thể tắt bất kỳ lúc nào trong Hồ sơ. OpenAI có thể lưu nội dung được gửi tối đa 30 ngày để kiểm tra việc lạm dụng.",
     "agree": "Đồng ý và bật AI",
     "later": "Để sau",
     "on": "AI đang bật",
@@ -987,6 +1015,28 @@
     "turnOffTitle": "Tắt AI?",
     "turnOffBody": "Gia sư và phần phân tích bài làm sẽ ngừng hoạt động. Bài học, gợi ý và lời giải vẫn dùng được.",
     "turnOff": "Tắt"
+  },
+  "aiAge": {
+    "guardian_required": {
+      "title": "Cần phụ huynh hoặc người giám hộ đồng ý",
+      "body": "Nếu bạn dưới {{age}} tuổi, phụ huynh hoặc người giám hộ phải đồng ý trước khi bạn dùng AI. Nhập email của họ, chúng tôi sẽ gửi liên kết."
+    },
+    "guardian_pending": {
+      "title": "Đang chờ phụ huynh hoặc người giám hộ trả lời",
+      "body": "Sau khi họ đồng ý qua liên kết trong email, hãy nhấn “Kiểm tra lại”. Nếu chưa nhận được email, bạn có thể gửi lại."
+    },
+    "guardian_denied": {
+      "title": "Phụ huynh hoặc người giám hộ không đồng ý cho dùng AI",
+      "body": "Bạn vẫn dùng được bài học, gợi ý, lời giải và phần luyện tập."
+    },
+    "too_young": {
+      "title": "Bạn chưa đủ tuổi dùng AI",
+      "body": "Bạn có thể dùng AI khi đủ tuổi theo quy định ở quốc gia của bạn. Bài học, gợi ý, lời giải và phần luyện tập vẫn dùng được."
+    },
+    "unavailable": {
+      "title": "Không kiểm tra được bạn có thể dùng AI hay không",
+      "body": "Hãy kiểm tra kết nối internet và thử lại."
+    }
   },
   "ink": {
     "title": "Viết bài giải",

@@ -1,6 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
-import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -27,10 +26,8 @@ import {
   restorePurchases,
 } from '@/features/subscription/purchases';
 import { track } from '@/lib/analytics';
+import { LegalLink } from '@/features/legal/LegalSheet';
 import { AI_ENABLED } from '@/lib/features';
-
-const PRIVACY_URL = process.env.EXPO_PUBLIC_PRIVACY_URL ?? '';
-const TERMS_URL = process.env.EXPO_PUBLIC_TERMS_URL ?? '';
 
 /** 웹훅이 서버에 반영될 때까지 잠깐 기다린다 (최대 약 10초) */
 async function waitForPremium() {
@@ -242,22 +239,10 @@ export default function PaywallScreen() {
           {t(Platform.OS === 'ios' ? 'paywall.legalIos' : 'paywall.legalAndroid')}
         </Text>
         <View className="flex-row gap-4">
-          {TERMS_URL ? <LegalLink label={t('profile.terms')} url={TERMS_URL} /> : null}
-          {PRIVACY_URL ? <LegalLink label={t('profile.privacy')} url={PRIVACY_URL} /> : null}
+          <LegalLink kind="terms" />
+          <LegalLink kind="privacy" />
         </View>
       </ScrollView>
     </SafeAreaView>
-  );
-}
-
-function LegalLink({ label, url }: { label: string; url: string }) {
-  return (
-    <Pressable
-      accessibilityRole="link"
-      onPress={() => void WebBrowser.openBrowserAsync(url)}
-      className="min-h-touch justify-center"
-    >
-      <Text className="text-sm text-brand underline">{label}</Text>
-    </Pressable>
   );
 }

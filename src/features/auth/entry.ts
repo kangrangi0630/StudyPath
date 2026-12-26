@@ -4,7 +4,7 @@
  */
 
 export type GuardianConsentStatus =
-  'unverified' | 'not_required' | 'pending' | 'granted' | 'denied';
+  'unverified' | 'underage' | 'not_required' | 'pending' | 'granted' | 'denied';
 
 export type EntryState = {
   /** 저장된 세션 확인이 끝났는가 */
@@ -12,11 +12,14 @@ export type EntryState = {
   signedIn: boolean;
   /** 로그인 상태에서 프로필을 아직 못 읽었으면 null */
   consent: GuardianConsentStatus | null;
+  /** 지금 판의 약관·개인정보 처리방침에 동의했는가. 프로필을 못 읽었으면 null */
+  legal: boolean | null;
   /** 온보딩(목표·언어·공부 시간)을 마쳤는가. 프로필을 못 읽었으면 null */
   onboarded: boolean | null;
 };
 
-export type EntryRoute = 'loading' | '/sign-in' | '/age' | '/guardian' | '/onboarding' | '/home';
+export type GateRoute = '/age' | '/underage' | '/consent' | '/guardian';
+export type EntryRoute = 'loading' | '/sign-in' | GateRoute | '/onboarding' | '/home';
 
 /**
  * auth·gate·onboarding·app 중 한 번에 하나만 열린다.
@@ -35,11 +38,30 @@ export function canUseApp(consent: GuardianConsentStatus | null): boolean {
   return consent === 'not_required' || consent === 'granted';
 }
 
-export function getAccess({ initialized, signedIn, consent, onboarded }: EntryState): Access {
-  const allowed = signedIn && canUseApp(consent);
+/** 로그인한 사람이 학습 전에 거칠 화면. 순서: 나이 확인 → 약관 동의 → 보호자 승인. 다 마쳤으면 null */
+export function gateRoute(
+  consent: GuardianConsentStatus | null,
+  legal: boolean | null,
+): GateRoute | null {
+  if (consent === null) return null;
+  if (consent === 'unverified') return '/age';
+  if (consent === 'underage') return '/underage';
+  if (!legal) return '/consent';
+  return canUseApp(consent) ? null : '/guardian';
+}
+
+export function getAccess({
+  initialized,
+  signedIn,
+  consent,
+  legal,
+  onboarded,
+}: EntryState): Access {
+  const gate = signedIn && gateRoute(consent, legal) !== null;
+  const allowed = signedIn && canUseApp(consent) && !gate;
   return {
     auth: initialized && !signedIn,
-    gate: signedIn && consent !== null && !canUseApp(consent),
+    gate,
     onboarding: allowed && onboarded === false,
     app: allowed && onboarded === true,
     study: allowed && onboarded !== null,
@@ -49,17 +71,9 @@ export function getAccess({ initialized, signedIn, consent, onboarded }: EntrySt
 export function resolveEntryRoute(state: EntryState): EntryRoute {
   if (!state.initialized) return 'loading';
   if (!state.signedIn) return '/sign-in';
-  switch (state.consent) {
-    case null:
-      return 'loading';
-    case 'unverified':
-      return '/age';
-    case 'pending':
-    case 'denied':
-      return '/guardian';
-    case 'not_required':
-    case 'granted':
-      if (state.onboarded === null) return 'loading';
-      return state.onboarded ? '/home' : '/onboarding';
-  }
+  if (state.consent === null) return 'loading';
+  const gate = gateRoute(state.consent, state.legal);
+  if (gate) return gate;
+  if (state.onboarded === null) return 'loading';
+  return state.onboarded ? '/home' : '/onboarding';
 }

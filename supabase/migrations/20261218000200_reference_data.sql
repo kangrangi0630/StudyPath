@@ -153,7 +153,9 @@ on conflict (id) do update set label = excluded.label;
 
 -- 보호자 동의 기준 연령 (src/domain/consent.ts). 초안 값: 출시 전 법률 확인 필요
 insert into public.consent_age_rules (country_code, min_age) values
+  ('CN', 14),
   ('KR', 14),
+  ('SG', 13),
   ('US', 13)
 on conflict (country_code) do update set min_age = excluded.min_age;
 

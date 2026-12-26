@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
-  보호자 동의 페이지. 개인정보처리방침과 같은 곳에 정적 파일로 올리고, 그 주소를
-  Supabase secret GUARDIAN_CONSENT_PAGE_URL에 넣는다. 아래 API 값을 실제 프로젝트 주소로 바꾼다.
+  보호자 동의 페이지. `npm run legal:build`가 API 주소를 채워 dist/web/에 만든다. 개인정보처리방침과
+  같은 곳에 올리고, 그 주소를 Supabase secret GUARDIAN_CONSENT_PAGE_URL에 넣는다.
   링크를 여는 것만으로는 결정되지 않는다. 보호자가 버튼을 눌러야 서버에 보낸다.
 -->
 <html lang="en">
@@ -86,6 +86,7 @@
         <li id="collect"></li>
         <li id="delete"></li>
       </ul>
+      <p><a id="policy" href="privacy.html"></a></p>
       <div class="buttons" id="buttons">
         <button class="primary" id="grant" type="button"></button>
         <button id="deny" type="button"></button>
@@ -100,9 +101,9 @@
         en: {
           title: 'Approve your child’s Study On account?',
           intro:
-            'A student entered your email while signing up for Study On, a study app for English-language exams (SAT, ACT, TOEIC, EIKEN) with an AI tutor. Because of their age, they need your approval before they can start studying.',
+            'A student entered your email while signing up for Study On, a study app for English-language exams (SAT, ACT, TOEIC, EIKEN). Because of their age, they need your approval before they can start studying.',
           collect:
-            'We collect email, birth date, country, and study activity. For tutor conversations we keep only a short summary.',
+            'We collect email, birth date, country, and study activity. AI features stay off at this age.',
           delete: 'You can ask us to delete the account at any time.',
           grant: 'I approve',
           deny: 'I do not approve',
@@ -117,9 +118,9 @@
         ko: {
           title: '자녀의 Study On 계정 이용에 동의하시나요?',
           intro:
-            'AI 튜터 시험 학습 앱(SAT, ACT, TOEIC, 영검) Study On에 가입하는 학생이 이 이메일을 보호자 연락처로 입력했습니다. 학생의 나이 때문에 학습을 시작하려면 보호자의 동의가 필요합니다.',
+            '시험 학습 앱(SAT, ACT, TOEIC, 영검) Study On에 가입하는 학생이 이 이메일을 보호자 연락처로 입력했습니다. 학생의 나이 때문에 학습을 시작하려면 보호자의 동의가 필요합니다.',
           collect:
-            '이메일, 생년월일, 거주 국가, 학습 기록을 수집합니다. 튜터 대화는 짧은 요약만 보관합니다.',
+            '이메일, 생년월일, 거주 국가, 학습 기록을 수집합니다. 이 나이에는 AI 기능이 꺼져 있습니다.',
           delete: '언제든 계정 삭제를 요청할 수 있습니다.',
           grant: '동의합니다',
           deny: '동의하지 않습니다',
@@ -134,8 +135,8 @@
         'zh-Hans': {
           title: '是否同意您的孩子使用 Study On 账户？',
           intro:
-            '一名学生在注册 Study On（带 AI 辅导的考试学习应用，支持 SAT、ACT、TOEIC、英检）时填写了您的邮箱。由于其年龄，开始学习前需要您的同意。',
-          collect: '我们收集邮箱、出生日期、所在国家和学习记录。辅导对话只保存简短摘要。',
+            '一名学生在注册 Study On（考试学习应用，支持 SAT、ACT、TOEIC、英检）时填写了您的邮箱。由于其年龄，开始学习前需要您的同意。',
+          collect: '我们收集邮箱、出生日期、所在国家和学习记录。在这个年龄，AI 功能保持关闭。',
           delete: '您可以随时要求删除账户。',
           grant: '我同意',
           deny: '我不同意',
@@ -149,9 +150,9 @@
         ja: {
           title: 'お子さまの Study On アカウントの利用に同意しますか？',
           intro:
-            'AI チューター付き試験対策アプリ（SAT・ACT・TOEIC・英検）Study On に登録した生徒が、このメールアドレスを保護者の連絡先として入力しました。年齢のため、学習を始めるには保護者の同意が必要です。',
+            '試験対策アプリ（SAT・ACT・TOEIC・英検）Study On に登録した生徒が、このメールアドレスを保護者の連絡先として入力しました。年齢のため、学習を始めるには保護者の同意が必要です。',
           collect:
-            'メールアドレス、生年月日、居住国、学習記録を収集します。チューターとの会話は短い要約のみ保存します。',
+            'メールアドレス、生年月日、居住国、学習記録を収集します。この年齢では AI 機能はオフのままです。',
           delete: 'アカウントの削除はいつでも依頼できます。',
           grant: '同意します',
           deny: '同意しません',
@@ -166,9 +167,9 @@
         vi: {
           title: 'Bạn có đồng ý cho con sử dụng tài khoản Study On?',
           intro:
-            'Một học sinh đã nhập email của bạn khi đăng ký Study On, ứng dụng ôn thi (SAT, ACT, TOEIC, EIKEN) có gia sư AI. Do độ tuổi, học sinh cần sự đồng ý của bạn trước khi bắt đầu học.',
+            'Một học sinh đã nhập email của bạn khi đăng ký Study On, ứng dụng ôn thi (SAT, ACT, TOEIC, EIKEN). Do độ tuổi, học sinh cần sự đồng ý của bạn trước khi bắt đầu học.',
           collect:
-            'Chúng tôi thu thập email, ngày sinh, quốc gia và quá trình học. Với các cuộc trò chuyện với gia sư, chúng tôi chỉ lưu một bản tóm tắt ngắn.',
+            'Chúng tôi thu thập email, ngày sinh, quốc gia và quá trình học. Ở độ tuổi này, các tính năng AI luôn tắt.',
           delete: 'Bạn có thể yêu cầu xóa tài khoản bất cứ lúc nào.',
           grant: 'Tôi đồng ý',
           deny: 'Tôi không đồng ý',
@@ -182,16 +183,86 @@
         },
       };
 
+      // 18세 미만 학생의 AI 사용 동의 (메일 링크의 for=ai). 나머지 문구는 위와 같다
+      const AI = {
+        en: {
+          title: 'May your child use AI in Study On?',
+          intro:
+            'A student who uses Study On, an exam study app, wants to use its AI tutor and answer analysis. Students under 18 need a parent or guardian to agree first. The AI is GPT, made by OpenAI in the United States.',
+          collect:
+            'Sent to OpenAI: the question, the student’s answer, the messages and steps they write, a picture of their handwritten work, and a count of their most common mistakes. OpenAI may keep it for up to 30 days to check for misuse.',
+          delete: 'Not sent: name, email, date of birth or country. AI answers can be wrong.',
+          granted: 'Thank you. Your child can now turn on AI in the app.',
+          denied: 'You declined. AI stays off. Your child can still use the rest of the app.',
+        },
+        ko: {
+          title: '자녀가 Study On에서 AI를 써도 될까요?',
+          intro:
+            '시험 학습 앱 Study On을 쓰는 학생이 AI 튜터와 풀이 분석을 쓰려고 합니다. 18세 미만 학생은 보호자가 먼저 동의해야 합니다. AI는 미국 회사 OpenAI의 GPT입니다.',
+          collect:
+            'OpenAI에 보내는 것: 풀고 있는 문제와 학생의 답, 학생이 쓴 말과 풀이, 손으로 쓴 풀이 그림, 자주 하는 실수의 횟수. OpenAI는 오남용을 확인하려고 최대 30일 보관할 수 있습니다.',
+          delete: '보내지 않는 것: 이름, 이메일, 생년월일, 국가. AI의 답은 틀릴 수 있습니다.',
+          granted: '감사합니다. 이제 자녀가 앱에서 AI를 켤 수 있습니다.',
+          denied: '거절했습니다. AI는 꺼진 채로 두며, 앱의 다른 기능은 그대로 쓸 수 있습니다.',
+        },
+        'zh-Hans': {
+          title: '您的孩子可以在 Study On 中使用 AI 吗？',
+          intro:
+            '一名使用考试学习应用 Study On 的学生希望使用 AI 导师和解题分析。未满 18 岁的学生需要先获得家长或监护人的同意。该 AI 是美国公司 OpenAI 的 GPT。',
+          collect:
+            '发送给 OpenAI 的内容：题目、学生的答案、学生写的消息和解题步骤、手写解题过程的图片，以及常犯错误的次数。OpenAI 可能会保留最多 30 天，用于检查滥用行为。',
+          delete: '不发送的内容：姓名、邮箱、出生日期和国家。AI 的回答可能有误。',
+          granted: '谢谢。您的孩子现在可以在应用中开启 AI。',
+          denied: '您已拒绝。AI 将保持关闭，应用的其他功能仍可使用。',
+        },
+        ja: {
+          title: 'お子さまが Study On で AI を使ってもよいですか？',
+          intro:
+            '試験対策アプリ Study On を使っている生徒が、AI チューターと解答分析の利用を希望しています。18 歳未満の生徒は、先に保護者の同意が必要です。AI はアメリカの企業 OpenAI の GPT です。',
+          collect:
+            'OpenAI に送信する内容：解いている問題と生徒の答え、生徒が書いたメッセージや解き方、手書きの解答の画像、よくするミスの回数。OpenAI は不正利用の確認のため、最長 30 日間保管することがあります。',
+          delete:
+            '送信しない内容：名前、メールアドレス、生年月日、国。AI の答えは間違っていることがあります。',
+          granted: 'ありがとうございます。お子さまはアプリで AI をオンにできます。',
+          denied: '拒否しました。AI はオフのままです。アプリの他の機能はそのまま使えます。',
+        },
+        vi: {
+          title: 'Con bạn có được dùng AI trong Study On không?',
+          intro:
+            'Một học sinh đang dùng Study On, ứng dụng ôn thi, muốn dùng gia sư AI và phần phân tích bài làm. Học sinh dưới 18 tuổi cần được phụ huynh hoặc người giám hộ đồng ý trước. AI này là GPT của OpenAI, một công ty tại Hoa Kỳ.',
+          collect:
+            'Gửi cho OpenAI: câu hỏi, đáp án của học sinh, tin nhắn và các bước giải học sinh viết, hình ảnh bài làm viết tay, và số lần mắc những lỗi thường gặp. OpenAI có thể lưu tối đa 30 ngày để kiểm tra việc lạm dụng.',
+          delete: 'Không gửi: tên, email, ngày sinh hay quốc gia. Câu trả lời của AI có thể sai.',
+          granted: 'Cảm ơn bạn. Con bạn có thể bật AI trong ứng dụng.',
+          denied: 'Bạn đã từ chối. AI vẫn tắt. Con bạn vẫn dùng được các phần khác của ứng dụng.',
+        },
+      };
+      const POLICY = {
+        en: 'Privacy Policy',
+        ko: '개인정보 처리방침',
+        'zh-Hans': '隐私政策（英文）',
+        ja: 'プライバシーポリシー（英語）',
+        vi: 'Chính sách bảo mật (tiếng Anh)',
+      };
+
       const params = new URLSearchParams(location.search);
       const token = params.get('token') || '';
       const lang = T[params.get('lang')] ? params.get('lang') : 'en';
-      const t = T[lang];
+      const purpose = params.get('for') === 'ai' ? 'ai' : 'account';
+      const t = purpose === 'ai' ? { ...T[lang], ...AI[lang] } : T[lang];
       document.documentElement.lang = lang;
       for (const id of ['title', 'intro', 'collect', 'delete', 'grant', 'deny', 'notice']) {
         document.getElementById(id).textContent = t[id];
       }
+      const policy = document.getElementById('policy');
+      policy.textContent = POLICY[lang];
+      policy.href = 'privacy.html#' + (lang === 'ko' ? 'ko' : 'en');
       // 주소창·기록에 토큰을 남기지 않는다
-      history.replaceState(null, '', location.pathname + '?lang=' + encodeURIComponent(lang));
+      history.replaceState(
+        null,
+        '',
+        location.pathname + '?lang=' + encodeURIComponent(lang) + '&for=' + purpose,
+      );
 
       const status = document.getElementById('status');
       const buttons = document.getElementById('buttons');

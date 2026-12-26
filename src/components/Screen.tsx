@@ -43,6 +43,8 @@ export function Screen({
               : 'max-w-3xl px-5'
         }`}
         refreshControl={refreshControl}
+        // 이 안에서 띄운 시트의 버튼도 자판이 열린 채 한 번에 눌리게 한다 (Modal도 이 스크롤의 자식이다)
+        keyboardShouldPersistTaps="handled"
       >
         <View className="flex-row items-end justify-between gap-3 pb-1">
           <View className="flex-1 gap-1">

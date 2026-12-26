@@ -134,6 +134,24 @@ EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321 npx expo start --port 8090
 
 연령 확인과 보호자 동의는 로그인 방법과 상관없이 모든 새 계정에 적용됩니다.
 
+## 사용 연령과 동의
+
+규칙의 원본은 `src/domain/consent.ts`이고 서버(`set_age_info`, `ai_access_of`)가 최종 판정합니다.
+법률 검토를 받은 값이 아니므로 출시 전에 확인이 필요합니다.
+
+| 나이                                                            | 앱                                               | AI                                           |
+| --------------------------------------------------------------- | ------------------------------------------------ | -------------------------------------------- |
+| 만 13세 미만                                                    | 쓸 수 없음. 생년월일을 저장하지 않고 계정을 지움 | 쓸 수 없음                                   |
+| 13세 이상, 나라별 동의 연령 미만 (KR·CN 14, US·SG 13, 그 외 16) | 보호자가 이메일로 승인                           | 쓸 수 없음 (OpenAI 데이터 미보관 승인 전)    |
+| 동의 연령 이상, 18세 미만                                       | 바로 사용                                        | 보호자가 이메일로 AI 사용에 동의 + 본인 동의 |
+| 18세 이상                                                       | 바로 사용                                        | 본인 동의                                    |
+
+- 가입 순서: 로그인 → 나이 → 약관·개인정보 동의 → (필요하면) 보호자 승인. 동의한 판과 시각은 `legal_consents`에 남습니다.
+- 약관과 개인정보 처리방침의 원본은 `src/features/legal/content.ts` 하나입니다. 앱 안에서 바로 보이고,
+  `npm run legal:build`가 웹에 올릴 폴더 `dist/web/`(홈, 두 문서, 보호자 동의 페이지)를 만듭니다.
+- 다시 동의받아야 하는 변경이면 같은 파일의 `LEGAL_VERSION`을 바꿉니다.
+- 배포 순서: 마이그레이션 → 함수 → 앱 빌드. 앱이 먼저 나가면 새 서버 함수를 찾지 못해 로그인 뒤에 멈춥니다.
+
 ## 서버 함수 (Supabase Edge Functions)
 
 | 함수                    | 역할                                                                                      |
@@ -217,14 +235,14 @@ Sentry 소스맵 업로드가 필요하면 `@sentry/react-native` 설정 플러�
 - [ ] Apple Developer Program(유료) 가입, `app.json`의 `bundleIdentifier`/`package` 확정, Apple 로그인 사용 설정
 - [ ] App Store Connect / Google Play Console 앱 생성, 구독 상품 3종(월간·3개월·연간)과 국가별 가격
 - [ ] RevenueCat: 상품 연결, `premium` entitlement, 오퍼링, 웹훅(URL: `.../functions/v1/revenuecat-webhook`, Authorization 헤더 = `REVENUECAT_WEBHOOK_SECRET`)
-- [ ] `.env`/EAS: RevenueCat 키, Sentry DSN, PostHog 키, 개인정보처리방침·이용약관 URL, 고객지원 이메일
+- [ ] `.env`/EAS: RevenueCat 키, Sentry DSN, PostHog 키(둘 다 켜기 전에 개인정보 처리방침에 추가), 운영자 정보
 - [ ] Supabase secrets: `OPENAI_API_KEY`, `REVENUECAT_WEBHOOK_SECRET`, `POOL_CRON_SECRET`
-- [ ] OpenAI: 13세 미만이나 디지털 동의 연령 미만 학생의 데이터는 데이터 미보관(zero data retention) 승인 전에는 보낼 수 없음. 승인을 받거나 그 학생에게 AI를 끄기
-- [ ] 보호자 동의: `docs/web/guardian-consent.html`의 `API`를 실제 주소로 바꿔 개인정보처리방침과 같은 곳에 게시, Resend 키·발신 주소·페이지 URL을 secrets에
-- [ ] `docs/legal/*.md`의 `[[…]]` 자리(운영 주체, 주소, 고객지원 이메일, 준거법) 채우고 법률 검토
+- [ ] OpenAI: 동의 연령 미만 학생은 AI가 꺼져 있음. 켜려면 데이터 미보관(zero data retention) 승인을 먼저 받기
+- [ ] 보호자 동의: `npm run legal:build`로 만든 `dist/web/`을 게시하고, Resend 키·발신 주소·페이지 URL을 secrets에 넣은 뒤 `guardian-consent` 배포
+- [ ] 운영자 이름·주소·이메일을 `.env`/EAS에 넣고, `src/features/legal/content.ts` 법률 검토
 - [ ] 공용 독해 풀 예약 실행 등록 (위 SQL), 출시 전에 한 번 수동 실행해 풀을 미리 채우기
 - [ ] Resend 도메인 인증 (모든 이메일로 로그인 코드 발송), Google/Apple 로그인 설정
-- [ ] 개인정보처리방침·이용약관 게시 (미성년자, AI 처리, 대화 요약 보관, 삭제 방법 포함)
+- [ ] `dist/web/` 주소를 스토어와 Google Auth Platform › Branding에 등록
 - [ ] App Store 개인정보 라벨 / Google 데이터 보안 양식, 연령 등급, 계정 삭제 안내
 - [ ] 문제 은행: 영역별 약 100문항 (도메인 × 난이도마다 4~5개), 영어 해설 사람 검수
 - [ ] 5개 언어 번역 검수, 스토어 문구에 "공식 제휴 아님" 표기

@@ -16,7 +16,7 @@ import {
   readJson,
   UUID_RE,
 } from '../_shared/http.ts';
-import { adminClient, hasStudyAccess, requireUser } from '../_shared/supabase.ts';
+import { adminClient, hasStudyAccess, mayUseAi, requireUser } from '../_shared/supabase.ts';
 
 type Translated = { text: string; reviewed: boolean };
 
@@ -55,6 +55,7 @@ Deno.serve(async (req) => {
   };
   if (translated) return json({ translated, cached: true });
   if (!aiConfigured()) return error('ai_unavailable', 503);
+  if (!(await mayUseAi(admin, user.id))) return error('ai_unavailable', 503);
 
   const { data: q } = await admin
     .from('questions')

@@ -5,7 +5,8 @@
 //  * 로그인: 아무 이메일 + 코드 000000
 //  * DEV_BACKEND_FAKE_AI=1: 튜터·풀이 분석 함수를 실제로 실행하고 AI 답만 정해 둔 글로 바꾼다
 //  * AI 함수: 부르면 기록하고 503 (AI 키가 없는 상태를 재현). GET /_calls 로 확인
-//  * generate-similar: Deno로 실제 함수를 실행한다
+//  * generate-similar, delete-account, guardian-consent: Deno로 실제 함수를 실행한다
+//  * 보호자 메일은 보내지 않고 모아 둔다. GET /_mail 로 보고, 링크는 /guardian-consent.html 로 열린다
 // 앱 쪽은 README의 '로컬 점검 서버'를 본다. 127.0.0.1에서만 듣는다.
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -27,9 +28,12 @@ const SERVICE_KEY = 'dev-service-role';
 /** DEV_BACKEND_FAKE_AI=1 이면 튜터·풀이 분석도 Deno로 돌리고, AI 답은 fake-ai.mjs의 정해 둔 글을 쓴다 */
 const FAKE_AI = process.env.DEV_BACKEND_FAKE_AI === '1';
 const REAL_FUNCTIONS = new Map(
-  ['generate-similar', ...(FAKE_AI ? ['tutor-chat', 'check-reasoning', 'explain-choice'] : [])].map(
-    (name, i) => [name, PORT + 1 + i],
-  ),
+  [
+    'generate-similar',
+    'delete-account',
+    'guardian-consent',
+    ...(FAKE_AI ? ['tutor-chat', 'check-reasoning', 'explain-choice'] : []),
+  ].map((name, i) => [name, PORT + 1 + i]),
 );
 
 const dataDir = process.argv[2];
@@ -336,12 +340,20 @@ async function auth(url, body, who) {
     if (!who.sub) return { status: 401, rows: { msg: 'no user' } };
     return { status: 200, rows: userObject(who.sub, who.email) };
   }
+  if (path.startsWith('admin/users/') && who.role === 'service_role') {
+    await withRole({ role: 'postgres' }, () =>
+      db.query('delete from auth.users where id = $1', [path.slice('admin/users/'.length)]),
+    );
+    return { status: 200, rows: {} };
+  }
   if (path === 'logout') return { status: 204, rows: null };
   return { status: 404, rows: { msg: `dev backend: no ${path}` } };
 }
 
 // ── 서버 함수 ─────────────────────────────────────────────────────
 const calls = [];
+/** 보내지 않고 모아 둔 메일 */
+const mails = [];
 if (!process.env.DEV_BACKEND_NO_DENO) {
   const dir = join(ROOT, 'supabase', 'functions');
   const children = [...REAL_FUNCTIONS].map(([name, port]) => {
@@ -365,6 +377,10 @@ if (!process.env.DEV_BACKEND_NO_DENO) {
           SUPABASE_URL: `http://127.0.0.1:${PORT}`,
           SUPABASE_SERVICE_ROLE_KEY: SERVICE_KEY,
           SUPABASE_ANON_KEY: 'dev-anon',
+          RESEND_API_KEY: 'dev-fake',
+          RESEND_BASE_URL: `http://127.0.0.1:${PORT}`,
+          GUARDIAN_FROM_EMAIL: 'dev@example.test',
+          GUARDIAN_CONSENT_PAGE_URL: `http://127.0.0.1:${PORT}/guardian-consent.html`,
           // 진짜 AI로는 절대 나가지 않는다: 주소가 이 서버다
           ...(FAKE_AI
             ? { OPENAI_API_KEY: 'dev-fake', OPENAI_BASE_URL: `http://127.0.0.1:${PORT}/v1` }
@@ -411,6 +427,12 @@ createServer(async (req, res) => {
   };
   if (req.method === 'OPTIONS') return send(200, null);
   if (url.pathname === '/_calls') return send(200, calls);
+  if (url.pathname === '/_mail') return send(200, mails);
+  if (url.pathname === '/guardian-consent.html') {
+    const page = readFileSync(join(ROOT, 'docs/web/guardian-consent.html'), 'utf8');
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    return res.end(page.replace('https://<project-ref>.supabase.co', `http://127.0.0.1:${PORT}`));
+  }
   if (url.pathname === '/_offline') {
     offline = url.searchParams.get('on') === '1';
     return send(200, { offline });
@@ -421,6 +443,7 @@ createServer(async (req, res) => {
     for await (const chunk of req) raw += chunk;
     const body = raw ? JSON.parse(raw) : null;
     const who = claimsOf(req);
+    if (url.pathname === '/emails') return (mails.push(body), send(200, { id: 'dev' }));
     if (FAKE_AI && url.pathname === '/v1/responses') return await fakeAi(body, res);
     let out;
     if (url.pathname.startsWith('/auth/v1/')) out = await auth(url, body, who);

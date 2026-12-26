@@ -81,7 +81,8 @@
     "format:check": "prettier --check .",
     "test:db": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test supabase/tests/",
     "db:build": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-sql.mjs",
-    "db:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-sql.mjs --check"
+    "db:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-sql.mjs --check",
+    "legal:build": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-legal.mjs"
   },
   "private": true,
   "jest": {

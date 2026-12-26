@@ -19,7 +19,7 @@ test('생성된 SQL이 TS 원본과 같다 (다르면 npm run db:build)', () => 
 
 test('SQL의 동의 기준 연령이 TS consentAgeFor와 같다', async () => {
   const db = await createDb();
-  for (const country of ['KR', 'US', 'JP', 'VN', 'cn', 'ZZ']) {
+  for (const country of ['KR', 'US', 'JP', 'VN', 'cn', 'SG', 'ZZ']) {
     const { rows } = await db.query('select public.guardian_consent_min_age($1) as age', [country]);
     assert.equal(rows[0].age, consentAgeFor(country), country);
   }
