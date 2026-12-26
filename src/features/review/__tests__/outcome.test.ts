@@ -8,7 +8,12 @@ jest.mock('@/lib/supabase', () => ({
     from: () => ({
       update: (values: unknown) => {
         mockUpdate(values);
-        return { eq: async () => ({ error: null }) };
+        // .eq(…).eq(…).gte(…) 어디서 끝나도 기다릴 수 있다
+        const query = Object.assign(Promise.resolve({ error: null }), {
+          eq: () => query,
+          gte: () => query,
+        });
+        return query;
       },
       upsert: async (values: unknown) => {
         mockUpsert(values);

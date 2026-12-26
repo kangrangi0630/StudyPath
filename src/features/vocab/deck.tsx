@@ -12,7 +12,7 @@ import { useExam, useStudyLanguage } from '@/features/study/api';
 import { addDeckWords, useVocabCards } from '@/features/vocab/api';
 
 /** 뜻이 준비된 언어 */
-const DECK_LANGUAGES = ['ko'];
+const DECK_LANGUAGES = ['ko', 'ja', 'en'];
 
 /** 시험별 필수 단어 덱. 준비된 시험·언어가 아니면 null */
 function useWordDeck() {

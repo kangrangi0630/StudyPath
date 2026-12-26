@@ -2,10 +2,11 @@ import { listSkills } from '@exam-content/index';
 import { TWIN_SKILL_IDS } from '@exam-content/twin-skills';
 import { useQuery } from '@tanstack/react-query';
 
-import { localDate } from '@/domain/dates';
+import { daysBetween, localDate } from '@/domain/dates';
 import { buildStudyPlan, mockDue, type StudyPlan } from '@/domain/planner';
 import { scoreShares } from '@/domain/priority';
 import { currentEstimate } from '@/domain/progress';
+import { studyPace } from '@/domain/studyPace';
 import { useAuthStore } from '@/features/auth/store';
 import { useProfile } from '@/features/profile/api';
 import { dueRows, useReviewQueue } from '@/features/review/api';
@@ -49,6 +50,15 @@ export function useStudyPlan() {
           const lastPractised = new Map(before.map((r) => [r.item.skillId, r.date]));
           const withUnseen = new Set(pool.filter((q) => !seen.has(q.id)).map((q) => q.skillId));
           const shares = scoreShares(exam.sections);
+          // 연습에서 새 문제로 다룬 마지막 날 (모의고사에 한 문제 나온 것은 연습한 것이 아니다)
+          const skillOf = new Map(progress.allQuestions?.map((q) => [q.id, q.skillId]));
+          const drilled = new Map<string, string>();
+          for (const a of attempts.data) {
+            const skill = skillOf.get(a.question_id);
+            const date = localDate(new Date(a.created_at));
+            if (skill && a.context === 'practice' && date < today) drilled.set(skill, date);
+          }
+          const startedOn = before[0]?.date ?? today;
           return buildStudyPlan({
             today,
             testDate: profile.data!.test_date,
@@ -60,8 +70,20 @@ export function useStudyPlan() {
               mastery: mastery.get(p.skill.id),
               weight: shares.get(p.skill.id),
               lastPractised: lastPractised.get(p.skill.id),
+              idleDays: daysBetween(drilled.get(p.skill.id) ?? startedOn, today),
               exhausted: !TWIN_SKILL_IDS.has(p.skill.id) && !withUnseen.has(p.skill.id),
             })),
+            pace: studyPace(
+              attempts.data
+                .filter((a) => a.context === 'practice' || a.context === 'review')
+                .filter((a) => localDate(new Date(a.created_at)) < today)
+                .map((a) => ({
+                  questionId: a.question_id,
+                  at: Date.parse(a.created_at),
+                  spentMs: a.time_spent_ms,
+                  review: a.context === 'review',
+                })),
+            ),
             dueReviewQuestions: dueRows(review.data, today).length,
             dueVocabCards: (vocab.data ?? []).filter((c) => c.due_on <= today).length,
             remainingNewQuestions: remainingNewQuestions(usage.data),
@@ -116,4 +138,17 @@ export function useStudyPlan() {
     isLoading: !ready && !(profile.isError || progress.isError || review.isError || usage.isError),
     isError: profile.isError || progress.isError || review.isError || usage.isError,
   };
+}
+
+/**
+ * 오늘 몫의 복습. 밀린 것을 한꺼번에 보여 주지 않고, 하루 공부 시간에 맞춘 만큼만 센다.
+ * waiting: 오늘 몫을 뺀 나머지 (다음 날들로 나누어 나온다)
+ */
+export function useTodayReview() {
+  const { plan } = useStudyPlan();
+  const review = useReviewQueue();
+  const due = dueRows(review.data).length;
+  // 계획을 아직 못 만들었으면 (느린 연결) 있는 그대로 센다
+  const count = plan ? Math.min(due, plan.today.reviewQuestions) : due;
+  return { count, waiting: due - count };
 }

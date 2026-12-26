@@ -281,7 +281,16 @@
     "nextNewBody": "从你最薄弱的技能中挑选的新题目。",
     "nextVocabBody": "你之前保存的词汇，今天需要复习了。",
     "mockToday": "今天做一次模拟考试",
-    "approx": "近似值"
+    "approx": "近似值",
+    "changeMeasuring": "还在了解你的水平",
+    "changeMeasuringNote": "{{count}} 天后，我们就能告诉你分数是否真的提高了。",
+    "changeUp": "预估分数提高了 {{points}} 分",
+    "changeDown": "预估分数下降了 {{points}} 分",
+    "changeNote": "与最初 4 周时的 {{baseline}} 分相比，变化大于误差（±{{margin}} 分）。",
+    "changeUnclear": "暂时没有明显变化",
+    "changeUnclearNote": "与最初 4 周相比，差距在误差（±{{margin}} 分）以内。练习越多，结果越准确。",
+    "timedScore": "计时模考 {{low}}–{{high}}",
+    "timedScoreNote": "{{date}} · 这是按真实考试时间得到的分数，可能与预估分数不同。"
   },
   "limits": {
     "questionsTitle": "今天的免费题目已用完",
@@ -402,7 +411,7 @@
     "tabMisconceptions": "按错误类型",
     "tabVocab": "单词本",
     "dueTitle": "待复习 {{count}} 题",
-    "howItWorks": "答错的题会在 1、3、7、14、30 天后再次出现。再次答错则重新开始。",
+    "howItWorks": "答错的题会在 1、3、7 天后再次出现。连续答对三次就毕业，答错则重新开始。",
     "startToday": "开始今日复习",
     "nothingDue": "现在没有需要复习的题目。",
     "upcoming": "已安排 {{count}} 题 · 下次 {{date}}",
@@ -423,7 +432,10 @@
     "vocabNone": "今天没有需要复习的单词",
     "bySkillTitle": "按技能看错题",
     "bySkillBody": "你的复习列表中的问题，按技能分类。点击一个技能，可以只重新做这些题目。",
-    "bySkillDue": "今天复习 {{count}} 题"
+    "bySkillDue": "今天复习 {{count}} 题",
+    "waiting": "其余的题会分到接下来几天，今天完成这些就好。",
+    "todayDone": "今天的复习完成了",
+    "moreNow": "再复习 {{count}} 题"
   },
   "tutor": {
     "subtitle": "学习上的问题都可以问",
@@ -556,7 +568,7 @@
     "f2Title": "精准找到你的薄弱点",
     "f2Body": "每做一道题，技能图和今日计划都会更新。",
     "f3Title": "错题在遗忘前再出现",
-    "f3Body": "错题和单词会在 1·3·7·14·30 天后回来。"
+    "f3Body": "错题会在 1·3·7 天后回来，单词会一直复习到 30 天后。"
   },
   "reason": {
     "open": "检查我的解题思路",
@@ -685,7 +697,10 @@
     "breakEnd": "继续考试",
     "studyNext": "接下来学什么",
     "studyNextBody": "这是你在本次考试中错得最多的题型。点按即可阅读要点并练习。",
-    "byDomain": "各领域结果"
+    "byDomain": "各领域结果",
+    "mixName": "全新组合",
+    "mixTag": "优先选没见过的题",
+    "mixNote": "准备好的试卷你都做过了。这套会先选你没见过的题，不够时用以前做过的题补上，所以有几题可能会眼熟。"
   },
   "tools": {
     "calculatorTitle": "计算器",

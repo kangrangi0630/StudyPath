@@ -3,13 +3,12 @@ import { useTranslation } from 'react-i18next';
 
 import { colors } from '@/components/theme';
 import { useReminderSync } from '@/features/engagement/reminders';
-import { dueRows, useReviewQueue } from '@/features/review/api';
+import { useTodayReview } from '@/features/plan/api';
 import { AI_ENABLED } from '@/lib/features';
 
 export default function TabsLayout() {
   const { t } = useTranslation();
-  const review = useReviewQueue();
-  const due = dueRows(review.data).length;
+  const { count: due } = useTodayReview();
   useReminderSync();
   return (
     <NativeTabs sidebarAdaptable tintColor={colors.brand} badgeBackgroundColor={colors.streak}>

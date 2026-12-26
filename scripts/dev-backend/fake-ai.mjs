@@ -8,6 +8,14 @@ function answer(body) {
   const content = body.input.at(-1).content;
   const text = typeof content === 'string' ? content : content.map((b) => b.text ?? '').join('');
   const tag = props.misconception_id?.enum?.[0] ?? 'none';
+  if (props.items) {
+    // 읽기 도움 옮기기: 개수와 빈칸만 맞춘 글
+    const items = text.split('\n').map((line) => {
+      const ko = line.split('| KO: ')[1] ?? '';
+      return `[点検用] 訳文${' ______'.repeat(ko.split('______').length - 1)}`;
+    });
+    return JSON.stringify({ items });
+  }
   if (props.steps) {
     return JSON.stringify({
       verdict: 'flawed',

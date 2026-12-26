@@ -17,6 +17,7 @@ import { useLatestDiagnostic, useOpenDiagnostic } from '@/features/diagnostic/ap
 import { useWeeklyReport } from '@/features/engagement/api';
 import { NewBadgeCard } from '@/features/engagement/components';
 import { OutboxCard } from '@/features/offline/OutboxCard';
+import { useMockHistory } from '@/features/mock/api';
 import { useMockPool } from '@/features/mock/pool';
 import { useStudyPlan } from '@/features/plan/api';
 import { todayHref } from '@/features/plan/start';
@@ -78,7 +79,10 @@ export default function HomeScreen() {
         <Appear index={0}>{latest.data === null ? <DiagnosticCard /> : <TodayCard />}</Appear>
         <NewBadgeCard />
         <Appear index={1}>
-          <Metrics />
+          <View className="gap-3">
+            <Metrics />
+            <ScoreEvidence />
+          </View>
         </Appear>
         <Appear index={2}>
           <CoachLine />
@@ -376,6 +380,86 @@ type Metric = {
   note: string;
   onPress?: () => void;
 };
+
+/**
+ * 예상 점수가 정말 달라졌는지 (첫 4주와 비교해 오차보다 클 때만 말한다),
+ * 그리고 시간을 재고 본 모의고사 점수. 둘은 재는 방법이 달라 따로 보여 준다.
+ */
+function ScoreEvidence() {
+  const { t, i18n } = useTranslation();
+  const router = useRouter();
+  const exam = useExam();
+  const change = useProgress().data?.change;
+  const mock = useMockHistory(exam.id).data?.[0];
+  if (!change) return null;
+  const points = change.status === 'measuring' ? 0 : Math.abs(change.change);
+  const [title, note, tint] =
+    change.status === 'measuring'
+      ? [
+          t('home.changeMeasuring'),
+          t('home.changeMeasuringNote', { count: change.daysLeft }),
+          colors.muted,
+        ]
+      : change.status === 'unclear'
+        ? [
+            t('home.changeUnclear'),
+            t('home.changeUnclearNote', { margin: change.margin }),
+            colors.muted,
+          ]
+        : [
+            t(change.status === 'up' ? 'home.changeUp' : 'home.changeDown', { points }),
+            t('home.changeNote', { baseline: change.baseline, margin: change.margin }),
+            change.status === 'up' ? colors.success : colors.warning,
+          ];
+  return (
+    <View className={`${card} gap-3 p-5`}>
+      <EvidenceRow icon="chart" tint={tint} title={title} note={note} />
+      {mock ? (
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push({ pathname: '/mock/result', params: { id: mock.id } })}
+          className="min-h-touch border-t border-neutral-100 pt-3 active:opacity-70 dark:border-neutral-800"
+        >
+          <EvidenceRow
+            icon="timer"
+            tint={colors.brand}
+            title={t('home.timedScore', {
+              low: mock.result.total.low,
+              high: mock.result.total.high,
+            })}
+            note={t('home.timedScoreNote', {
+              date: new Date(mock.completedAt).toLocaleDateString(i18n.language),
+            })}
+          />
+        </Pressable>
+      ) : null}
+    </View>
+  );
+}
+
+function EvidenceRow({
+  icon,
+  tint,
+  title,
+  note,
+}: {
+  icon: IconName;
+  tint: string;
+  title: string;
+  note: string;
+}) {
+  return (
+    <View className="flex-row gap-3">
+      <View className="pt-1">
+        <Icon name={icon} size={16} color={tint} />
+      </View>
+      <View className="flex-1 gap-0.5">
+        <Text className="text-base font-bold text-ink dark:text-white">{title}</Text>
+        <Text className="text-sm leading-5 text-neutral-500 dark:text-neutral-400">{note}</Text>
+      </View>
+    </View>
+  );
+}
 
 /** 숫자 세 개: 예상 점수 · 연속 학습 · 이번 주. 크고 단순하게 */
 function Metrics() {

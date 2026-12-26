@@ -187,6 +187,31 @@ export function useGenerateQuestion() {
   });
 }
 
+/**
+ * 읽기 도움이 학생의 언어로 아직 없으면 서버에 만들어 달라고 한다. 문제 + 언어마다 한 번이고 모두가 함께 쓴다.
+ * 만들어지면 useReadingGuide를 다시 읽는다. 실패하면 조용히 넘어간다 (읽기 도움 버튼이 안 보일 뿐이다).
+ */
+export function useMakeReadingGuide(questionId: string, language: string, missing: boolean) {
+  const queryClient = useQueryClient();
+  const { granted } = useAiConsent();
+  useQuery({
+    queryKey: ['reading-guide-made', questionId, language],
+    enabled: granted && missing && language !== 'en' && language !== 'ko',
+    staleTime: Infinity,
+    retry: false,
+    queryFn: async () => {
+      const { ready } = await invoke<{ ready: boolean }>('reading-guide', {
+        question_id: questionId,
+        language,
+      });
+      if (ready) {
+        await queryClient.invalidateQueries({ queryKey: ['reading-guide', questionId, language] });
+      }
+      return ready;
+    },
+  });
+}
+
 export type PassageGuide = {
   /** 'math': 수학 문장제 읽기 도움 (풀이 없음, 답하기 전에도 열림) */
   kind?: 'passage' | 'math';

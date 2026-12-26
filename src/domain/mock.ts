@@ -102,9 +102,12 @@ export function assembleModule<T extends DiagnosticItem>(
   {
     exclude = new Set<string>(),
     seen = new Set<string>(),
+    familiarity = () => 0,
   }: {
     exclude?: ReadonlySet<string>;
     seen?: ReadonlySet<string>;
+    /** 얼마나 기억할 문제인가. 난이도가 이만큼 어긋난 것으로 치고 뒤로 미룬다 (freshness 참고) */
+    familiarity?: (id: string) => number;
   } = {},
 ): T[] {
   const candidates = pool.filter((q) => q.sectionId === sectionId && !exclude.has(q.id));
@@ -117,7 +120,7 @@ export function assembleModule<T extends DiagnosticItem>(
   for (let slot = 0; picked.length < size; slot += 1) {
     const target = targets[slot % targets.length];
     const rank = (q: T) => [
-      Math.abs(q.difficulty - target),
+      Math.abs(q.difficulty - target) + familiarity(q.id),
       seen.has(q.id) ? 1 : 0,
       domainCount.get(q.domainId) ?? 0,
       skillCount.get(q.skillId) ?? 0,

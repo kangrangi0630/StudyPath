@@ -5,7 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { Platform } from 'react-native';
 
 import { planReminders } from '@/domain/reminders';
-import { dueRows, useReviewQueue } from '@/features/review/api';
+import { useTodayReview } from '@/features/plan/api';
+import { useReviewQueue } from '@/features/review/api';
 import { useStreak } from '@/features/study/api';
 
 import { useEngagementStore } from './store';
@@ -45,7 +46,7 @@ export function useReminderSync() {
   const reminder = useEngagementStore((s) => s.reminder);
   const streak = useStreak();
   const queue = useReviewQueue();
-  const due = dueRows(queue.data).length;
+  const { count: due } = useTodayReview();
   const studiedToday = streak.data?.activeToday ?? false;
   const current = streak.data?.current ?? 0;
   const ready = Boolean(streak.data) && Boolean(queue.data);

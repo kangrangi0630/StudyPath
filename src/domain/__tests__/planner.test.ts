@@ -72,7 +72,44 @@ describe('prioritizeSkills: 배점·휴식·바닥난 문제', () => {
   });
 });
 
+describe('prioritizeSkills: 오래 안 나온 스킬', () => {
+  const s = (skillId: string, extra: object = {}) => ({
+    skillId,
+    domainId: 'd',
+    sectionId: 'x',
+    mastery: 0.3,
+    weight: 80,
+    idleDays: 3,
+    ...extra,
+  });
+  const small = { mastery: 0.8, weight: 5 };
+
+  it('6주 넘게 안 나왔으면 점수 몫이 작아도 맨 앞으로', () => {
+    const list = (idleDays: number, extra = {}) => [
+      s('big'),
+      s('old', { ...small, idleDays, ...extra }),
+    ];
+    const first = (skills: ReturnType<typeof list>, phase: 'practice' | 'final' = 'practice') =>
+      prioritizeSkills(skills, phase, '2026-12-29')[0];
+    expect(first(list(42))).toBe('old');
+    expect(first(list(41))).toBe('big');
+    // 낼 문제가 없거나 시험 직전이면 당기지 않는다
+    expect(first(list(42, { exhausted: true }))).toBe('big');
+    expect(first(list(42), 'final')).toBe('big');
+  });
+});
+
 describe('buildStudyPlan', () => {
+  it('학생이 느리면 문제 수를 줄이고, 시간은 그대로 맞춘다', () => {
+    const plan = buildStudyPlan({
+      ...base,
+      dueReviewQuestions: 40,
+      pace: { newQuestion: 3, reviewQuestion: 2.5 },
+    });
+    expect(plan.today).toMatchObject({ reviewQuestions: 6, newQuestions: 5, estimatedMinutes: 30 });
+    expect(plan.week[1].newQuestions).toBe(10);
+  });
+
   it('오늘 이미 푼 만큼 오늘의 세트에서 뺀다', () => {
     const part = buildStudyPlan({ ...base, doneToday: { newQuestions: 6, reviewQuestions: 0 } });
     expect(part.today.newQuestions).toBe(9);

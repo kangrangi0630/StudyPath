@@ -32,7 +32,7 @@ const REAL_FUNCTIONS = new Map(
     'generate-similar',
     'delete-account',
     'guardian-consent',
-    ...(FAKE_AI ? ['tutor-chat', 'check-reasoning', 'explain-choice'] : []),
+    ...(FAKE_AI ? ['tutor-chat', 'check-reasoning', 'explain-choice', 'reading-guide'] : []),
   ].map((name, i) => [name, PORT + 1 + i]),
 );
 

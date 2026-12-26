@@ -281,7 +281,16 @@
     "nextNewBody": "Những câu hỏi mới được chọn từ kỹ năng yếu nhất của bạn.",
     "nextVocabBody": "Những từ bạn đã lưu lại, cần ôn tập hôm nay.",
     "mockToday": "Hôm nay làm bài thi thử",
-    "approx": "Gần đúng"
+    "approx": "Gần đúng",
+    "changeMeasuring": "Vẫn đang đo trình độ của bạn",
+    "changeMeasuringNote": "Sau {{count}} ngày nữa, chúng tôi có thể cho biết điểm của bạn có thật sự thay đổi hay không.",
+    "changeUp": "Điểm dự kiến tăng {{points}} điểm",
+    "changeDown": "Điểm dự kiến giảm {{points}} điểm",
+    "changeNote": "So với {{baseline}} điểm sau 4 tuần đầu. Thay đổi này lớn hơn sai số (±{{margin}} điểm).",
+    "changeUnclear": "Chưa có thay đổi rõ ràng",
+    "changeUnclearNote": "Chênh lệch so với 4 tuần đầu nằm trong sai số (±{{margin}} điểm). Càng luyện tập, kết quả càng chính xác.",
+    "timedScore": "Thi thử có tính giờ: {{low}}–{{high}}",
+    "timedScoreNote": "{{date}} · Làm theo thời gian thi thật nên có thể khác điểm dự kiến."
   },
   "limits": {
     "questionsTitle": "Bạn đã dùng hết câu miễn phí hôm nay",
@@ -402,7 +411,7 @@
     "tabMisconceptions": "Theo lỗi sai",
     "tabVocab": "Từ vựng",
     "dueTitle": "{{count}} câu cần ôn",
-    "howItWorks": "Câu sai sẽ quay lại sau 1, 3, 7, 14 và 30 ngày. Sai lại thì bắt đầu lại từ đầu.",
+    "howItWorks": "Câu sai sẽ quay lại sau 1, 3 và 7 ngày. Đúng ba lần liên tiếp là xong, sai thì bắt đầu lại từ đầu.",
     "startToday": "Bắt đầu ôn hôm nay",
     "nothingDue": "Hiện không có gì cần ôn.",
     "upcoming": "{{count}} câu đã lên lịch · lần tới {{date}}",
@@ -423,7 +432,10 @@
     "vocabNone": "Không có từ nào cần ôn tập hôm nay",
     "bySkillTitle": "Lỗi theo kỹ năng",
     "bySkillBody": "Các câu hỏi trong danh sách xem lại của bạn được phân nhóm theo kỹ năng. Nhấn vào một kỹ năng để làm lại những câu hỏi đó.",
-    "bySkillDue": "{{count}} câu cần ôn hôm nay"
+    "bySkillDue": "{{count}} câu cần ôn hôm nay",
+    "waiting": "Các câu còn lại sẽ được chia ra những ngày tới. Hôm nay bạn chỉ cần làm chừng này.",
+    "todayDone": "Đã ôn xong phần hôm nay",
+    "moreNow": "Ôn thêm {{count}} câu"
   },
   "tutor": {
     "subtitle": "Hỏi bất cứ điều gì về việc học",
@@ -556,7 +568,7 @@
     "f2Title": "Tìm đúng điểm yếu của bạn",
     "f2Body": "Mỗi câu trả lời cập nhật bản đồ kỹ năng và kế hoạch hôm nay.",
     "f3Title": "Ôn lại câu sai trước khi quên",
-    "f3Body": "Câu sai và từ vựng quay lại sau 1·3·7·14·30 ngày."
+    "f3Body": "Câu sai quay lại sau 1·3·7 ngày, từ vựng quay lại đến sau 30 ngày."
   },
   "reason": {
     "open": "Kiểm tra lập luận của tôi",
@@ -685,7 +697,10 @@
     "breakEnd": "Tiếp tục bài thi",
     "studyNext": "Nên học gì tiếp",
     "studyNextBody": "Đây là các dạng câu bạn sai nhiều nhất trong bài thi này. Chạm để đọc khái niệm và luyện tập.",
-    "byDomain": "Kết quả theo chủ đề"
+    "byDomain": "Kết quả theo chủ đề",
+    "mixName": "Đề trộn mới",
+    "mixTag": "Ưu tiên câu chưa gặp",
+    "mixNote": "Bạn đã làm hết các đề có sẵn. Đề này chọn câu bạn chưa gặp trước, thiếu thì thêm câu đã làm, nên có thể vài câu trông quen."
   },
   "tools": {
     "calculatorTitle": "Máy tính",

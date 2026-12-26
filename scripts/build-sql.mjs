@@ -27,6 +27,7 @@ import {
 import { SAT_MOCK_FORMS } from '../packages/exam-content/seed/mock-forms.ts';
 import { SAT_SEED_QUESTIONS } from '../packages/exam-content/seed/sat-questions.ts';
 import { TOEIC } from '../packages/exam-content/toeic.ts';
+import { SAT_GLOSSES } from '../packages/exam-content/words/sat-glosses.ts';
 import { SAT_WORDS } from '../packages/exam-content/words/sat.ts';
 import { CONSENT_AGE_BY_COUNTRY, DEFAULT_CONSENT_AGE } from '../src/domain/consent.ts';
 
@@ -296,13 +297,19 @@ export function vocabEntries() {
 }
 
 export function buildWordsSql() {
-  const rows = [...vocabEntries()].map(([word, { definition, example }]) => [
+  const row = (word, language, definition, example) => [
     lit(word),
-    "'ko'",
+    lit(language),
     lit(definition),
     lit(example),
     "'curated'",
-  ]);
+  ];
+  const rows = [
+    ...[...vocabEntries()].map(([word, e]) => row(word, 'ko', e.definition, e.example)),
+    ...['ja', 'en'].flatMap((language) =>
+      SAT_WORDS.map((w) => row(w.word, language, SAT_GLOSSES[w.word][language], w.example)),
+    ),
+  ];
   return [
     HEADER,
     '-- 직접 쓴 단어 뜻 (packages/exam-content/words, seed/guides). 같은 단어의 자동 생성 뜻보다 우선한다.',

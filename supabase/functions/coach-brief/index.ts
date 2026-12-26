@@ -81,7 +81,9 @@ Deno.serve(async (req) => {
       .from('review_queue')
       .select('id', { count: 'exact', head: true })
       .eq('user_id', user.id)
-      .lte('due_on', date),
+      .lte('due_on', date)
+      // 세 번 연속 맞힌 문제는 졸업 (src/domain/srs.ts GRADUATE_AFTER). 단어는 졸업이 없다
+      .or('item_type.eq.vocab,correct_streak.lt.3'),
     admin.from('profiles').select('target_score, test_date').eq('id', user.id).maybeSingle(),
     admin.from('skills').select('id, name'),
   ]);

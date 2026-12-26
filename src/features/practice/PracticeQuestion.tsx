@@ -29,6 +29,7 @@ import { type ReviewRow, saveReviewOutcome } from '@/features/review/api';
 import { clearHints, hintLevelSeen } from '@/features/tutor/hintUse';
 import { TutorChat } from '@/features/tutor/TutorChat';
 import { HintPanel, HintSheet } from '@/features/practice/HintSteps';
+import { useMakeReadingGuide } from '@/features/ai/api';
 import { useReadingGuide } from '@/features/guide/api';
 import {
   GistCard,
@@ -152,6 +153,15 @@ export function PracticeQuestion({
   const consent = useAiConsent();
   const [readingState, setReadingState] = useState(READING_HELP_START);
   const readingGuide = useReadingGuide(question.passage ? question.id : null, language);
+  useMakeReadingGuide(
+    question.id,
+    language,
+    // 만든 문제·쌍둥이 문제에는 옮겨 올 읽기 도움이 없다
+    Boolean(question.passage) &&
+      !question.generated &&
+      !question.twin &&
+      readingGuide.data === null,
+  );
   const { isSplit, isWide } = useLayout();
   const sideOpen = panel !== null || ((hintOpen || readingOpen || inkOpen) && isSplit);
   const dockable = isSplit && hasCalculator && !question.passage;

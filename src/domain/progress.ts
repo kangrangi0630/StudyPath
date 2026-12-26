@@ -6,7 +6,7 @@
 import type { ScoreRule } from '@exam-content/types';
 
 import type { DiagnosticResponse } from './adaptive';
-import { type IsoDate, weekStart } from './dates';
+import { addDays, daysBetween, type IsoDate, weekStart } from './dates';
 import { buildDiagnosticResult, type DiagnosticResult, type ScoredSection } from './scoring';
 
 export type DatedResponse = DiagnosticResponse & { date: IsoDate };
@@ -73,4 +73,53 @@ export function scoreTrend(
       attempts: upTo.length,
     };
   });
+}
+
+/** 처음 이만큼은 앱이 학생을 알아 가는 기간이다. 이때 오르는 점수는 실력이 아니라 측정이 맞춰진 것일 수 있다 */
+export const BASELINE_DAYS = 28;
+
+/**
+ * 화면의 점수 범위는 80% 구간(1.28)이다. 그 폭으로 견주면 실력이 그대로인 학생도 셋에 하나꼴로
+ * 언젠가 '올랐다'는 말을 듣는다. 95% 구간(1.96)으로 넓혀 확실할 때만 말한다.
+ */
+const SURE = 1.96 / 1.28;
+
+export type ScoreChange =
+  /** 아직 비교할 기준이 없다 */
+  | { status: 'measuring'; daysLeft: number }
+  /** baseline: 첫 4주까지의 추정, margin: 두 추정의 오차를 합친 폭 */
+  | {
+      status: 'up' | 'down' | 'unclear';
+      since: IsoDate;
+      baseline: number;
+      change: number;
+      margin: number;
+    };
+
+/**
+ * 예상 점수가 정말 달라졌는가. 첫 4주의 추정을 기준으로 삼고,
+ * 차이가 두 추정의 오차를 합친 폭보다 클 때만 올랐다(내렸다)고 말한다.
+ */
+export function scoreChange(
+  responses: readonly DatedResponse[],
+  sections: Sections,
+  today: IsoDate,
+  rule?: ScoreRule,
+): ScoreChange | null {
+  if (responses.length === 0) return null;
+  const sorted = [...responses].sort((a, b) => a.date.localeCompare(b.date));
+  const since = addDays(sorted[0].date, BASELINE_DAYS);
+  const daysLeft = daysBetween(today, since);
+  if (daysLeft >= 0) return { status: 'measuring', daysLeft: daysLeft + 1 };
+  const base = currentEstimate(
+    sorted.filter((r) => r.date <= since),
+    sections,
+    rule,
+  )!.total;
+  const now = currentEstimate(sorted, sections, rule)!.total;
+  const half = (s: { low: number; high: number }) => (s.high - s.low) / 2;
+  const margin = Math.round(SURE * Math.hypot(half(base), half(now)));
+  const change = now.estimate - base.estimate;
+  const status = Math.abs(change) <= margin ? 'unclear' : change > 0 ? 'up' : 'down';
+  return { status, since, baseline: base.estimate, change, margin };
 }

@@ -1,10 +1,12 @@
 import { addDays, daysBetween, weekStart } from '../dates';
 import {
+  byReviewOrder,
   earnsLongerInterval,
   gradeCard,
   wantsVariant,
   initialSchedule,
   isDue,
+  isGraduated,
   nextInterval,
   nextReview,
   SRS_MAX_INTERVAL,
@@ -94,5 +96,25 @@ describe('wantsVariant', () => {
   it('첫 복습은 틀린 문제 그대로, 한 번 맞힌 뒤부터 변형', () => {
     expect(wantsVariant(0)).toBe(false);
     expect(wantsVariant(1)).toBe(true);
+  });
+});
+
+describe('복습 졸업', () => {
+  it('세 번 연속 맞히면 졸업하고, 틀리면 처음부터 다시 센다', () => {
+    let state = { intervalDays: 1, correctStreak: 0 };
+    const graduated = [true, true, true].map((correct) => {
+      state = nextInterval(state, correct);
+      return isGraduated(state.correctStreak);
+    });
+    expect(graduated).toEqual([false, false, true]);
+    expect(isGraduated(nextInterval(state, false).correctStreak)).toBe(false);
+  });
+});
+
+describe('밀린 복습의 순서', () => {
+  it('맞히기 시작한 문제, 그다음 최근에 틀린 문제', () => {
+    const row = (dueOn: string, correctStreak: number) => ({ dueOn, correctStreak });
+    const rows = [row('2026-11-01', 0), row('2026-12-01', 0), row('2026-11-20', 1)];
+    expect([...rows].sort(byReviewOrder)).toEqual([rows[2], rows[1], rows[0]]);
   });
 });

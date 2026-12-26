@@ -7,6 +7,16 @@ import { addDays, type IsoDate } from './dates';
 export const SRS_STEPS = [1, 3, 7, 14, 30] as const;
 export const SRS_MAX_INTERVAL = 180;
 
+/**
+ * 문제는 복습에서 이만큼 연속으로 스스로 맞히면 졸업한다 (단어 카드는 졸업 없이 간격만 늘린다).
+ * 졸업이 없으면 밀린 복습이 끝없이 쌓여, 새로 틀린 문제가 뒤로 밀린다. 다시 틀리면 처음부터 돌아온다.
+ */
+export const GRADUATE_AFTER = 3;
+
+export function isGraduated(correctStreak: number): boolean {
+  return correctStreak >= GRADUATE_AFTER;
+}
+
 export type SrsState = {
   intervalDays: number;
   correctStreak: number;
@@ -70,6 +80,17 @@ export function wantsVariant(correctStreak: number): boolean {
 
 export function isDue(dueOn: IsoDate, today: IsoDate): boolean {
   return dueOn <= today;
+}
+
+/**
+ * 밀린 복습에서 무엇부터 할까: 이미 맞히기 시작한 문제(곧 졸업) → 가장 최근에 틀린 문제.
+ * 오래된 것부터 하면 어제 틀린 문제가 몇 주 뒤에야 나와, 가장 잘 기억될 때를 놓친다.
+ */
+export function byReviewOrder(
+  a: { dueOn: IsoDate; correctStreak: number },
+  b: { dueOn: IsoDate; correctStreak: number },
+): number {
+  return b.correctStreak - a.correctStreak || b.dueOn.localeCompare(a.dueOn);
 }
 
 /** 단어 카드 자가 평가: 몰랐음/헷갈림 → 틀림으로, 알았음 → 맞음으로 */

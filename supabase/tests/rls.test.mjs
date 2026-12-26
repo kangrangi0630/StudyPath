@@ -168,7 +168,7 @@ describe('RLS와 권한', () => {
     );
     await asUser(db, alice, async () => {
       const { rows } = await db.query(
-        `select word, model from public.vocab_definitions where word in ('ephemeral', 'claim')`,
+        `select word, model from public.vocab_definitions where language = 'ko' and word in ('ephemeral', 'claim')`,
       );
       assert.equal(rows.length, 2);
       await rejectsWithCode(

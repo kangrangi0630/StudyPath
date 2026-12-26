@@ -11,7 +11,7 @@ import { NotAffiliatedNotice } from '@/components/NotAffiliatedNotice';
 import { colors } from '@/components/theme';
 import { WindowControlsSpace } from '@/components/WindowControlsSpace';
 import { planMock } from '@/domain/mock';
-import { nextForm } from '@/domain/mockForms';
+import { allFormsTaken, nextForm } from '@/domain/mockForms';
 import { useMockHistory } from '@/features/mock/api';
 import { useMockPool } from '@/features/mock/pool';
 import { loadMockSession, type MockSession } from '@/features/mock/session';
@@ -30,7 +30,9 @@ export default function MockIntroScreen() {
   const forms =
     pool.data && attempts.data ? examFormStatuses(exam.id, pool.data, attempts.data) : [];
   const [picked, setPicked] = useState<number | null>(null);
-  const chosen = forms.find((f) => f.form.id === picked) ?? nextForm(forms);
+  // 회차를 다 봤으면 같은 문제를 되풀이하지 않고 새로 섞은 시험을 먼저 권한다
+  const mixed = allFormsTaken(forms) && picked === null;
+  const chosen = mixed ? undefined : (forms.find((f) => f.form.id === picked) ?? nextForm(forms));
   const userId = useAuthStore((s) => s.session?.user.id);
   const [saved, setSaved] = useState<MockSession | null>(null);
   useEffect(() => {
@@ -151,37 +153,60 @@ export default function MockIntroScreen() {
 
         {forms.length > 0 ? (
           <Card icon="doc" title={t('mock.formsTitle')}>
-            <View accessibilityRole="radiogroup" className="flex-row flex-wrap gap-2">
-              {forms.map((f) => {
-                const selected = f.form.id === chosen?.form.id;
-                return (
-                  <Pressable
-                    key={f.form.id}
-                    accessibilityRole="radio"
-                    accessibilityState={{ checked: selected }}
-                    onPress={() => setPicked(f.form.id)}
-                    className={`min-h-touch min-w-[96px] flex-1 justify-center rounded-2xl border-2 px-4 py-3 ${
-                      selected
-                        ? 'border-brand bg-brand-soft dark:bg-indigo-950'
-                        : 'border-neutral-200 dark:border-neutral-800'
-                    }`}
-                  >
-                    <Text className="text-base font-bold text-ink dark:text-white">
-                      {t('mock.formName', { number: f.form.id })}
-                    </Text>
-                    <Text className="text-sm text-neutral-500 dark:text-neutral-400">
-                      {f.takenAt
-                        ? t('mock.formTaken', {
-                            date: new Date(f.takenAt).toLocaleDateString(i18n.language),
-                          })
-                        : t('mock.formNew')}
-                    </Text>
-                  </Pressable>
-                );
-              })}
+            <View accessibilityRole="radiogroup" className="gap-2">
+              {allFormsTaken(forms) ? (
+                <Pressable
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: mixed }}
+                  onPress={() => setPicked(null)}
+                  className={`min-h-touch justify-center rounded-2xl border-2 px-4 py-3 ${
+                    mixed
+                      ? 'border-brand bg-brand-soft dark:bg-indigo-950'
+                      : 'border-neutral-200 dark:border-neutral-800'
+                  }`}
+                >
+                  <Text className="text-base font-bold text-ink dark:text-white">
+                    {t('mock.mixName')}
+                  </Text>
+                  <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+                    {t('mock.mixTag')}
+                  </Text>
+                </Pressable>
+              ) : null}
+              <View className="flex-row flex-wrap gap-2">
+                {forms.map((f) => {
+                  const selected = f.form.id === chosen?.form.id;
+                  return (
+                    <Pressable
+                      key={f.form.id}
+                      accessibilityRole="radio"
+                      accessibilityState={{ checked: selected }}
+                      onPress={() => setPicked(f.form.id)}
+                      className={`min-h-touch min-w-[96px] flex-1 justify-center rounded-2xl border-2 px-4 py-3 ${
+                        selected
+                          ? 'border-brand bg-brand-soft dark:bg-indigo-950'
+                          : 'border-neutral-200 dark:border-neutral-800'
+                      }`}
+                    >
+                      <Text className="text-base font-bold text-ink dark:text-white">
+                        {t('mock.formName', { number: f.form.id })}
+                      </Text>
+                      <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+                        {f.takenAt
+                          ? t('mock.formTaken', {
+                              date: new Date(f.takenAt).toLocaleDateString(i18n.language),
+                            })
+                          : t('mock.formNew')}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
             </View>
             <Text className="text-sm leading-5 text-neutral-500 dark:text-neutral-400">
-              {t(chosen?.takenAt ? 'mock.formRetakeNote' : 'mock.formNote')}
+              {t(
+                mixed ? 'mock.mixNote' : chosen?.takenAt ? 'mock.formRetakeNote' : 'mock.formNote',
+              )}
             </Text>
           </Card>
         ) : null}

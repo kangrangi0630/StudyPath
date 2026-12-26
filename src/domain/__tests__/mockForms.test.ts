@@ -1,6 +1,14 @@
 import type { MockForm } from '@exam-content/types';
 
-import { formModule, formStatuses, lockedIds, nextForm, usableForms } from '../mockForms';
+import {
+  allFormsTaken,
+  familiarityOf,
+  formModule,
+  formStatuses,
+  lockedIds,
+  nextForm,
+  usableForms,
+} from '../mockForms';
 
 const form = (id: number): MockForm => ({
   id,
@@ -62,5 +70,26 @@ describe('모의고사 회차', () => {
       '1b',
     ]);
     expect(formModule(FORMS[0], 'none', 'first', pool)).toEqual([]);
+  });
+});
+
+describe('회차를 다 본 뒤의 섞은 시험', () => {
+  it('회차가 있고 모두 봤을 때만', () => {
+    const one = mock('1a 1b 1d 1e 1f', 9);
+    const two = mock('2a 2b 2c 2e 2g', 5);
+    expect(allFormsTaken([])).toBe(false);
+    expect(allFormsTaken(formStatuses(FORMS, one))).toBe(false);
+    expect(allFormsTaken(formStatuses(FORMS, [...one, ...two]))).toBe(true);
+  });
+
+  it('처음 보는 문제, 오래전에 푼 문제, 최근에 푼 문제 순으로 미룬다', () => {
+    const rank = familiarityOf(
+      new Map([
+        ['old', '2026-09-01'],
+        ['new', '2026-12-01'],
+      ]),
+      '2026-12-20',
+    );
+    expect(['never', 'old', 'new'].map(rank)).toEqual([0, 1, 3]);
   });
 });

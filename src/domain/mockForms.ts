@@ -9,6 +9,8 @@
  */
 import type { MockForm, MockStage } from '@exam-content/types';
 
+import { daysBetween, type IsoDate } from './dates';
+
 type Attempt = { question_id: string; context: string; created_at: string };
 
 export type FormStatus = {
@@ -65,6 +67,26 @@ export function nextForm(statuses: readonly FormStatus[]): FormStatus | undefine
       undefined,
     )
   );
+}
+
+/** 정해 둔 회차를 모두 봤는가. 그 뒤로는 같은 회차를 되풀이하지 않고 새로 섞은 시험을 권한다 */
+export function allFormsTaken(statuses: readonly FormStatus[]): boolean {
+  return statuses.length > 0 && statuses.every((s) => s.takenAt !== null);
+}
+
+/** 이만큼 지난 문제는 답을 거의 잊었다고 본다 */
+export const FORGOTTEN_AFTER_DAYS = 90;
+
+/** 섞은 시험에서 문제를 미루는 정도: 처음 보는 문제 0, 오래전에 푼 문제 1, 최근에 푼 문제 3 */
+export function familiarityOf(
+  lastAnswered: ReadonlyMap<string, IsoDate>,
+  today: IsoDate,
+): (id: string) => number {
+  return (id) => {
+    const last = lastAnswered.get(id);
+    if (last === undefined) return 0;
+    return daysBetween(last, today) >= FORGOTTEN_AFTER_DAYS ? 1 : 3;
+  };
 }
 
 /** 연습에 내지 않을 문제: 아직 끝까지 보지 않은 회차의 문항 */

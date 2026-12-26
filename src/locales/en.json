@@ -281,7 +281,16 @@
     "nextNewBody": "New questions picked from your weakest skills.",
     "nextVocabBody": "Words you saved, due for review today.",
     "mockToday": "Take a mock test today",
-    "approx": "Approximate"
+    "approx": "Approximate",
+    "changeMeasuring": "Still getting to know your level",
+    "changeMeasuringNote": "In {{count}} days we can tell you whether your score has really moved.",
+    "changeUp": "Your estimate is up {{points}} points",
+    "changeDown": "Your estimate is down {{points}} points",
+    "changeNote": "Compared with {{baseline}} after your first 4 weeks. The change is larger than the margin of error (±{{margin}}).",
+    "changeUnclear": "No clear change yet",
+    "changeUnclearNote": "The difference from your first 4 weeks is within the margin of error (±{{margin}}). It gets more precise as you practice.",
+    "timedScore": "Timed practice test: {{low}}–{{high}}",
+    "timedScoreNote": "{{date}} · Taken with the real time limits, so it can differ from your estimate."
   },
   "limits": {
     "questionsTitle": "You've used today's free questions",
@@ -402,7 +411,7 @@
     "tabMisconceptions": "By mistake type",
     "tabVocab": "Words",
     "dueTitle": "{{count}} questions to review",
-    "howItWorks": "Questions you missed come back after 1, 3, 7, 14 and 30 days. Get one wrong and it starts over.",
+    "howItWorks": "Questions you missed come back after 1, 3 and 7 days. Get one right three times in a row and it is done. Miss it and it starts over.",
     "startToday": "Start today's review",
     "nothingDue": "Nothing to review right now.",
     "upcoming": "{{count}} scheduled · next on {{date}}",
@@ -423,7 +432,10 @@
     "vocabNone": "No words due today",
     "bySkillTitle": "Mistakes by skill",
     "bySkillBody": "Questions in your review list, grouped by skill. Tap one to redo just those.",
-    "bySkillDue": "{{count}} due today"
+    "bySkillDue": "{{count}} due today",
+    "waiting": "The rest is spread over the next days, so today stays doable.",
+    "todayDone": "Today’s review is done",
+    "moreNow": "Review {{count}} more"
   },
   "tutor": {
     "subtitle": "Ask anything about your studies",
@@ -556,7 +568,7 @@
     "f2Title": "It finds your weak spots",
     "f2Body": "Every answer updates your skill map and today's plan.",
     "f3Title": "Never forget what you missed",
-    "f3Body": "Wrong answers and words come back after 1·3·7·14·30 days."
+    "f3Body": "Wrong answers come back after 1·3·7 days, words after up to 30 days."
   },
   "reason": {
     "open": "Check my reasoning",
@@ -685,7 +697,10 @@
     "breakEnd": "Continue the test",
     "studyNext": "What to study next",
     "studyNextBody": "The question types you missed most on this test. Tap one to read the concept and practice.",
-    "byDomain": "Results by topic"
+    "byDomain": "Results by topic",
+    "mixName": "New mix",
+    "mixTag": "Mostly new questions",
+    "mixNote": "You have taken every test. This one picks questions you have not seen first and fills the rest with older ones, so a few may look familiar."
   },
   "tools": {
     "calculatorTitle": "Calculator",

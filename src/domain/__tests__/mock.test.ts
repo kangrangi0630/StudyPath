@@ -185,3 +185,17 @@ describe('skillsToReview', () => {
     expect(skillsToReview(answers('a', 3, 0))).toEqual([]);
   });
 });
+
+describe('assembleModule: 익숙한 문제 미루기', () => {
+  it('난이도가 조금 어긋나도 처음 보는 문제를 먼저 고른다', () => {
+    const pool = bank('rw', 40);
+    const known = new Set(pool.slice(0, 25).map((q) => q.id));
+    const picked = assembleModule(pool, 'rw', 15, 'first', {
+      familiarity: (id) => (known.has(id) ? 3 : 0),
+    });
+    expect(picked).toHaveLength(15);
+    expect(picked.filter((q) => known.has(q.id)).length).toBeLessThanOrEqual(3);
+    const usual = assembleModule(pool, 'rw', 15, 'first');
+    expect(usual.filter((q) => known.has(q.id)).length).toBeGreaterThan(3);
+  });
+});

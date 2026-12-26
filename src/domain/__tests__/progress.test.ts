@@ -1,7 +1,13 @@
 import { SAT } from '@exam-content/sat';
 import type { Difficulty } from '@exam-content/types';
 
-import { currentEstimate, recentResponses, scoreTrend, type DatedResponse } from '../progress';
+import {
+  currentEstimate,
+  type DatedResponse,
+  recentResponses,
+  scoreChange,
+  scoreTrend,
+} from '../progress';
 
 const sections = SAT.sections;
 const rwSkill = sections[0].domains[0].skills[0];
@@ -46,5 +52,59 @@ describe('progress', () => {
     expect(trend[1].estimate).toBeGreaterThan(trend[0].estimate);
     expect(trend[2].estimate).toBeGreaterThanOrEqual(trend[1].estimate);
     expect(trend[2].attempts).toBe(26);
+  });
+});
+
+describe('scoreChange: 정말 올랐는가', () => {
+  const skills = sections.flatMap((s) =>
+    s.domains.flatMap((d) => d.skills.map((k) => ({ sectionId: s.id, domainId: d.id, id: k.id }))),
+  );
+  /** 모든 스킬을 n개씩, 처음 rate만큼 맞힌다 */
+  const answers = (date: string, n: number, rate: number): DatedResponse[] =>
+    skills.flatMap((k) =>
+      Array.from({ length: n }, (_, i) => ({
+        date,
+        correct: i < n * rate,
+        item: {
+          id: `s${(seq += 1)}`,
+          sectionId: k.sectionId,
+          domainId: k.domainId,
+          skillId: k.id,
+          difficulty: 3 as Difficulty,
+        },
+      })),
+    );
+
+  it('기록이 없으면 말하지 않고, 첫 4주는 재는 중', () => {
+    expect(scoreChange([], sections, '2026-12-01')).toBeNull();
+    const start = answers('2026-12-01', 4, 0.5);
+    expect(scoreChange(start, sections, '2026-12-01')).toEqual({
+      status: 'measuring',
+      daysLeft: 29,
+    });
+    expect(scoreChange(start, sections, '2026-12-29')).toMatchObject({ daysLeft: 1 });
+    expect(scoreChange(start, sections, '2026-12-30')).toMatchObject({
+      status: 'unclear',
+      change: 0,
+    });
+  });
+
+  it('오차보다 큰 변화만 올랐다·내렸다고 한다', () => {
+    const start = answers('2026-12-01', 10, 0.5);
+    const later = (rate: number) =>
+      scoreChange([...start, ...answers('2027-02-01', 20, rate)], sections, '2027-02-01');
+    expect(later(0.9)).toMatchObject({ status: 'up' });
+    expect(later(0.2)).toMatchObject({ status: 'down' });
+    const small = later(0.55)!;
+    expect(small.status).toBe('unclear');
+    if (small.status !== 'measuring') {
+      expect(small.change).toBeGreaterThan(0);
+      expect(small.change).toBeLessThanOrEqual(small.margin);
+    }
+  });
+
+  it('첫 4주 동안 오른 것은 기준에 들어가고 변화로 세지 않는다', () => {
+    const early = [...answers('2026-12-01', 10, 0.2), ...answers('2026-12-20', 20, 0.8)];
+    expect(scoreChange(early, sections, '2027-01-20')).toMatchObject({ status: 'unclear' });
   });
 });

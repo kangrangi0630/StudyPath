@@ -6,7 +6,7 @@ import { addDays, daysBetween, type IsoDate } from './dates';
 import { DEFAULT_MASTERY } from './practice';
 import { TARGET_MASTERY } from './priority';
 
-/** 항목별 예상 소요 시간(분) */
+/** 항목별 예상 소요 시간(분). 학생의 기록이 쌓이면 문제 시간은 studyPace.ts가 잰 값으로 바꾼다 */
 export const MINUTES_PER = { newQuestion: 2, reviewQuestion: 1.5, vocabCard: 0.25 } as const;
 /** 하루 계획에 넣는 단어 카드 최대 수 */
 export const MAX_VOCAB_PER_DAY = 30;
@@ -25,6 +25,8 @@ export type PlannerSkill = {
   weight?: number;
   /** 오늘 전에 마지막으로 연습한 날 */
   lastPractised?: IsoDate;
+  /** 연습(진단·모의고사 말고)에서 새 문제로 다룬 지 며칠 됐는가. 한 번도 없으면 공부를 시작한 날부터 */
+  idleDays?: number;
   /** 지금 낼 새 문제가 없는 스킬 (템플릿도, 안 푼 문제도 없음) */
   exhausted?: boolean;
 };
@@ -38,6 +40,8 @@ export type PlannerInput = {
   dueVocabCards: number;
   /** 오늘 더 풀 수 있는 새 문제 수 (무제한이면 null) */
   remainingNewQuestions: number | null;
+  /** 이 학생이 문제 하나에 실제로 쓰는 시간(분). 없으면 MINUTES_PER */
+  pace?: { newQuestion: number; reviewQuestion: number };
   /** 오늘 이미 푼 양. 오늘의 세트에서 뺀다 */
   doneToday?: { newQuestions: number; reviewQuestions: number };
 };
@@ -108,12 +112,15 @@ const REST_FACTOR: Readonly<Record<number, number>> = {
 const UNMEASURED_FACTOR = 1.5;
 /** 새 문제가 바닥난 스킬은 뒤로 미룬다 (서버가 새로 채울 수 있어 아예 빼지는 않는다) */
 const EXHAUSTED_FACTOR = 0.3;
+/** 이만큼 연습에 안 나온 스킬은 점수 몫이 작아도 먼저 낸다. 그대로 두면 몇 달씩 한 번도 안 나오는 스킬이 생긴다 */
+export const STALE_AFTER_DAYS = 42;
 /** 목표 숙련도를 넘은 스킬도 가끔 돌아오게 하는 최소 필요도 */
 const MIN_ROOM = 0.05;
 
 /**
  * 스킬 우선순위 = 점수 몫 × 목표 숙련도까지 남은 폭 × 쉬는 날 배수. 측정 안 된 스킬은 0.5로 본다.
  * 숙련도만 보면 가장 약한 스킬 한두 개가 몇 주씩 반복되고, 배점이 큰 스킬을 한 번도 못 푼다.
+ * 6주 넘게 안 나온 스킬은 맨 앞으로 (낼 문제가 있을 때만, 시험 직전 2주는 빼고).
  * 마지막 2주(final)는 중간 수준 스킬(빨리 점수로 이어지는)을 앞으로 당긴다.
  */
 export function prioritizeSkills(
@@ -136,8 +143,10 @@ export function prioritizeSkills(
       (s.exhausted ? EXHAUSTED_FACTOR : 1)
     );
   };
+  const stale = (s: PlannerSkill) =>
+    phase !== 'final' && !s.exhausted && (s.idleDays ?? 0) >= STALE_AFTER_DAYS ? 1 : 0;
   return [...skills]
-    .sort((a, b) => need(b) - need(a) || a.skillId.localeCompare(b.skillId))
+    .sort((a, b) => stale(b) - stale(a) || need(b) - need(a) || a.skillId.localeCompare(b.skillId))
     .map((s) => s.skillId);
 }
 
@@ -172,20 +181,21 @@ export function buildStudyPlan(input: PlannerInput): StudyPlan {
     prioritizeSkills(input.skills, phase, input.today),
   );
   const minutes = Math.max(5, input.dailyMinutes);
+  const per = { ...MINUTES_PER, ...input.pace };
 
   // 오늘: 복습 먼저(최대 시간의 절반), 단어, 남은 시간으로 새 문제. 이미 푼 만큼은 뺀다
   const done = input.doneToday ?? { newQuestions: 0, reviewQuestions: 0 };
   const reviewQuestions = Math.min(
     input.dueReviewQuestions,
-    Math.max(0, Math.floor((minutes * 0.5) / MINUTES_PER.reviewQuestion) - done.reviewQuestions),
+    Math.max(0, Math.floor((minutes * 0.5) / per.reviewQuestion) - done.reviewQuestions),
   );
   const vocabCards = Math.min(input.dueVocabCards, MAX_VOCAB_PER_DAY);
   const left =
     minutes -
-    (reviewQuestions + done.reviewQuestions) * MINUTES_PER.reviewQuestion -
-    vocabCards * MINUTES_PER.vocabCard;
-  const fullNew = Math.max(1, Math.floor(minutes / MINUTES_PER.newQuestion));
-  let newQuestions = Math.max(0, Math.floor(left / MINUTES_PER.newQuestion));
+    (reviewQuestions + done.reviewQuestions) * per.reviewQuestion -
+    vocabCards * per.vocabCard;
+  const fullNew = Math.max(1, Math.floor(minutes / per.newQuestion));
+  let newQuestions = Math.max(0, Math.floor(left / per.newQuestion));
   if (phase === 'final') newQuestions = Math.ceil(newQuestions * 0.8);
   newQuestions = Math.max(0, newQuestions - done.newQuestions);
   if (input.remainingNewQuestions !== null) {
@@ -216,9 +226,9 @@ export function buildStudyPlan(input: PlannerInput): StudyPlan {
       vocabCards,
       focusSkillIds: focusFor(0),
       estimatedMinutes: Math.round(
-        newQuestions * MINUTES_PER.newQuestion +
-          reviewQuestions * MINUTES_PER.reviewQuestion +
-          vocabCards * MINUTES_PER.vocabCard,
+        newQuestions * per.newQuestion +
+          reviewQuestions * per.reviewQuestion +
+          vocabCards * per.vocabCard,
       ),
     },
     week,

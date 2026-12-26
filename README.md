@@ -119,7 +119,7 @@ EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321 npx expo start --port 8090
 `DEV_BACKEND_FAKE_AI=1`로 켜면 튜터·풀이 분석 함수를 실제로 실행하고 AI 답만 정해 둔 글로 바꿉니다. 이때 앱은 `EXPO_PUBLIC_AI_ENABLED=true`로 켭니다.
 
 튜터와 풀이 분석은 학생이 앱에서 동의한 뒤에만 동작합니다 (`profiles.ai_consent_at`, 서버 함수가 확인).
-배포 순서: 마이그레이션 → 함수(`tutor-chat`, `check-reasoning`, `explain-choice`, `coach-brief`, `mistake-patterns`) → `EXPO_PUBLIC_AI_ENABLED=true` 빌드.
+배포 순서: 마이그레이션 → 함수(`tutor-chat`, `check-reasoning`, `explain-choice`, `coach-brief`, `mistake-patterns`, `reading-guide`) → `EXPO_PUBLIC_AI_ENABLED=true` 빌드.
 
 ## Google 로그인
 

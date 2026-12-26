@@ -39,7 +39,8 @@ import {
   scoreMock,
   timeLeftMs,
 } from '@/domain/mock';
-import { formModule, nextForm } from '@/domain/mockForms';
+import { localDate } from '@/domain/dates';
+import { allFormsTaken, familiarityOf, formModule, nextForm } from '@/domain/mockForms';
 import type { DiagnosticQuestion } from '@/features/diagnostic/api';
 import { completeMock, startMock, submitMockModule } from '@/features/mock/api';
 import { useMockPool } from '@/features/mock/pool';
@@ -50,7 +51,13 @@ import {
   saveMockSession,
 } from '@/features/mock/session';
 import { useAuthStore } from '@/features/auth/store';
-import { examFormStatuses, useAttempts, useExam, useInvalidateStudy } from '@/features/study/api';
+import {
+  type AttemptRow,
+  examFormStatuses,
+  useAttempts,
+  useExam,
+  useInvalidateStudy,
+} from '@/features/study/api';
 import { track } from '@/lib/analytics';
 import { examName } from '@/lib/examNames';
 import { type Marks, NO_MARKS } from '@/lib/marks';
@@ -83,6 +90,12 @@ type Phase =
   /** 인터넷이 없어 기다리는 중. 시계는 멈췄고 답은 기기에 있다 */
   | 'waiting'
   | 'error';
+
+const familiarity = (attempts: readonly AttemptRow[]) =>
+  familiarityOf(
+    new Map(attempts.map((a) => [a.question_id, localDate(new Date(a.created_at))])),
+    localDate(),
+  );
 
 function formatClock(ms: number) {
   const total = Math.ceil(ms / 1000);
@@ -132,6 +145,8 @@ export default function MockRunScreen() {
   const used = useRef(new Set<string>());
   /** 이번 시험의 회차 (시작할 때 한 번 정한다) */
   const form = useRef<MockForm | undefined>(undefined);
+  /** 섞은 시험: 처음 보는 문제를 먼저 고르는 기준 */
+  const familiar = useRef<((id: string) => number) | undefined>(undefined);
   const spent = useRef(new Map<string, number>());
   const shownAt = useRef(0);
   const submittingRef = useRef(false);
@@ -154,6 +169,7 @@ export default function MockRunScreen() {
       : assembleModule(pool.data ?? [], sectionPlan.sectionId, sectionPlan.questions, stage, {
           exclude: used.current,
           seen: new Set(attempts.data?.map((a) => a.question_id) ?? []),
+          familiarity: familiar.current,
         });
     items.forEach((q) => used.current.add(q.id));
     return {
@@ -182,6 +198,7 @@ export default function MockRunScreen() {
     });
     if (done.length !== saved.responses.length) return false;
     form.current = MOCK_FORMS[exam.id]?.find((f) => f.id === saved.formId);
+    familiar.current = form.current ? undefined : familiarity(attempts.data ?? []);
     responses.current = done;
     routes.current = saved.routes;
     used.current = new Set(saved.used);
@@ -218,8 +235,12 @@ export default function MockRunScreen() {
     if (phase !== 'setup' || !initialPlan || !attempts.data) return;
     const plan = initialPlan;
     const statuses = examFormStatuses(exam.id, pool.data ?? [], attempts.data);
-    form.current =
-      statuses.find((s) => String(s.form.id) === formParam)?.form ?? nextForm(statuses)?.form;
+    familiar.current = undefined;
+    const chosen = statuses.find((s) => String(s.form.id) === formParam);
+    if (!chosen && allFormsTaken(statuses)) {
+      form.current = undefined;
+      familiar.current = familiarity(attempts.data);
+    } else form.current = (chosen ?? nextForm(statuses))?.form;
     let cancelled = false;
     if (resume && userId) {
       void loadMockSession(userId, exam.id).then((saved) => {

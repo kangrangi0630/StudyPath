@@ -20,6 +20,7 @@ import { useSavedQuestions } from '@/features/engagement/api';
 import { dueRows, useMisconceptionGroups, useReviewQueue } from '@/features/review/api';
 import { useQuestionPool, useStudyLanguage } from '@/features/study/api';
 import { deleteVocab, useSyncVocab, useVocabCards } from '@/features/vocab/api';
+import { useTodayReview } from '@/features/plan/api';
 import { WordDeckCard } from '@/features/vocab/deck';
 import { questionPreview } from '@/lib/preview';
 import { dayLabel } from '@/lib/dateLabel';
@@ -32,8 +33,7 @@ type Tab = 'today' | 'misconceptions' | 'vocab' | 'insights';
 export default function ReviewScreen() {
   const { t } = useTranslation();
   const [tab, setTab] = useState<Tab>('today');
-  const queue = useReviewQueue();
-  const dueCount = dueRows(queue.data).length;
+  const { count: dueCount } = useTodayReview();
   return (
     <Screen wide title={t('tabs.review')} subtitle={t('review.subtitle')}>
       <SegmentedControl
@@ -72,23 +72,29 @@ function TodayReview({ onSeeMisconceptions }: { onSeeMisconceptions: () => void 
   const due = dueRows(queue.data, today);
   const upcoming = (queue.data ?? []).filter((r) => r.due_on > today);
   const byId = new Map((pool.data ?? []).map((q) => [q.id, q]));
+  const { count, waiting } = useTodayReview();
   const { isSplit, isWide } = useLayout();
+  const start = (questions: number) =>
+    router.push({
+      pathname: '/practice/session',
+      params: { kind: 'review', count: String(questions) },
+    });
 
   return (
     <Columns wideOnly>
       <>
-        {due.length > 0 ? (
+        {count > 0 ? (
           <Card
             tone="brand"
             icon="repeat"
             eyebrow={t('review.tabToday')}
-            title={t('review.dueTitle', { count: due.length })}
+            title={t('review.dueTitle', { count })}
           >
             <View className={isSplit && !isWide ? 'flex-row items-center gap-6' : 'gap-3'}>
               <Text
                 className={`text-[15px] leading-6 text-indigo-100 ${isSplit && !isWide ? 'flex-1' : ''}`}
               >
-                {t('review.howItWorks')}
+                {waiting > 0 ? t('review.waiting') : t('review.howItWorks')}
               </Text>
               <View className={isSplit && !isWide ? 'w-64' : undefined}>
                 <Button
@@ -96,12 +102,22 @@ function TodayReview({ onSeeMisconceptions }: { onSeeMisconceptions: () => void 
                   size="lg"
                   icon="play"
                   label={t('review.startToday')}
-                  onPress={() =>
-                    router.push({ pathname: '/practice/session', params: { kind: 'review' } })
-                  }
+                  onPress={() => start(count)}
                 />
               </View>
             </View>
+          </Card>
+        ) : waiting > 0 ? (
+          <Card icon="check" title={t('review.todayDone')}>
+            <Text className="text-[15px] leading-6 text-neutral-700 dark:text-neutral-200">
+              {t('review.waiting')}
+            </Text>
+            <Button
+              variant="secondary"
+              icon="play"
+              label={t('review.moreNow', { count: Math.min(waiting, 10) })}
+              onPress={() => start(Math.min(waiting, 10))}
+            />
           </Card>
         ) : (
           <EmptyState
@@ -118,10 +134,10 @@ function TodayReview({ onSeeMisconceptions }: { onSeeMisconceptions: () => void 
             }
           />
         )}
-        {due.length > 0 ? (
+        {count > 0 ? (
           <Section title={t('review.dueList')}>
             <Panel>
-              {due.slice(0, 30).map((row) => {
+              {due.slice(0, count).map((row) => {
                 const q = byId.get(row.question_id);
                 if (!q) return null;
                 return (
