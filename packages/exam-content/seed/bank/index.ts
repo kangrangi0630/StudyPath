@@ -5,6 +5,14 @@ import { MATH_4 } from './math-4.ts';
 import { MATH_5 } from './math-5.ts';
 import { MATH_6 } from './math-6.ts';
 import { MATH_7 } from './math-7.ts';
+import { MOCK_4_MATH } from './mock-4-math.ts';
+import { MOCK_4_RW_1 } from './mock-4-rw-1.ts';
+import { MOCK_4_RW_2 } from './mock-4-rw-2.ts';
+import { MOCK_4_RW_3 } from './mock-4-rw-3.ts';
+import { MOCK_5_MATH } from './mock-5-math.ts';
+import { MOCK_5_RW_1 } from './mock-5-rw-1.ts';
+import { MOCK_5_RW_2 } from './mock-5-rw-2.ts';
+import { MOCK_5_RW_3 } from './mock-5-rw-3.ts';
 import { mergeBanks, parseBank } from './parse.ts';
 import { RW_1 } from './rw-1.ts';
 import { RW_2 } from './rw-2.ts';
@@ -50,4 +58,13 @@ export const BANK = mergeBanks([
   parseBank('rw', RW_15),
   parseBank('rw', RW_16),
   parseBank('rw', RW_17),
+  // 모의고사에만 쓰는 새 문제 (seed/mock-forms.ts)
+  parseBank('math', MOCK_4_MATH),
+  parseBank('rw', MOCK_4_RW_1),
+  parseBank('rw', MOCK_4_RW_2),
+  parseBank('rw', MOCK_4_RW_3),
+  parseBank('math', MOCK_5_MATH),
+  parseBank('rw', MOCK_5_RW_1),
+  parseBank('rw', MOCK_5_RW_2),
+  parseBank('rw', MOCK_5_RW_3),
 ]);

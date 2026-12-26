@@ -1,5 +1,5 @@
 /**
- * SAT 모의고사 3회의 문항 배정 (시드 key, 푸는 순서대로). 회차끼리 한 문제도 겹치지 않는다.
+ * SAT 모의고사 5회의 문항 배정 (시드 key, 푸는 순서대로). 회차끼리 한 문제도 겹치지 않는다.
  *
  * - 영역마다 모듈 1(first)과 모듈 2의 쉬운 것(easier)·어려운 것(harder)을 따로 정해 둔다.
  * - 영역별 도메인 비중은 공개 시험 명세를 따르고, 같은 단계의 모듈은 회차마다 난이도 분포가 같다.
@@ -8,6 +8,26 @@
  * ⚠️ 이미 본 학생이 있으므로 배정한 문항은 바꾸지 않는다. 새 문제로 늘릴 때는 새 회차를 덧붙인다.
  */
 import type { MockForm } from '../types';
+
+/** 번호가 이어지는 문항 (4회부터는 푸는 순서대로 번호를 붙였다) */
+const run = (prefix: string, from: number, count: number) =>
+  Array.from({ length: count }, (_, i) => `${prefix}-${from + i}`);
+/** 새로 쓴 회차: 영역마다 모듈 1, 쉬운 모듈 2, 어려운 모듈 2 순서로 번호가 이어진다 */
+const newForm = (id: number, from: number): MockForm => ({
+  id,
+  sections: {
+    'sat.rw': {
+      first: run('sat-rw', from, 27),
+      easier: run('sat-rw', from + 27, 27),
+      harder: run('sat-rw', from + 54, 27),
+    },
+    'sat.math': {
+      first: run('sat-math', from, 22),
+      easier: run('sat-math', from + 22, 22),
+      harder: run('sat-math', from + 44, 22),
+    },
+  },
+});
 
 const keys = (prefix: string, numbers: string) => numbers.split(' ').map((n) => `${prefix}-${n}`);
 
@@ -111,4 +131,6 @@ export const SAT_MOCK_FORMS: readonly MockForm[] = [
       },
     },
   },
+  newForm(4, 1001),
+  newForm(5, 1101),
 ];

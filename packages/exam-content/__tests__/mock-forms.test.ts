@@ -3,6 +3,7 @@ import { MOCK_FORMS } from '../mock-forms';
 import { SAT_MOCK_FORMS } from '../seed/mock-forms';
 import { SAT_SEED_QUESTIONS } from '../seed/sat-questions';
 import type { MockStage } from '../types';
+import { fingerprint, overlap, standardWords } from '../verify/similarity';
 
 const STAGES: MockStage[] = ['first', 'easier', 'harder'];
 const byKey = new Map(SAT_SEED_QUESTIONS.map((q) => [q.key, q]));
@@ -14,8 +15,8 @@ describe('SAT 모의고사 회차', () => {
     Object.values(f.sections).flatMap((s) => STAGES.flatMap((stage) => s[stage])),
   );
 
-  it('3회이고, 한 문제도 겹치지 않으며, 모두 있는 문제다', () => {
-    expect(SAT_MOCK_FORMS.map((f) => f.id)).toEqual([1, 2, 3]);
+  it('5회이고, 한 문제도 겹치지 않으며, 모두 있는 문제다', () => {
+    expect(SAT_MOCK_FORMS.map((f) => f.id)).toEqual([1, 2, 3, 4, 5]);
     expect(new Set(all).size).toBe(all.length);
     expect(all.filter((key) => !byKey.has(key))).toEqual([]);
   });
@@ -79,5 +80,40 @@ describe('SAT 모의고사 회차', () => {
       const left = SAT_SEED_QUESTIONS.filter((q) => q.skillId === skill.id && !reserved.has(q.key));
       expect(left.length).toBeGreaterThan(5);
     }
+  });
+});
+
+describe('새로 쓴 모의고사 문제 (4회부터)', () => {
+  const fresh = SAT_MOCK_FORMS.filter((f) => f.id >= 4).flatMap((f) =>
+    Object.values(f.sections).flatMap((s) => STAGES.flatMap((stage) => s[stage].map(question))),
+  );
+  const sectionOf = (skillId: string) => path.get(skillId)!.sectionId;
+  const prints = new Map(
+    SAT_SEED_QUESTIONS.map((q) => [
+      q.key,
+      fingerprint(q, sectionOf(q.skillId) === 'sat.math' ? 'math' : 'reading'),
+    ]),
+  );
+
+  it('읽기·쓰기 지문은 공개 명세의 길이(표준 단어 25~150개)다', () => {
+    const off = fresh
+      .filter((q) => sectionOf(q.skillId) === 'sat.rw')
+      .map((q) => [q.key, standardWords(q.passage ?? '')] as const)
+      .filter(([, words]) => words < 25 || words > 150);
+    expect(off).toEqual([]);
+  });
+
+  it('문제 은행의 다른 문제와 비슷하지 않다 (숫자만 바꾼 문제도 잡는다)', () => {
+    const close: string[] = [];
+    for (const q of fresh) {
+      const section = sectionOf(q.skillId);
+      const limit = section === 'sat.math' ? 0.5 : 0.2;
+      for (const other of SAT_SEED_QUESTIONS) {
+        if (other.key === q.key || sectionOf(other.skillId) !== section) continue;
+        const score = overlap(prints.get(q.key)!, prints.get(other.key)!);
+        if (score > limit) close.push(`${q.key} ~ ${other.key} ${score.toFixed(2)}`);
+      }
+    }
+    expect(close).toEqual([]);
   });
 });
