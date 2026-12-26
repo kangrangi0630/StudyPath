@@ -7,7 +7,9 @@ import {
   formStatuses,
   lockedIds,
   nextForm,
+  openItems,
   usableForms,
+  withServerForms,
 } from '../mockForms';
 
 const form = (id: number): MockForm => ({
@@ -48,6 +50,42 @@ describe('모의고사 회차', () => {
   it('복습·연습에서 푼 것은 모의고사로 세지 않는다', () => {
     const attempts = mock('1a 1b 1d 1e 1f', 3).map((a) => ({ ...a, context: 'review' }));
     expect(formStatuses(FORMS, attempts)[0].takenAt).toBeNull();
+  });
+
+  it('서버 회차를 앱에 든 회차 뒤에 순서대로 붙이고, 같은 번호는 앱의 것을 쓴다', () => {
+    const row = (number: number) => ({
+      number,
+      mock_form_slots: [2, 1].map((position) => ({
+        section_id: 'rw',
+        stage: 'first' as const,
+        position,
+        question_id: `${number}-${position}`,
+      })),
+    });
+    const all = withServerForms(FORMS, [row(4), row(3), row(2)]);
+    expect(all.map((f) => [f.id, f.ai])).toEqual([
+      [1, undefined],
+      [2, undefined],
+      [3, true],
+      [4, true],
+    ]);
+    expect(all[2].sections.rw.first).toEqual(['3-1', '3-2']);
+  });
+
+  it('안 본 회차와 내린 회차의 문항은 연습에 내지 않는다', () => {
+    const items = [
+      ...pool,
+      { id: 'free' },
+      { id: 'pulled', mockOnly: true },
+      { id: '1x', mockOnly: true },
+    ];
+    const statuses = formStatuses(FORMS, mock('1a 1b 1d 1e 1f', 9));
+    expect(openItems(items, statuses).map((q) => q.id)).toEqual([
+      ...'abcdefg'.split('').map((x) => `1${x}`),
+      'free',
+    ]);
+    const served = pool.map((q) => ({ ...q, mockOnly: true }));
+    expect(openItems(served, statuses)).toHaveLength(7);
   });
 
   it('안 본 회차부터, 모두 봤으면 가장 오래전에 본 회차', () => {

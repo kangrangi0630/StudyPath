@@ -46,6 +46,7 @@ async function json(input: JsonRequest): Promise<string | null> {
         ...FALLBACK,
       } as unknown as Anthropic.Beta.MessageCreateParamsNonStreaming)
     : await client().messages.create(params as Anthropic.MessageCreateParamsNonStreaming);
+  input.onUsage?.(response.usage.input_tokens, response.usage.output_tokens);
   if (response.stop_reason !== 'end_turn') {
     console.error('anthropic json stopped early', {
       model: input.model,

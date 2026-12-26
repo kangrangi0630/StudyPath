@@ -82,6 +82,8 @@ export type MockStage = 'first' | 'easier' | 'harder';
 export type MockForm = {
   /** 1부터 시작하는 회차 */
   id: number;
+  /** 서버에서 AI가 만든 회차 (사람이 만든 회차에는 없다) */
+  ai?: true;
   /** 영역 id → 모듈 자리 → 문항 (푸는 순서) */
   sections: Record<string, Record<MockStage, readonly string[]>>;
 };

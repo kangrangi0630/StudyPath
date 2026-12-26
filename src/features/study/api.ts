@@ -1,11 +1,10 @@
 import { examById } from '@exam-content/index';
-import { MOCK_FORMS } from '@exam-content/mock-forms';
-import type { ExamDef } from '@exam-content/types';
+import type { ExamDef, MockForm } from '@exam-content/types';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
 import { localDate } from '@/domain/dates';
-import { formStatuses, lockedIds, usableForms } from '@/domain/mockForms';
+import { formStatuses, openItems, usableForms } from '@/domain/mockForms';
 import { currentEstimate, type DatedResponse, scoreChange, scoreTrend } from '@/domain/progress';
 import { isAssisted } from '@/domain/srs';
 import { computeStreak, recentDays } from '@/domain/streak';
@@ -13,6 +12,7 @@ import { useAuthStore } from '@/features/auth/store';
 import { useProfile } from '@/features/profile/api';
 import { useSettingsStore } from '@/features/settings/store';
 import { type DiagnosticQuestion, fetchQuestionPool } from '@/features/diagnostic/api';
+import { useMockForms } from '@/features/mock/forms';
 import { fetchAllRows } from '@/lib/paging';
 import { supabase } from '@/lib/supabase';
 
@@ -32,7 +32,7 @@ export function useQuestionPool(selected?: ExamDef) {
     queryKey: ['questions', exam.id, userId],
     enabled: Boolean(userId),
     staleTime: 30 * 60_000,
-    queryFn: () => fetchQuestionPool(exam, { includeGenerated: true }),
+    queryFn: () => fetchQuestionPool(exam, 'all'),
   });
 }
 
@@ -107,11 +107,11 @@ export function practisedOn(attempts: readonly AttemptRow[], date: string) {
 
 /** 모의고사 회차와 본 여부. 회차를 정해 두지 않은 시험이면 빈 배열 */
 export function examFormStatuses(
-  examId: string,
+  forms: readonly MockForm[],
   pool: readonly Question[],
   attempts: readonly AttemptRow[],
 ) {
-  return formStatuses(usableForms(MOCK_FORMS[examId] ?? [], pool), attempts);
+  return formStatuses(usableForms(forms, pool), attempts);
 }
 
 /** 진도: 현재 예상 점수·스킬 숙련도·점수 추이·푼 문제 */
@@ -120,6 +120,7 @@ export function useProgress(selected?: ExamDef) {
   const exam = selected ?? current;
   const pool = useQuestionPool(exam);
   const attempts = useAttempts();
+  const { forms } = useMockForms(exam.id);
   const data =
     pool.data && attempts.data
       ? (() => {
@@ -143,9 +144,8 @@ export function useProgress(selected?: ExamDef) {
   // 아직 보지 않은 모의고사의 문제는 연습에 내지 않는다
   const open = useMemo(() => {
     if (!pool.data || !attempts.data) return undefined;
-    const locked = lockedIds(examFormStatuses(exam.id, pool.data, attempts.data));
-    return pool.data.filter((q) => !locked.has(q.id));
-  }, [exam.id, pool.data, attempts.data]);
+    return openItems(pool.data, examFormStatuses(forms, pool.data, attempts.data));
+  }, [forms, pool.data, attempts.data]);
   return {
     data,
     /** 연습에 낼 수 있는 문제 */

@@ -10,6 +10,7 @@ import { ExplanationBody } from '@/components/ExplanationBody';
 import { Icon } from '@/components/Icon';
 import { MathText } from '@/components/MathText';
 import { CountUp, GrowBar } from '@/components/motion';
+import { type ReportTarget, ReportSheet } from '@/components/ReportSheet';
 import { Panel, PanelRow, Section } from '@/components/Section';
 import { colors, sectionColor } from '@/components/theme';
 import { WindowControlsSpace } from '@/components/WindowControlsSpace';
@@ -269,6 +270,7 @@ function ReviewRow({
 }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const [report, setReport] = useState<ReportTarget | null>(null);
   const language = useStudyLanguage();
   const { base, localized } = useLocalizedExplanation(
     item.question_id,
@@ -331,6 +333,18 @@ function ReviewRow({
             <ExplanationBody english={item.explanation} localized={localized} fontSize={15} />
           </View>
           {!item.is_correct ? <MistakeReasonPicker attemptId={item.attempt_id} /> : null}
+          <Button
+            variant="link"
+            label={t('report.action')}
+            onPress={() =>
+              setReport({
+                kind: 'question',
+                questionId: item.question_id,
+                excerpt: questionText?.stem,
+              })
+            }
+          />
+          <ReportSheet target={report} onClose={() => setReport(null)} />
         </View>
       ) : null}
     </View>

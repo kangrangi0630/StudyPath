@@ -33,6 +33,7 @@ async function json(input: JsonRequest): Promise<string | null> {
     ],
     text: { format: { type: 'json_schema', name: 'result', schema: input.schema, strict: true } },
   });
+  if (response.usage) input.onUsage?.(response.usage.input_tokens, response.usage.output_tokens);
   const refused = response.output.some(
     (item) => item.type === 'message' && item.content.some((part) => part.type === 'refusal'),
   );

@@ -620,6 +620,7 @@
     "formsTitle": "Chọn đề",
     "formName": "Đề {{number}}",
     "formNew": "Chưa làm",
+    "formAi": "Câu hỏi do AI tạo",
     "formTaken": "Đã làm ngày {{date}}",
     "formNote": "Mỗi đề có câu hỏi khác nhau. Các câu này không xuất hiện trong phần luyện tập, nên bạn sẽ gặp chúng lần đầu.",
     "formRetakeNote": "Bạn đã làm đề này rồi. Vì đã biết câu hỏi, điểm có thể cao hơn trình độ thật.",

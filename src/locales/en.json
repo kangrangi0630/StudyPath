@@ -620,6 +620,7 @@
     "formsTitle": "Choose a test",
     "formName": "Test {{number}}",
     "formNew": "Not taken yet",
+    "formAi": "Questions made by AI",
     "formTaken": "Taken {{date}}",
     "formNote": "Every test has different questions. They never appear in practice, so you will be seeing them for the first time.",
     "formRetakeNote": "You have already taken this test. Because you know the questions, your score may come out higher than your real level.",

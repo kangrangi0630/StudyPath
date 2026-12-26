@@ -94,6 +94,49 @@ export function lockedIds(statuses: readonly FormStatus[]): Set<string> {
   return new Set(statuses.filter((s) => s.takenAt === null).flatMap((s) => formIds(s.form)));
 }
 
+/**
+ * 연습·섞은 시험에 낼 수 있는 문제. 아직 보지 않은 회차의 문항과,
+ * 지금 볼 수 있는 회차에 없는 모의고사 전용 문항(신고로 내린 회차)은 뺀다.
+ */
+export function openItems<T extends { id: string; mockOnly?: boolean }>(
+  pool: readonly T[],
+  statuses: readonly FormStatus[],
+): T[] {
+  const locked = lockedIds(statuses);
+  const listed = new Set(statuses.flatMap((s) => formIds(s.form)));
+  return pool.filter((q) => !locked.has(q.id) && (!q.mockOnly || listed.has(q.id)));
+}
+
+type FormRow = {
+  number: number;
+  mock_form_slots: {
+    section_id: string;
+    stage: MockStage;
+    position: number;
+    question_id: string;
+  }[];
+};
+
+/** 앱에 든 회차 뒤에 서버 회차를 붙인다. 같은 번호가 있으면 앱에 든 회차를 쓴다 */
+export function withServerForms(
+  bundled: readonly MockForm[],
+  rows: readonly FormRow[],
+): MockForm[] {
+  const own = new Set(bundled.map((f) => f.id));
+  const server = rows
+    .filter((row) => !own.has(row.number))
+    .sort((a, b) => a.number - b.number)
+    .map((row): MockForm => {
+      const sections: Record<string, Record<MockStage, string[]>> = {};
+      for (const slot of [...row.mock_form_slots].sort((a, b) => a.position - b.position)) {
+        sections[slot.section_id] ??= { first: [], easier: [], harder: [] };
+        sections[slot.section_id][slot.stage].push(slot.question_id);
+      }
+      return { id: row.number, ai: true, sections };
+    });
+  return [...bundled, ...server];
+}
+
 /** 회차의 모듈 하나 (정해 둔 순서대로) */
 export function formModule<T extends { id: string }>(
   form: MockForm,

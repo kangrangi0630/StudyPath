@@ -620,6 +620,7 @@
     "formsTitle": "选择试卷",
     "formName": "第 {{number}} 套",
     "formNew": "还没做过",
+    "formAi": "题目由 AI 编写",
     "formTaken": "{{date}} 做过",
     "formNote": "每套试卷的题目都不同，也不会出现在练习里，所以考试时看到的都是新题。",
     "formRetakeNote": "这套试卷你已经做过了。因为题目见过，分数可能会比实际水平高。",

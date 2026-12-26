@@ -3,54 +3,14 @@
  * 테스트에서만 쓴다 (앱 번들에 들어가지 않는다).
  */
 
+import { argmin, roots } from '../../../supabase/functions/_shared/mathCheck.ts';
+
+export { roots };
+
 type Fn = (x: number) => number;
 
 const near = (a: number, b: number) =>
   Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(a), Math.abs(b));
-
-/** [lo, hi]에서 f(x)=0인 모든 x (부호가 바뀌는 곳과 살짝 닿는 곳) */
-export function roots(f: Fn, lo = -200, hi = 200): number[] {
-  const steps = 40_000;
-  const h = (hi - lo) / steps;
-  const found: number[] = [];
-  const add = (x: number) => {
-    const r = Math.round(x * 1e6) / 1e6;
-    const value = Math.abs(f(r)) < Math.abs(f(x)) || near(f(r), 0) ? r : x;
-    if (Math.abs(f(value)) < 1e-5 && !found.some((y) => Math.abs(y - value) < 1e-4))
-      found.push(value);
-  };
-  for (let i = 0; i < steps; i += 1) {
-    let a = lo + i * h;
-    let b = lo + (i + 1) * h;
-    const [fa, fb] = [f(a), f(b)];
-    if (fa === 0) add(a);
-    if (Number.isFinite(fa) && Number.isFinite(fb) && fa * fb < 0) {
-      for (let k = 0; k < 80; k += 1) {
-        const m = (a + b) / 2;
-        if (f(a) * f(m) <= 0) b = m;
-        else a = m;
-      }
-      add((a + b) / 2);
-    } else {
-      // 중근: |f|의 극소가 0인지
-      const c = f(a + h / 2);
-      if (Math.abs(c) < Math.abs(fa) && Math.abs(c) <= Math.abs(fb))
-        add(argmin((x) => Math.abs(f(x)), a - h, b + h));
-    }
-  }
-  if (f(hi) === 0) add(hi);
-  return found.sort((x, y) => x - y);
-}
-
-function argmin(f: Fn, lo: number, hi: number): number {
-  let [a, b] = [lo, hi];
-  for (let k = 0; k < 200; k += 1) {
-    const [m1, m2] = [a + (b - a) / 3, b - (b - a) / 3];
-    if (f(m1) < f(m2)) b = m2;
-    else a = m1;
-  }
-  return (a + b) / 2;
-}
 
 /** 해가 하나뿐인 방정식 f(x)=0 */
 export function solve(f: Fn, lo?: number, hi?: number): number {

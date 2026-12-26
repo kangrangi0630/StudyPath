@@ -164,6 +164,7 @@ EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321 npx expo start --port 8090
 | `delete-account`        | 계정과 모든 학습 기록 삭제                                                                |
 | `generate-similar`      | 쌍둥이 문제 (서버 템플릿, AI 없음): 수학 전 스킬·문법·전환어                              |
 | `refill-pool`           | 공용 독해 문제 풀 (AI 생성 + 독립 풀이 검증). 예약 실행과 학생 요청 둘 다                 |
+| `build-mock-form`       | 모의고사 회차 미리 만들기 (예약 실행 전용, 기본은 꺼짐)                                   |
 | `generate-question`     | 개인 맞춤 AI 문제 (오개념 집중 등, 튜터 한도 1회)                                         |
 | `translate-explanation` | 해설 번역 (문제+언어 단위 공용 캐시, 수식·숫자가 다르면 버림)                             |
 | `guardian-consent`      | 보호자 동의 메일 발송(학생)과 동의·거절 처리(보호자 웹 페이지, JWT 검증 끔)               |
@@ -172,6 +173,7 @@ EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321 npx expo start --port 8090
 npx supabase functions deploy tutor-chat --use-api
 npx supabase functions deploy revenuecat-webhook --use-api --no-verify-jwt
 npx supabase functions deploy refill-pool --use-api
+npx supabase functions deploy build-mock-form --use-api
 npx supabase functions deploy translate-explanation --use-api
 npx supabase functions deploy guardian-consent --use-api --no-verify-jwt
 npx supabase secrets set OPENAI_API_KEY=... REVENUECAT_WEBHOOK_SECRET=... POOL_CRON_SECRET=... \
@@ -203,6 +205,34 @@ select cron.schedule(
 
 예약 실행 없이도 학생이 독해 연습을 시작할 때 안 푼 문제가 없으면 서버가 그 자리에서 하나씩 만듭니다
 (한 사람 하루 40문제, 전체 하루 상한 안에서). 서로 다른 3명이 신고한 AI 문제는 자동으로 내려갑니다.
+
+### 모의고사 회차 자동으로 채우기
+
+사람이 만든 SAT 회차는 10회입니다. 안 본 회차가 2개 이하로 남은 학생이 생기면 `build-mock-form`이
+모든 학생이 같이 쓰는 새 회차(147문항)를 조금씩 만듭니다. 학생 정보는 AI에 보내지 않습니다.
+
+- 문항마다 새로 쓰고, 기존 모든 문제와 비슷하지 않은지 코드로 확인하고, 수학은 답을 계산해 맞춰 봅니다.
+  그다음 정답을 모르는 AI 호출 둘이 따로 풀어 둘 다 정답과 같아야 하고, 해설의 계산도 한 번 더
+  확인합니다.
+- `MOCK_MONTHLY_CAP_USD`(한 달 비용 상한, 달러)를 정해야 켜집니다. 상한에 닿으면 다음 달까지 멈춥니다.
+- `MOCK_AUTO_PUBLISH=true`가 아니면 다 채운 회차를 `ready`로 두고 공개하지 않습니다. 확인한 뒤
+  `select public.finish_mock_form('<회차 id>', true);`로 공개합니다.
+- 한 자리가 12번 실패하면 그 회차를 멈춥니다 (`mock_form_costs.problem`에 버린 이유가 남습니다).
+- 서로 다른 3명이 한 문항을 신고하면 그 회차가 내려갑니다.
+- 서버 회차를 모르는 옛 앱에서는 이 문항이 연습에 섞여 나올 수 있으므로, 앱을 먼저 새 버전으로 바꿉니다.
+- 사람이 만든 회차를 더 넣을 때는 이미 만든 서버 회차와 번호가 겹치지 않게 합니다 (`HAND_FORMS`).
+
+```sql
+select cron.schedule(
+  'build-mock-form', '5-55/10 * * * *',
+  $$ select net.http_post(
+       url := 'https://<project-ref>.supabase.co/functions/v1/build-mock-form',
+       headers := jsonb_build_object('Content-Type', 'application/json',
+                                     'x-pool-secret', '<POOL_CRON_SECRET>'),
+       body := '{}'::jsonb,
+       timeout_milliseconds := 140000) $$
+);
+```
 
 요금제 한도(무료: 하루 새 문제 20개, 튜터 10회)는 DB `plan_limits` 테이블에 있고 서버가 강제합니다.
 

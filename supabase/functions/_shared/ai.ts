@@ -15,6 +15,8 @@ export type JsonRequest = {
   image?: string;
   schema: Record<string, unknown>;
   effort: Effort;
+  /** 과금된 토큰 수. 거절되거나 잘린 답도 과금되므로 그때도 부른다 */
+  onUsage?: (inputTokens: number, outputTokens: number) => void;
 };
 
 export type ChatRequest = {

@@ -398,7 +398,7 @@ function SessionRunner({
       },
       {
         onSuccess: async (ids) => {
-          const fresh = await fetchQuestionPool(exam, { includeGenerated: true });
+          const fresh = await fetchQuestionPool(exam, 'all');
           const byId = new Map(fresh.map((q) => [q.id, q]));
           const items = ids.flatMap((id) => {
             const question = byId.get(id);
@@ -704,7 +704,7 @@ function SessionRunner({
       { questionId: current.question.id },
       {
         onSuccess: async (ids) => {
-          const fresh = await fetchQuestionPool(exam, { includeGenerated: true });
+          const fresh = await fetchQuestionPool(exam, 'all');
           const question = fresh.find((q) => q.id === ids[0]);
           if (!question) return;
           setQueue((prev) => [

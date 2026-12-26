@@ -1,5 +1,4 @@
 import { listeningMode } from '@exam-content/index';
-import { MOCK_FORMS } from '@exam-content/mock-forms';
 import type { MockForm } from '@exam-content/types';
 import { useQueryClient } from '@tanstack/react-query';
 import { useKeepAwake } from 'expo-keep-awake';
@@ -40,9 +39,10 @@ import {
   timeLeftMs,
 } from '@/domain/mock';
 import { localDate } from '@/domain/dates';
-import { allFormsTaken, familiarityOf, formModule, nextForm } from '@/domain/mockForms';
+import { allFormsTaken, familiarityOf, formModule, nextForm, openItems } from '@/domain/mockForms';
 import type { DiagnosticQuestion } from '@/features/diagnostic/api';
 import { completeMock, startMock, submitMockModule } from '@/features/mock/api';
+import { useMockForms } from '@/features/mock/forms';
 import { useMockPool } from '@/features/mock/pool';
 import {
   clearMockSession,
@@ -115,6 +115,7 @@ export default function MockRunScreen() {
   const adaptive = exam.mockStages === 2;
   const pool = useMockPool();
   const attempts = useAttempts();
+  const { forms, ready: formsReady } = useMockForms(exam.id);
 
   const [phase, setPhase] = useState<Phase>('setup');
   const [error, setError] = useState<string | null>(null);
@@ -156,6 +157,10 @@ export default function MockRunScreen() {
   /** 되살린 시험이 제출 도중이었으면 곧바로 다시 낸다 */
   const resend = useRef(false);
 
+  /** 섞은 시험에 낼 수 있는 문제 (아직 안 본 회차와 내린 회차의 문항은 뺀다) */
+  const mixable = () =>
+    openItems(pool.data ?? [], examFormStatuses(forms, pool.data ?? [], attempts.data ?? []));
+
   const buildModule = (
     sectionIndex: number,
     number: 1 | 2,
@@ -166,7 +171,7 @@ export default function MockRunScreen() {
     // 정해 둔 회차가 있으면 그 문항을, 없으면(다른 시험·작은 문제 은행) 골라서 만든다
     const items = form.current
       ? formModule(form.current, sectionPlan.sectionId, stage, pool.data ?? [])
-      : assembleModule(pool.data ?? [], sectionPlan.sectionId, sectionPlan.questions, stage, {
+      : assembleModule(mixable(), sectionPlan.sectionId, sectionPlan.questions, stage, {
           exclude: used.current,
           seen: new Set(attempts.data?.map((a) => a.question_id) ?? []),
           familiarity: familiar.current,
@@ -197,7 +202,7 @@ export default function MockRunScreen() {
       return item ? [{ item, correct }] : [];
     });
     if (done.length !== saved.responses.length) return false;
-    form.current = MOCK_FORMS[exam.id]?.find((f) => f.id === saved.formId);
+    form.current = forms.find((f) => f.id === saved.formId);
     familiar.current = form.current ? undefined : familiarity(attempts.data ?? []);
     responses.current = done;
     routes.current = saved.routes;
@@ -232,9 +237,9 @@ export default function MockRunScreen() {
   };
 
   useEffect(() => {
-    if (phase !== 'setup' || !initialPlan || !attempts.data) return;
+    if (phase !== 'setup' || !initialPlan || !attempts.data || !formsReady) return;
     const plan = initialPlan;
-    const statuses = examFormStatuses(exam.id, pool.data ?? [], attempts.data);
+    const statuses = examFormStatuses(forms, pool.data ?? [], attempts.data);
     familiar.current = undefined;
     const chosen = statuses.find((s) => String(s.form.id) === formParam);
     if (!chosen && allFormsTaken(statuses)) {
@@ -274,7 +279,7 @@ export default function MockRunScreen() {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, initialPlan, attempts.data]);
+  }, [phase, initialPlan, attempts.data, formsReady]);
 
   // ── 시간 ──
   useEffect(() => {

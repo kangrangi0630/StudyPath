@@ -12,6 +12,8 @@ import { supabase } from '@/lib/supabase';
 export type DiagnosticQuestion = DiagnosticItem &
   QuestionContent & {
     generated?: boolean;
+    /** 서버가 만든 모의고사 회차의 문항 */
+    mockOnly?: boolean;
     /** 서버 템플릿으로 만든 쌍둥이 문제 */
     twin?: boolean;
   };
@@ -24,13 +26,13 @@ type QuestionRow = {
   stem: string;
   answer_format: 'choice' | 'numeric';
   choices: { id: string; text: string }[] | null;
-  source: 'original' | 'generated' | 'twin' | 'pool';
+  source: 'original' | 'generated' | 'twin' | 'pool' | 'mock';
 };
 
 /** 시험의 공개 문항 (정답 없이). 스킬의 영역·도메인은 콘텐츠 정의에서 붙인다 */
 export async function fetchQuestionPool(
   exam: ExamDef,
-  { includeGenerated = false }: { includeGenerated?: boolean } = {},
+  kind: 'original' | 'mock' | 'all' = 'original',
 ): Promise<DiagnosticQuestion[]> {
   const skills = new Map(listSkills(exam).map((path) => [path.skill.id, path]));
   const rows = await fetchAllRows<QuestionRow>((from, to) => {
@@ -38,8 +40,12 @@ export async function fetchQuestionPool(
       .from('questions')
       .select('id, skill_id, difficulty, passage, stem, answer_format, choices, source')
       .in('skill_id', [...skills.keys()]);
-    // 진단은 사람이 만든 원본 문제로만
-    return (includeGenerated ? query : query.eq('source', 'original')).order('id').range(from, to);
+    // 진단은 사람이 만든 원본 문제로만, 모의고사는 서버 회차의 문항까지
+    const filtered =
+      kind === 'all'
+        ? query
+        : query.in('source', kind === 'mock' ? ['original', 'mock'] : ['original']);
+    return filtered.order('id').range(from, to);
   });
   return rows.flatMap((row) => {
     const path = skills.get(row.skill_id);
@@ -56,8 +62,9 @@ export async function fetchQuestionPool(
         answerFormat: row.answer_format,
         choiceCount: row.choices?.length,
         choices: row.choices,
-        // 공용 독해 풀(pool)도 AI가 만든 문제라 같은 표시를 단다
-        generated: row.source === 'generated' || row.source === 'pool',
+        // 공용 독해 풀(pool)과 서버 회차(mock)도 AI가 만든 문제라 같은 표시를 단다
+        generated: ['generated', 'pool', 'mock'].includes(row.source),
+        mockOnly: row.source === 'mock',
         twin: row.source === 'twin',
       },
     ];

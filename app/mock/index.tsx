@@ -13,6 +13,7 @@ import { WindowControlsSpace } from '@/components/WindowControlsSpace';
 import { planMock } from '@/domain/mock';
 import { allFormsTaken, nextForm } from '@/domain/mockForms';
 import { useMockHistory } from '@/features/mock/api';
+import { useMockForms } from '@/features/mock/forms';
 import { useMockPool } from '@/features/mock/pool';
 import { loadMockSession, type MockSession } from '@/features/mock/session';
 import { useAuthStore } from '@/features/auth/store';
@@ -27,8 +28,9 @@ export default function MockIntroScreen() {
   const pool = useMockPool();
   const history = useMockHistory(exam.id);
   const attempts = useAttempts();
+  const { forms: allForms, ready } = useMockForms(exam.id);
   const forms =
-    pool.data && attempts.data ? examFormStatuses(exam.id, pool.data, attempts.data) : [];
+    pool.data && attempts.data && ready ? examFormStatuses(allForms, pool.data, attempts.data) : [];
   const [picked, setPicked] = useState<number | null>(null);
   // 회차를 다 봤으면 같은 문제를 되풀이하지 않고 새로 섞은 시험을 먼저 권한다
   const mixed = allFormsTaken(forms) && picked === null;
@@ -101,7 +103,7 @@ export default function MockIntroScreen() {
               size="lg"
               icon="play"
               label={t('mock.resume')}
-              disabled={!attempts.data}
+              disabled={!attempts.data || !ready}
               onPress={() => router.replace({ pathname: '/mock/run', params: { resume: '1' } })}
             />
           </Card>
@@ -198,6 +200,11 @@ export default function MockIntroScreen() {
                             })
                           : t('mock.formNew')}
                       </Text>
+                      {f.form.ai ? (
+                        <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+                          {t('mock.formAi')}
+                        </Text>
+                      ) : null}
                     </Pressable>
                   );
                 })}
@@ -236,7 +243,7 @@ export default function MockIntroScreen() {
           variant={saved ? 'secondary' : 'primary'}
           icon="play"
           label={t('mock.start')}
-          disabled={!plan || !attempts.data}
+          disabled={!plan || !attempts.data || !ready}
           onPress={confirmStart}
         />
         <Text className="text-center text-xs text-neutral-500 dark:text-neutral-400">
