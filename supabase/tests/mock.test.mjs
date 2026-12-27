@@ -63,6 +63,32 @@ describe('모의고사와 오답 원인', () => {
     );
   });
 
+  test('하루 새 문제 한도를 다 쓴 무료 학생도 모의고사를 제출한다', async () => {
+    const dana = await createAdultUser(db);
+    await db.query(
+      `insert into public.daily_usage (user_id, usage_date, new_questions)
+       values ($1, public.user_today($1), 20)`,
+      [dana],
+    );
+    const testId = await start(dana);
+    const result = await submit(dana, testId, 1, [
+      { question_id: q1.id, answer: q1.correct, time_spent_ms: 1000 },
+    ]);
+    assert.equal(result[0].is_correct, true);
+    // 연습에서 처음 푸는 문제는 그대로 막힌다
+    await rejectsWithCode(
+      asUser(db, dana, () =>
+        db.query(`select public.submit_attempt($1, $2, 'practice', 1000)`, [q2.id, q2.correct]),
+      ),
+      'P0001',
+    );
+    const { rows } = await db.query(
+      `select new_questions from public.daily_usage where user_id = $1`,
+      [dana],
+    );
+    assert.equal(rows[0].new_questions, 20);
+  });
+
   test('TOEIC처럼 60문항이 넘는 모듈도 받고, 다른 시험 문제는 거절한다', async () => {
     const { rows: pool } = await db.query(
       `select id from public.questions where skill_id like 'toeic.reading.%' and status = 'published'`,
