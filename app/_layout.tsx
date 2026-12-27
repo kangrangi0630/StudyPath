@@ -14,10 +14,15 @@ import { useOutboxSync } from '@/features/offline/useOutboxSync';
 import { acceptedLegal, useProfile } from '@/features/profile/api';
 import { configurePurchases } from '@/features/subscription/purchases';
 import { identify } from '@/lib/analytics';
+import { watchGlobalErrors } from '@/lib/errorReport';
 import { setMonitoringUser, wrapRoot } from '@/lib/monitoring';
 import { persistQueries, restoreQueries } from '@/lib/offline/queryStore';
 import { queryClient } from '@/lib/queryClient';
 import { useForegroundRefresh } from '@/lib/useForegroundRefresh';
+
+export { AppErrorBoundary as ErrorBoundary } from '@/components/AppErrorBoundary';
+
+watchGlobalErrors();
 
 function RootStack() {
   const initialized = useAuthStore((s) => s.initialized);

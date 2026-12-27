@@ -6,6 +6,8 @@ export type WeeklyAttempt = {
   correct: boolean;
   timeMs: number;
   firstTry: boolean;
+  /** 틀린 뒤 바로 다시 낸 답 */
+  retry?: boolean;
 };
 
 export type WeekStats = {
@@ -26,12 +28,15 @@ export type WeeklyReport = {
   deltas: { answered: number; accuracy: number | null; minutes: number };
 };
 
+/** 같은 문제를 바로 다시 푼 것은 한 문제로 센다 */
+const solved = (rows: readonly WeeklyAttempt[]) => rows.filter((r) => !r.retry);
+
 function statsFor(rows: readonly WeeklyAttempt[]): WeekStats {
   const first = rows.filter((r) => r.firstTry);
   const correct = first.filter((r) => r.correct).length;
   const ms = rows.reduce((sum, r) => sum + Math.max(0, r.timeMs), 0);
   return {
-    answered: rows.length,
+    answered: solved(rows).length,
     correct,
     accuracy: first.length ? Math.round((100 * correct) / first.length) : null,
     minutes: Math.round(ms / 60_000),
@@ -48,7 +53,7 @@ export function weeklyReport(attempts: readonly WeeklyAttempt[], today: IsoDate)
   const lastWeek = statsFor(lastRows);
   const daily = Array.from({ length: 7 }, (_, i) => {
     const date = addDays(from, i);
-    return { date, answered: thisRows.filter((r) => r.date === date).length };
+    return { date, answered: solved(thisRows).filter((r) => r.date === date).length };
   });
   return {
     from,

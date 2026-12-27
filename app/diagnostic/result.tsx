@@ -12,6 +12,7 @@ import { colors, shadow } from '@/components/theme';
 import { NotAffiliatedNotice } from '@/components/NotAffiliatedNotice';
 import { type DiagnosticResult, type DomainLevel, focusDomains } from '@/domain/scoring';
 import { useAuthStore } from '@/features/auth/store';
+import { useStudyPlan } from '@/features/plan/api';
 import { useProfile } from '@/features/profile/api';
 import { useExam } from '@/features/study/api';
 import { examName } from '@/lib/examNames';
@@ -28,6 +29,7 @@ export default function DiagnosticResultScreen() {
   const router = useRouter();
   const exam = useExam();
   const profile = useProfile();
+  const { plan, isLoading: planning } = useStudyPlan();
   // 모든 도메인 순서 (응답이 없던 도메인도 "측정 안 됨"으로 보여준다)
   const domainOrder = [...new Set(listSkills(exam).map((p) => p.domainId))];
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -68,8 +70,11 @@ export default function DiagnosticResultScreen() {
 
   const result = session.data;
   const domains = new Map(result.domains.map((d) => [d.domainId, d]));
-  // 문항이 적어 모두 '강점'으로 나와도 먼저 할 곳은 알려 준다
-  const focus = focusDomains(result.domains);
+  // 홈의 오늘 계획과 같은 곳을 말한다. 계획을 만들 수 없을 때만 약한 영역으로 대신한다
+  // (문항이 적어 모두 '강점'으로 나와도 먼저 할 곳은 알려 준다)
+  const focus = plan?.today.focusSkillIds.length
+    ? plan.today.focusSkillIds
+    : focusDomains(result.domains);
   const target = profile.data?.target_score ?? null;
   const mid = Math.round((result.total.low + result.total.high) / 2);
 
@@ -130,11 +135,13 @@ export default function DiagnosticResultScreen() {
                 : t('diagnostic.targetReached', { target })}
             </Text>
           ) : null}
-          <Text className="text-base font-semibold text-ink dark:text-white">
-            {focus.length > 0
-              ? t('diagnostic.focusFirst', { domains: focus.map(examName).join(', ') })
-              : t('diagnostic.focusNone')}
-          </Text>
+          {planning ? null : (
+            <Text className="text-base font-semibold text-ink dark:text-white">
+              {focus.length > 0
+                ? t('diagnostic.focusFirst', { domains: focus.map(examName).join(', ') })
+                : t('diagnostic.focusNone')}
+            </Text>
+          )}
         </View>
 
         <View className="gap-3">

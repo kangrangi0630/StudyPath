@@ -5,6 +5,7 @@ import { hintLevelSeen } from '@/features/tutor/hintUse';
 import { TutorChat } from '@/features/tutor/TutorChat';
 
 const mockSkill = 'sat.rw.info.inferences';
+jest.mock('@/lib/monitoring', () => ({ captureError: jest.fn() }));
 jest.mock('react-i18next', () => ({
   useTranslation: () => ({
     t: (key: string, o?: { level?: number }) => (o?.level ? `${key}:${o.level}` : key),

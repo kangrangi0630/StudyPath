@@ -25,6 +25,7 @@ import { askTutor, type TutorMessage, type TutorMode, TutorError } from '@/featu
 import { loadThread, saveThread } from '@/features/tutor/threads';
 import { recordHint } from '@/features/tutor/hintUse';
 import { track } from '@/lib/analytics';
+import { captureError } from '@/lib/monitoring';
 import { examName } from '@/lib/examNames';
 import { misconceptionName } from '@/lib/misconceptionNames';
 
@@ -196,6 +197,7 @@ function Conversation({
     } catch (e) {
       if (controller.signal.aborted) return;
       const code = e instanceof TutorError ? e.code : 'network';
+      if (code !== 'network') captureError(e, `tutor:${mode}`);
       // 다른 기기에서 동의를 끈 경우: 다시 확인해 안내 화면으로 돌린다
       if (code === 'ai_consent_required') {
         void queryClient.invalidateQueries({ queryKey: ['ai-consent'] });

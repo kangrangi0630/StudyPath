@@ -6,6 +6,8 @@ import { useReminderSync } from '@/features/engagement/reminders';
 import { useTodayReview } from '@/features/plan/api';
 import { AI_ENABLED } from '@/lib/features';
 
+export { AppErrorBoundary as ErrorBoundary } from '@/components/AppErrorBoundary';
+
 export default function TabsLayout() {
   const { t } = useTranslation();
   const { count: due } = useTodayReview();

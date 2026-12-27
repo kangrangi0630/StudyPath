@@ -116,6 +116,11 @@ AI 함수를 한 번도 부르지 않고, 준비된 개념·힌트·해설로만
 
 가입, 첫 학습 완료, 재방문, AI 비용은 Supabase SQL 편집기에서 `select * from public.business_metrics();`로 봅니다.
 
+### 학생 앱의 오류 보기
+
+앱에서 난 오류는 종류별 횟수만 `app_errors` 테이블에 셉니다. 누가 겪었는지, 학생이 쓴 글, 이메일, id는 적지 않습니다.
+`select * from public.app_errors order by day desc, count desc;`로 봅니다. 90일이 지나면 지웁니다.
+
 ### 로컬 점검 서버
 
 실제 서버와 계정을 건드리지 않고 화면을 끝까지 써 볼 때 씁니다. 시뮬레이터 전용(127.0.0.1)입니다.

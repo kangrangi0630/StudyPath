@@ -37,6 +37,15 @@ describe('weeklyReport', () => {
     expect(report.daily[6]).toEqual({ date: '2026-12-21', answered: 2 });
   });
 
+  it('틀린 뒤 바로 다시 푼 답은 문제 수를 늘리지 않고 시간만 더한다', () => {
+    const report = weeklyReport(
+      [row('2026-12-21', false), { ...row('2026-12-21', true, false), retry: true }],
+      today,
+    );
+    expect(report.thisWeek).toMatchObject({ answered: 1, correct: 0, accuracy: 0, minutes: 2 });
+    expect(report.daily.at(-1)).toEqual({ date: '2026-12-21', answered: 1 });
+  });
+
   it('기록이 없으면 정답률과 변화는 null', () => {
     const report = weeklyReport([], today);
     expect(report.thisWeek.accuracy).toBeNull();

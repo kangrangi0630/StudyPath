@@ -1,5 +1,6 @@
 import { type AttemptRow, type Question, toDatedResponses } from '@/features/study/api';
 
+jest.mock('@/lib/monitoring', () => ({ captureError: jest.fn() }));
 jest.mock('@/lib/supabase', () => ({ supabase: {} }));
 
 const question = { id: 'q1', skillId: 's', domainId: 'd', sectionId: 'x', difficulty: 3 };

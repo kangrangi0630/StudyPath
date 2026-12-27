@@ -74,6 +74,7 @@ export function useWeeklyReport(): WeeklyReport | undefined {
         correct: a.is_correct,
         timeMs: a.time_spent_ms,
         firstTry: a.attempt_number === 1 && a.context !== 'review',
+        retry: a.attempt_number > 1,
       })),
       today,
     );

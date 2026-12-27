@@ -57,6 +57,10 @@
     "save": "Lưu",
     "retry": "Thử lại"
   },
+  "crash": {
+    "title": "Đã có lỗi khi mở màn hình này",
+    "body": "Các câu trả lời bạn đã nộp vẫn được lưu. Nếu thử lại không được, hãy đóng rồi mở lại ứng dụng."
+  },
   "auth": {
     "title": "Chào mừng đến với Study On",
     "subtitle": "Đăng nhập để lưu tiến độ học trên mọi thiết bị.",

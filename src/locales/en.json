@@ -57,6 +57,10 @@
     "save": "Save",
     "retry": "Try again"
   },
+  "crash": {
+    "title": "Something went wrong on this screen",
+    "body": "The answers you submitted are saved. If trying again does not help, close the app and open it again."
+  },
   "auth": {
     "title": "Welcome to Study On",
     "subtitle": "Sign in to save your progress across devices.",
