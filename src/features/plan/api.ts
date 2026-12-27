@@ -9,10 +9,12 @@ import { currentEstimate } from '@/domain/progress';
 import { studyPace } from '@/domain/studyPace';
 import { useAuthStore } from '@/features/auth/store';
 import { useProfile } from '@/features/profile/api';
-import { dueRows, useReviewQueue } from '@/features/review/api';
+import { useActiveReview } from '@/features/review/active';
+import { dueRows } from '@/features/review/api';
 import {
   practisedOn,
   remainingNewQuestions,
+  toDatedResponses,
   useAttempts,
   useExam,
   useProgress,
@@ -29,7 +31,7 @@ export function useStudyPlan() {
   const exam = useExam();
   const profile = useProfile();
   const progress = useProgress();
-  const review = useReviewQueue();
+  const review = useActiveReview();
   const vocab = useVocabCards();
   const usage = useUsage();
   const attempts = useAttempts();
@@ -43,9 +45,14 @@ export function useStudyPlan() {
           const { responses, seen } = progress.data!;
           // 오늘 푼 결과로 '오늘의 집중 스킬'이 중간에 바뀌지 않게, 어제까지의 기록으로 정한다
           const before = responses.filter((r) => r.date < today);
-          const estimate = before.length
-            ? currentEstimate(before, exam.sections, exam.score)
-            : progress.data!.estimate;
+          // 첫날은 어제 기록이 없으니 진단만 본다 (연습한 만큼 바뀌면 할 일이 문제마다 달라진다)
+          const basis = before.length
+            ? before
+            : toDatedResponses(
+                attempts.data.filter((a) => a.context === 'diagnostic'),
+                progress.allQuestions ?? [],
+              );
+          const estimate = currentEstimate(basis, exam.sections, exam.score);
           const mastery = new Map(estimate?.skills.map((s) => [s.skillId, s.mastery]) ?? []);
           const lastPractised = new Map(before.map((r) => [r.item.skillId, r.date]));
           const withUnseen = new Set(pool.filter((q) => !seen.has(q.id)).map((q) => q.skillId));
@@ -143,12 +150,13 @@ export function useStudyPlan() {
 /**
  * 오늘 몫의 복습. 밀린 것을 한꺼번에 보여 주지 않고, 하루 공부 시간에 맞춘 만큼만 센다.
  * waiting: 오늘 몫을 뺀 나머지 (다음 날들로 나누어 나온다)
+ * settled·later: 이미 익혔거나 아직 너무 어려워 빼 둔 문제 수
  */
 export function useTodayReview() {
   const { plan } = useStudyPlan();
-  const review = useReviewQueue();
+  const review = useActiveReview();
   const due = dueRows(review.data).length;
   // 계획을 아직 못 만들었으면 (느린 연결) 있는 그대로 센다
   const count = plan ? Math.min(due, plan.today.reviewQuestions) : due;
-  return { count, waiting: due - count };
+  return { count, waiting: due - count, settled: review.settled, later: review.later };
 }

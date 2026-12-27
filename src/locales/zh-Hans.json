@@ -287,6 +287,9 @@
     "changeUp": "预估分数提高了 {{points}} 分",
     "changeDown": "预估分数下降了 {{points}} 分",
     "changeNote": "与最初 4 周时的 {{baseline}} 分相比，变化大于误差（±{{margin}} 分）。",
+    "changeLikelyUp": "预估分数似乎在提高",
+    "changeLikelyDown": "预估分数似乎略有下降",
+    "changeLikelyNote": "现在还可能只是偶然。如果持续 2 周，我们会给你明确的结论。",
     "changeUnclear": "暂时没有明显变化",
     "changeUnclearNote": "与最初 4 周相比，差距在误差（±{{margin}} 分）以内。练习越多，结果越准确。",
     "timedScore": "计时模考 {{low}}–{{high}}",
@@ -435,7 +438,10 @@
     "bySkillDue": "今天复习 {{count}} 题",
     "waiting": "其余的题会分到接下来几天，今天完成这些就好。",
     "todayDone": "今天的复习完成了",
-    "moreNow": "再复习 {{count}} 题"
+    "moreNow": "再复习 {{count}} 题",
+    "settled": "已经掌握的 {{count}} 道题不再放进今天的复习。",
+    "later": "还太难的 {{count}} 道题，等你进步后会再出现。",
+    "stillListed": "它们都还在下面的列表里。"
   },
   "tutor": {
     "subtitle": "学习上的问题都可以问",
@@ -572,6 +578,10 @@
   },
   "reason": {
     "open": "检查我的解题思路",
+    "openInk": "检查我的手写解题",
+    "inkHint": "AI 会读取你刚写的解题过程，指出思路在哪里出了偏差。",
+    "sendInk": "用这份解题检查",
+    "typeInstead": "改为打字",
     "title": "AI 思路检查",
     "hint": "写下你的解题过程，AI 会指出你的思路在哪里出了偏差。",
     "placeholder": "例如：我选B是因为文章中说……",
@@ -1084,5 +1094,13 @@
     "tempting": "为什么看起来像对的",
     "nextTime": "下次这样做",
     "failed": "这次没能完成分析。你仍可查看下方的解析。"
+  },
+  "exampleFirst": {
+    "title": "先看一道例题？",
+    "body": "这类题对你来说还比较难。先看一道例题再做，更容易掌握。",
+    "afterMisses": "你连续错了两道。先看一道例题，再试一次。",
+    "show": "查看解法",
+    "start": "开始做题",
+    "skip": "跳过"
   }
 }

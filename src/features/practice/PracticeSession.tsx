@@ -1,4 +1,5 @@
 import { listSkills } from '@exam-content/index';
+import { getLesson } from '@exam-content/lessons';
 import { TWIN_SKILL_IDS } from '@exam-content/twin-skills';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
@@ -23,6 +24,7 @@ import {
 } from '@/domain/custom';
 import { type IsoDate, localDate } from '@/domain/dates';
 import { wantsVariant } from '@/domain/srs';
+import { shouldTeach } from '@/domain/teach';
 import { useSavedQuestions } from '@/features/engagement/api';
 import { AiError, fetchReviewVariants, useGenerateMore } from '@/features/ai/api';
 import { fetchQuestionPool } from '@/features/diagnostic/api';
@@ -35,8 +37,12 @@ import {
   similarItems,
 } from '@/domain/practice';
 import { pacingTargets } from '@/features/insights/api';
+import { useAuthStore } from '@/features/auth/store';
+import { useTaughtStore } from '@/features/learn/taught';
 import { useWaitingQuestionIds } from '@/features/offline/outbox';
+import { ExampleFirst } from '@/features/practice/ExampleFirst';
 import { type QuestionOutcome, PracticeQuestion } from '@/features/practice/PracticeQuestion';
+import { useActiveReview } from '@/features/review/active';
 import { dueRows, reviewQuestions, type ReviewRow, useReviewQueue } from '@/features/review/api';
 import {
   type AttemptContext,
@@ -45,6 +51,7 @@ import {
   useExam,
   useInvalidateStudy,
   useProgress,
+  useStudyLanguage,
   useUsage,
 } from '@/features/study/api';
 import { track } from '@/lib/analytics';
@@ -98,7 +105,10 @@ function buildQueue(
   allQuestions: readonly Question[],
   seen: ReadonlySet<string>,
   mastery: ReadonlyMap<string, number>,
+  /** 복습 목록 전체 (일정을 찾을 때) */
   reviewRows: readonly ReviewRow[],
+  /** 그 가운데 지금 할 것 */
+  activeRows: readonly ReviewRow[],
   remaining: number | null,
   variants: ReadonlyMap<string, string>,
   lastAnswered: ReadonlyMap<string, IsoDate>,
@@ -114,7 +124,7 @@ function buildQueue(
     });
 
   if (params.kind === 'review') {
-    return reviewQuestions(dueRows(reviewRows, localDate()), byId, variants)
+    return reviewQuestions(dueRows(activeRows, localDate()), byId, variants)
       .slice(0, params.count ?? REVIEW_COUNT)
       .map((item) => ({ ...item, context: 'review' as const }));
   }
@@ -169,6 +179,7 @@ export function PracticeSession({ params }: { params: SessionParams }) {
   const exam = useExam();
   const progress = useProgress();
   const review = useReviewQueue();
+  const active = useActiveReview();
   const usage = useUsage();
   const waiting = useWaitingQuestionIds();
   const generate = useGenerateMore();
@@ -192,7 +203,7 @@ export function PracticeSession({ params }: { params: SessionParams }) {
         progress.allQuestions.filter((q) => TWIN_SKILL_IDS.has(q.skillId)).map((q) => q.id),
       );
       setVariantFor(
-        dueRows(review.data, localDate())
+        dueRows(active.data, localDate())
           .slice(0, params.count ?? REVIEW_COUNT)
           .filter((r) => wantsVariant(r.correct_streak) && twinnable.has(r.question_id))
           .map((r) => r.question_id),
@@ -281,6 +292,7 @@ export function PracticeSession({ params }: { params: SessionParams }) {
     seen,
     progress.data.mastery,
     review.data.filter((r) => !waiting.has(r.question_id)),
+    (active.data ?? review.data).filter((r) => !waiting.has(r.question_id)),
     remaining,
     variants,
     progress.data.lastAnswered,
@@ -355,6 +367,13 @@ function SessionRunner({
       : null,
   );
   const [timedOut, setTimedOut] = useState(false);
+  // 약한 스킬의 문제 앞에 예제를 하나 보여 준다. 푸는 동안 숙련도가 바뀌어 갑자기 나오지 않게 처음 값을 쓴다
+  const [startMastery] = useState(mastery);
+  const [examplesShown, setExamplesShown] = useState(0);
+  const userId = useAuthStore((s) => s.session?.user.id);
+  const language = useStudyLanguage();
+  const taught = useTaughtStore((s) => (userId ? s.users[userId] : undefined));
+  const markShown = useTaughtStore((s) => s.markShown);
   const usedMs = outcomes.reduce((sum, o) => sum + o.elapsedMs, 0);
   const generate = useGenerateMore();
 
@@ -670,6 +689,24 @@ function SessionRunner({
   }
 
   const current = queue[index];
+  const { skillId } = current.question;
+  // 지금 문제 앞까지의 결과만 본다 (답을 낸 뒤 해설을 읽는 동안에는 바뀌지 않는다)
+  const results = outcomes
+    .slice(0, index)
+    .filter((o) => o.skillId === skillId && !o.queued)
+    .map((o) => o.firstTryCorrect);
+  const showExample =
+    (params.kind === 'today' || params.kind === 'skill' || params.kind === 'section') &&
+    budgetMs === null &&
+    current.context === 'practice' &&
+    getLesson(skillId, language) !== null &&
+    shouldTeach({
+      mastery: startMastery.get(skillId),
+      results,
+      shownOn: taught?.[skillId],
+      shownInSession: examplesShown,
+      today: localDate(),
+    });
   const isLast = index === queue.length - 1;
 
   const finish = () => {
@@ -735,45 +772,58 @@ function SessionRunner({
           current={index + 1}
           total={queue.length}
         />
-        <PracticeQuestion
-          key={`${current.question.id}-${index}`}
-          question={current.question}
-          context={current.context}
-          reviewRow={current.reviewRow}
-          flagged={flagged.has(current.question.id) || saved.isSaved(current.question.id)}
-          onToggleFlag={() => {
-            // 표시 = 저장: 세션 요약의 '다시 보기'와 복습 탭의 '저장한 문제'에 함께 남는다
-            const id = current.question.id;
-            const on = !(flagged.has(id) || saved.isSaved(id));
-            setFlagged((prev) => {
-              const nextSet = new Set(prev);
-              if (on) nextSet.add(id);
-              else nextSet.delete(id);
-              return nextSet;
-            });
-            if (saved.isSaved(id) !== on) saved.toggle(id);
-          }}
-          timeLeftMs={budgetMs === null ? undefined : Math.max(0, budgetMs - usedMs)}
-          onTimeUp={() => {
-            setTimedOut(true);
-            finish();
-          }}
-          onFinished={(o) => setOutcomes((prev) => [...prev, o])}
-          onNext={next}
-          onSimilar={
-            budgetMs !== null
-              ? undefined
-              : unseenSimilarExists
-                ? similar
-                : !AI_ENABLED && canMake(current.question.skillId)
-                  ? aiSimilar
-                  : undefined
-          }
-          onAiSimilar={AI_ENABLED ? aiSimilar : undefined}
-          aiBusy={generate.isPending}
-          onLimitReached={() => setLimitReached(true)}
-          isLast={isLast}
-        />
+        {showExample ? (
+          <ExampleFirst
+            key={`example-${index}`}
+            skillId={skillId}
+            language={language}
+            afterMisses={results.length > 0}
+            onDone={() => {
+              setExamplesShown((n) => n + 1);
+              if (userId) markShown(userId, skillId, localDate());
+            }}
+          />
+        ) : (
+          <PracticeQuestion
+            key={`${current.question.id}-${index}`}
+            question={current.question}
+            context={current.context}
+            reviewRow={current.reviewRow}
+            flagged={flagged.has(current.question.id) || saved.isSaved(current.question.id)}
+            onToggleFlag={() => {
+              // 표시 = 저장: 세션 요약의 '다시 보기'와 복습 탭의 '저장한 문제'에 함께 남는다
+              const id = current.question.id;
+              const on = !(flagged.has(id) || saved.isSaved(id));
+              setFlagged((prev) => {
+                const nextSet = new Set(prev);
+                if (on) nextSet.add(id);
+                else nextSet.delete(id);
+                return nextSet;
+              });
+              if (saved.isSaved(id) !== on) saved.toggle(id);
+            }}
+            timeLeftMs={budgetMs === null ? undefined : Math.max(0, budgetMs - usedMs)}
+            onTimeUp={() => {
+              setTimedOut(true);
+              finish();
+            }}
+            onFinished={(o) => setOutcomes((prev) => [...prev, o])}
+            onNext={next}
+            onSimilar={
+              budgetMs !== null
+                ? undefined
+                : unseenSimilarExists
+                  ? similar
+                  : !AI_ENABLED && canMake(current.question.skillId)
+                    ? aiSimilar
+                    : undefined
+            }
+            onAiSimilar={AI_ENABLED ? aiSimilar : undefined}
+            aiBusy={generate.isPending}
+            onLimitReached={() => setLimitReached(true)}
+            isLast={isLast}
+          />
+        )}
       </KeyboardSafe>
     </SafeAreaView>
   );

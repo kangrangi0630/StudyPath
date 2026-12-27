@@ -287,6 +287,9 @@
     "changeUp": "Your estimate is up {{points}} points",
     "changeDown": "Your estimate is down {{points}} points",
     "changeNote": "Compared with {{baseline}} after your first 4 weeks. The change is larger than the margin of error (±{{margin}}).",
+    "changeLikelyUp": "Your estimate seems to be rising",
+    "changeLikelyDown": "Your estimate may have slipped a little",
+    "changeLikelyNote": "This could still be chance. If it holds for 2 weeks, we will tell you for sure.",
     "changeUnclear": "No clear change yet",
     "changeUnclearNote": "The difference from your first 4 weeks is within the margin of error (±{{margin}}). It gets more precise as you practice.",
     "timedScore": "Timed practice test: {{low}}–{{high}}",
@@ -435,7 +438,10 @@
     "bySkillDue": "{{count}} due today",
     "waiting": "The rest is spread over the next days, so today stays doable.",
     "todayDone": "Today’s review is done",
-    "moreNow": "Review {{count}} more"
+    "moreNow": "Review {{count}} more",
+    "settled": "Left out because you have already mastered them: {{count}}.",
+    "later": "Too hard for now, and back once you improve: {{count}}.",
+    "stillListed": "All of them stay in the list below."
   },
   "tutor": {
     "subtitle": "Ask anything about your studies",
@@ -572,6 +578,10 @@
   },
   "reason": {
     "open": "Check my reasoning",
+    "openInk": "Check my handwritten work",
+    "inkHint": "AI reads the work you just wrote and points out where your thinking went off.",
+    "sendInk": "Check this work",
+    "typeInstead": "Type it instead",
     "title": "AI reasoning check",
     "hint": "Write how you solved it. The AI points to where your thinking went off track.",
     "placeholder": "e.g. I chose B because the passage says…",
@@ -1084,5 +1094,13 @@
     "tempting": "Why it looked right",
     "nextTime": "Next time",
     "failed": "The analysis didn't work this time. You can still read the explanation below."
+  },
+  "exampleFirst": {
+    "title": "See one example first?",
+    "body": "This type is still hard for you. Seeing one worked example first helps it stick.",
+    "afterMisses": "You missed two in a row. Look at one example, then try again.",
+    "show": "Show the solution",
+    "start": "Now try it",
+    "skip": "Skip"
   }
 }

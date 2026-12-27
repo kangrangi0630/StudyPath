@@ -287,6 +287,9 @@
     "changeUp": "예상 점수가 {{points}}점 올랐어요",
     "changeDown": "예상 점수가 {{points}}점 내려갔어요",
     "changeNote": "처음 4주 때 {{baseline}}점과 비교했어요. 오차(±{{margin}}점)보다 큰 변화예요.",
+    "changeLikelyUp": "예상 점수가 오르고 있는 것 같아요",
+    "changeLikelyDown": "예상 점수가 조금 내려간 것 같아요",
+    "changeLikelyNote": "아직 우연일 수도 있어요. 2주 동안 이어지면 확실하게 알려 줄게요.",
     "changeUnclear": "아직 뚜렷한 변화는 없어요",
     "changeUnclearNote": "처음 4주 때와의 차이가 오차(±{{margin}}점) 안이에요. 연습할수록 더 정확해져요.",
     "timedScore": "시간을 재고 본 모의고사 {{low}}–{{high}}",
@@ -435,7 +438,10 @@
     "bySkillDue": "오늘 복습 {{count}}개",
     "waiting": "밀린 문제는 다음 날들로 나누어 나와요. 오늘은 이만큼만 하면 돼요.",
     "todayDone": "오늘 복습을 마쳤어요",
-    "moreNow": "{{count}}개 더 복습하기"
+    "moreNow": "{{count}}개 더 복습하기",
+    "settled": "이미 익힌 문제 {{count}}개는 오늘 복습에서 뺐어요.",
+    "later": "아직 너무 어려운 문제 {{count}}개는 실력이 오르면 다시 나와요.",
+    "stillListed": "아래 목록에는 모두 남아 있어요."
   },
   "tutor": {
     "subtitle": "공부하다 궁금한 건 무엇이든",
@@ -572,6 +578,10 @@
   },
   "reason": {
     "open": "내 풀이 점검받기",
+    "openInk": "내 손풀이 점검받기",
+    "inkHint": "방금 펜슬로 쓴 풀이를 AI가 읽고 생각이 어디서 어긋났는지 짚어 줘요.",
+    "sendInk": "이 풀이로 점검받기",
+    "typeInstead": "글로 쓰기",
     "title": "AI 풀이 점검",
     "hint": "어떻게 풀었는지 적어 보세요. AI가 생각이 어디서 어긋났는지 짚어 줘요.",
     "placeholder": "예: 지문에서 ~라고 해서 B를 골랐어요",
@@ -1084,5 +1094,13 @@
     "tempting": "맞아 보인 이유",
     "nextTime": "다음에는 이렇게",
     "failed": "이번에는 분석하지 못했어요. 해설은 아래에서 볼 수 있어요."
+  },
+  "exampleFirst": {
+    "title": "예제 하나 먼저 볼까요?",
+    "body": "아직 어려운 유형이에요. 예제를 하나 보고 나서 풀면 더 잘 익혀요.",
+    "afterMisses": "두 문제를 이어서 틀렸어요. 예제를 하나 보고 다시 해 봐요.",
+    "show": "풀이 보기",
+    "start": "이제 풀어 보기",
+    "skip": "건너뛰기"
   }
 }

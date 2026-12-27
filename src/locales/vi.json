@@ -287,6 +287,9 @@
     "changeUp": "Điểm dự kiến tăng {{points}} điểm",
     "changeDown": "Điểm dự kiến giảm {{points}} điểm",
     "changeNote": "So với {{baseline}} điểm sau 4 tuần đầu. Thay đổi này lớn hơn sai số (±{{margin}} điểm).",
+    "changeLikelyUp": "Điểm dự kiến có vẻ đang tăng",
+    "changeLikelyDown": "Điểm dự kiến có vẻ giảm nhẹ",
+    "changeLikelyNote": "Đây vẫn có thể là ngẫu nhiên. Nếu kéo dài 2 tuần, chúng tôi sẽ cho bạn biết chắc chắn.",
     "changeUnclear": "Chưa có thay đổi rõ ràng",
     "changeUnclearNote": "Chênh lệch so với 4 tuần đầu nằm trong sai số (±{{margin}} điểm). Càng luyện tập, kết quả càng chính xác.",
     "timedScore": "Thi thử có tính giờ: {{low}}–{{high}}",
@@ -435,7 +438,10 @@
     "bySkillDue": "{{count}} câu cần ôn hôm nay",
     "waiting": "Các câu còn lại sẽ được chia ra những ngày tới. Hôm nay bạn chỉ cần làm chừng này.",
     "todayDone": "Đã ôn xong phần hôm nay",
-    "moreNow": "Ôn thêm {{count}} câu"
+    "moreNow": "Ôn thêm {{count}} câu",
+    "settled": "{{count}} câu bạn đã nắm vững không còn nằm trong phần ôn tập hôm nay.",
+    "later": "{{count}} câu còn quá khó sẽ quay lại khi bạn tiến bộ.",
+    "stillListed": "Tất cả vẫn có trong danh sách bên dưới."
   },
   "tutor": {
     "subtitle": "Hỏi bất cứ điều gì về việc học",
@@ -572,6 +578,10 @@
   },
   "reason": {
     "open": "Kiểm tra lập luận của tôi",
+    "openInk": "Kiểm tra bài giải viết tay",
+    "inkHint": "AI đọc bài giải bạn vừa viết và chỉ ra suy nghĩ của bạn lệch ở đâu.",
+    "sendInk": "Kiểm tra bài giải này",
+    "typeInstead": "Gõ chữ thay vào đó",
     "title": "Kiểm tra lập luận AI",
     "hint": "Viết cách bạn đã giải quyết. AI sẽ chỉ ra nơi lập luận của bạn sai lệch.",
     "placeholder": "Ví dụ: Tôi chọn B vì đoạn văn nói…",
@@ -1084,5 +1094,13 @@
     "tempting": "Vì sao nó có vẻ đúng",
     "nextTime": "Lần sau",
     "failed": "Lần này chưa phân tích được. Bạn vẫn có thể đọc lời giải bên dưới."
+  },
+  "exampleFirst": {
+    "title": "Xem một ví dụ trước nhé?",
+    "body": "Dạng này vẫn còn khó với bạn. Xem một ví dụ có lời giải trước sẽ giúp bạn nhớ lâu hơn.",
+    "afterMisses": "Bạn đã sai hai câu liên tiếp. Hãy xem một ví dụ rồi thử lại.",
+    "show": "Xem lời giải",
+    "start": "Bắt đầu làm",
+    "skip": "Bỏ qua"
   }
 }

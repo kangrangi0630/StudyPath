@@ -17,7 +17,8 @@ import { MistakePatternsCard } from '@/features/ai/MistakePatternsCard';
 import { colors } from '@/components/theme';
 import { localDate } from '@/domain/dates';
 import { useSavedQuestions } from '@/features/engagement/api';
-import { dueRows, useMisconceptionGroups, useReviewQueue } from '@/features/review/api';
+import { useActiveReview } from '@/features/review/active';
+import { dueRows, useMisconceptionGroups } from '@/features/review/api';
 import { useQuestionPool, useStudyLanguage } from '@/features/study/api';
 import { deleteVocab, useSyncVocab, useVocabCards } from '@/features/vocab/api';
 import { useTodayReview } from '@/features/plan/api';
@@ -66,13 +67,13 @@ export default function ReviewScreen() {
 function TodayReview({ onSeeMisconceptions }: { onSeeMisconceptions: () => void }) {
   const { t, i18n } = useTranslation();
   const router = useRouter();
-  const queue = useReviewQueue();
+  const queue = useActiveReview();
   const pool = useQuestionPool();
   const today = localDate();
   const due = dueRows(queue.data, today);
   const upcoming = (queue.data ?? []).filter((r) => r.due_on > today);
   const byId = new Map((pool.data ?? []).map((q) => [q.id, q]));
-  const { count, waiting } = useTodayReview();
+  const { count, waiting, settled, later } = useTodayReview();
   const { isSplit, isWide } = useLayout();
   const start = (questions: number) =>
     router.push({
@@ -167,8 +168,19 @@ function TodayReview({ onSeeMisconceptions }: { onSeeMisconceptions: () => void 
             </Panel>
           </Section>
         ) : null}
+        {settled + later > 0 ? (
+          <Text className="px-1 text-sm leading-5 text-neutral-600 dark:text-neutral-400">
+            {[
+              settled > 0 ? t('review.settled', { count: settled }) : null,
+              later > 0 ? t('review.later', { count: later }) : null,
+              t('review.stillListed'),
+            ]
+              .filter(Boolean)
+              .join(' ')}
+          </Text>
+        ) : null}
         <ReviewBySkill
-          rows={queue.data ?? []}
+          rows={queue.all ?? []}
           skillOf={(id) => byId.get(id)?.skillId}
           todayIds={new Set(due.slice(0, count).map((r) => r.question_id))}
         />
