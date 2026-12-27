@@ -24,6 +24,9 @@ export default function ConsentScreen() {
   });
   const [deleting, setDeleting] = useState(false);
   const toggle = (kind: LegalKind) => setChecked((c) => ({ ...c, [kind]: !c[kind] }));
+  const all = checked.terms && checked.privacy;
+  // 편의용 '모두 동의': 항목은 그대로 따로 보이고, 따로 풀 수도 있다
+  const toggleAll = () => setChecked({ terms: !all, privacy: !all });
 
   const confirmDelete = () =>
     Alert.alert(t('account.deleteTitle'), t('account.deleteBody'), [
@@ -70,6 +73,22 @@ export default function ConsentScreen() {
         </View>
 
         <View className="gap-1">
+          <Pressable
+            accessibilityRole="checkbox"
+            accessibilityState={{ checked: all }}
+            accessibilityLabel={t('legalConsent.agreeAll')}
+            onPress={toggleAll}
+            className="min-h-touch flex-row items-center gap-3 rounded-2xl bg-white px-4 py-3 dark:bg-neutral-900"
+          >
+            {all ? (
+              <Icon name="check" size={26} color={colors.brand} />
+            ) : (
+              <View className="h-[26px] w-[26px] rounded-full border-2 border-neutral-300 dark:border-neutral-600" />
+            )}
+            <Text className="flex-1 text-base font-bold text-ink dark:text-white">
+              {t('legalConsent.agreeAll')}
+            </Text>
+          </Pressable>
           {(['terms', 'privacy'] as const).map((kind) => (
             <View key={kind} className="flex-row items-center gap-3">
               <Pressable

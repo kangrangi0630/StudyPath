@@ -47,8 +47,9 @@ import {
 
 /** 이후 지원할 시험 (선택 불가, "준비 중" 표시) */
 const UPCOMING_EXAMS = ['TOEFL', 'AP', 'IELTS'] as const;
-const STEPS = 4;
-const STEP_ICONS: IconName[] = ['book', 'target', 'bubble', 'clock'];
+// 시험 → 목표 → 언어와 하루 공부 시간 (언어는 기기 언어로 미리 골라 두어 한 화면에 묶는다)
+const STEPS = 3;
+const STEP_ICONS: IconName[] = ['book', 'target', 'clock'];
 
 export default function OnboardingScreen() {
   const { t } = useTranslation();
@@ -67,8 +68,10 @@ export default function OnboardingScreen() {
   const exam = examById(examId);
   const scale = totalScale(exam.sections, exam.score);
   const scoreStep = exam.score.step;
-  const [score, setScore] = useState('');
-  const [knowsDate, setKnowsDate] = useState(true);
+  // 비어 있는 칸에 회색 예시만 있으면 채워진 줄 알고 넘어가다 오류가 난다. 흔한 목표로 미리 채운다
+  const [score, setScore] = useState(() => String(examById(SAT.id).scorePresets[2]));
+  // 기본은 '아직 안 정했어요': 회색 예시 날짜를 채운 값으로 알고 넘기다 오류가 나지 않게
+  const [knowsDate, setKnowsDate] = useState(false);
   const [year, setYear] = useState('');
   const [month, setMonth] = useState('');
   const [day, setDay] = useState('');
@@ -139,7 +142,7 @@ export default function OnboardingScreen() {
             onChange={(id) => {
               setExamId(id);
               // 시험마다 점수 범위가 다르다
-              setScore('');
+              setScore(String(examById(id).scorePresets[2]));
             }}
             options={[
               ...exams.map((e) => ({ value: e.id, label: e.name })),
@@ -226,21 +229,6 @@ export default function OnboardingScreen() {
         </Section>
       );
       break;
-    case 2:
-      content = (
-        <Section title={t('onboarding.languageTitle')} subtitle={t('onboarding.languageSubtitle')}>
-          <ChoiceChips
-            label={t('onboarding.languageTitle')}
-            value={language}
-            onChange={setLanguage}
-            options={SUPPORTED_LANGUAGES.map((code) => ({
-              value: code,
-              label: LANGUAGE_LABELS[code],
-            }))}
-          />
-        </Section>
-      );
-      break;
     default:
       content = (
         <Section title={t('onboarding.minutesTitle')} subtitle={t('onboarding.minutesSubtitle')}>
@@ -253,6 +241,23 @@ export default function OnboardingScreen() {
               label: t('onboarding.minutes', { count: value }),
             }))}
           />
+          <View className="gap-2 pt-4">
+            <Text className="text-base font-bold text-ink dark:text-white">
+              {t('onboarding.languageTitle')}
+            </Text>
+            <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+              {t('onboarding.languageSubtitle')}
+            </Text>
+            <ChoiceChips
+              label={t('onboarding.languageTitle')}
+              value={language}
+              onChange={setLanguage}
+              options={SUPPORTED_LANGUAGES.map((code) => ({
+                value: code,
+                label: LANGUAGE_LABELS[code],
+              }))}
+            />
+          </View>
         </Section>
       );
   }

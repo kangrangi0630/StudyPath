@@ -116,6 +116,7 @@
     }
   },
   "legalConsent": {
+    "agreeAll": "모두 동의 (필수 두 가지)",
     "title": "약관과 개인정보",
     "subtitle": "학습을 시작하기 전에 읽고 동의해 주세요. 어려운 부분은 보호자와 함께 읽어 보세요.",
     "collectTitle": "모으는 정보",
@@ -171,6 +172,11 @@
     "numericPlaceholder": "예: 12"
   },
   "diagnostic": {
+    "nextTitle": "다음에 할 일",
+    "toTarget": "목표 {{target}}점까지 약 {{points}}점 남았어요.",
+    "targetReached": "벌써 목표 {{target}}점 근처예요. 지금 실력을 지켜 가요.",
+    "focusFirst": "먼저 연습할 곳: {{domains}}",
+    "focusNone": "이번에는 틀린 문제가 없어요. 오늘 계획이 모든 영역을 고루 섞어 줘요.",
     "introTitle": "진단 테스트",
     "introBody": "지금 실력을 알아보는 짧은 적응형 테스트예요. 약 25분 걸려요.",
     "introPointCount": "{{sections}}개 영역, 영역마다 {{count}}문항",
@@ -194,6 +200,7 @@
     "domains": "강점과 약점",
     "domainsNote": "맞힌 개수와 문제 난이도를 함께 보고 정했어요.",
     "level": {
+      "focus": "먼저 연습",
       "strong": "강점",
       "developing": "보통",
       "weak": "보완 필요",
@@ -328,6 +335,8 @@
     "bestValue": "가장 알뜰해요"
   },
   "practice": {
+    "showAllSkills": "스킬 {{count}}개 모두 보기",
+    "showFewer": "접기",
     "subtitle": "스킬별 문제 은행",
     "remaining": "오늘 무료 새 문제 {{limit}}개 중 {{count}}개 남음",
     "quickTitle": "바로 시작",
@@ -761,10 +770,11 @@
     "to": "가장 큰 {{axis}}"
   },
   "marks": {
+    "lead": "지문을 눌러 표시:",
     "highlight": "형광펜",
     "underline": "밑줄",
-    "word": "낱말",
-    "sentence": "문장",
+    "word": "한 낱말씩",
+    "sentence": "한 문장씩",
     "clear": "모두 지우기",
     "lineReader": "줄 가림자"
   },

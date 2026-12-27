@@ -21,6 +21,8 @@ export function PenBar({ hasMarks, onClear }: { hasMarks: boolean; onClear: () =
     `text-sm font-bold ${selected ? 'text-brand dark:text-indigo-300' : 'text-neutral-500 dark:text-neutral-400'}`;
   return (
     <View className="flex-row flex-wrap items-center gap-x-1">
+      {/* 무엇을 하는 단추인지 처음 보는 학생도 알게 한 줄 안내 */}
+      <Text className="mr-1 text-sm text-neutral-500 dark:text-neutral-400">{t('marks.lead')}</Text>
       {(['highlight', 'underline'] as const).map((style) => (
         <Pressable
           key={style}

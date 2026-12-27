@@ -116,6 +116,7 @@
     }
   },
   "legalConsent": {
+    "agreeAll": "すべてに同意（必須2項目）",
     "title": "利用規約とプライバシー",
     "subtitle": "学習を始める前に読んで同意してください。難しいところは保護者と一緒に読んでください。",
     "collectTitle": "集める情報",
@@ -171,6 +172,11 @@
     "numericPlaceholder": "例：12"
   },
   "diagnostic": {
+    "nextTitle": "次にやること",
+    "toTarget": "目標の{{target}}点まであと約{{points}}点です。",
+    "targetReached": "すでに目標の{{target}}点付近です。この調子を保ちましょう。",
+    "focusFirst": "まず練習するところ：{{domains}}",
+    "focusNone": "今回は間違いがありません。今日の計画が全分野をバランスよく出します。",
     "introTitle": "診断テスト",
     "introBody": "今の実力を測る短いアダプティブテストです。約25分かかります。",
     "introPointCount": "{{sections}}セクション、各{{count}}問",
@@ -194,6 +200,7 @@
     "domains": "得意・苦手",
     "domainsNote": "正解数と問題の難しさを合わせて判定しています。",
     "level": {
+      "focus": "まず練習",
       "strong": "得意",
       "developing": "標準",
       "weak": "要強化",
@@ -328,6 +335,8 @@
     "bestValue": "いちばんお得"
   },
   "practice": {
+    "showAllSkills": "スキル{{count}}個をすべて表示",
+    "showFewer": "閉じる",
     "subtitle": "スキル別の問題",
     "remaining": "今日の無料の新しい問題：残り{{count}}/{{limit}}",
     "quickTitle": "すぐに始める",
@@ -761,10 +770,11 @@
     "to": "最大の {{axis}}"
   },
   "marks": {
+    "lead": "本文をタップして印をつける：",
     "highlight": "蛍光ペン",
     "underline": "下線",
-    "word": "単語",
-    "sentence": "文",
+    "word": "単語ごと",
+    "sentence": "文ごと",
     "clear": "すべて消す",
     "lineReader": "行ガイド"
   },

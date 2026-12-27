@@ -10,6 +10,7 @@ import { Icon } from '@/components/Icon';
 import { NotAffiliatedNotice } from '@/components/NotAffiliatedNotice';
 import { colors } from '@/components/theme';
 import { WindowControlsSpace } from '@/components/WindowControlsSpace';
+import { useLayout } from '@/hooks/useLayout';
 import { planMock } from '@/domain/mock';
 import { allFormsTaken, nextForm } from '@/domain/mockForms';
 import { useMockHistory } from '@/features/mock/api';
@@ -24,6 +25,7 @@ import { examName } from '@/lib/examNames';
 export default function MockIntroScreen() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
+  const { isSplit } = useLayout();
   const exam = useExam();
   const pool = useMockPool();
   const history = useMockHistory(exam.id);
@@ -184,7 +186,9 @@ export default function MockIntroScreen() {
                       accessibilityRole="radio"
                       accessibilityState={{ checked: selected }}
                       onPress={() => setPicked(f.form.id)}
-                      className={`min-h-touch min-w-[96px] flex-1 justify-center rounded-2xl border-2 px-4 py-3 ${
+                      // 칸 폭을 정해 두어야 마지막 줄 칸이 늘어나 아래 글과 겹치지 않는다
+                      style={{ width: isSplit ? '18.8%' : '48.5%' }}
+                      className={`min-h-touch justify-center rounded-2xl border-2 px-3 py-3 ${
                         selected
                           ? 'border-brand bg-brand-soft dark:bg-indigo-950'
                           : 'border-neutral-200 dark:border-neutral-800'
@@ -193,7 +197,11 @@ export default function MockIntroScreen() {
                       <Text className="text-base font-bold text-ink dark:text-white">
                         {t('mock.formName', { number: f.form.id })}
                       </Text>
-                      <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+                      <Text
+                        numberOfLines={1}
+                        adjustsFontSizeToFit
+                        className="text-sm text-neutral-500 dark:text-neutral-400"
+                      >
                         {f.takenAt
                           ? t('mock.formTaken', {
                               date: new Date(f.takenAt).toLocaleDateString(i18n.language),

@@ -10,8 +10,9 @@ import { Icon } from '@/components/Icon';
 import { Appear, Confetti, CountUp, GradientHero, GrowBar } from '@/components/motion';
 import { colors, shadow } from '@/components/theme';
 import { NotAffiliatedNotice } from '@/components/NotAffiliatedNotice';
-import type { DiagnosticResult, DomainLevel } from '@/domain/scoring';
+import { type DiagnosticResult, type DomainLevel, focusDomains } from '@/domain/scoring';
 import { useAuthStore } from '@/features/auth/store';
+import { useProfile } from '@/features/profile/api';
 import { useExam } from '@/features/study/api';
 import { examName } from '@/lib/examNames';
 import { supabase } from '@/lib/supabase';
@@ -26,6 +27,7 @@ export default function DiagnosticResultScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const exam = useExam();
+  const profile = useProfile();
   // 모든 도메인 순서 (응답이 없던 도메인도 "측정 안 됨"으로 보여준다)
   const domainOrder = [...new Set(listSkills(exam).map((p) => p.domainId))];
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -66,6 +68,10 @@ export default function DiagnosticResultScreen() {
 
   const result = session.data;
   const domains = new Map(result.domains.map((d) => [d.domainId, d]));
+  // 문항이 적어 모두 '강점'으로 나와도 먼저 할 곳은 알려 준다
+  const focus = focusDomains(result.domains);
+  const target = profile.data?.target_score ?? null;
+  const mid = Math.round((result.total.low + result.total.high) / 2);
 
   return (
     <SafeAreaView className="flex-1 bg-canvas dark:bg-black">
@@ -108,6 +114,28 @@ export default function DiagnosticResultScreen() {
         <Text className="text-sm leading-5 text-neutral-600 dark:text-neutral-400">
           {t('diagnostic.approximate')}
         </Text>
+
+        <View
+          style={shadow}
+          className="gap-2 rounded-3xl bg-white p-5 dark:bg-neutral-900"
+          accessible
+        >
+          <Text className="text-sm font-bold text-brand dark:text-indigo-300">
+            {t('diagnostic.nextTitle')}
+          </Text>
+          {target ? (
+            <Text className="text-base text-ink dark:text-white">
+              {target > mid
+                ? t('diagnostic.toTarget', { target, points: target - mid })
+                : t('diagnostic.targetReached', { target })}
+            </Text>
+          ) : null}
+          <Text className="text-base font-semibold text-ink dark:text-white">
+            {focus.length > 0
+              ? t('diagnostic.focusFirst', { domains: focus.map(examName).join(', ') })
+              : t('diagnostic.focusNone')}
+          </Text>
+        </View>
 
         <View className="gap-3">
           <Text
@@ -190,14 +218,18 @@ export default function DiagnosticResultScreen() {
                   </View>
                   <Text
                     className={`overflow-hidden rounded-full px-3 py-1 text-sm font-semibold ${
-                      summary
-                        ? LEVEL_STYLE[summary.level]
-                        : 'bg-neutral-100 text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400'
+                      summary && focus.includes(domainId) && summary.level === 'strong'
+                        ? LEVEL_STYLE.developing
+                        : summary
+                          ? LEVEL_STYLE[summary.level]
+                          : 'bg-neutral-100 text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400'
                     }`}
                   >
-                    {summary
-                      ? t(`diagnostic.level.${summary.level}`)
-                      : t('diagnostic.level.untested')}
+                    {summary && focus.includes(domainId) && summary.level === 'strong'
+                      ? t('diagnostic.level.focus')
+                      : summary
+                        ? t(`diagnostic.level.${summary.level}`)
+                        : t('diagnostic.level.untested')}
                   </Text>
                 </View>
               );

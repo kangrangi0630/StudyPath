@@ -5,6 +5,8 @@ import { type DiagnosticResponse, estimateAbility, estimateSkillMastery } from '
 import {
   buildDiagnosticResult,
   combineScores,
+  type DomainSummary,
+  focusDomains,
   masteryLevel,
   scaledScore,
   summarizeDomains,
@@ -157,5 +159,35 @@ describe('blueprintTheta', () => {
     const responses = [...r('a1', 'A', true, 5), ...r('b1', 'B', false, 2)];
     const result = buildDiagnosticResult(responses, [{ id: 's', scoreScale: section.scoreScale }]);
     expect(result.sections[0].theta).toBeCloseTo(estimateAbility(responses).theta);
+  });
+});
+
+describe('focusDomains', () => {
+  const d = (domainId: string, mastery: number, correct: number, attempts = 3): DomainSummary => ({
+    domainId,
+    sectionId: 'rw',
+    attempts,
+    correct,
+    mastery,
+    level: masteryLevel(mastery),
+  });
+
+  it('약함·보통이 있으면 그중 숙련도가 낮은 것부터', () => {
+    expect(focusDomains([d('a', 0.9, 3), d('b', 0.5, 1), d('c', 0.3, 0), d('d', 0.6, 2)])).toEqual([
+      'c',
+      'b',
+    ]);
+  });
+
+  it('모두 강점이면 하나라도 틀린 도메인을 고른다', () => {
+    expect(focusDomains([d('a', 0.92, 3), d('b', 0.85, 2), d('c', 0.88, 3)])).toEqual(['b']);
+  });
+
+  it('모두 맞혔으면 고르지 않는다', () => {
+    expect(focusDomains([d('a', 0.92, 3), d('b', 0.9, 3)])).toEqual([]);
+  });
+
+  it('max만큼만', () => {
+    expect(focusDomains([d('a', 0.2, 0), d('b', 0.3, 0), d('c', 0.4, 1)], 1)).toEqual(['a']);
   });
 });

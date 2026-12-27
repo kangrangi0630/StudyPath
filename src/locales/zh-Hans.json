@@ -116,6 +116,7 @@
     }
   },
   "legalConsent": {
+    "agreeAll": "全部同意（两项必选）",
     "title": "条款与隐私",
     "subtitle": "开始学习前请阅读并同意。如有不懂的地方，请和家长或监护人一起阅读。",
     "collectTitle": "我们收集的信息",
@@ -171,6 +172,11 @@
     "numericPlaceholder": "例如 12"
   },
   "diagnostic": {
+    "nextTitle": "接下来做什么",
+    "toTarget": "距离目标 {{target}} 分还差约 {{points}} 分。",
+    "targetReached": "你已经接近目标 {{target}} 分了，继续保持。",
+    "focusFirst": "先练习：{{domains}}",
+    "focusNone": "这次没有错题。今天的计划会均衡安排所有领域。",
     "introTitle": "诊断测试",
     "introBody": "一个简短的自适应测试，用来了解你目前的水平，约需 25 分钟。",
     "introPointCount": "共 {{sections}} 个部分，每部分 {{count}} 题",
@@ -194,6 +200,7 @@
     "domains": "强项与弱项",
     "domainsNote": "综合答对题数和题目难度得出。",
     "level": {
+      "focus": "先练习",
       "strong": "强项",
       "developing": "一般",
       "weak": "需加强",
@@ -328,6 +335,8 @@
     "bestValue": "最划算"
   },
   "practice": {
+    "showAllSkills": "显示全部 {{count}} 个技能",
+    "showFewer": "收起",
     "subtitle": "按技能分类的题库",
     "remaining": "今天还剩 {{count}}/{{limit}} 道免费新题",
     "quickTitle": "快速开始",
@@ -761,10 +770,11 @@
     "to": "最大的 {{axis}}"
   },
   "marks": {
+    "lead": "点按文章做标记：",
     "highlight": "荧光笔",
     "underline": "下划线",
-    "word": "单词",
-    "sentence": "句子",
+    "word": "逐个单词",
+    "sentence": "整句",
     "clear": "全部清除",
     "lineReader": "逐行阅读尺"
   },

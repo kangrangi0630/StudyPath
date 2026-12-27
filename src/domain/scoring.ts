@@ -126,6 +126,20 @@ export function summarizeDomains(skills: readonly SkillMastery[]): DomainSummary
     .sort((a, b) => (a.domainId < b.domainId ? -1 : a.domainId > b.domainId ? 1 : 0));
 }
 
+/**
+ * 먼저 연습할 도메인. 진단처럼 도메인마다 문항이 몇 개뿐이면 실력이 좋은 학생은 전부 '강점'이 되어
+ * 무엇부터 할지 알 수 없다. 그래서 절대 기준(약함·보통)이 없으면 하나라도 틀린 도메인 중
+ * 숙련도가 낮은 순으로 고른다. 모두 맞혔으면 빈 목록이다.
+ */
+export function focusDomains(domains: readonly DomainSummary[], max = 2): string[] {
+  const byMastery = [...domains].sort(
+    (a, b) => a.mastery - b.mastery || (a.domainId < b.domainId ? -1 : 1),
+  );
+  const below = byMastery.filter((d) => d.level !== 'strong');
+  const pool = below.length > 0 ? below : byMastery.filter((d) => d.correct < d.attempts);
+  return pool.slice(0, max).map((d) => d.domainId);
+}
+
 export type SectionResult = {
   sectionId: string;
   attempts: number;

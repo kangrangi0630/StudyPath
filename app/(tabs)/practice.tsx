@@ -5,6 +5,7 @@ import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-nati
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BrandFill } from '@/components/BrandFill';
+import { Button } from '@/components/Button';
 import { Icon, type IconName } from '@/components/Icon';
 import { GrowBar, PressScale } from '@/components/motion';
 import { colors, sectionColor } from '@/components/theme';
@@ -34,6 +35,20 @@ export default function PracticeScreen() {
   const sectionIds = exam.sections.map((s) => s.id);
   const mockPlan = pool.length > 0 ? planMock(exam.sections, pool, exam.mockStages) : null;
   const [customOpen, setCustomOpen] = useState(false);
+  // 스킬이 30개쯤이라 처음에는 영역마다 약한 스킬 몇 개만 보이고, 나머지는 펼쳐서 본다
+  const [expanded, setExpanded] = useState<Set<string>>(new Set());
+  const firstShown = isWide ? 3 : isSplit ? 4 : 3;
+  type SectionDef = (typeof exam.sections)[number];
+  // 약한 스킬(숙련도 낮은 순)이 먼저, 아직 안 잰 스킬은 그 뒤
+  const orderedSkills = (section: SectionDef) =>
+    section.domains
+      .flatMap((domain) => domain.skills.map((skill) => ({ domain, skill })))
+      .map((entry, i) => ({ ...entry, i, m: progress.data?.mastery.get(entry.skill.id) }))
+      .sort((a, b) => (a.m ?? 2) - (b.m ?? 2) || a.i - b.i);
+  const shownSkills = (section: SectionDef) => {
+    const all = orderedSkills(section);
+    return expanded.has(section.id) ? all : all.slice(0, firstShown);
+  };
   const start = (params: Record<string, string>) =>
     router.push({ pathname: '/practice/session', params });
   const tileWidth = isWide ? '33.333%' : isSplit ? '50%' : '100%';
@@ -102,7 +117,7 @@ export default function PracticeScreen() {
           />
         </View>
 
-        {/* ② 다른 방법: 영역만 · 복습 (알약 버튼 한 줄) */}
+        {/* ② 다른 방법: 직접 고르기 · 영역만 (복습은 복습 탭 한 곳에서) */}
         <View className="flex-row flex-wrap gap-2">
           <Chip
             icon="target"
@@ -119,12 +134,6 @@ export default function PracticeScreen() {
               onPress={() => start({ kind: 'section', sectionId: section.id })}
             />
           ))}
-          <Chip
-            icon="repeat"
-            tint={colors.streak}
-            label={t('review.startToday')}
-            onPress={() => router.push('/(tabs)/review')}
-          />
         </View>
 
         {/* ③ 스킬: 영역마다 제목(색) + 타일 격자 */}
@@ -142,8 +151,7 @@ export default function PracticeScreen() {
                 </Text>
               </View>
               <View className="-m-1.5 flex-row flex-wrap">
-                {section.domains.flatMap((domain) =>
-                  domain.skills.map((skill) => {
+                {shownSkills(section).map(({ domain, skill }) => {
                     const mastery = progress.data?.mastery.get(skill.id);
                     const total = pool.filter((q) => q.skillId === skill.id).length;
                     const unseen = pool.filter(
@@ -199,9 +207,27 @@ export default function PracticeScreen() {
                         </PressScale>
                       </View>
                     );
-                  }),
-                )}
+                })}
               </View>
+              {orderedSkills(section).length > firstShown ? (
+                <Button
+                  variant="ghost"
+                  icon={expanded.has(section.id) ? undefined : 'arrowDown'}
+                  label={
+                    expanded.has(section.id)
+                      ? t('practice.showFewer')
+                      : t('practice.showAllSkills', { count: orderedSkills(section).length })
+                  }
+                  onPress={() =>
+                    setExpanded((prev) => {
+                      const nextSet = new Set(prev);
+                      if (nextSet.has(section.id)) nextSet.delete(section.id);
+                      else nextSet.add(section.id);
+                      return nextSet;
+                    })
+                  }
+                />
+              ) : null}
             </View>
           );
         })}

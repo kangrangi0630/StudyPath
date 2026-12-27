@@ -7,7 +7,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
 import { CalculatorDock, CalculatorSheet } from '@/features/calculator/CalculatorSheet';
-import { Pill } from '@/components/Card';
 import { ExplanationBody } from '@/components/ExplanationBody';
 import { Icon, type IconName } from '@/components/Icon';
 import { LessonSheet } from '@/components/LessonSheet';
@@ -162,7 +161,7 @@ export function PracticeQuestion({
       !question.twin &&
       readingGuide.data === null,
   );
-  const { isSplit, isWide } = useLayout();
+  const { isSplit, width } = useLayout();
   const sideOpen = panel !== null || ((hintOpen || readingOpen || inkOpen) && isSplit);
   const dockable = isSplit && hasCalculator && !question.passage;
   const showDockedCalc = dockable && calcDocked && !sideOpen;
@@ -355,8 +354,9 @@ export function PracticeQuestion({
         onClose: () => setReadingOpen(false),
       }
     : null;
-  // iPad 세로에서 오른쪽 창이 열리면 도구 막대가 좁다: 한 글자만 남는 스킬 이름은 감춘다 (읽어 주기는 그대로)
-  const tightHeader = isSplit && sideOpen && !isWide;
+  // iPad 세로에서 오른쪽 창이 열리면 도구 막대가 절반 폭이 된다 (13인치 세로 1032pt도).
+  // 도구는 아이콘만 남겨 잘리지 않게 한다 (이름은 스크린리더 라벨로)
+  const tightHeader = isSplit && sideOpen && width < 1200;
   const inkProps = {
     questionId: question.id,
     onWork: setHasWork,
@@ -366,6 +366,8 @@ export function PracticeQuestion({
 
   const correctAnswer = result?.correct_answer ?? explanation.data?.correct_answer ?? null;
   const explanationText = result?.explanation ?? explanation.data?.explanation ?? null;
+
+  const similarAction = onSimilar ?? onAiSimilar;
 
   const footer = (
     <View className="gap-3">
@@ -418,30 +420,27 @@ export function PracticeQuestion({
       {revealed && result && !result.is_correct ? (
         <MistakeReasonPicker attemptId={result.attempt_id} />
       ) : null}
+      {/* AI 도움은 두 가지만 작게: 맞혔을 때 풀이 점검(틀렸으면 위 분석이 대신한다), 읽기 도움 */}
       {revealed && AI_ENABLED ? (
-        <View className="gap-2 rounded-3xl bg-ai-soft p-4 dark:bg-violet-950">
-          <Pill tone="ai" icon="sparkles" label={t('ai.toolsTitle')} />
-          <Button
-            variant="ai"
-            icon="wand"
-            label={t('reason.open')}
-            onPress={() => setReasonOpen(true)}
-          />
-          <Button
-            variant="ghost"
-            icon="text"
-            label={question.passage ? t('guide.open') : t('guide.mathOpen')}
-            onPress={() => setGuideOpen(true)}
-          />
-          {onAiSimilar ? (
+        <View className="flex-row flex-wrap gap-2">
+          {result?.is_correct ? (
+            <View className="min-w-[200px] flex-1">
+              <Button
+                variant="ghost"
+                icon="wand"
+                label={t(hasWork ? 'reason.openInk' : 'reason.open')}
+                onPress={() => setReasonOpen(true)}
+              />
+            </View>
+          ) : null}
+          <View className="min-w-[200px] flex-1">
             <Button
               variant="ghost"
-              icon="sparkles"
-              label={aiBusy ? t('ai.generating') : t('ai.generateSimilar')}
-              loading={aiBusy}
-              onPress={onAiSimilar}
+              icon="text"
+              label={question.passage ? t('guide.open') : t('guide.mathOpen')}
+              onPress={() => setGuideOpen(true)}
             />
-          ) : null}
+          </View>
         </View>
       ) : null}
     </View>
@@ -471,7 +470,7 @@ export function PracticeQuestion({
                 <Text className="text-xs font-bold text-brand">{t('practice.twinBadge')}</Text>
               </View>
             ) : null}
-            <View className={tightHeader ? 'hidden' : 'shrink gap-0.5'}>
+            <View className="shrink gap-0.5">
               <Text
                 numberOfLines={1}
                 maxFontSizeMultiplier={1.3}
@@ -509,6 +508,7 @@ export function PracticeQuestion({
           </Pressable>
           {timed && !revealed ? null : (
             <ToolButton
+              compact={tightHeader}
               icon="lightbulb"
               label={t('lesson.title')}
               active={lessonOpen}
@@ -517,6 +517,7 @@ export function PracticeQuestion({
           )}
           {AI_ENABLED && !question.passage && !revealed ? (
             <ToolButton
+              compact={tightHeader}
               icon="text"
               label={t('guide.mathShort')}
               active={guideOpen}
@@ -525,15 +526,17 @@ export function PracticeQuestion({
           ) : null}
           {hasCalculator ? (
             <ToolButton
+              compact={tightHeader}
               icon="math"
               label={t('tools.calculatorTitle')}
               active={showDockedCalc || calcOpen}
               onPress={() => (dockable && !sideOpen ? setCalcDocked((v) => !v) : setCalcOpen(true))}
             />
           ) : null}
-          <ToolButton icon="pencil" label={t('ink.title')} active={inkOpen} onPress={toggleInk} />
+          <ToolButton compact={tightHeader} icon="pencil" label={t('ink.title')} active={inkOpen} onPress={toggleInk} />
           {question.answerFormat === 'choice' && !revealed ? (
             <ToolButton
+              compact={tightHeader}
               icon="strike"
               label={t('practice.strike')}
               active={strikeMode}
@@ -541,6 +544,7 @@ export function PracticeQuestion({
             />
           ) : null}
           <ToolButton
+              compact={tightHeader}
             icon={flagged ? 'bookmark' : 'bookmarkOutline'}
             label={flagged ? t('practice.flagged') : t('practice.flag')}
             active={flagged}
@@ -634,14 +638,15 @@ export function PracticeQuestion({
                     />
                   </View>
                 ) : null}
-                {onSimilar ? (
+                {/* 비슷한 문제는 하나로: 은행에 남은 게 있으면 그걸, 없으면 AI가 새로 만든다 */}
+                {similarAction ? (
                   <View className="flex-1">
                     <Button
                       variant={result?.is_correct ? 'ghost' : 'secondary'}
                       icon="repeat"
-                      label={t('practice.similar')}
-                      loading={!AI_ENABLED && aiBusy}
-                      onPress={onSimilar}
+                      label={aiBusy ? t('ai.generating') : t('practice.similar')}
+                      loading={aiBusy}
+                      onPress={similarAction}
                     />
                   </View>
                 ) : null}
@@ -760,6 +765,7 @@ export function PracticeQuestion({
       <ReasoningSheet
         visible={reasonOpen}
         questionId={question.id}
+        hasWork={hasWork}
         language={language}
         onClose={() => setReasonOpen(false)}
         onUpgrade={() => {
@@ -788,8 +794,10 @@ function ToolButton({
   active,
   activeColor = colors.brand,
   disabled,
+  compact = false,
   onPress,
 }: {
+  compact?: boolean;
   icon: IconName;
   label: string;
   active: boolean;
@@ -798,7 +806,8 @@ function ToolButton({
   onPress: () => void;
 }) {
   // iPad: 아이콘만으로는 무슨 도구인지 알기 어렵다. 이름을 함께 쓴 알약 버튼으로
-  const labeled = useLayout().isSplit;
+  // 옆 창(펜슬·튜터)이 열려 폭이 좁으면 이름이 잘리지 않게 아이콘만 (이름은 스크린리더 라벨로)
+  const labeled = useLayout().isSplit && !compact;
   if (labeled) {
     return (
       <Pressable

@@ -12,7 +12,7 @@ import { Icon } from '@/components/Icon';
 import { KeyboardSafe } from '@/components/KeyboardSafe';
 import { CalculatorDock, CalculatorSheet } from '@/features/calculator/CalculatorSheet';
 import { useLayout } from '@/hooks/useLayout';
-import { passageIsLong, QuestionView } from '@/components/QuestionView';
+import { QuestionView } from '@/components/QuestionView';
 import { SessionHeader } from '@/components/SessionHeader';
 import { colors } from '@/components/theme';
 import {
@@ -243,8 +243,6 @@ function QuestionStep({
   const hasCalculator = tools.includes('calculator');
   const hasReference = tools.includes('reference');
   const [calcOpen, setCalcOpen] = useState(false);
-  // iPad에서 지문·계산기가 왼쪽에 있으면 버튼은 선택지 쪽(오른쪽)에, 아니면 문제 열 가운데에
-  const besideChoices = (!!question.passage && passageIsLong(question.passage)) || hasCalculator;
 
   const submit = async () => {
     if (!answer.trim() || submitting) return;
@@ -283,7 +281,7 @@ function QuestionStep({
       <View
         style={{ paddingBottom: Math.max(insets.bottom, 12) }}
         className={`gap-2 border-t border-neutral-100 pt-3 dark:border-neutral-900 ${
-          !isSplit ? 'px-4' : besideChoices ? 'items-end px-6' : 'items-center px-6'
+          !isSplit ? 'px-4' : 'items-center px-6'
         }`}
       >
         {error ? (
@@ -300,9 +298,8 @@ function QuestionStep({
           />
         ) : null}
         <View
-          className={
-            !isSplit ? undefined : besideChoices ? 'w-[46%] max-w-[480px]' : 'w-full max-w-[640px]'
-          }
+          // 문제마다 버튼이 옮겨 다니지 않게 iPad에서는 늘 가운데 같은 폭
+          className={isSplit ? 'w-full max-w-[640px]' : undefined}
         >
           <Button
             size="lg"

@@ -5,6 +5,7 @@ import { ActivityIndicator, Text, TextInput, View } from 'react-native';
 import { AiError, useCheckReasoning } from '@/features/ai/api';
 import { AiConsentBody, useAiConsent } from '@/features/ai/consent';
 import { ReviewResult } from '@/features/coach/ReviewResult';
+import { InkPicture } from '@/features/ink/InkPicture';
 import { track } from '@/lib/analytics';
 
 import { Button } from './Button';
@@ -16,27 +17,49 @@ import { colors } from './theme';
 const MIN = 5;
 const MAX = 1500;
 
-/** AI 풀이 점검: 학생이 풀이 과정을 쓰면 어디서 어긋났는지 짚어 준다 (답을 확인한 뒤) */
+/**
+ * AI 풀이 점검: 학생의 풀이가 어디서 어긋났는지 짚어 준다 (답을 확인한 뒤).
+ * 펜슬로 쓴 풀이가 있으면 그 그림을 보내고, 없거나 학생이 고르면 글로 받는다
+ */
 export function ReasoningSheet({
   visible,
   questionId,
   language,
+  hasWork = false,
   onClose,
   onUpgrade,
 }: {
   visible: boolean;
   questionId: string;
   language: string;
+  hasWork?: boolean;
   onClose: () => void;
   onUpgrade: () => void;
 }) {
   const { t } = useTranslation();
+  const [typing, setTyping] = useState(false);
+  const [picture, setPicture] = useState<string | null>(null);
+  const useInk = hasWork && !typing;
   const [text, setText] = useState('');
   const [tooShort, setTooShort] = useState(false);
   const check = useCheckReasoning();
   const consent = useAiConsent();
   const review = check.data;
   const code = check.error instanceof AiError ? check.error.code : null;
+
+  const sendInk = () => {
+    if (!picture) return;
+    check.mutate(
+      { questionId, language, image: picture },
+      {
+        onSuccess: (r) => {
+          if (r.verdict === 'sound') haptic.success();
+          else haptic.tap();
+          track('work_analyzed', { verdict: r.verdict, from: 'check' });
+        },
+      },
+    );
+  };
 
   const submit = () => {
     if (text.trim().length < MIN) {
@@ -68,7 +91,7 @@ export function ReasoningSheet({
     <Sheet visible={visible} title={t('reason.title')} onClose={onClose}>
       <Pill tone="ai" icon="wand" label={t('ai.coach')} />
       <Text className="text-[15px] leading-6 text-neutral-600 dark:text-neutral-300">
-        {t('reason.hint')}
+        {t(useInk ? 'reason.inkHint' : 'reason.hint')}
       </Text>
 
       {review ? (
@@ -79,6 +102,43 @@ export function ReasoningSheet({
             icon="refresh"
             label={t('reason.again')}
             onPress={() => check.reset()}
+          />
+        </View>
+      ) : useInk ? (
+        <View className="gap-3">
+          {visible ? <InkPicture questionId={questionId} onPicture={setPicture} /> : null}
+          {check.isError ? (
+            <View className="gap-3 rounded-2xl bg-neutral-100 p-4 dark:bg-neutral-900">
+              <Text className="text-sm text-ink dark:text-white">
+                {code === 'tutor_limit' ? t('ai.limitBody') : t('reason.failed')}
+              </Text>
+              {code === 'tutor_limit' ? (
+                <Button icon="sparkles" label={t('paywall.upgrade')} onPress={onUpgrade} />
+              ) : null}
+            </View>
+          ) : null}
+          {check.isPending ? (
+            <View className="flex-row items-center justify-center gap-3 py-3">
+              <ActivityIndicator color={colors.ai} />
+              <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+                {t('reason.checking')}
+              </Text>
+            </View>
+          ) : (
+            <Button
+              variant="ai"
+              size="lg"
+              icon="wand"
+              label={t('reason.sendInk')}
+              disabled={!picture}
+              onPress={sendInk}
+            />
+          )}
+          <Button
+            variant="ghost"
+            icon="text"
+            label={t('reason.typeInstead')}
+            onPress={() => setTyping(true)}
           />
         </View>
       ) : (

@@ -116,6 +116,7 @@
     }
   },
   "legalConsent": {
+    "agreeAll": "Agree to both (required)",
     "title": "Terms and privacy",
     "subtitle": "Please read and agree before you start studying. Read it with a parent or guardian if anything is hard to understand.",
     "collectTitle": "What we collect",
@@ -171,6 +172,11 @@
     "numericPlaceholder": "e.g. 12"
   },
   "diagnostic": {
+    "nextTitle": "What to do next",
+    "toTarget": "About {{points}} points to your goal of {{target}}.",
+    "targetReached": "You're already around your goal of {{target}}. Keep it steady.",
+    "focusFirst": "Practice first: {{domains}}",
+    "focusNone": "No misses this time. Your daily plan mixes every area.",
     "introTitle": "Diagnostic test",
     "introBody": "A short adaptive test to find your starting level. It takes about 25 minutes.",
     "introPointCount": "{{count}} questions in each of {{sections}} sections",
@@ -194,6 +200,7 @@
     "domains": "Strengths and weaknesses",
     "domainsNote": "Based on both how many you got right and how hard the questions were.",
     "level": {
+      "focus": "Practice first",
       "strong": "Strong",
       "developing": "Developing",
       "weak": "Needs work",
@@ -328,6 +335,8 @@
     "bestValue": "Best value"
   },
   "practice": {
+    "showAllSkills": "Show all {{count}} skills",
+    "showFewer": "Show fewer",
     "subtitle": "Question bank by skill",
     "remaining": "{{count}} of {{limit}} free new questions left today",
     "quickTitle": "Quick start",
@@ -761,10 +770,11 @@
     "to": "Largest {{axis}}"
   },
   "marks": {
+    "lead": "Tap the passage to mark:",
     "highlight": "Highlight",
     "underline": "Underline",
-    "word": "Word",
-    "sentence": "Sentence",
+    "word": "Word by word",
+    "sentence": "Whole sentence",
     "clear": "Clear all",
     "lineReader": "Line reader"
   },

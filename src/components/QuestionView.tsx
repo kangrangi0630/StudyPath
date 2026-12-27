@@ -17,7 +17,7 @@ import { PenBar } from './PenBar';
 import { colors } from './theme';
 
 import { MathText } from '@/components/MathText';
-import { PassageText } from '@/components/PassageText';
+import { PassageTable, PassageText, splitPassageBlocks } from '@/components/PassageText';
 import { useLayout } from '@/hooks/useLayout';
 import { canSpeak, listeningLines } from '@/lib/listening';
 import { type Marks, NO_MARKS } from '@/lib/marks';
@@ -172,7 +172,14 @@ export function QuestionView({
           onWordLongPress={tools.onWordLongPress}
         />
       ) : (
-        <MathText text={question.passage} fontSize={size.passage} />
+        // 도구가 없는 화면(진단 등)에서도 표는 표로 그린다
+        splitPassageBlocks(question.passage).map((block, i) =>
+          block.kind === 'table' ? (
+            <PassageTable key={i} rows={block.rows} fontSize={size.passage - 2} />
+          ) : (
+            <MathText key={i} text={block.text} fontSize={size.passage} />
+          ),
+        )
       )}
     </View>
   ) : null;

@@ -116,6 +116,7 @@
     }
   },
   "legalConsent": {
+    "agreeAll": "Đồng ý cả hai (bắt buộc)",
     "title": "Điều khoản và quyền riêng tư",
     "subtitle": "Hãy đọc và đồng ý trước khi bắt đầu học. Nếu có phần khó hiểu, hãy đọc cùng phụ huynh hoặc người giám hộ.",
     "collectTitle": "Thông tin chúng tôi thu thập",
@@ -171,6 +172,11 @@
     "numericPlaceholder": "Ví dụ: 12"
   },
   "diagnostic": {
+    "nextTitle": "Việc tiếp theo",
+    "toTarget": "Còn khoảng {{points}} điểm nữa là đến mục tiêu {{target}}.",
+    "targetReached": "Bạn đã gần mục tiêu {{target}}. Hãy giữ vững nhé.",
+    "focusFirst": "Luyện trước: {{domains}}",
+    "focusNone": "Lần này bạn không sai câu nào. Kế hoạch hôm nay trộn đều mọi phần.",
     "introTitle": "Bài kiểm tra chẩn đoán",
     "introBody": "Một bài kiểm tra thích ứng ngắn để biết trình độ hiện tại của bạn, mất khoảng 25 phút.",
     "introPointCount": "{{sections}} phần, mỗi phần {{count}} câu",
@@ -194,6 +200,7 @@
     "domains": "Điểm mạnh và điểm yếu",
     "domainsNote": "Dựa trên cả số câu đúng và độ khó của câu hỏi.",
     "level": {
+      "focus": "Luyện trước",
       "strong": "Mạnh",
       "developing": "Khá",
       "weak": "Cần cải thiện",
@@ -328,6 +335,8 @@
     "bestValue": "Tiết kiệm nhất"
   },
   "practice": {
+    "showAllSkills": "Xem tất cả {{count}} kỹ năng",
+    "showFewer": "Thu gọn",
     "subtitle": "Ngân hàng câu hỏi theo kỹ năng",
     "remaining": "Còn {{count}}/{{limit}} câu mới miễn phí hôm nay",
     "quickTitle": "Bắt đầu nhanh",
@@ -761,10 +770,11 @@
     "to": "{{axis}} lớn nhất"
   },
   "marks": {
+    "lead": "Chạm vào đoạn văn để đánh dấu:",
     "highlight": "Tô sáng",
     "underline": "Gạch chân",
-    "word": "Từ",
-    "sentence": "Câu",
+    "word": "Từng từ",
+    "sentence": "Cả câu",
     "clear": "Xóa hết",
     "lineReader": "Thước đọc dòng"
   },
