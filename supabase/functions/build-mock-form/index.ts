@@ -292,6 +292,7 @@ Deno.serve(async (req) => {
             return await askJson({
               ...input,
               model,
+              background: true,
               onUsage: (i, o) => {
                 spent += costMicros(model, i, o);
               },

@@ -89,7 +89,8 @@ export async function generateVerified(
   {
     difficulty = base.difficulty,
     misconceptionId,
-  }: { difficulty?: number; misconceptionId?: string } = {},
+    background = false,
+  }: { difficulty?: number; misconceptionId?: string; background?: boolean } = {},
 ): Promise<Generated | null> {
   const target = misconceptionId
     ? ctx.misconceptions.find((m) => m.id === misconceptionId)
@@ -170,6 +171,7 @@ ${example}`;
       user: userPrompt,
       schema,
       effort: 'medium',
+      background,
     });
     if (!q || !wellFormed(q, ids)) continue;
     // 독립 검증: 정답을 알려주지 않고 다시 풀게 한다
@@ -191,6 +193,7 @@ ${example}`;
         additionalProperties: false,
       },
       effort: 'medium',
+      background,
     });
     if (check?.answer === q.correct_answer) return q;
   }

@@ -66,7 +66,7 @@ async function makeOne(
     pickBaseQuestion(admin, skillId, difficulty),
   ]);
   if (!ctx || !base) return null;
-  const q = await generateVerified(ctx, base, { difficulty });
+  const q = await generateVerified(ctx, base, { difficulty, background: requestedBy === null });
   if (!q) return null;
   const id = await saveGenerated(admin, q, { skillId, difficulty, source: 'pool', ownerId: null });
   if (id && requestedBy) {

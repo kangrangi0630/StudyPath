@@ -20,6 +20,8 @@ export type JsonRequest = {
   effort: Effort;
   /** 과금된 토큰 수. 거절되거나 잘린 답도 과금되므로 그때도 부른다 */
   onUsage?: (inputTokens: number, outputTokens: number) => void;
+  /** 학생이 기다리지 않는 예약 작업. 하루 상한의 절반까지만 쓴다 */
+  background?: boolean;
 };
 
 export type ChatRequest = {
@@ -99,9 +101,10 @@ const ledger: Ledger = {
 };
 
 /** 하루 지출 상한에서 자리를 잡는다. 서버 밖에서 직접 돌리는 점검 스크립트에는 장부가 없다 */
-async function hold(call: Parameters<typeof holdBudget>[2]): Promise<Held> {
+async function hold(call: Parameters<typeof holdBudget>[2], background = false): Promise<Held> {
   if (!Deno.env.get('SUPABASE_URL')) return { settle: () => Promise.resolve() };
-  return await holdBudget(ledger, dailyCapMicros(Deno.env.get('AI_DAILY_CAP_USD')), call);
+  const cap = dailyCapMicros(Deno.env.get('AI_DAILY_CAP_USD'));
+  return await holdBudget(ledger, background ? Math.floor(cap / 2) : cap, call);
 }
 
 /** 회사가 상태 코드로 돌려보낸 요청은 과금되지 않는다. 연결이 끊긴 경우는 과금됐을 수 있다 */
@@ -115,12 +118,15 @@ const NOTHING: Usage = { input: 0, output: 0 };
 export async function askJson<T>(
   input: Omit<JsonRequest, 'effort'> & { effort?: Effort },
 ): Promise<T | null> {
-  const held = await hold({
-    model: input.model,
-    texts: [input.system, input.user, JSON.stringify(input.schema)],
-    image: Boolean(input.image),
-    maxOutput: MIN_OUTPUT_TOKENS,
-  });
+  const held = await hold(
+    {
+      model: input.model,
+      texts: [input.system, input.user, JSON.stringify(input.schema)],
+      image: Boolean(input.image),
+      maxOutput: MIN_OUTPUT_TOKENS,
+    },
+    input.background,
+  );
   let usage: Usage | null = null;
   let text: string | null;
   try {
