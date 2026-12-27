@@ -7,9 +7,13 @@ import { supabase } from './supabase';
 const MAX_PER_RUN = 20;
 const sent = new Set<string>();
 
-/** 개발 중인 앱은 실제 서버에 적지 않는다 (로컬 점검 서버에는 적는다) */
-const enabled =
-  !__DEV__ || (process.env.EXPO_PUBLIC_SUPABASE_URL ?? '').startsWith('http://127.0.0.1:');
+/**
+ * 출시용 앱에서는 꺼져 있다. 개인정보 처리방침에 적고 사용자가 승인한 뒤 EXPO_PUBLIC_ERROR_REPORTS=1로 켠다.
+ * 개발 중에는 로컬 점검 서버에만 적는다.
+ */
+const enabled = __DEV__
+  ? (process.env.EXPO_PUBLIC_SUPABASE_URL ?? '').startsWith('http://127.0.0.1:')
+  : process.env.EXPO_PUBLIC_ERROR_REPORTS === '1';
 
 /** 서버가 정상으로 돌려주는 답과 끊긴 인터넷은 고칠 오류가 아니다 */
 const EXPECTED =
