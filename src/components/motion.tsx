@@ -491,12 +491,19 @@ export function FlipCard({
     <View style={style}>
       <Animated.View
         pointerEvents={flipped ? 'none' : 'auto'}
+        // 뒤집기 전에 스크린리더가 뒷면의 답을 읽지 않게 한다
+        accessibilityElementsHidden={flipped}
+        importantForAccessibility={flipped ? 'no-hide-descendants' : 'auto'}
+        aria-hidden={flipped}
         style={[StyleSheet.absoluteFill, { backfaceVisibility: 'hidden' }, frontStyle]}
       >
         {front}
       </Animated.View>
       <Animated.View
         pointerEvents={flipped ? 'auto' : 'none'}
+        accessibilityElementsHidden={!flipped}
+        importantForAccessibility={flipped ? 'auto' : 'no-hide-descendants'}
+        aria-hidden={!flipped}
         style={[StyleSheet.absoluteFill, { backfaceVisibility: 'hidden' }, backStyle]}
       >
         {back}

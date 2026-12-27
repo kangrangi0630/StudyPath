@@ -1,7 +1,8 @@
 /**
  * 읽기 도움(seed/guides/ko.ts)에 나오는 단어의 일본어 뜻. 직접 작성, 검수 전.
  * 일본어 읽기 도움 전체는 AI로 만들지만, AI를 쓸 수 없는 학생에게도 단어 뜻은 보여 주기 위한 것이다.
- * 모의고사에 숨겨 두지 않은 지문의 단어만 있다. SAT 단어 목록(sat-glosses.ts)에 있는 단어는 뺀다.
+ * 연습에 나오는 지문의 단어는 모두 있고, 모의고사용 지문의 단어는 SAT 학생이 모를 만한 것만 있다.
+ * SAT 단어 목록(sat-glosses.ts)에 있는 단어는 뺀다.
  * 한 줄: 단어|일본어 뜻
  */
 const LINES = String.raw`
@@ -969,6 +970,1337 @@ melody|メロディー
 rhythm|リズム
 verse|（歌の）節
 songwriter|作詞作曲家
+woven|織って作った、編んだ
+carved|彫って作った
+pottery|陶器
+coral reef|サンゴ礁
+recently|最近
+diver|潜水士
+expedition|探検（隊）、遠征
+face|直面する；向く；顔
+serious|深刻な
+supplies|補給品、必需品
+run low|残り少なくなる
+altitude sickness|高山病
+summit|頂上
+rest|休む
+city council|市議会
+approve|承認する
+protected bike lane|車道と分離された自転車道
+flex|しなる
+absorb|吸収する
+sudden|突然の
+gust|突風
+spend a decade|10年を費やす
+hurricane|ハリケーン
+tiny|とても小さな
+sensor|センサー
+flight path|飛行経路
+stone mill|石造りの製粉所
+construct|建設する
+house|収容する；家
+tool|道具
+bold|大胆な
+boom|好況
+downturn|不況
+headliner|主要な出演者
+cellist|チェロ奏者
+drummer|ドラム奏者
+pianist|ピアニスト
+handwritten|手書きの
+private donor|個人の寄贈者
+detail|細部
+migration|移動、渡り
+sketch|下絵、スケッチ（する）
+on display|展示中の
+national|国の、国立の
+refrigerator|冷蔵庫
+partner|相手、仲間
+project|課題、事業
+state fair|州の博覧会
+public library|公共図書館
+extend|延長する
+midnight|真夜中
+purify|浄化する
+sunlight|日光
+redwood|セコイア（アメリカスギ）
+for the first time|初めて
+marine iguana|ウミイグアナ
+unlike|〜と違って
+relative|親戚、近縁種
+dive|潜る
+chamber|部屋
+dozens of|数十の
+clay jar|土のつぼ
+trace|痕跡
+glacier|氷河
+independently|別々に、独立して
+originally|もともと
+mount|乗る
+tip over|ひっくり返る
+introduce|初めて出す、導入する
+equal|等しい
+ceramicist|陶芸家
+glaze|うわぐすり
+wood-fired kiln|まき窯
+attempt|試み
+fail|失敗する、崩れる
+rather than|〜ではなく、〜の代わりに
+overturn|覆す
+twig|小枝
+hook|かぎ（針）
+bark|樹皮
+cactus spine|サボテンのとげ
+pry|（てこのように）こじ開ける
+larvae|幼虫（複数）
+avoid|避ける
+midday heat|真昼の暑さ
+fennec fox|フェネックギツネ
+underground burrow|地中の巣穴
+delivery drone|配達用ドローン
+handle|対処する、耐える
+tax|税金
+sugary drink|甘い飲み物
+effect|影響、効果
+nearly a third|ほぼ3分の1
+transplant|植え替える
+orchid|ラン
+wilt|しおれる
+suspect|〜ではないかと思う、疑う
+trigger|引き起こす
+bloom|花が咲く
+transit plan|公共交通の計画
+existing|既存の
+reliably|確実に
+weather station|気象観測所
+altitude|高度
+ideal|理想的な
+astronomy|天文学
+telescope|望遠鏡
+co-invent|共同で発明する
+radio system|無線通信の方式
+frequency|周波数；頻度
+jam|（電波を）妨害する
+modern|現代の
+community garden|共同菜園
+tool shed|道具小屋
+active member|活動中の会員
+equipment|設備、用具
+footbridge|歩行者用の橋
+complete|完成させる、終える
+recycled|再生利用した
+volcanic rock|火山岩
+identify|特定する、突き止める
+field notebook|野外観察のノート
+additional|追加の
+concrete|コンクリート
+sea wall|防波堤
+volcanic ash|火山灰
+lime|石灰
+react|反応する
+strengthen|強くする
+review|見直す；批評
+exhibit label|展示の説明文
+dismiss|取り合わない、軽視する
+ornamental|装飾用の
+curved panel|曲がった板
+cooling cost|冷房費
+procedure|手順
+dozens of times|何十回も
+stable|安定した
+committee|委員会
+notably|特に、目立って
+recommendation|勧告、提案
+experimental|実験的な
+symphony|交響曲
+conservatory|音楽院
+careful|慎重な
+central claim|中心となる主張
+fraction|一部、わずかな部分
+fragment|断片
+wind tunnel|風洞（風の実験設備）
+far greater than|〜よりはるかに大きい
+stretch|伸びる、広がる；区間
+radical|急進的な
+break|断絶；壊れる；休憩
+surprised|驚いた
+closely resemble|とてもよく似ている
+previous|以前の
+laboratory|実験室、研究所
+solution|解決策
+appear to|〜するように見える
+chromatophore|色素細胞
+muscle|筋肉
+contract|収縮する
+relax|ゆるむ
+workweek|週の労働時間
+productivity|生産性
+employee|従業員
+output|生産量
+sick day|病気休暇
+industry|産業
+accomplish|成し遂げる
+complain|不平を言う
+walking trail|散歩道
+muddy|ぬかるんだ
+fix|直す
+lay down|敷く（過去形 laid）
+gravel|砂利
+county|郡
+pollinator|花粉を運ぶ生き物
+crop|作物
+apple orchard|リンゴ園
+wild bee|野生のハチ
+grand|壮大な
+movie palace|豪華な映画館
+ceiling|天井
+velvet|ベルベット
+reopen|再開する
+struggle|苦労する
+rocky|岩の多い
+model A on B|BをもとにAを作る
+flexible|柔軟な
+hoof|ひづめ（複数 hooves）
+uneven|平らでない
+research|研究
+assignment|課題
+electric scooter|電動キックボード
+pollution|汚染
+wading bird|水辺を歩く鳥
+extinct|絶滅した
+footprint|足跡
+stone circle|環状列石
+single|たった一つの
+spacing|間隔
+radiocarbon date|放射性炭素で測った年代
+charcoal|木炭
+stage|段階；舞台
+dimension|寸法
+literary critic|文芸批評家
+career|経歴
+inventiveness|独創性
+cautious|用心深い
+recapture|取り戻す
+restrained|抑制された
+explore|探究する
+inner life|内面
+depth|深さ
+lack|〜を欠く
+urban|都市の
+beekeeping|養蜂
+hive|ハチの巣箱
+concentration|集中
+be home to|〜がすむ場所である
+mammal|哺乳類
+dawn|夜明け
+midday|真昼
+food waste|生ごみ
+landfill|埋め立て地
+separately|別々に
+compost|堆肥
+shuttered|閉鎖された
+bus depot|バスの車庫
+pavement|舗装した道
+wave|手を振る；波
+on duty|勤務中の
+treat A as B|AをBとして扱う
+unpaid work|無給の仕事
+elderly|高齢の
+change hands|やり取りされる、持ち主が変わる
+distort|ゆがめる
+national well-being|国民の幸福度
+official figures|公式の統計
+valuable|価値のある
+for free|無料で
+plaque|銘板
+entrance|入口
+donor|寄付者
+cooling fan|冷却ファン
+data center|データセンター
+at full speed|全速力で
+electricity use|電力使用量
+overheat|過熱する
+conservationist|環境保護活動家
+river otter|カワウソ
+follow-up|追跡の
+clear|取り除く；はっきりした
+fallen log|倒れた丸太
+shrub|低木
+raise young|子を育てる
+main character|主人公
+calm|落ち着いた；なだめる
+privately|ひそかに
+anxious|不安な
+crow|カラス
+recognize|見分ける
+individual|個々の
+threaten|脅かす
+lizard|トカゲ
+hypothesize|仮説を立てる
+toe pad|指の裏のパッド
+grip|しっかりつかむ
+branch|枝
+garden spider|庭にいるクモ
+rebuild|作り直す
+web|クモの巣
+plentiful|豊富な
+tool library|道具を貸し出す所
+ladder|はしご
+drill|ドリル；穴を開ける
+save|節約する；救う
+relationship|関係
+trip|移動、旅
+reread|読み直す
+practice testing|練習テスト
+education|教育
+improvement|向上
+electricity|電気
+solar|太陽（光）の
+energy analyst|エネルギーの分析家
+bike commuting|自転車通勤
+side street|脇道
+location|場所
+rainfall|降雨量
+letter|手紙；文字
+trade connection|貿易のつながり
+correspondent|文通相手
+stomata|気孔（葉の小さな穴）
+pore|小さな穴
+take in|取り込む
+carbon dioxide|二酸化炭素
+water loss|水分の損失
+succulent|多肉植物
+greenhouse|温室
+identical|まったく同じ
+humidity|湿度
+humid|湿気の多い
+politely|丁寧に
+negative|否定的な；（写真の）ネガ
+tend to|〜する傾向がある
+staff|職員
+marketing budget|宣伝の予算
+excavate|発掘する
+settlement|集落、入植地
+open ocean|外洋
+inland|内陸に
+seagoing boat|外洋に出る船
+weekly market|週ごとの市
+sunflower|ヒマワリ
+striped|しま模様の
+solid black|真っ黒な
+shopper|買い物客
+lay eggs|卵を産む
+hang over|〜の上に垂れ下がる
+stream|小川
+hatch|ふ化する
+tadpole|オタマジャクシ
+logger|木を伐採する人
+overhanging|上に張り出した
+almost entirely|ほとんど完全に
+absent|ない、不在の
+observation|観察
+path|道
+cabin|小屋
+side by side|並んで
+gesture|身ぶり
+classify|分類する
+treaty|条約
+border|国境、縁
+marble|大理石
+scrap|切れ端
+date|年代を特定する；日付
+ferry|フェリー、渡し船
+islander|島の住民
+weekly|毎週の
+orderly|整然とした
+confusion|混乱
+enthusiasm|熱意
+organizer|主催者
+cleanup|清掃
+dozen|12個
+damage|損傷、傷つける
+digital copies|デジタルの写し
+psychologist|心理学者
+painter|画家
+cave|洞窟
+red ocher|赤い黄土（顔料）
+galaxy|銀河
+detect|検出する、感知する
+root|根
+archivist|記録保管人
+order|順序；命令；注文
+steamboat|蒸気船
+sandbar|砂州
+oil lamp|油のランプ
+seawall|防波堤
+mislead|誤解させる
+canvas|キャンバス（に描いた絵）
+version|版、バージョン
+detailed|詳しい
+sea turtle|ウミガメ
+tank|水槽、タンク
+magnetic field|磁場
+compass|方位磁針
+mold|カビ
+efficient|効率のよい
+widen|広げる
+avenue|大通り
+traffic jam|交通渋滞
+lane|車線
+knit|編む
+yarn|毛糸
+sleeve|そで
+separate|別々の；分かれる
+sew|縫う
+spoil|腐る、傷む
+tomb|墓
+edible|食べられる
+bacteria|細菌
+unclear|はっきりしない
+hearing|聴力
+hall|ホール、大きな建物
+clay figure|粘土の人形
+religious|宗教の
+tooth mark|歯の跡
+memoir|回想録
+flaw|欠点
+stranger|見知らぬ人
+refuse|拒む、断る
+physicist|物理学者
+cross out|線を引いて消す
+measuring error|測定の誤り
+contribution|貢献
+swift|アマツバメ
+land|着地する、降りる
+glide|滑空する
+weigh|重さが〜である
+librarian|図書館員
+conversation|会話
+caterpillar|イモムシ、毛虫
+chew|かむ、かじる
+chemical|化学物質
+substance|物質
+noon|正午
+mind|気にする；心
+railway|鉄道
+mention|言及する
+nerve|神経
+seedling|苗
+repeat|繰り返す
+defensive|防御の
+vibration|振動
+tile|タイル
+task|課題、仕事
+sink|沈む；流し
+downstream|下流に
+handwriting|手書きの文字
+screen|画面；ふるい
+drop|やめる；しずく
+playwright|劇作家
+fierce|激しい
+violence|激しさ、暴力
+unit|単位
+settler|入植者
+by accident|偶然に
+off course|進路を外れて
+intend|〜するつもりである
+remote work|在宅勤務
+scatter|散らばる
+reverse|逆
+familiar|なじみのある
+wreck|難破船
+total|全体の
+potter|陶工
+jug|水差し
+create|作り出す
+respect|尊重する
+terrify|ひどく怖がらせる
+service|礼拝；サービス
+curiosity|好奇心
+starter|（パンの）発酵種
+stomach|胃
+subtitle|字幕
+viewer|視聴者
+dubbed|吹き替えられた
+public holiday|祝日
+villager|村人
+in passing|ついでに
+seize|奪う
+army|軍隊
+underground|地下に
+acid rain|酸性雨
+vanish|消える
+symptom|症状
+tunnel|トンネル
+gap|すき間、空白
+swell|膨らむ
+beet|ビーツ
+unsafe|安全でない
+crew|作業員たち、乗組員
+knot|結び目
+cord|ひも
+harvest|収穫（する）
+memorize|暗記する
+exchange|交換（する）
+demand|要求する
+outer coat|外側の皮
+poison|毒
+two-thirds|3分の2
+material|材料、資料
+goal|目標
+reasonable|合理的な
+ruins|廃墟、遺跡
+beam|はり（建物の横木）
+outermost|最も外側の
+form|形成する、できる
+distant|遠い
+water pressure|水圧
+analysis|分析
+available|手に入る
+shellfish|貝や甲殻類
+pit|穴
+acidic|酸性の
+dissolve|溶ける
+absence|ないこと
+unbearable|耐えられない
+bother|悩ませる
+powder|粉
+mix|混ぜる、混ざる
+ran out|なくなった
+landscape|風景（画）
+plenty|たっぷり
+recording|録音
+unanswered|返事のない
+will|遺言
+law|法律
+acacia|アカシア
+attack|攻撃する
+thorn|とげ
+protection|保護
+enormous|巨大な
+once|かつて
+seem|〜のように見える
+reminder|思い出させる知らせ
+annoy|いらいらさせる
+delete|削除する
+blend in|溶け込む
+in order to|〜するために
+description|描写、説明
+anger|怒り
+policy|方針
+experienced|経験豊かな
+quit|やめる
+comedy|喜劇
+political|政治的な
+criticism|批判
+astronomer|天文学者
+dim|薄暗い
+in public|人前で
+in private|ひそかに、内々に
+belong|属する
+newcomer|新しく来た人
+alloy|合金
+strength|強さ、強度
+tram|路面電車
+exception|例外
+stadium|競技場
+eagle|ワシ
+low-sugar|砂糖の少ない
+forest cover|森林の割合
+gain|増える、得る
+environmental|環境の
+statement|発言
+profit|利益
+adviser|助言者
+necessarily|必ずしも
+pond|池
+call|鳴き声、鳴く；電話する
+catalog|目録を作る
+lie|うそ（をつく）
+harmless|害のない
+devote|ささげる
+inspector|検査官
+rotten|腐った
+leak|漏れる、漏れ
+defender|擁護する人
+safety record|安全の実績
+thread|糸
+type|種類；文字を打つ
+tune|曲
+breathe|呼吸する
+give birth to|産む
+feed|餌をやる、食べる
+gecko|ヤモリ
+sticky|ねばねばした
+suction cup|吸盤
+suppose|〜だと仮定する
+relieve|和らげる
+crowding|混雑
+reuse|再利用する
+recycle|再生利用する
+crushed|砕いた
+inconvenient|不便な
+mixture|混合物
+bend|曲がる、曲げる
+district|地区
+crash|（プログラムが）落ちる
+whenever|〜するときはいつも
+accent mark|アクセント記号
+receive|受け取る
+look away|目をそらす
+score|点数；楽譜
+kite|たこ（凧）
+hold|開催する；支える；持つ
+borrower|借りる人
+patent|特許
+lock|錠；（運河の）水門
+verb ending|動詞の語尾
+mark|印をつける
+event|出来事
+leave out|省く
+apparently|どうやら〜らしい
+permafrost|永久凍土
+frozen|凍った
+post|柱；郵便
+walnut|クルミ
+brickmaker|れんが職人
+chapter|章
+dialogue|対話
+sign language|手話
+grammar|文法
+related|関係のある；親戚の
+deaf|耳の聞こえない
+play|劇；演奏する
+forced labor|強制労働
+human being|人間
+trail|小道、登山道
+visitor center|ビジターセンター
+performance|公演
+cancel|取り消す
+filled with|〜で満たされた
+studio|仕事場、スタジオ
+sample|標本、見本
+bead|ビーズ
+trap|閉じ込める；わな
+whether|〜かどうか
+call for|必要とする
+copper|銅
+patience|忍耐
+loaves|パンの塊（複数）
+still|今でも；じっとした
+fabric|布
+sail|帆；航行する
+parachute|パラシュート
+worn|すり切れた
+flashlight|懐中電灯
+power|電力、電源
+candlelight|ろうそくの明かり
+lead|導く；鉛
+wax|ろう
+left behind|置き去りにされた
+parking lot|駐車場
+upstream|上流の
+by half|半分に
+cotton|綿
+last|長持ちする
+wood pulp|木材パルプ
+map|地図（を作る）
+no longer|もはや〜ない
+lighthouse keeper|灯台守
+logbook|日誌
+miss|抜かす、逃す
+violin maker|バイオリン職人
+tap|軽くたたく
+ringing|響く
+rescue boat|救助船
+restart|再起動する
+opposite|反対の
+chimney|煙突
+erupt|噴火する
+sunset|日没、夕焼け
+cyclist|自転車に乗る人
+since|〜以来
+tour|見学；巡業
+bell tower|鐘楼
+tax bill|納税通知書
+frighten|怖がらせる
+captain|船長
+passenger|乗客
+aware|気づいている
+during|〜の間
+carve|彫る
+repair shop|修理店
+council|議会
+all along|ずっと
+ventilation shaft|換気用の縦穴
+rush hour|通勤ラッシュの時間
+platform|プラットホーム
+specimen|標本
+journal|学術誌；日誌
+hybrid|雑種
+ambassador|大使
+clause|条項
+signatory|署名した国
+bicycle chain|自転車のチェーン
+rust|さび（る）
+wipe|ふく
+rag|ぼろ布
+squeak|きしむ
+piano tuner|ピアノの調律師
+tuning fork|音叉
+string|弦、ひも
+hum|ブーンという音；鼻歌を歌う
+wince|顔をしかめる
+applaud|拍手する
+core|（氷などの）柱状の試料；中心部
+bubble|泡
+atmosphere|大気
+grease|油汚れ
+printed copy|印刷したもの
+ornithologist|鳥類学者
+attribute A to B|AをBのせい（おかげ）だと考える
+rival|競争相手
+mate|つがいの相手
+waterfall|滝
+timetable|時刻表
+bilingual|2言語を使う
+department|部署、学科
+housekeeper|家政婦、家事を担う人
+pride|誇り
+employer|雇い主
+quotation|引用文
+silver|銀（の食器）
+upper|上の
+tar|タール
+peak|最高の；峰
+recall|思い出す
+tortoise|リクガメ
+cactus|サボテン
+graze|草を食べる
+arch|アーチ（形に曲がる）
+theater company|劇団
+revenue|収入
+empty seat|空席
+snowstorm|吹雪
+by noon|正午までに
+quarry|採石場
+dull|鈍い
+spiral|らせん状の
+concerto|協奏曲
+injure|けがをさせる
+commission|（制作を）依頼する
+reservoir|貯水池
+level|水位、水準
+naturalist|博物学者
+microscope|顕微鏡
+creature|生き物
+grind|すりつぶす、ひく
+tide pool|潮だまり
+anemone|イソギンチャク
+diversity|多様性
+rock|岩；揺らす
+lap|（プールの）往復；ひざ
+stroke|（水を）かく動き
+dye|染料
+indigo|藍
+ferment|発酵する
+vat|大おけ
+yellow-green|黄緑色
+dip|浸す
+parliament|議会
+petition|請願（書）
+wallaby|ワラビー
+unfinished|未完成の
+stack|積み重ねる
+ingredient|材料
+meal|食事
+entry|（日記の）一項目；見出し語
+worm|ミミズ
+peel|皮
+bin|容器、ごみ箱
+plant food|植物の栄養
+stick|棒；くっつく
+forester|森林の管理者
+put out|（火を）消す
+pile up|積み重なる
+escape|逃げる
+on record|記録に残っている
+hummingbird|ハチドリ
+heartbeat|心拍
+rehearse|練習する
+trade route|交易路
+burn|燃やす、燃える
+wasp|スズメバチの仲間
+fence|柵
+stripe|しま
+fee|料金
+magnet|磁石
+shelf|棚
+donate|寄付する
+mill|製粉所、工場
+portrait|肖像画
+assistant|助手
+predator|捕食者
+sloth|ナマケモノ
+barefoot|はだしで
+echo|反響
+click|カチッという音
+confuse|混乱させる
+scale|はかり
+whole|全体の
+currency|通貨
+admiration|称賛
+insult|侮辱
+footnote|脚注
+collapse|崩れる
+warning|警告
+lichen|地衣類（岩などにつく生物）
+diameter|直径
+retreat|後退（する）
+gravestone|墓石
+suspense|緊張感、サスペンス
+empire|帝国
+ruler|支配者
+tax record|税の記録
+restorer|修復家
+damaged|傷んだ
+parallel|平行な
+blend|混ざる
+guess|推測（する）
+newborn|新生児
+lottery|抽選
+substitute|代わりのもの
+urge|強く促す
+editor|編集者
+slang|俗語
+complaint|不満
+native language|母語
+emotion|感情
+replant|植え直す
+fungus|菌類
+satisfaction|満足
+agent|担当者
+solve|解く
+forgive|許す
+export|輸出する
+respondent|回答者
+heads|（硬貨の）表
+privacy|プライバシー
+admit|認める
+script|台本；文字
+margin|余白
+weed|雑草（を抜く）
+waste|ごみ、無駄
+revive|復活させる
+cartographer|地図製作者
+height|高さ
+error|誤差、誤り
+friendship|友情
+duty|義務
+regulation|規制
+fishery|漁場
+quota|割当量
+spin|（糸を）紡ぐ；回る
+stage fright|舞台での緊張
+nervous|緊張した
+advice|助言
+literal|文字どおりの
+faithful|忠実な
+treated wastewater|処理した排水
+barrier|障壁
+shore|岸
+enemy|敵
+farewell|別れ
+ritual|儀式
+desert fox|砂漠のキツネ
+cool|冷やす；涼しい
+courtyard|中庭
+severe|厳しい
+pottery wheel|ろくろ
+wind|風；（ねじを）巻く
+orchard|果樹園
+inherit|受け継ぐ
+prune|枝を切り落とす
+ashamed|恥じている
+seaweed|海藻
+methane|メタン
+gas|気体、ガス
+diet|食べ物、食生活
+space|空間；宇宙
+pace|行ったり来たりする
+reserve|保護区；蓄え
+undated|日付のない
+youth|若い頃
+taste|好み；味（わう）
+pedestrian|歩行者
+crosswalk|横断歩道
+accident|事故；偶然
+slow down|速度を落とす
+illusion|錯覚
+reliable|信頼できる
+childhood|子ども時代
+alternate|交互の
+wetting|湿らせること
+seeding|種まき
+hectare|ヘクタール
+transit|公共交通
+herring|ニシン
+feather|羽
+bitter|苦い
+grower|栽培者
+rope|ロープ、綱
+anchor|いかり
+suspend|つるす
+twist|ねじる
+span|（橋の）長さ
+author|著者
+suggestion|提案
+comma|コンマ
+beat|打ち負かす；打つ
+blind|目の見えない
+shipwreck|難破船
+cargo|積み荷
+brass|真ちゅう
+oak|オーク（ナラの仲間）
+sand|やすりをかける；砂
+refinish|塗り直す
+station|駅；基地；局
+thick|厚い
+whisper|ささやく
+purr|のどを鳴らす
+steady|安定した
+gate|門
+receipt|レシート
+court|裁判所、法廷
+prove|証明する
+beaver|ビーバー
+meadow|草地
+satellite|衛星
+fair|市、縁日
+scold|（やかましく）しかる
+brick|れんが
+builder|建てる人
+audition|オーディション
+bristle|ブラシの毛
+prison|刑務所
+mass|大量の
+crawl|はう
+blindfold|目隠し
+astronaut|宇宙飛行士
+space station|宇宙ステーション
+dirt|汚れ、土
+rinse|すすぐ
+poisonous|有毒な
+tardigrade|クマムシ
+dry up|干上がる
+curl|体を丸める
+dialect|方言
+clutter|散らかす
+virus|ウイルス
+diplomat|外交官
+negotiation|交渉
+compromise|妥協（する）
+ticket collector|検札係
+proud|誇りに思う
+pretend|〜のふりをする
+loan|貸し付け、ローン
+poverty|貧困
+apply|申し込む；塗る
+regular|規則的な
+monk|修道士、僧
+chronicle|年代記
+ice core|氷床コア（柱状の氷）
+dung|ふん
+Milky Way|天の川
+planetarium|プラネタリウム
+navigate|進路を見つける
+status|地位
+fashion|流行
+prop|小道具
+inventory|財産目録
+asphalt|アスファルト
+coating|塗膜
+tire|タイヤ
+in the long run|長い目で見れば
+nitrogen|窒素
+hoard|埋蔵された宝
+emperor|皇帝
+circulate|（お金が）流通する
+rescue|救助（する）
+intelligence|知能
+baggage|荷物
+honesty|正直さ
+gradual|徐々の
+alpine|高山の
+cover|表紙、覆い
+by mistake|誤って
+politician|政治家
+public|公の；一般の人々
+crowd|群衆
+dough|生地
+applause|拍手
+embarrassed|恥ずかしい
+oxygen|酸素
+copy down|書き写す
+axe|おの
+railroad|鉄道
+surgery|手術
+weave|織る
+recharge|充電する
+joule|ジュール（エネルギーの単位）
+straw|わら
+dry|乾いた；乾かす
+toll|通行料
+crossing|横断
+ripe|熟した
+cricket|コオロギ；クリケット
+curious|好奇心のある
+stain|染み；染める
+glassblower|ガラス吹き職人
+furnace|炉
+technique|技法
+statistics|統計
+persuade|説得する
+freeze|凍る
+slip|紙片
+horn|角；警笛
+aluminum|アルミニウム
+container|容器
+fuel|燃料
+transport|運ぶ
+technical|専門的な
+rewrite|書き直す
+electric charge|電荷
+rent|家賃；借りる
+loss|損失
+graphite|黒鉛
+mine|鉱山
+on time|時間どおりに
+cave painting|洞窟壁画
+print|跡；版画
+spray|吹きかける
+hop|ぴょんと跳ぶ
+elevator|エレベーター
+drain|排水管
+flat|平らな
+air conditioning|冷房
+argument|主張、議論
+ornament|装飾
+clarity|明快さ
+resistant|抵抗力のある
+elm|ニレ
+gene|遺伝子
+movement|動き
+inheritance|遺産
+lawyer|弁護士
+polish|磨く
+generous|気前のよい
+sled|そり
+drag|引きずる
+upright|直立した
+society|社会；学会
+willpower|意志の力
+cathedral|大聖堂
+mason|石工
+geometry|幾何学
+babble|（赤ん坊が）喃語を話す
+syllable|音節
+ballot|投票用紙
+candidate|候補者
+election|選挙
+beak|くちばし
+feeder|餌台
+marsh|沼地
+scroll|画面を動かす
+format|形式
+mystery|推理小説、謎
+prediction|予測
+scribe|写字生
+monastery|修道院
+exposure|露出、さらされること
+sand dune|砂丘
+exhibition|展覧会
+bronze|青銅
+rib|肋骨
+fine|罰金
+abolish|廃止する
+witness|目撃者
+confident|確信している
+seagrass|海草
+carbon|炭素
+dock|船着き場
+flute|笛、フルート
+bite mark|かみ跡
+woodpecker|キツツキ
+skull|頭蓋骨
+injury|けが
+mammoth|マンモス
+reward|報酬
+apologize|謝る
+tablet|粘土板、板
+slope|斜面
+rail|線路
+tear up|はがす、引きはがす
+dementia|認知症
+immigrant|移民
+delay|遅らせる、遅れ
+lawn|芝生
+noble|貴族
+servant|召使い
+suburb|郊外
+mower|芝刈り機
+foam|発泡材
+bale|（干し草などの）束
+audio guide|音声案内
+dose|（1回の）量
+underneath|下に
+cheetah|チーター
+mapmaker|地図製作者
+saffron|サフラン
+malaria|マラリア
+fortune|大金
+elder|年長者
+hostel|簡易宿泊所
+railway car|鉄道の車両
+dining car|食堂車
+serve|（食事を）出す
+Antarctica|南極大陸
+quarrel|口げんか
+drown|おぼれる
+cliff|崖
+ledge|岩棚
+fame|名声
+circle|回る
+upside down|逆さまに
+postal worker|郵便局員
+pebble|小石
+smooth|なめらかな
+cushion|衝撃を和らげる
+choir|合唱団
+pronounce|発音する
+survivor|生存者
+jewel|宝石
+eel|ウナギ
+lacquer|漆
+promising|有望な
+cure|治療法
+channel|水路
+overeating|食べすぎ
+stalagmite|石筍
+Neanderthal|ネアンデルタール人
+translation|翻訳
+interpreter|通訳
+pun|だじゃれ
+prey|獲物
+guild|同業者組合
+alarm|警報
+robin|コマドリ
+pulsar|パルサー（規則的に電波を出す星）
+myth|誤った通説、神話
+flow|流れる
+pane|窓ガラス
+vault|貯蔵庫
+antibiotic|抗生物質
+table|表
+property|性質
+sculpture|彫刻
+accent|なまり、話し方
+plague|疫病
+landlord|家主
+initials|頭文字
+archerfish|テッポウウオ
+spit|吐き出す
+aim|狙う
+quilt|キルト
+stitch|縫い目
+collector|収集家
+raven|ワタリガラス
+trick|策略
+kernel|穀粒
+steam|蒸気
+burst|破裂する
+tailor|仕立屋
+boulder|大きな岩
+granite|花こう岩
+instruction|指導、指示
+conclusion|結論
+postage|郵便料金
+zinc|亜鉛
+sandy|砂の多い
+penalty|ペナルティーキック
+windmill|風車
+puffin|ニシツノメドリ（海鳥）
+embroider|刺しゅうする
+bookbinder|製本職人
+tide|潮の満ち引き
+starfish|ヒトデ
+variety|多様さ
+typewriter|タイプライター
+vine|つる
+sawdust|おがくず
+underwater|水中で
+liquid|液体
+dread|ひどく恐れる
+tip|チップを渡す
+cane|つえ
+guide dog|盲導犬
+battle|戦い
+statue|像
+fern|シダ
+cub|（獣の）子
+seahorse|タツノオトシゴ
+pouch|袋
+contest|大会
+chili|トウガラシ
+lift|持ち上げる
+competition|競争
+formula|配合、調合法
+natural|天然の
+oppose|反対する
+voter|有権者
+phrase|言い回し
+lullaby|子守歌
+resistance|耐性
+outbreak|集団発生
+cloak|マント
+cheat|だます
+tapestry|つづれ織りの壁掛け
+nutritionist|栄養士
+watermark|透かし模様
+forgery|偽造品
+robe|長い衣
+sway|揺れる
+detective|探偵
+character|登場人物
+case|事件
+prisoner|囚人
+degree|度
+baobab|バオバブの木
+carbon dating|炭素年代測定
+age|年齢；熟成させる
+squirrel|リス
+nut|木の実
+crumble|ぼろぼろに崩れる
+Esperanto|エスペラント語
+neutral|中立の
+bow|弓
+discipline|規律
+outgrow|成長して着られなくなる
+ape|類人猿
+scent|におい
+self|自己
+herd|群れ
+boredom|退屈
+self-testing|自分で試してみること
+radar|レーダー
+hermit crab|ヤドカリ
+lightning|稲妻
+stork|コウノトリ
+spear|やり
+dig up|掘り出す
+stem|茎
+heal|治る
+vulture|ハゲワシ
+ranch|牧場
+nutmeg|ナツメグ
+courage|勇気
+cuckoo|カッコウ
+temple|神殿、寺
+burr|（服につく）とげのある実
+switch|切り替える
+koi|ニシキゴイ
+snout|（動物の）鼻先
+jaw|あご
+pointed|とがった
+debt|借金
+resemblance|似ていること
+scar|傷跡
+coincidence|偶然の一致
+pave|舗装する
+attic|屋根裏
+thylacine|フクロオオカミ
+dingo|ディンゴ（野生の犬）
+villain|悪役
+cash|現金
+proof|証拠
+spelling|つづり
+Latin|ラテン語
+origin|起源
+cicada|セミ
+cycle|周期
+divide|割る、分ける
+Polynesia|ポリネシア
+hagfish|ヌタウナギ
+slime|粘液
+gymnast|体操選手
+hire|雇う
+leopard|ヒョウ
+look alike|似て見える
+glow|光る
+larva|幼虫
+aspirin|アスピリン
+fever|熱
+harsh|厳しい、きつい
+lionfish|ミノカサゴ
+Caribbean|カリブ海
+spine|とげ
+invade|侵入する
+horizon|地平線、水平線
+buzz|ブーンという音
+bottle top|瓶のふた
+fault|欠点
+cable car|ケーブルカー
+decode|解読する
+expert|専門家
+doubt|疑い
+sweep|掃く
+firefighter|消防士
+imitate|まねる
+deliver|配達する
+code|暗号、符号
+pigeon|ハト
+tuner|調律師
+alive|生きている
+ton|トン
+porch|玄関先
+mosque|モスク
+flytrap|ハエトリグサ
+pole|極
+axis|軸
+telephone booth|電話ボックス
+spy|スパイ
+agency|機関
+algebra|代数
+gentle|穏やかな
+millet|キビ、アワなどの雑穀
+acorn|どんぐり
+keypad|数字キー
+digit|数字
+molasses|糖蜜
+prairie|大草原
+thief|泥棒
+wallpaper|壁紙
+boil|ゆでる
+lean|傾く
+alga|藻
+general|将軍
+officer|将校
+sour|酸っぱい
+navy|海軍
+disguise|変装
+farming|農業
+textbook|教科書
+bald|はげた
+competitor|競争相手
+fisher|漁師
+metric|メートル法の
+system|体系
+adopt|採用する
+demolish|取り壊す
+safety|安全
+wind turbine|風力発電機
+fort|とりで
+hieroglyph|象形文字
 `;
 
 export const GUIDE_WORDS_JA: ReadonlyMap<string, string> = new Map(
