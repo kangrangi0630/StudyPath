@@ -296,6 +296,8 @@
     "nextVocabBody": "저장한 단어 중 오늘 복습할 단어예요.",
     "mockToday": "오늘은 모의고사 보기",
     "approx": "근사치",
+    "recovered": "틀렸던 {{retried}}문제 중 {{recovered}}문제를 다시 맞혔어요",
+    "recoveredNote": "다른 날, 힌트 없이 맞힌 것만 세요. 점수보다 먼저 보이는 변화예요.",
     "changeMeasuring": "아직 실력을 재는 중이에요",
     "changeMeasuringNote": "{{count}}일 뒤부터 점수가 정말 올랐는지 알려 줄게요.",
     "changeUp": "예상 점수가 {{points}}점 올랐어요",

@@ -296,6 +296,8 @@
     "nextVocabBody": "Những từ bạn đã lưu lại, cần ôn tập hôm nay.",
     "mockToday": "Hôm nay làm bài thi thử",
     "approx": "Gần đúng",
+    "recovered": "Bạn đã làm đúng lại {{recovered}} trong {{retried}} câu từng sai",
+    "recoveredNote": "Chỉ tính câu làm đúng vào ngày khác và không dùng gợi ý. Thay đổi này xuất hiện trước điểm số.",
     "changeMeasuring": "Vẫn đang đo trình độ của bạn",
     "changeMeasuringNote": "Sau {{count}} ngày nữa, chúng tôi có thể cho biết điểm của bạn có thật sự thay đổi hay không.",
     "changeUp": "Điểm dự kiến tăng {{points}} điểm",

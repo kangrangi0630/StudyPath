@@ -296,6 +296,8 @@
     "nextVocabBody": "保存した単語のうち、今日復習する単語です。",
     "mockToday": "今日は模擬試験を受ける",
     "approx": "概算",
+    "recovered": "間違えた{{retried}}問のうち{{recovered}}問を解き直して正解しました",
+    "recoveredNote": "別の日に、ヒントなしで正解したものだけを数えています。スコアより先に現れる変化です。",
     "changeMeasuring": "まだ実力を測っている途中です",
     "changeMeasuringNote": "{{count}}日後から、スコアが本当に伸びたかをお知らせします。",
     "changeUp": "予想スコアが{{points}}点上がりました",

@@ -296,6 +296,8 @@
     "nextVocabBody": "Words you saved, due for review today.",
     "mockToday": "Take a mock test today",
     "approx": "Approximate",
+    "recovered": "You fixed {{recovered}} of {{retried}} questions you once missed",
+    "recoveredNote": "Only counts answers on a later day without hints. This moves before your score does.",
     "changeMeasuring": "Still getting to know your level",
     "changeMeasuringNote": "In {{count}} days we can tell you whether your score has really moved.",
     "changeUp": "Your estimate is up {{points}} points",

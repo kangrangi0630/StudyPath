@@ -38,13 +38,13 @@ const GUIDE: ReadingGuide = {
   reviewed: false,
 };
 
-function Harness() {
+function Harness({ guide = GUIDE }: { guide?: ReadingGuide }) {
   const [state, setState] = useState(READING_HELP_START);
   return (
     <ReadingHelpPanel
       questionId="q1"
       language="ko"
-      guide={GUIDE}
+      guide={guide}
       state={state}
       onChange={setState}
       onClose={jest.fn()}
@@ -54,6 +54,13 @@ function Harness() {
 
 describe('읽기 도움', () => {
   beforeEach(() => clearHints('q1'));
+
+  it('해석이 아직 없으면 단어 뜻만 보이고 빈 끊어 읽기로 보내지 않는다', async () => {
+    const screen = await render(<Harness guide={{ ...GUIDE, sentences: [] }} />);
+    expect(screen.getByText('유약')).toBeTruthy();
+    expect(screen.queryByText('readingHelp.openChunks')).toBeNull();
+    expect(screen.queryByText('readingHelp.chunks')).toBeNull();
+  });
 
   it('단어 → 끊어 읽기 → 한국어 순서로 연 만큼만 보인다', async () => {
     const screen = await render(<Harness />);

@@ -11,6 +11,7 @@ import { Appear, GrowBar, PressScale } from '@/components/motion';
 import { colors, sectionColor } from '@/components/theme';
 import { planMock } from '@/domain/mock';
 import { skillPriorities } from '@/domain/priority';
+import { MIN_RETRIED } from '@/domain/recovery';
 import { useCoachBrief } from '@/features/ai/api';
 import { useLatestDiagnostic, useOpenDiagnostic } from '@/features/diagnostic/api';
 import { useWeeklyReport } from '@/features/engagement/api';
@@ -398,7 +399,9 @@ function ScoreEvidence() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const exam = useExam();
-  const change = useProgress().data?.change;
+  const progress = useProgress().data;
+  const change = progress?.change;
+  const recovered = progress && progress.recovery.retried >= MIN_RETRIED ? progress.recovery : null;
   const mock = useMockHistory(exam.id).data?.[0];
   if (!change) return null;
   const points = change.status === 'measuring' ? 0 : Math.abs(change.change);
@@ -429,6 +432,16 @@ function ScoreEvidence() {
   return (
     <View className={`${card} gap-3 p-5`}>
       <EvidenceRow icon="chart" tint={tint} title={title} note={note} />
+      {recovered ? (
+        <View className="border-t border-neutral-100 pt-3 dark:border-neutral-800">
+          <EvidenceRow
+            icon="repeat"
+            tint={recovered.recovered > 0 ? colors.success : colors.muted}
+            title={t('home.recovered', recovered)}
+            note={t('home.recoveredNote')}
+          />
+        </View>
+      ) : null}
       {mock ? (
         <Pressable
           accessibilityRole="button"

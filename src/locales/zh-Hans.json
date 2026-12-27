@@ -296,6 +296,8 @@
     "nextVocabBody": "你之前保存的词汇，今天需要复习了。",
     "mockToday": "今天做一次模拟考试",
     "approx": "近似值",
+    "recovered": "做错过的 {{retried}} 道题中，你后来答对了 {{recovered}} 道",
+    "recoveredNote": "只计算在之后的日子里不看提示答对的题。这个变化会比分数更早出现。",
     "changeMeasuring": "还在了解你的水平",
     "changeMeasuringNote": "{{count}} 天后，我们就能告诉你分数是否真的提高了。",
     "changeUp": "预估分数提高了 {{points}} 分",

@@ -27,6 +27,7 @@ import {
 import { SAT_MOCK_FORMS } from '../packages/exam-content/seed/mock-forms.ts';
 import { SAT_SEED_QUESTIONS } from '../packages/exam-content/seed/sat-questions.ts';
 import { TOEIC } from '../packages/exam-content/toeic.ts';
+import { GUIDE_WORDS_JA } from '../packages/exam-content/words/guide-glosses-ja.ts';
 import { SAT_GLOSSES } from '../packages/exam-content/words/sat-glosses.ts';
 import { SAT_WORDS } from '../packages/exam-content/words/sat.ts';
 import { CONSENT_AGE_BY_COUNTRY, DEFAULT_CONSENT_AGE } from '../src/domain/consent.ts';
@@ -309,6 +310,7 @@ export function buildWordsSql() {
     ...['ja', 'en'].flatMap((language) =>
       SAT_WORDS.map((w) => row(w.word, language, SAT_GLOSSES[w.word][language], w.example)),
     ),
+    ...[...GUIDE_WORDS_JA].map(([word, meaning]) => row(word, 'ja', meaning, null)),
   ];
   return [
     HEADER,

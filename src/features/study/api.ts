@@ -6,6 +6,7 @@ import { useMemo } from 'react';
 import { localDate } from '@/domain/dates';
 import { formStatuses, openItems, usableForms } from '@/domain/mockForms';
 import { currentEstimate, type DatedResponse, scoreChange, scoreTrend } from '@/domain/progress';
+import { recovery } from '@/domain/recovery';
 import { isAssisted } from '@/domain/srs';
 import { computeStreak, recentDays } from '@/domain/streak';
 import { useAuthStore } from '@/features/auth/store';
@@ -135,6 +136,15 @@ export function useProgress(selected?: ExamDef) {
             /** 첫 4주와 비교해 정말 달라졌는가 */
             change: scoreChange(responses, exam.sections, today, exam.score),
             mastery: new Map(estimate?.skills.map((s) => [s.skillId, s.mastery]) ?? []),
+            /** 틀렸던 문제를 다른 날 다시 맞힌 수 */
+            recovery: recovery(
+              attempts.data.map((a) => ({
+                questionId: a.question_id,
+                date: localDate(new Date(a.created_at)),
+                solved: a.is_correct && !isAssisted(a.hint_level_used),
+                firstTry: a.attempt_number === 1,
+              })),
+            ),
             seen: new Set(attempts.data.map((a) => a.question_id)),
             /** 문제마다 마지막으로 푼 날 (기록은 오래된 순이라 뒤의 것이 남는다) */
             lastAnswered: new Map(

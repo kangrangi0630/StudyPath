@@ -31,6 +31,8 @@ const hasMeaning = (sentence: GuideSentence) => sentence.some(([, meaning]) => m
 function HelpSteps({ questionId, language, guide, state, onChange }: Omit<Props, 'onClose'>) {
   const { t } = useTranslation();
   const readable = guide.sentences.flatMap((s, i) => (hasMeaning(s) ? [i] : []));
+  // 단어 뜻만 있는 도움 (이 언어의 해석이 아직 없음)
+  const wordsOnly = readable.length === 0;
   const allOpen = readable.every((i) => state.opened.has(i));
 
   const open = (opened: Set<number>) => {
@@ -41,16 +43,18 @@ function HelpSteps({ questionId, language, guide, state, onChange }: Omit<Props,
 
   return (
     <>
-      <SegmentedControl
-        label={t('readingHelp.title')}
-        options={[
-          { value: 'words', label: t('readingHelp.words') },
-          { value: 'chunks', label: t('readingHelp.chunks') },
-        ]}
-        value={state.view}
-        onChange={(view) => onChange({ ...state, view })}
-      />
-      {state.view === 'words' ? (
+      {wordsOnly ? null : (
+        <SegmentedControl
+          label={t('readingHelp.title')}
+          options={[
+            { value: 'words', label: t('readingHelp.words') },
+            { value: 'chunks', label: t('readingHelp.chunks') },
+          ]}
+          value={state.view}
+          onChange={(view) => onChange({ ...state, view })}
+        />
+      )}
+      {wordsOnly || state.view === 'words' ? (
         <>
           <View className="overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800">
             {guide.words.map((w, i) => (
@@ -63,12 +67,14 @@ function HelpSteps({ questionId, language, guide, state, onChange }: Omit<Props,
               />
             ))}
           </View>
-          <Button
-            variant="secondary"
-            icon="text"
-            label={t('readingHelp.openChunks')}
-            onPress={() => onChange({ ...state, view: 'chunks' })}
-          />
+          {wordsOnly ? null : (
+            <Button
+              variant="secondary"
+              icon="text"
+              label={t('readingHelp.openChunks')}
+              onPress={() => onChange({ ...state, view: 'chunks' })}
+            />
+          )}
         </>
       ) : (
         <>

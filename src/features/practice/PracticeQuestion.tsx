@@ -29,7 +29,7 @@ import { clearHints, hintLevelSeen } from '@/features/tutor/hintUse';
 import { TutorChat } from '@/features/tutor/TutorChat';
 import { HintPanel, HintSheet } from '@/features/practice/HintSteps';
 import { useMakeReadingGuide } from '@/features/ai/api';
-import { useReadingGuide } from '@/features/guide/api';
+import { useGuideWords, useReadingGuide } from '@/features/guide/api';
 import {
   GistCard,
   READING_HELP_START,
@@ -152,6 +152,12 @@ export function PracticeQuestion({
   const consent = useAiConsent();
   const [readingState, setReadingState] = useState(READING_HELP_START);
   const readingGuide = useReadingGuide(question.passage ? question.id : null, language);
+  const guideWords = useGuideWords(
+    question.id,
+    language,
+    Boolean(question.passage) && readingGuide.data === null,
+  );
+  const readingHelp = readingGuide.data ?? guideWords.data;
   useMakeReadingGuide(
     question.id,
     language,
@@ -344,11 +350,11 @@ export function PracticeQuestion({
     onClose: () => setHintOpen(false),
   };
 
-  const readingProps = readingGuide.data
+  const readingProps = readingHelp
     ? {
         questionId: question.id,
         language,
-        guide: readingGuide.data,
+        guide: readingHelp,
         state: readingState,
         onChange: setReadingState,
         onClose: () => setReadingOpen(false),
@@ -533,7 +539,13 @@ export function PracticeQuestion({
               onPress={() => (dockable && !sideOpen ? setCalcDocked((v) => !v) : setCalcOpen(true))}
             />
           ) : null}
-          <ToolButton compact={tightHeader} icon="pencil" label={t('ink.title')} active={inkOpen} onPress={toggleInk} />
+          <ToolButton
+            compact={tightHeader}
+            icon="pencil"
+            label={t('ink.title')}
+            active={inkOpen}
+            onPress={toggleInk}
+          />
           {question.answerFormat === 'choice' && !revealed ? (
             <ToolButton
               compact={tightHeader}
@@ -544,7 +556,7 @@ export function PracticeQuestion({
             />
           ) : null}
           <ToolButton
-              compact={tightHeader}
+            compact={tightHeader}
             icon={flagged ? 'bookmark' : 'bookmarkOutline'}
             label={flagged ? t('practice.flagged') : t('practice.flag')}
             active={flagged}

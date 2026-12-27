@@ -1,4 +1,7 @@
 import { SAT_WORDS } from '../words/sat';
+import { GUIDES_KO } from '../seed/guides/ko';
+import { SAT_MOCK_FORMS } from '../seed/mock-forms';
+import { GUIDE_WORDS_JA } from '../words/guide-glosses-ja';
 import { SAT_GLOSSES } from '../words/sat-glosses';
 
 describe('SAT 단어 목록', () => {
@@ -15,6 +18,20 @@ describe('SAT 단어 목록', () => {
   it('300개 이상이고 겹치지 않는다', () => {
     expect(SAT_WORDS.length).toBeGreaterThanOrEqual(300);
     expect(new Set(SAT_WORDS.map((w) => w.word)).size).toBe(SAT_WORDS.length);
+  });
+
+  it('연습에 나오는 지문의 단어는 모두 일본어 뜻이 있다', () => {
+    const hidden = JSON.stringify(SAT_MOCK_FORMS);
+    const missing = Object.entries(GUIDES_KO)
+      .filter(([key]) => !hidden.includes(`"${key}"`))
+      .flatMap(([, guide]) => guide.before.words.map((w) => w.en.toLowerCase()))
+      .filter((word) => !GUIDE_WORDS_JA.has(word) && !SAT_GLOSSES[word]);
+    expect(missing).toEqual([]);
+    for (const [word, meaning] of GUIDE_WORDS_JA) {
+      expect(SAT_GLOSSES[word]).toBeUndefined();
+      expect(meaning).toMatch(/[\u3040-\u30ff\u4e00-\u9fff]/);
+      expect(meaning).not.toMatch(/[가-힣]/);
+    }
   });
 
   it.each(SAT_WORDS.map((w) => [w.word, w] as const))('%s', (word, w) => {
