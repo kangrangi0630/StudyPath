@@ -9,7 +9,6 @@ import { Icon, type IconName } from '@/components/Icon';
 import { LessonSheet } from '@/components/LessonSheet';
 import { Appear, GrowBar, PressScale } from '@/components/motion';
 import { colors, sectionColor } from '@/components/theme';
-import { localDate } from '@/domain/dates';
 import { planMock } from '@/domain/mock';
 import { skillPriorities } from '@/domain/priority';
 import { useCoachBrief } from '@/features/ai/api';
@@ -32,6 +31,7 @@ import {
   useStudyLanguage,
   useUsage,
 } from '@/features/study/api';
+import { useToday } from '@/hooks/useToday';
 import { useLayout } from '@/hooks/useLayout';
 import { examName } from '@/lib/examNames';
 import { AI_ENABLED } from '@/lib/features';
@@ -51,7 +51,8 @@ export default function HomeScreen() {
   const profile = useProfile();
   const { isSplit, isWide } = useLayout();
   const name = profile.data?.display_name;
-  const today = new Date().toLocaleDateString(i18n.language, {
+  const [year, month, day] = useToday().split('-').map(Number);
+  const today = new Date(year, month - 1, day).toLocaleDateString(i18n.language, {
     month: 'long',
     day: 'numeric',
     weekday: 'long',
@@ -74,7 +75,14 @@ export default function HomeScreen() {
           />
         }
       >
-        <Header date={today} title={name ? t('home.greetingName', { name }) : t('home.greeting')} />
+        <Header
+          date={today}
+          title={
+            name
+              ? t('home.greetingName', { name })
+              : t(latest.data === null ? 'home.greetingNew' : 'home.greeting')
+          }
+        />
         <OutboxCard />
         <Appear index={0}>{latest.data === null ? <DiagnosticCard /> : <TodayCard />}</Appear>
         <NewBadgeCard />
@@ -159,6 +167,7 @@ function TodayCard() {
   const { isSplit } = useLayout();
   const [lessonSkill, setLessonSkill] = useState<string | null>(null);
   const exam = useExam();
+  const today = useToday();
   const mockPool = useMockPool();
   const mockReady = mockPool.data
     ? planMock(exam.sections, mockPool.data, exam.mockStages) !== null
@@ -167,7 +176,7 @@ function TodayCard() {
   if (!plan) return null;
 
   const left = plan.today;
-  const done = practisedOn(attempts.data ?? [], localDate());
+  const done = practisedOn(attempts.data ?? [], today);
   const all: Task[] = [
     {
       key: 'review',

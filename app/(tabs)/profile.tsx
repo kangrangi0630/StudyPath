@@ -7,7 +7,7 @@ import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { GrowBar } from '@/components/motion';
 import { colors } from '@/components/theme';
-import { daysBetween, localDate } from '@/domain/dates';
+import { daysBetween } from '@/domain/dates';
 import { LanguagePicker } from '@/components/LanguagePicker';
 import { NotAffiliatedNotice } from '@/components/NotAffiliatedNotice';
 import { Screen } from '@/components/Screen';
@@ -34,6 +34,7 @@ import { track } from '@/lib/analytics';
 import { AiConsentSheet, useAiConsent, useSetAiConsent } from '@/features/ai/consent';
 import type { LegalKind } from '@/features/legal/content';
 import { LegalSheet } from '@/features/legal/LegalSheet';
+import { useToday } from '@/hooks/useToday';
 import { AI_ENABLED } from '@/lib/features';
 
 const SUPPORT_EMAIL = process.env.EXPO_PUBLIC_SUPPORT_EMAIL ?? '';
@@ -82,13 +83,14 @@ export default function ProfileScreen() {
       },
     ]);
 
+  const today = useToday();
   const p = profile.data;
   const name = p?.display_name || email?.split('@')[0] || '';
   const responses = progress.data?.responses ?? [];
   const accuracy = responses.length
     ? Math.round((responses.filter((r) => r.correct).length / responses.length) * 100)
     : null;
-  const daysLeft = p?.test_date ? daysBetween(localDate(), p.test_date) : null;
+  const daysLeft = p?.test_date ? daysBetween(today, p.test_date) : null;
   const value = (v: string) => (
     <Text className="text-[15px] font-semibold text-neutral-700 dark:text-neutral-200">{v}</Text>
   );

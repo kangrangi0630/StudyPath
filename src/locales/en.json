@@ -266,6 +266,7 @@
     "usage": "Free plan today: {{questions}}/{{questionLimit}} new questions · {{tutor}}/{{tutorLimit}} tutor messages",
     "title": "Today's study",
     "greeting": "Welcome back",
+    "greetingNew": "Welcome! Ready for your first step?",
     "greetingName": "Hi, {{name}}",
     "streakShort": "{{count}} days",
     "allDoneShort": "All done for today",

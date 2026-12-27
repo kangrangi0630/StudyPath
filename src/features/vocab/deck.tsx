@@ -6,10 +6,10 @@ import { Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
-import { localDate } from '@/domain/dates';
 import { DECK_DAILY_WORDS, nextDeckWords } from '@/domain/vocab';
 import { useExam, useStudyLanguage } from '@/features/study/api';
 import { addDeckWords, useVocabCards } from '@/features/vocab/api';
+import { useToday } from '@/hooks/useToday';
 
 /** 뜻이 준비된 언어 */
 const DECK_LANGUAGES = ['ko', 'ja', 'en'];
@@ -19,10 +19,10 @@ function useWordDeck() {
   const exam = useExam();
   const language = useStudyLanguage();
   const cards = useVocabCards();
+  const today = useToday();
   const ready = exam.id === 'sat' && DECK_LANGUAGES.includes(language);
   if (!ready || !cards.data) return null;
   const owned = new Set(cards.data.map((c) => c.word));
-  const today = localDate();
   return {
     language,
     total: SAT_WORDS.length,

@@ -5,6 +5,7 @@ import { currentEstimate } from '@/domain/progress';
 import { type ReviewState, reviewStates } from '@/domain/reviewLoad';
 import { type ReviewRow, useReviewQueue } from '@/features/review/api';
 import { type AttemptRow, useAttempts, useExam, useProgress } from '@/features/study/api';
+import { useToday } from '@/hooks/useToday';
 
 /** 문제마다 마지막으로 틀린 날 (기록은 오래된 순이라 뒤의 것이 남는다) */
 export function lastMissedOn(attempts: readonly AttemptRow[]) {
@@ -25,9 +26,9 @@ export function useActiveReview() {
   const attempts = useAttempts();
   const progress = useProgress();
   const responses = progress.data?.responses;
+  const today = useToday();
   const states = useMemo(() => {
     if (!queue.data || !attempts.data || !responses || !progress.allQuestions) return undefined;
-    const today = localDate();
     const before = responses.filter((r) => r.date < today);
     const estimate = currentEstimate(before, exam.sections, exam.score);
     const byId = new Map(progress.allQuestions.map((q) => [q.id, q]));
@@ -51,7 +52,7 @@ export function useActiveReview() {
     );
     // responses는 그릴 때마다 새로 만들어지지만 attempts와 문제 목록이 같으면 내용도 같다
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [queue.data, attempts.data, progress.allQuestions, exam]);
+  }, [queue.data, attempts.data, progress.allQuestions, exam, today]);
 
   const count = (state: ReviewState) =>
     states ? [...states.values()].filter((s) => s === state).length : 0;

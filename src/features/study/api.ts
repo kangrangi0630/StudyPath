@@ -13,6 +13,7 @@ import { useProfile } from '@/features/profile/api';
 import { useSettingsStore } from '@/features/settings/store';
 import { type DiagnosticQuestion, fetchQuestionPool } from '@/features/diagnostic/api';
 import { useMockForms } from '@/features/mock/forms';
+import { useToday } from '@/hooks/useToday';
 import { fetchAllRows } from '@/lib/paging';
 import { supabase } from '@/lib/supabase';
 
@@ -121,6 +122,7 @@ export function useProgress(selected?: ExamDef) {
   const pool = useQuestionPool(exam);
   const attempts = useAttempts();
   const { forms } = useMockForms(exam.id);
+  const today = useToday();
   const data =
     pool.data && attempts.data
       ? (() => {
@@ -131,7 +133,7 @@ export function useProgress(selected?: ExamDef) {
             estimate,
             trend: scoreTrend(responses, exam.sections, exam.score),
             /** 첫 4주와 비교해 정말 달라졌는가 */
-            change: scoreChange(responses, exam.sections, localDate(), exam.score),
+            change: scoreChange(responses, exam.sections, today, exam.score),
             mastery: new Map(estimate?.skills.map((s) => [s.skillId, s.mastery]) ?? []),
             seen: new Set(attempts.data.map((a) => a.question_id)),
             /** 문제마다 마지막으로 푼 날 (기록은 오래된 순이라 뒤의 것이 남는다) */

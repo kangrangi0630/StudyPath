@@ -17,12 +17,14 @@ import { identify } from '@/lib/analytics';
 import { setMonitoringUser, wrapRoot } from '@/lib/monitoring';
 import { persistQueries, restoreQueries } from '@/lib/offline/queryStore';
 import { queryClient } from '@/lib/queryClient';
+import { useForegroundRefresh } from '@/lib/useForegroundRefresh';
 
 function RootStack() {
   const initialized = useAuthStore((s) => s.initialized);
   const signedIn = useAuthStore((s) => s.session !== null);
   const profile = useProfile();
   useOutboxSync();
+  useForegroundRefresh();
   const access = getAccess({
     initialized,
     signedIn,

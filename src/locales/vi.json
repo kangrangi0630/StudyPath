@@ -266,6 +266,7 @@
     "usage": "Gói miễn phí hôm nay: {{questions}}/{{questionLimit}} câu mới · {{tutor}}/{{tutorLimit}} tin nhắn gia sư",
     "title": "Học hôm nay",
     "greeting": "Chào mừng trở lại",
+    "greetingNew": "Chào mừng bạn! Cùng bắt đầu bước đầu tiên nhé",
     "greetingName": "Chào {{name}}",
     "streakShort": "{{count}} ngày",
     "allDoneShort": "Đã xong hôm nay",

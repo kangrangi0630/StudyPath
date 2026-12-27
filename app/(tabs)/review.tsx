@@ -15,7 +15,6 @@ import { SegmentedControl } from '@/components/SegmentedControl';
 import { MistakeReasonsCard, PacingCard } from '@/features/insights/InsightCards';
 import { MistakePatternsCard } from '@/features/ai/MistakePatternsCard';
 import { colors } from '@/components/theme';
-import { localDate } from '@/domain/dates';
 import { useSavedQuestions } from '@/features/engagement/api';
 import { useActiveReview } from '@/features/review/active';
 import { dueRows, useMisconceptionGroups } from '@/features/review/api';
@@ -23,6 +22,7 @@ import { useQuestionPool, useStudyLanguage } from '@/features/study/api';
 import { deleteVocab, useSyncVocab, useVocabCards } from '@/features/vocab/api';
 import { useTodayReview } from '@/features/plan/api';
 import { WordDeckCard } from '@/features/vocab/deck';
+import { useToday } from '@/hooks/useToday';
 import { questionPreview } from '@/lib/preview';
 import { dayLabel } from '@/lib/dateLabel';
 import { examName } from '@/lib/examNames';
@@ -69,7 +69,7 @@ function TodayReview({ onSeeMisconceptions }: { onSeeMisconceptions: () => void 
   const router = useRouter();
   const queue = useActiveReview();
   const pool = useQuestionPool();
-  const today = localDate();
+  const today = useToday();
   const due = dueRows(queue.data, today);
   const upcoming = (queue.data ?? []).filter((r) => r.due_on > today);
   const byId = new Map((pool.data ?? []).map((q) => [q.id, q]));
@@ -333,7 +333,7 @@ function VocabDueRow() {
   const { t } = useTranslation();
   const router = useRouter();
   const cards = useVocabCards();
-  const today = localDate();
+  const today = useToday();
   if (!cards.data || cards.data.length === 0) return null;
   const due = cards.data.filter((c) => c.due_on <= today).length;
   return (
@@ -480,7 +480,7 @@ function VocabList() {
   const cards = useVocabCards();
   const sync = useSyncVocab();
   const language = useStudyLanguage();
-  const today = localDate();
+  const today = useToday();
   const { isSplit } = useLayout();
 
   useFocusEffect(

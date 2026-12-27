@@ -21,6 +21,7 @@ import {
   useUsage,
 } from '@/features/study/api';
 import { useVocabCards } from '@/features/vocab/api';
+import { useToday } from '@/hooks/useToday';
 import { supabase } from '@/lib/supabase';
 
 /**
@@ -37,7 +38,7 @@ export function useStudyPlan() {
   const attempts = useAttempts();
 
   const ready = Boolean(profile.data && progress.data && review.data && usage.data);
-  const today = localDate();
+  const today = useToday();
   const plan: StudyPlan | undefined =
     ready && attempts.data && progress.pool
       ? (() => {
@@ -155,7 +156,7 @@ export function useStudyPlan() {
 export function useTodayReview() {
   const { plan } = useStudyPlan();
   const review = useActiveReview();
-  const due = dueRows(review.data).length;
+  const due = dueRows(review.data, useToday()).length;
   // 계획을 아직 못 만들었으면 (느린 연결) 있는 그대로 센다
   const count = plan ? Math.min(due, plan.today.reviewQuestions) : due;
   return { count, waiting: due - count, settled: review.settled, later: review.later };

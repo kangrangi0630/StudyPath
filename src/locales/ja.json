@@ -266,6 +266,7 @@
     "usage": "無料プラン今日：新しい問題 {{questions}}/{{questionLimit}} · チューター {{tutor}}/{{tutorLimit}}",
     "title": "今日の学習",
     "greeting": "おかえりなさい",
+    "greetingNew": "ようこそ！最初の一歩を始めましょう",
     "greetingName": "{{name}}さん、こんにちは",
     "streakShort": "{{count}}日",
     "allDoneShort": "今日はすべて完了",

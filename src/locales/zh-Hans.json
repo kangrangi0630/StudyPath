@@ -266,6 +266,7 @@
     "usage": "免费版今日：新题 {{questions}}/{{questionLimit}} · 辅导 {{tutor}}/{{tutorLimit}}",
     "title": "今日学习",
     "greeting": "欢迎回来",
+    "greetingNew": "欢迎！迈出第一步吧",
     "greetingName": "{{name}}，你好",
     "streakShort": "{{count}} 天",
     "allDoneShort": "今日任务已完成",

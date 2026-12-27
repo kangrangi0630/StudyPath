@@ -9,6 +9,7 @@ import { useAuthStore } from '@/features/auth/store';
 import { useMockHistory } from '@/features/mock/api';
 import { useAttempts, useExam, useProgress, useStreak } from '@/features/study/api';
 import { useVocabCards } from '@/features/vocab/api';
+import { useToday } from '@/hooks/useToday';
 import { supabase } from '@/lib/supabase';
 
 import { useEngagementStore, useUserEngagement } from './store';
@@ -64,6 +65,7 @@ export function useNewBadges() {
 
 export function useWeeklyReport(): WeeklyReport | undefined {
   const attempts = useAttempts();
+  const today = useToday();
   return useMemo(() => {
     if (!attempts.data) return undefined;
     return weeklyReport(
@@ -73,9 +75,9 @@ export function useWeeklyReport(): WeeklyReport | undefined {
         timeMs: a.time_spent_ms,
         firstTry: a.attempt_number === 1 && a.context !== 'review',
       })),
-      localDate(),
+      today,
     );
-  }, [attempts.data]);
+  }, [attempts.data, today]);
 }
 
 /** 저장한 문제 (Supabase saved_questions, 최근 저장 순) */
