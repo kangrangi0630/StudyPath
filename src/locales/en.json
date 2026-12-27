@@ -297,7 +297,7 @@
     "mockToday": "Take a mock test today",
     "approx": "Approximate",
     "recovered": "You fixed {{recovered}} of {{retried}} questions you once missed",
-    "recoveredNote": "Only counts answers on a later day without hints. This moves before your score does.",
+    "recoveredNote": "Only counts later days without hints. Some of these may be answers you remembered.",
     "changeMeasuring": "Still getting to know your level",
     "changeMeasuringNote": "In {{count}} days we can tell you whether your score has really moved.",
     "changeUp": "Your estimate is up {{points}} points",
@@ -307,6 +307,7 @@
     "changeLikelyDown": "Your estimate may have slipped a little",
     "changeLikelyNote": "This could still be chance. If it holds for 2 weeks, we will tell you for sure.",
     "changeUnclear": "No clear change yet",
+    "changeWaitNote": "It looks different from your first 4 weeks, but only for a few days. We will tell you if it holds for a week.",
     "changeUnclearNote": "The difference from your first 4 weeks is within the margin of error (±{{margin}}). It gets more precise as you practice.",
     "timedScore": "Timed practice test: {{low}}–{{high}}",
     "timedScoreNote": "{{date}} · Taken with the real time limits, so it can differ from your estimate."

@@ -297,7 +297,7 @@
     "mockToday": "今天做一次模拟考试",
     "approx": "近似值",
     "recovered": "做错过的 {{retried}} 道题中，你后来答对了 {{recovered}} 道",
-    "recoveredNote": "只计算在之后的日子里不看提示答对的题。这个变化会比分数更早出现。",
+    "recoveredNote": "只计算在之后的日子里不看提示答对的题。其中有些可能是因为你记住了答案。",
     "changeMeasuring": "还在了解你的水平",
     "changeMeasuringNote": "{{count}} 天后，我们就能告诉你分数是否真的提高了。",
     "changeUp": "预估分数提高了 {{points}} 分",
@@ -307,6 +307,7 @@
     "changeLikelyDown": "预估分数似乎略有下降",
     "changeLikelyNote": "现在还可能只是偶然。如果持续 2 周，我们会给你明确的结论。",
     "changeUnclear": "暂时没有明显变化",
+    "changeWaitNote": "和最初 4 周相比似乎有变化，但才几天。如果能持续一周，我们会告诉你。",
     "changeUnclearNote": "与最初 4 周相比，差距在误差（±{{margin}} 分）以内。练习越多，结果越准确。",
     "timedScore": "计时模考 {{low}}–{{high}}",
     "timedScoreNote": "{{date}} · 这是按真实考试时间得到的分数，可能与预估分数不同。"

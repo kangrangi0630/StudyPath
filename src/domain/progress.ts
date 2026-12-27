@@ -82,12 +82,15 @@ export const BASELINE_DAYS = 28;
  * 화면의 점수 범위는 80% 구간(1.28)이다. 그 폭으로 견주면 실력이 그대로인 학생도 셋에 하나꼴로
  * 언젠가 '올랐다'는 말을 듣는다. 매주 다시 견주므로 95% 구간(1.96) 한 번으로도 24주 동안 10~19%가 그랬다.
  * 그래서 95%를 넘으면 '그런 것 같다'까지만 말하고, 98%(2.33)를 2주 간격으로 두 번 넘어야 '올랐다'고 한다.
+ * 95%도 하루만 넘은 것은 자주 우연이라, 일주일 전에도 넘었을 때만 '그런 것 같다'고 한다 (2026-12-28).
  * 비교한 값은 README '가상 학생 시뮬레이션'에 있다 (2026-12-27).
  */
 const LIKELY = 1.96 / 1.28;
 const SURE = 2.33 / 1.28;
 /** 이만큼 전에도 같은 방향으로 확실했어야 한다 */
 export const CONFIRM_DAYS = 14;
+/** '그런 것 같다'고 말하려면 이만큼 전에도 95%를 넘었어야 한다 */
+export const HOLD_DAYS = 7;
 
 export type ScoreChange =
   /** 아직 비교할 기준이 없다 */
@@ -135,9 +138,14 @@ export function scoreChange(
   if (Math.abs(change) <= margin) return { status: 'unclear', ...result };
 
   const direction = change > 0 ? 'up' : 'down';
-  const earlier = addDays(today, -CONFIRM_DAYS);
-  const sure = (c: { change: number; error: number }) =>
-    Math.sign(c.change) === Math.sign(change) && Math.abs(c.change) > SURE * c.error;
-  const confirmed = sure({ change, error }) && earlier > since && sure(compare(earlier));
+  /** days일 전에도 같은 방향으로 그 폭을 넘었는가 */
+  const held = (days: number, width: number) => {
+    const date = addDays(today, -days);
+    if (date <= since) return false;
+    const c = compare(date);
+    return Math.sign(c.change) === Math.sign(change) && Math.abs(c.change) > width * c.error;
+  };
+  if (!held(HOLD_DAYS, LIKELY)) return { status: 'unclear', ...result };
+  const confirmed = Math.abs(change) > SURE * error && held(CONFIRM_DAYS, SURE);
   return { status: confirmed ? direction : `likely-${direction}`, ...result };
 }

@@ -297,7 +297,7 @@
     "mockToday": "今日は模擬試験を受ける",
     "approx": "概算",
     "recovered": "間違えた{{retried}}問のうち{{recovered}}問を解き直して正解しました",
-    "recoveredNote": "別の日に、ヒントなしで正解したものだけを数えています。スコアより先に現れる変化です。",
+    "recoveredNote": "別の日に、ヒントなしで正解したものだけを数えています。答えを覚えていて正解したものも含まれるかもしれません。",
     "changeMeasuring": "まだ実力を測っている途中です",
     "changeMeasuringNote": "{{count}}日後から、スコアが本当に伸びたかをお知らせします。",
     "changeUp": "予想スコアが{{points}}点上がりました",
@@ -307,6 +307,7 @@
     "changeLikelyDown": "予想スコアが少し下がったようです",
     "changeLikelyNote": "まだ偶然かもしれません。2週間続いたら、はっきりお知らせします。",
     "changeUnclear": "まだはっきりした変化はありません",
+    "changeWaitNote": "最初の4週間とは違って見えますが、まだ数日だけです。1週間続くか確かめてからお知らせします。",
     "changeUnclearNote": "最初の4週間との差は誤差（±{{margin}}点）の範囲内です。練習するほど正確になります。",
     "timedScore": "時間を計った模試 {{low}}–{{high}}",
     "timedScoreNote": "{{date}} · 本番と同じ制限時間で受けた点数なので、予想スコアと違うことがあります。"

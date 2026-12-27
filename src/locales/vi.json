@@ -297,7 +297,7 @@
     "mockToday": "Hôm nay làm bài thi thử",
     "approx": "Gần đúng",
     "recovered": "Bạn đã làm đúng lại {{recovered}} trong {{retried}} câu từng sai",
-    "recoveredNote": "Chỉ tính câu làm đúng vào ngày khác và không dùng gợi ý. Thay đổi này xuất hiện trước điểm số.",
+    "recoveredNote": "Chỉ tính câu làm đúng vào ngày khác và không dùng gợi ý. Có thể có câu bạn đúng vì còn nhớ đáp án.",
     "changeMeasuring": "Vẫn đang đo trình độ của bạn",
     "changeMeasuringNote": "Sau {{count}} ngày nữa, chúng tôi có thể cho biết điểm của bạn có thật sự thay đổi hay không.",
     "changeUp": "Điểm dự kiến tăng {{points}} điểm",
@@ -307,6 +307,7 @@
     "changeLikelyDown": "Điểm dự kiến có vẻ giảm nhẹ",
     "changeLikelyNote": "Đây vẫn có thể là ngẫu nhiên. Nếu kéo dài 2 tuần, chúng tôi sẽ cho bạn biết chắc chắn.",
     "changeUnclear": "Chưa có thay đổi rõ ràng",
+    "changeWaitNote": "Có vẻ khác với 4 tuần đầu, nhưng mới chỉ vài ngày. Nếu kéo dài một tuần, chúng tôi sẽ cho bạn biết.",
     "changeUnclearNote": "Chênh lệch so với 4 tuần đầu nằm trong sai số (±{{margin}} điểm). Càng luyện tập, kết quả càng chính xác.",
     "timedScore": "Thi thử có tính giờ: {{low}}–{{high}}",
     "timedScoreNote": "{{date}} · Làm theo thời gian thi thật nên có thể khác điểm dự kiến."

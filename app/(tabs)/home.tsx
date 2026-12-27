@@ -415,7 +415,9 @@ function ScoreEvidence() {
       : change.status === 'unclear'
         ? [
             t('home.changeUnclear'),
-            t('home.changeUnclearNote', { margin: change.margin }),
+            points > change.margin
+              ? t('home.changeWaitNote')
+              : t('home.changeUnclearNote', { margin: change.margin }),
             colors.muted,
           ]
         : change.status === 'likely-up' || change.status === 'likely-down'

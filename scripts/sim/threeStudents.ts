@@ -1,4 +1,5 @@
 /** 세 나라 학생 24주 시뮬레이션. 앱의 src/domain 코드를 그대로 쓰고, 학생의 행동과 학습만 가정한다. */
+import type { RecoveryAttempt } from '@/domain/recovery';
 import { listSkills, SAT } from '@exam-content/index';
 import { SAT_MOCK_FORMS } from '@exam-content/seed/mock-forms';
 import { SAT_SEED_QUESTIONS } from '@exam-content/seed/sat-questions';
@@ -157,6 +158,8 @@ export function simulate(o: Opt) {
     minutes = 0;
   const paced: PacedAttempt[] = [];
   const says: string[] = [];
+  /** 다시 푼 문제를 맞힌 비율을 볼 때 쓰는 기록 */
+  const log: RecoveryAttempt[] = [];
   const sayMargin: number[] = [];
   const sayChange: number[] = [];
   const shape = (p: number, ok: boolean) =>
@@ -195,6 +198,7 @@ export function simulate(o: Opt) {
     if (!seen.has(q.id)) responses.push({ item: q, correct, date: today });
     seen.add(q.id);
     lastAnswered.set(q.id, today);
+    log.push({ questionId: q.id, date: today, solved: correct, firstTry: true });
     lastPractised.set(q.skillId, today);
     if (!correct) queue.set(q.id, initialSchedule(today));
   };
@@ -437,6 +441,7 @@ export function simulate(o: Opt) {
           const n = times.get(q.id) ?? 0;
           const correct = answer(q);
           lastAnswered.set(q.id, today);
+          log.push({ questionId: q.id, date: today, solved: correct, firstTry: true });
           learn(q, (variant ? 0.75 : n <= 1 ? 0.5 : 0.2) * (o.reviewWorth ?? 1), correct);
           firsts(variant ? q : q, correct);
           if (variant && !correct) missedOn.set(id, today);
@@ -546,6 +551,7 @@ export function simulate(o: Opt) {
   }
   return {
     says,
+    log,
     sayMargin,
     sayChange,
     curve,

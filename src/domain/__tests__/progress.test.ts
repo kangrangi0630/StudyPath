@@ -89,14 +89,16 @@ describe('scoreChange: 정말 올랐는가', () => {
     });
   });
 
-  it('오차보다 크면 그런 것 같다고만 하고, 2주 뒤에도 그대로여야 올랐다·내렸다고 한다', () => {
+  it('오차보다 큰 채로 일주일이 지나면 그런 것 같다고만 하고, 2주 뒤에도 그대로여야 올랐다·내렸다고 한다', () => {
     const start = answers('2026-12-01', 10, 0.5);
     const later = (rate: number, today: string) =>
       scoreChange([...start, ...answers('2027-02-01', 20, rate)], sections, today);
-    expect(later(0.9, '2027-02-01')).toMatchObject({ status: 'likely-up' });
+    expect(later(0.9, '2027-02-01')).toMatchObject({ status: 'unclear' });
+    expect(later(0.9, '2027-02-07')).toMatchObject({ status: 'unclear' });
+    expect(later(0.9, '2027-02-08')).toMatchObject({ status: 'likely-up' });
     expect(later(0.9, '2027-02-14')).toMatchObject({ status: 'likely-up' });
     expect(later(0.9, '2027-02-15')).toMatchObject({ status: 'up' });
-    expect(later(0.2, '2027-02-01')).toMatchObject({ status: 'likely-down' });
+    expect(later(0.2, '2027-02-08')).toMatchObject({ status: 'likely-down' });
     expect(later(0.2, '2027-02-15')).toMatchObject({ status: 'down' });
     const small = later(0.55, '2027-02-15')!;
     expect(small.status).toBe('unclear');
@@ -113,7 +115,8 @@ describe('scoreChange: 정말 올랐는가', () => {
       ...answers('2027-02-10', 20, 1),
     ];
     expect(scoreChange(flip, sections, '2027-02-05')).toMatchObject({ status: 'down' });
-    expect(scoreChange(flip, sections, '2027-02-12')).toMatchObject({ status: 'likely-up' });
+    expect(scoreChange(flip, sections, '2027-02-12')).toMatchObject({ status: 'unclear' });
+    expect(scoreChange(flip, sections, '2027-02-18')).toMatchObject({ status: 'likely-up' });
   });
 
   it('첫 4주 동안 오른 것은 기준에 들어가고 변화로 세지 않는다', () => {
