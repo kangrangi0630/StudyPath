@@ -65,6 +65,10 @@ async function* stream(input: ChatRequest): AsyncGenerator<string, { refused: bo
   let refused = false;
   let finished = false;
   for await (const event of events) {
+    if (event.type === 'response.completed' || event.type === 'response.incomplete') {
+      const usage = event.response.usage;
+      if (usage) input.onUsage?.(usage.input_tokens, usage.output_tokens);
+    }
     if (event.type === 'response.output_text.delta') yield event.delta;
     else if (event.type === 'response.refusal.delta') refused = true;
     else if (event.type === 'response.completed') finished = true;

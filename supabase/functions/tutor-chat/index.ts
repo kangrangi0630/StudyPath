@@ -295,7 +295,13 @@ Deno.serve(async (req) => {
         if (!full) await refundTutorMessage(admin, user.id, usage);
         send('error', { error: 'model_failed', refunded: !full });
       } finally {
-        controller.close();
+        // 학생이 창을 닫아 도중에 멈춘 답도 지출을 정리한다
+        await response.return({ refused: false }).catch((e) => console.error('stream close', e));
+        try {
+          controller.close();
+        } catch {
+          // 이미 닫힌 연결
+        }
       }
     },
   });

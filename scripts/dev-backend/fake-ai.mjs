@@ -77,6 +77,7 @@ export async function fakeAi(body, res) {
     model: body.model,
     status: 'completed',
     output: [{ ...item, content: [part] }],
+    usage: { input_tokens: 1000, output_tokens: 200, total_tokens: 1200 },
   };
   if (!body.stream) {
     await new Promise((r) => setTimeout(r, 1200));

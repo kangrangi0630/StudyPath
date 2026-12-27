@@ -106,6 +106,15 @@ SQL 파일을 직접 고치지 말고 원본을 고친 뒤 `npm run db:build`를
 `EXPO_PUBLIC_AI_ENABLED=true`일 때만 AI 튜터·AI 해설 번역·문장 구조 도우미 등이 보입니다. 비워 두면(기본값)
 AI 함수를 한 번도 부르지 않고, 준비된 개념·힌트·해설로만 동작합니다. 스위치는 `src/lib/features.ts` 한 곳입니다.
 
+### AI 하루 지출 상한과 사업 숫자
+
+모든 AI 호출은 `supabase/functions/_shared/spend.ts`의 하루 상한을 지납니다. `AI_DAILY_CAP_USD`(달러, 기본 5, UTC 하루)로 정하고
+`0`이면 AI를 부르지 않습니다. 상한에 닿으면 앱은 준비된 힌트·해설로 넘어갑니다. OpenAI 대시보드의 사용 한도도 함께 걸어 둡니다.
+`20261231000200_ai_spend` 마이그레이션을 먼저 올린 뒤 함수를 배포합니다 (순서가 바뀌면 AI가 잠시 멈춥니다).
+모델을 바꾸면 `prices.ts`에 값을 적습니다.
+
+가입, 첫 학습 완료, 재방문, AI 비용은 Supabase SQL 편집기에서 `select * from public.business_metrics();`로 봅니다.
+
 ### 로컬 점검 서버
 
 실제 서버와 계정을 건드리지 않고 화면을 끝까지 써 볼 때 씁니다. 시뮬레이터 전용(127.0.0.1)입니다.

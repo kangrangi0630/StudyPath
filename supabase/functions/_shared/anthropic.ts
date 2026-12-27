@@ -83,7 +83,14 @@ async function* stream(input: ChatRequest): AsyncGenerator<string, { refused: bo
       yield event.delta.text;
     }
   }
-  return { refused: (await response.finalMessage()).stop_reason === 'refusal' };
+  const final = await response.finalMessage();
+  const { input_tokens, cache_creation_input_tokens, cache_read_input_tokens, output_tokens } =
+    final.usage;
+  input.onUsage?.(
+    input_tokens + (cache_creation_input_tokens ?? 0) + (cache_read_input_tokens ?? 0),
+    output_tokens,
+  );
+  return { refused: final.stop_reason === 'refusal' };
 }
 
 export const anthropicProvider: Provider = {

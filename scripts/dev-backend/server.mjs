@@ -381,6 +381,9 @@ if (!process.env.DEV_BACKEND_NO_DENO) {
           RESEND_BASE_URL: `http://127.0.0.1:${PORT}`,
           GUARDIAN_FROM_EMAIL: 'dev@example.test',
           GUARDIAN_CONSENT_PAGE_URL: `http://127.0.0.1:${PORT}/guardian-consent.html`,
+          ...(process.env.AI_DAILY_CAP_USD
+            ? { AI_DAILY_CAP_USD: process.env.AI_DAILY_CAP_USD }
+            : {}),
           // 진짜 AI로는 절대 나가지 않는다: 주소가 이 서버다
           ...(FAKE_AI
             ? { OPENAI_API_KEY: 'dev-fake', OPENAI_BASE_URL: `http://127.0.0.1:${PORT}/v1` }

@@ -397,19 +397,7 @@ export async function explanationHolds(
 
 // ── 비용 ────────────────────────────────────────────────────────
 
-/** 토큰 100만 개의 값 (달러, 입력·출력). 값을 모르는 모델로는 회차를 만들지 않는다 */
-const PRICES: Record<string, readonly [number, number]> = {
-  'gpt-6.2-sol': [2, 10],
-  'gpt-6.1-terra': [1, 5],
-  'gpt-6-luna': [0.1, 0.5],
-};
-export const priceKnown = (model: string) => Object.hasOwn(PRICES, model);
-
-/** 100만분의 1달러 단위 */
-export function costMicros(model: string, input: number, output: number): number {
-  const price = PRICES[model];
-  if (!price) throw new Error(`unknown price for ${model}`);
-  return Math.ceil(input * price[0] + output * price[1]);
-}
+// 값을 모르는 모델로는 회차를 만들지 않는다
+export { costMicros, priceKnown } from './prices.ts';
 /** 한 번 일할 때 미리 잡아 두는 값. 세 호출이 출력 상한까지 써도 넘지 않는다 */
 export const RESERVE_MICROS = 550_000;

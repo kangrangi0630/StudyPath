@@ -5,6 +5,8 @@ import { anthropicProvider } from './anthropic.ts';
 import { env } from './http.ts';
 import { repairLatexIn } from './latex.ts';
 import { openaiProvider } from './openai.ts';
+import { dailyCapMicros, type Held, holdBudget, type Ledger, type Usage } from './spend.ts';
+import { adminClient } from './supabase.ts';
 
 export type Effort = 'low' | 'medium' | 'high';
 
@@ -28,6 +30,8 @@ export type ChatRequest = {
   /** 대화 끝에 붙는 운영자 지시 (현재 모드). 학생 말과 섞이지 않는 역할로 보낸다 */
   instruction: string;
   maxTokens: number;
+  /** 과금된 토큰 수. 끝까지 받은 답에서만 부른다 */
+  onUsage?: (inputTokens: number, outputTokens: number) => void;
 };
 
 export type Provider = {
@@ -71,11 +75,69 @@ export function aiConfigured(): boolean {
   return Boolean(Deno.env.get(provider().keyName));
 }
 
-/** 구조화 출력(JSON 스키마) 한 번 호출. 거절·잘림·깨진 JSON이면 null, 연결·키 오류는 예외 */
+const ledger: Ledger = {
+  hold: async (capMicros, holdMicros) => {
+    const { data, error } = await adminClient().rpc('hold_ai_spend', {
+      p_cap_micros: capMicros,
+      p_hold_micros: holdMicros,
+    });
+    // 지출을 셀 수 없으면 부르지 않는다
+    if (error) throw new Error(`hold_ai_spend failed: ${error.message}`);
+    return data as string | null;
+  },
+  settle: async ({ day, holdMicros, costMicros, model, usage }) => {
+    const { error } = await adminClient().rpc('settle_ai_spend', {
+      p_day: day,
+      p_hold_micros: holdMicros,
+      p_cost_micros: costMicros,
+      p_model: model,
+      p_input_tokens: usage.input,
+      p_output_tokens: usage.output,
+    });
+    if (error) throw new Error(error.message);
+  },
+};
+
+/** 하루 지출 상한에서 자리를 잡는다. 서버 밖에서 직접 돌리는 점검 스크립트에는 장부가 없다 */
+async function hold(call: Parameters<typeof holdBudget>[2]): Promise<Held> {
+  if (!Deno.env.get('SUPABASE_URL')) return { settle: () => Promise.resolve() };
+  return await holdBudget(ledger, dailyCapMicros(Deno.env.get('AI_DAILY_CAP_USD')), call);
+}
+
+/** 회사가 상태 코드로 돌려보낸 요청은 과금되지 않는다. 연결이 끊긴 경우는 과금됐을 수 있다 */
+const notBilled = (e: unknown) => /^\d/.test(provider().describe(e) ?? '');
+const NOTHING: Usage = { input: 0, output: 0 };
+
+/**
+ * 구조화 출력(JSON 스키마) 한 번 호출. 거절·잘림·깨진 JSON이면 null.
+ * 연결·키 오류와 하루 지출 상한(AiBudgetError)은 예외
+ */
 export async function askJson<T>(
   input: Omit<JsonRequest, 'effort'> & { effort?: Effort },
 ): Promise<T | null> {
-  const text = await provider().json({ ...input, effort: input.effort ?? 'low' });
+  const held = await hold({
+    model: input.model,
+    texts: [input.system, input.user, JSON.stringify(input.schema)],
+    image: Boolean(input.image),
+    maxOutput: MIN_OUTPUT_TOKENS,
+  });
+  let usage: Usage | null = null;
+  let text: string | null;
+  try {
+    text = await provider().json({
+      ...input,
+      effort: input.effort ?? 'low',
+      onUsage: (i, o) => {
+        usage = { input: i, output: o };
+        input.onUsage?.(i, o);
+      },
+    });
+  } catch (e) {
+    if (notBilled(e)) usage = NOTHING;
+    throw e;
+  } finally {
+    await held.settle(usage);
+  }
   if (!text) return null;
   try {
     return repairLatexIn(JSON.parse(text) as T);
@@ -84,8 +146,43 @@ export async function askJson<T>(
   }
 }
 
-export function streamChat(input: ChatRequest): AsyncGenerator<string, { refused: boolean }> {
-  return provider().stream(input);
+/** 도중에 그만 읽을 때는 return()을 불러야 지출이 정리된다 */
+export async function* streamChat(
+  input: ChatRequest,
+): AsyncGenerator<string, { refused: boolean }> {
+  const held = await hold({
+    model: input.model,
+    texts: [...input.system, ...input.messages.map((m) => m.content), input.instruction],
+    maxOutput: input.maxTokens,
+  });
+  let usage: Usage | null = null;
+  let received = '';
+  try {
+    const parts = provider().stream({
+      ...input,
+      onUsage: (i, o) => {
+        usage = { input: i, output: o };
+        input.onUsage?.(i, o);
+      },
+    });
+    try {
+      let part = await parts.next();
+      while (!part.done) {
+        received += part.value;
+        yield part.value;
+        part = await parts.next();
+      }
+      return part.value;
+    } finally {
+      // 학생이 창을 닫았으면 회사 쪽 답 만들기도 멈춘다
+      await parts.return({ refused: false });
+    }
+  } catch (e) {
+    if (!received && notBilled(e)) usage = NOTHING;
+    throw e;
+  } finally {
+    await held.settle(usage, received);
+  }
 }
 
 /** 실패 원인 한 줄 (상태·유형·메시지, 비밀값 없음). 디버그용으로 응답에 실어 보낸다 */
