@@ -111,6 +111,8 @@ w desert=사막; avoid=피하다; midday heat=한낮의 더위; fennec fox=사�
 = 많은 사막 동물은 피한다 / 한낮의 더위를
 > ______ the fennec fox spends / the hottest hours of the day / resting in cool underground burrows.
 = ______ 사막여우는 보낸다 / 하루 중 가장 더운 시간을 / 시원한 땅속 굴에서 쉬면서
+> Its large ears help too, / because they let heat escape / from the animal's body.
+= 커다란 귀도 도움이 된다 / 열이 빠져나가게 해 주기 때문이다 / 그 동물의 몸에서
 g 사막여우는 한낮의 더위를 피하는 사막 동물의 한 예예요.
 A '대조적으로'라는 뜻이에요. 사막여우도 더위를 피하므로 반대가 아니에요.
 B '그 결과'라는 뜻이에요. 다른 동물들 때문에 여우가 쉬는 것은 아니에요.
@@ -122,6 +124,8 @@ w test=시험하다; delivery drone=배달용 드론; indoors=실내에서; fiel
 = 공학자 할 브룩스는 / 먼저 새 배달용 드론을 실내에서 시험했다, / 바람이 없는
 > ______ he flew it over an open field / to see how it handled strong gusts.
 = ______ 그는 드론을 넓은 들판 위로 날렸다 / 강한 돌풍을 어떻게 견디는지 보려고
+> The drone turned over twice, / and Brooks went back to his desk / to make its arms longer.
+= 드론은 두 번 뒤집혔다 / 그리고 브룩스는 책상으로 돌아갔다 / 드론의 팔을 더 길게 만들려고
 g 드론을 먼저 실내에서, 이어서 바람이 부는 들판에서 시험했어요.
 A '그러므로'라는 뜻이에요. 실내 시험이 야외 시험의 원인은 아니에요.
 B '다시 말해'라는 뜻이에요. 야외 시험은 새로운 단계예요.
@@ -133,6 +137,8 @@ w economist=경제학자; predict=예측하다; tax=세금; sugary drink=단 음
 = 일부 경제학자는 예측했다 / 단 음료에 새로 매긴 세금이 / 영향을 거의 주지 않을 거라고 / 사람들이 무엇을 사는지에
 > ______ sales of those drinks in the city / fell by nearly a third / within a year.
 = ______ 그 도시에서 그런 음료의 판매량은 / 거의 3분의 1이 줄었다 / 일 년 안에
+> Sales of water and milk / rose at the same time.
+= 물과 우유의 판매는 / 같은 때에 늘었다
 g 영향이 거의 없을 거라는 예측과 달리 판매량이 크게 줄었어요.
 A '게다가'라는 뜻이에요. 뒤 문장은 예측을 돕는 내용이 아니라 뒤집는 내용이에요.
 C '따라서'라는 뜻이에요. 예측 때문에 판매량이 준 것은 아니에요.
@@ -157,6 +163,8 @@ w transit plan=대중교통 계획; add=더하다; route=노선; entirely=전적
 = 그 도시의 새 대중교통 계획은 / 버스 노선을 하나도 더하지 않는다
 > ______ it focuses entirely / on making existing routes run / more often and more reliably.
 = ______ 그 계획은 전적으로 집중한다 / 이미 있는 노선이 다니게 하는 데 / 더 자주 그리고 더 제때
+> On the busiest street, / a bus that used to come every twenty minutes / will come every six.
+= 가장 붐비는 거리에서 / 20분마다 오던 버스가 / 6분마다 오게 된다
 g 새 계획은 노선을 늘리는 대신 지금 있는 노선을 더 자주, 제때 다니게 해요.
 B '비슷하게'라는 뜻이에요. 비슷한 두 가지를 견주고 있지 않아요.
 C '그 결과'라는 뜻이에요. 노선을 안 늘려서 생긴 결과가 아니라 계획이 고른 방향이에요.

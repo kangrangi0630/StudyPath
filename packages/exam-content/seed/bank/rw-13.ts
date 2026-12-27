@@ -3,6 +3,8 @@ export const RW_13 = String.raw`
 @sat-rw-620 conventions.boundaries 4
 > The composer Lise Aubert wrote her first opera / at the age of ______ performance was canceled / when the theater flooded.
 = 작곡가 리즈 오베르는 첫 오페라를 썼다 / ______의 나이에, 공연은 취소되었다 / 극장이 물에 잠겼을 때
+> She did not hear the work / until she was past seventy, / when a student orchestra found the pages / and invited her to sit / in the front row.
+= 그는 그 작품을 듣지 못했다 / 일흔이 넘을 때까지 / 학생 관현악단이 악보를 찾아냈고 / 그를 앉도록 초대했다 / 맨 앞줄에
 w composer=작곡가; opera=오페라; performance=공연; cancel=취소하다; flood=물에 잠기다
 ? !grammar
 A nineteen, its #comma-splice ~ 쉼표만으로 완전한 문장 두 개를 이었어요.
@@ -42,6 +44,8 @@ K "a ship built to carry grain"은 *Meridian*을 덧붙여 설명하는 말이�
 @sat-rw-623 conventions.boundaries 5
 > The archive holds letters from three cities: / Lagos, where the family ______ where the oldest son studied; / and Recife, where the business began.
 = 그 보관소에는 세 도시에서 온 편지가 있다, / 가족이 ______ 라고스, 큰아들이 공부한 곳; / 그리고 사업이 시작된 헤시피
+> Reading them in order, / a visitor can watch / one small company grow / for sixty years / and then, in a single winter, / disappear.
+= 차례대로 읽으면 / 방문객은 볼 수 있다 / 작은 회사 하나가 커 가는 모습을 / 60년 동안 / 그리고 단 한 번의 겨울에 / 사라지는 모습을
 w archive=기록 보관소; letter=편지; oldest=가장 나이 많은; business=사업; study=공부하다
 ? !grammar
 A lived, Lisbon, #comma-splice ~ 항목 안에 쉼표가 있으므로 항목 사이는 세미콜론이어야 해요. 뒤의 세미콜론과도 맞지 않아요.
@@ -55,6 +59,8 @@ K 목록의 항목마다 "Recife, where the business began"처럼 안에 쉼표�
 @sat-rw-624 conventions.boundaries 3
 > The old stone houses along the canal, / which were empty for many ______ now filled with shops and studios.
 = 운하를 따라 있는 오래된 돌집들은, / 여러 ______ 동안 비어 있던, 이제 가게와 작업실로 가득하다
+> Rents there are still low, / and the city repairs the roofs for free / if a tenant agrees to stay / for at least five years.
+= 그곳의 임대료는 여전히 싸고 / 시에서 지붕을 무료로 고쳐 준다 / 세입자가 머물겠다고 하면 / 적어도 5년 동안
 w stone=돌; canal=운하; empty=비어 있는; filled with=~로 가득한; studio=작업실
 ? !grammar
 *A years, are
@@ -68,6 +74,8 @@ K "which were empty for many years"는 덧붙인 정보예요. "canal" 뒤 쉼�
 @sat-rw-625 conventions.boundaries 4
 > Astronomers once thought that the moon had no water at ______ samples brought back in 2020 / contained tiny glass beads / with water trapped inside.
 = 천문학자들은 한때 달에 물이 ______ 없다고 생각했다, 2020년에 가져온 표본에는 / 아주 작은 유리구슬이 있었다 / 안에 물이 갇힌
+> Each bead is smaller than a grain of sand, / but there are so many of them / that they may hold / billions of tons of water. / Future visitors could perhaps / heat the soil and drink.
+= 구슬 하나는 모래알보다 작다 / 하지만 너무 많아서 / 담고 있을지도 모른다 / 물 수십억 톤을 / 앞으로 갈 사람들은 어쩌면 / 흙을 데워서 마실 수 있을 것이다
 w astronomer=천문학자; sample=표본; bead=구슬; trap=가두다; contain=들어 있다
 ? !grammar
 A all, #comma-splice ~ 쉼표만으로 완전한 문장 두 개를 이었어요.
@@ -92,6 +100,8 @@ E The sentence uses the pair "not that ... but that ..." The two parts belong to
 K 이 문장은 "not that ... but that ..."이라는 짝을 써요. 두 부분은 함께 있어야 하므로 강한 부호로 끊으면 안 돼요.
 
 @sat-rw-627 conventions.boundaries 3
+> The cave at Morro Alto / is so narrow at the entrance / that only four people can go in at a time.
+= 모로 알토의 동굴은 / 입구가 너무 좁아서 / 한 번에 네 명만 들어갈 수 있다
 > The guide asked the visitors / whether they had seen the wall ______ then led them inside.
 = 안내원은 방문객에게 물었다 / 벽 ______를 보았는지, 그런 다음 그들을 안으로 데려갔다
 w guide=안내원; visitor=방문객; whether=~인지; wall=벽
@@ -105,6 +115,8 @@ E The subject "guide" has two verbs, "asked" and "led," joined by "and." The que
 K 주어 "guide"에 동사 "asked"와 "led"가 있고 "and"로 이어져요. 간접적으로 묻는 말이라 물음표가 없고, 두 동사 사이를 나눌 부호도 필요 없어요.
 
 @sat-rw-628 conventions.boundaries 4
+> Marguerite Vance's book of candy recipes, / printed in 1889, / is still used by professionals. / Beginners usually stop / at the first page.
+= 마거리트 밴스의 사탕 요리책은 / 1889년에 인쇄된 / 아직도 전문가들이 쓴다 / 초보자는 보통 멈춘다 / 첫 쪽에서
 > The recipe calls for three things that few kitchens ______ a copper bowl, a marble slab, / and a great deal of patience.
 = 그 조리법에는 부엌에 거의 ______ 세 가지가 필요하다, 구리 그릇, 대리석 판, / 그리고 아주 많은 인내심
 w recipe=조리법; call for=필요로 하다; copper=구리; marble=대리석; patience=인내심
@@ -133,6 +145,8 @@ K "whose"로 시작하는 부분은 에다 크랄에 대해 덧붙인 말이에�
 @sat-rw-630 conventions.boundaries 2
 > The bakery closes at ______ customers often arrive early / to buy the last loaves.
 = 그 빵집은 ______에 문을 닫는다, 손님들은 흔히 일찍 온다 / 마지막 빵을 사려고
+> The owner bakes only sixty of them a day, / and she has never agreed / to bake more, / even when a hotel offered / to buy a hundred.
+= 주인은 하루에 예순 개만 굽는다 / 그리고 동의한 적이 없다 / 더 굽는 것에 / 호텔이 제안했을 때도 / 백 개를 사겠다고
 w bakery=빵집; close=문을 닫다; customer=손님; arrive=도착하다; loaves=빵 덩어리들
 ? !grammar
 A noon, #comma-splice ~ 쉼표만으로 완전한 문장 두 개를 이었어요.
@@ -146,6 +160,8 @@ K 완전한 두 문장은 쉼표와 "so" 같은 접속사로 이을 수 있어�
 @sat-rw-631 conventions.boundaries 4
 > Although the glacier has lost a third of its length since ______ it still supplies water / to four towns in the valley.
 = 그 빙하는 ______ 이후 길이의 삼분의 일을 잃었지만, 여전히 물을 대 준다 / 골짜기의 네 마을에
+> The towns are already building tanks / to store winter rain, / because the ice may be gone / before the end of the century.
+= 마을들은 이미 물탱크를 짓고 있다 / 겨울비를 모아 두려고 / 얼음이 사라질지도 모르기 때문이다 / 이번 세기가 끝나기 전에
 w glacier=빙하; length=길이; supply=공급하다; valley=골짜기; still=여전히
 ? !grammar
 *A 1950,
@@ -172,6 +188,8 @@ K 두 번째 부분은 동사가 주어보다 앞에 있지만("can most observe
 @sat-rw-633 conventions.boundaries 3
 > Designer Pia Rehn uses only fabrics that would otherwise be ______ old curtains, worn sails, / and even parachutes.
 = 디자이너 피아 렌은 그러지 않으면 ______ 천만 쓴다, 낡은 커튼, 해진 돛, / 그리고 낙하산까지
+> Her most famous coat / began as the sail of a boat / that had crossed the Atlantic twice. / It still smells of salt, / and Rehn refuses / to have it washed.
+= 그의 가장 유명한 외투는 / 배의 돛으로 시작했다 / 대서양을 두 번 건넌 / 아직도 소금 냄새가 난다 / 그리고 렌은 거부한다 / 그것을 빨게 하는 것을
 w designer=디자이너; fabric=천; curtain=커튼; sail=돛; parachute=낙하산; worn=해진
 ? !grammar
 A discarded; #semicolon-misuse ~ 세미콜론 뒤에는 완전한 문장이 와야 하는데 목록만 있어요.

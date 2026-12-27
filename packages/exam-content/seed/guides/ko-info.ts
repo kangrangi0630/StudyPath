@@ -170,6 +170,8 @@ D 펠럼은 성장을 부정하지 않는다고 분명히 나와요.
 
 @sat-rw-002
 w narrator=화자(이야기하는 사람); main character=주인공; appear=~해 보이다; calm=침착한; privately=속으로; anxious=불안한
+> A family of salt traders / crosses a wide desert on foot / in the hope of a better life / on the coast.
+= 소금 장수 가족이 / 넓은 사막을 걸어서 건넌다 / 더 나은 삶을 바라며 / 바닷가에서의
 > In the novel *The Salt Road* by Leni Okafor, / the main character, Tomas, / often appears calm to others / while privately feeling anxious.
 = 레니 오카포의 소설 〈소금길〉에서 / 주인공 토마스는 / 다른 사람에게는 자주 침착해 보인다 / 속으로는 불안해하면서
 g 겉으로는 침착하지만 속으로는 불안한 모습이 함께 드러나는 인용문을 찾아야 해요.
@@ -179,6 +181,8 @@ D 길이 길다는 설명뿐이에요. 토마스의 마음이 나오지 않아�
 
 @sat-rw-106
 w biologist=생물학자; claim=주장하다; crow=까마귀; recognize=알아보다; individual=저마다의; threaten=위협하다
+> Crows are known / for their skill at solving puzzles / and for the loud calls / that they use to warn one another / of danger.
+= 까마귀는 알려져 있다 / 수수께끼를 푸는 솜씨와 / 큰 울음소리로 / 서로에게 알릴 때 쓰는 / 위험을
 > A biologist claims / that crows can recognize individual human faces / and remember people / who have threatened them.
 = 한 생물학자는 주장한다 / 까마귀가 사람의 얼굴을 저마다 알아볼 수 있고 / 사람을 기억한다고 / 자신을 위협한 적이 있는
 g 까마귀가 자신을 위협한 '그 얼굴'에만 다르게 반응하는 결과가 필요해요.
@@ -208,6 +212,8 @@ D 저녁의 평화를 말하지만 일해서 얻었다는 내용이 없어요.
 
 @sat-rw-109
 w population=개체군(한곳에 사는 무리); lizard=도마뱀; hypothesize=가설을 세우다; hurricane=허리케인; survive=살아남다; toe pad=발가락 패드; grip=꽉 붙잡다; branch=나뭇가지
+> Strong storms can change a group of animals / in a single day, / because some animals survive them / and others do not.
+= 강한 폭풍은 동물 무리를 바꿀 수 있다 / 단 하루 만에 / 어떤 동물은 살아남고 / 어떤 동물은 그러지 못하기 때문이다
 > Researchers studying a population of lizards / on a small island / hypothesize that after a hurricane, / the surviving lizards were those / with larger toe pads, / which help them grip branches / in strong winds.
 = 도마뱀 무리를 연구하는 연구자들은 / 작은 섬에서, / 허리케인이 지나간 뒤 ~라는 가설을 세운다 / 살아남은 도마뱀은 / 발가락 패드가 더 큰 것들이었다는, / 패드는 나뭇가지를 꽉 붙잡게 돕는다 / 강한 바람 속에서
 g 살아남은 도마뱀의 패드가 폭풍 전보다 평균적으로 더 크다는 결과가 필요해요.
@@ -228,6 +234,8 @@ C 초기와 후기가 똑같다면 문체가 바뀌지 않았다는 뜻이에요
 
 @sat-rw-207
 w biologist=생물학자; claim=주장하다; garden spider=정원 거미; rebuild=다시 짓다; web=거미줄; insect=곤충; plentiful=풍부한
+> A garden spider may build a new web / several times a week, / because wind, rain, and large insects / tear it.
+= 정원 거미는 새 거미줄을 칠 수 있다 / 일주일에 몇 번씩 / 바람과 비와 큰 곤충이 / 거미줄을 찢기 때문이다
 > Biologist Rena Hollis claims / that the garden spiders she studies / rebuild their webs more quickly / when insects are plentiful.
 = 생물학자 레나 홀리스는 주장한다 / 자신이 연구하는 정원 거미가 / 거미줄을 더 빨리 다시 짓는다고 / 곤충이 풍부할 때
 g 곤충이 많을 때와 적을 때, 거미줄을 다시 짓는 속도가 다르다는 결과가 필요해요.
@@ -314,6 +322,8 @@ C 사과 하나와만 비교했어요. 가장 좋다고 말하기에는 모자�
 
 @sat-rw-112
 w city planner=도시 계획가; claim=주장하다; trip=이동; quickly=빠르게
+> In 2018, / a city built its first long bicycle path, / and in the next four years / it added thirty kilometers more.
+= 2018년에 / 한 도시가 처음으로 긴 자전거 길을 만들었다 / 그리고 그 뒤 4년 동안 / 30킬로미터를 더 늘렸다
 > A city planner claims / that bicycle use in the city / grew quickly / between 2018 and 2022.
 = 한 도시 계획가는 주장한다 / 그 도시의 자전거 이용이 / 빠르게 늘었다고 / 2018년과 2022년 사이에
 g 2018년과 2022년의 자전거 이동 수를 비교해야 해요.
@@ -323,6 +333,8 @@ D 2020년까지만 봤고, 얼마나 늘었는지도 없어요.
 
 @sat-rw-113
 w method=방법; average=평균의; reread=다시 읽다; practice testing=연습 시험; highlight=형광펜으로 칠하다; education=교육; argue=주장하다; improvement=향상
+> For one month, / three groups of students studied the same material / in different ways. / The groups took a quiz / at the end of each week.
+= 한 달 동안 / 학생 세 집단이 같은 내용을 공부했다 / 서로 다른 방법으로 / 그 집단들은 퀴즈를 보았다 / 매주 끝에
 > An education researcher argues / that practice testing leads / to greater improvement over time / than the other two methods.
 = 한 교육 연구자는 주장한다 / 연습 시험이 이어진다고 / 시간이 지나면서 더 큰 향상으로 / 다른 두 방법보다
 g 1주에서 4주까지 점수가 얼마나 올랐는지를 세 방법 사이에서 비교해야 해요.
@@ -332,6 +344,8 @@ D 표를 잘못 읽었어요. 연습 시험은 4주에 81로 가장 높아요.
 
 @sat-rw-114
 w region=지역; share=비율; electricity=전기; solar=태양광의; energy analyst=에너지 분석가; growth=증가; rely on=~에 의지하다
+> Between 2015 and 2023, / all three regions of one country / built new solar farms, / but they did not begin from the same place / or move at the same speed.
+= 2015년과 2023년 사이에 / 한 나라의 세 지역 모두 / 새 태양광 발전소를 지었다 / 하지만 같은 곳에서 출발하지 않았고 / 같은 속도로 나아가지도 않았다
 > An energy analyst notes / that the region with the largest growth / in its share of solar power / was not the region / that relied on solar the most / in 2015.
 = 한 에너지 분석가는 짚는다 / 가장 크게 늘어난 지역이 / 태양광의 비율이 / 그 지역은 아니라고 / 태양광에 가장 많이 의지한 / 2015년에
 > ______

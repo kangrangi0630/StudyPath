@@ -660,6 +660,7 @@ insert into public.vocab_definitions (word, language, definition, example, model
   ('surviving', 'ko', '남아 있는', null, 'curated'),
   ('fraction', 'ko', '일부', null, 'curated'),
   ('merchant', 'ko', '상인', null, 'curated'),
+  ('fragment', 'ko', '조각, 일부', null, 'curated'),
   ('model', 'ko', '모형', null, 'curated'),
   ('wind tunnel', 'ko', '풍동(바람 시험 시설)', null, 'curated'),
   ('far greater than', 'ko', '~보다 훨씬 큰', null, 'curated'),

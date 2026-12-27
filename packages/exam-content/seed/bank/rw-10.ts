@@ -3,6 +3,8 @@ export const RW_10 = String.raw`
 @sat-rw-559 expression.transitions 4
 > Most of the letters in the archive were written in French. / ______ the clerk who cataloged them in 1902 / could not read the language, / so his descriptions are often wrong.
 = 기록 보관소의 편지 대부분은 프랑스어로 쓰였다. / ______ 1902년에 그것을 목록으로 만든 서기는 / 그 언어를 읽지 못했고, / 그래서 그의 설명은 자주 틀린다
+> One letter that he labeled / "a bill for shoes" / is in fact a poem. / Scholars are now reading / all nine thousand of them again, / and they expect the work to take / ten years.
+= 그가 이름 붙인 편지 하나는 / "신발 청구서"라고 / 사실 시다 / 학자들은 지금 읽고 있다 / 9천 통 모두를 다시 / 그리고 그 일이 걸릴 것으로 예상한다 / 10년이
 w archive=기록 보관소; clerk=서기; catalog=목록을 만들다; description=설명
 ? !transition
 A Likewise, ~ '마찬가지로'예요. 읽지 못했다는 것은 프랑스어로 쓰였다는 것과 비슷한 일이 아니에요.
@@ -16,6 +18,8 @@ K 편지는 프랑스어인데 설명을 쓴 사람은 프랑스어를 읽지 �
 @sat-rw-560 expression.transitions 5
 > Philosopher Ana Duarte does not claim that all lies are harmless. / ______ she devotes half of her book / to lies that ruined lives. / What she denies / is that the harm explains why lying is wrong.
 = 철학자 아나 두아르테는 모든 거짓말이 해롭지 않다고 주장하지 않는다. / ______ 그녀는 책의 절반을 바친다 / 삶을 망친 거짓말에. / 그녀가 부정하는 것은 / 그 해로움이 거짓말이 왜 나쁜지를 설명한다는 생각이다
+> In her view, / a lie that helps someone / is wrong for the same reason / as a lie that hurts: / it makes a choice / that belongs to another person.
+= 그가 보기에 / 누군가를 돕는 거짓말도 / 같은 이유로 잘못이다 / 해치는 거짓말과 / 그것은 선택을 대신 해 버린다 / 다른 사람의 것인
 w lie=거짓말; harmless=해롭지 않은; devote=바치다; ruin=망치다; deny=부정하다
 ? !transition
 *A Indeed,
@@ -42,6 +46,8 @@ K 두 문장 모두 물보다 밀도가 낮다는 같은 까닭을 들어요. "S
 @sat-rw-562 expression.transitions 4
 > The committee expected the old theater to need only new paint. / Inspectors discovered rotten beams, broken pipes, and a leaking roof. / ______ the project that was planned for six weeks / took almost three years.
 = 위원회는 낡은 극장에 새 페인트만 필요하리라 예상했다. / 검사관들은 썩은 들보와 깨진 관과 새는 지붕을 발견했다. / ______ 여섯 주로 계획한 공사는 / 거의 삼 년이 걸렸다
+> By the time it opened again, / the committee had spent / five times the money that it had raised, / and the paint, / which was the only part / that anyone could see, / had cost the least of all.
+= 다시 문을 열었을 때 / 위원회는 이미 썼다 / 모은 돈의 다섯 배를 / 그리고 페인트는 / 유일한 부분이었던 / 누구나 볼 수 있는 / 가장 적은 돈이 들었다
 w committee=위원회; inspector=검사관; rotten=썩은; beam=들보; leak=새다
 ? !transition
 A For example, #example-vs-restatement ~ '예를 들어'예요. 늦어진 것은 발견한 문제의 예가 아니라 결과예요.
@@ -66,8 +72,12 @@ E The poems look irregular on the page, but read aloud they are full of rhymes. 
 K 종이 위에서는 들쭉날쭉해 보이지만 소리 내어 읽으면 운이 가득해요. "However"는 눈으로 보는 것과 듣는 것의 대조를 나타내요.
 
 @sat-rw-564 expression.transitions 1
+> The sky was clear at seven in the morning, / but the radio said / that it would rain before eight.
+= 아침 일곱 시에는 하늘이 맑았다 / 하지만 라디오에서는 말했다 / 여덟 시 전에 비가 올 것이라고
 > Rosa forgot her umbrella at home. / ______ she got wet / on the way to school.
 = 로사는 우산을 집에 두고 왔다. / ______ 그녀는 젖었다 / 학교 가는 길에
+> Her teacher gave her a dry sweater / from the box of lost clothes.
+= 선생님은 그에게 마른 스웨터를 주었다 / 잃어버린 옷 상자에서 꺼내
 w forget=잊다; umbrella=우산; wet=젖은; on the way=가는 길에
 ? !transition
 *A As a result,
@@ -94,6 +104,8 @@ K 문장들은 어미가 하는 일을 순서대로 말해요. 지키고, 파내
 @sat-rw-566 expression.transitions 5
 > Defenders of the dam point out / that it has never failed in ninety years. / ______ its safety record / says little about the next ninety. / The concrete was mixed for a colder river / than the one it now holds back.
 = 댐을 옹호하는 사람들은 지적한다 / 구십 년 동안 한 번도 무너진 적이 없다고. / ______ 그 안전 기록은 / 앞으로의 구십 년에 대해 거의 알려 주지 않는다. / 그 콘크리트는 더 차가운 강에 맞춰 섞은 것이다 / 지금 막고 있는 강보다
+> The valley below it, / which was empty when the dam was built, / now holds four towns.
+= 그 아래 골짜기에는 / 댐을 지을 때는 비어 있었던 / 지금 마을이 네 개 있다
 w defender=옹호하는 사람; dam=댐; fail=무너지다; safety record=안전 기록; concrete=콘크리트
 ? !transition
 A Accordingly, #cause-vs-sequence ~ '그에 따라'예요. 무너지지 않았다는 것에서 알려 주는 것이 적다는 결론이 나오지는 않아요.
@@ -107,6 +119,8 @@ K 글쓴이는 댐이 무너진 적 없다는 사실을 받아들이면서도 �
 @sat-rw-567 expression.transitions 3
 > Chef Bilal Osman refuses to print a fixed menu. / ______ he writes the day's dishes on a mirror each morning, / after he has seen / what the fishing boats brought in.
 = 요리사 빌랄 오스만은 정해진 메뉴를 인쇄하지 않는다. / ______ 그는 매일 아침 거울에 그날의 요리를 적는다, / 본 다음에 / 고깃배가 무엇을 가져왔는지를
+> Guests who want to know / what they will eat / have to come and look.
+= 알고 싶은 손님은 / 무엇을 먹게 될지 / 직접 와서 봐야 한다
 w refuse=거부하다; fixed=정해진; menu=메뉴; dish=요리; mirror=거울
 ? !transition
 A Nevertheless, #contrast-vs-addition ~ '그럼에도'예요. 거울에 적는 것은 인쇄하지 않는 것과 어긋나지 않아요.
@@ -120,6 +134,8 @@ K 첫 문장은 하지 않는 일을, 두 번째 문장은 그 자리에 하는 
 @sat-rw-568 expression.transitions 4
 > Saffron is the most expensive spice in the world by weight. / Each flower produces only three thin threads, / and they must be picked by hand. / ______ about 150 flowers are needed / to make a single gram.
 = 사프란은 무게로 따지면 세계에서 가장 비싼 향신료이다. / 꽃 하나에서 가는 실 세 가닥만 나오고, / 그것을 손으로 따야 한다. / ______ 약 150송이의 꽃이 필요하다 / 1그램을 만드는 데
+> A family that owns a large field / may bring home less than a kilogram / after weeks of work.
+= 넓은 밭을 가진 가족도 / 1킬로그램도 안 되게 집에 가져올 수 있다 / 몇 주를 일한 뒤에
 w spice=향신료; weight=무게; thread=실, 가닥; pick=따다; single=하나의
 ? !transition
 *A In fact,
@@ -146,6 +162,8 @@ K 그 환자들은 예전 관점의 문제이고, 이 문제 때문에 연구자
 @sat-rw-570 expression.transitions 2
 > Bamboo can grow quickly. / ______ one type can grow / almost a meter in a single day.
 = 대나무는 빨리 자랄 수 있다. / ______ 어떤 종류는 자랄 수 있다 / 하루에 거의 일 미터나
+> People in many countries / use its hard stems / to build floors, bridges, and furniture. / It is also light, / so it is easy to carry.
+= 여러 나라 사람들이 / 그 단단한 줄기를 쓴다 / 바닥과 다리와 가구를 만드는 데 / 가볍기도 하다 / 그래서 나르기 쉽다
 w bamboo=대나무; quickly=빨리; type=종류; single=하나의
 ? !transition
 A However, #contrast-vs-addition ~ '하지만'이에요. 일 미터 자란다는 것은 빨리 자란다는 말과 같은 방향이에요.
@@ -183,6 +201,8 @@ E The sentence just before the blank gives a weakness: almost no response in you
 K 빈칸 바로 앞 문장은 젊은 어른에게 거의 반응이 없었다는 약점이에요. 당국은 그런데도 백신을 권했으므로 "Even so"가 맞아요.
 
 @sat-rw-573 expression.transitions 3
+> People once grouped whales with fish, / since both have fins / and spend their whole lives in the sea. / A closer look at how whales live / tells another story.
+= 사람들은 한때 고래를 물고기와 묶었다 / 둘 다 지느러미가 있고 / 평생을 바다에서 보내기 때문이다 / 고래가 사는 방식을 자세히 보면 / 다른 이야기가 드러난다
 > Whales breathe air, / give birth to live young, / and feed them milk. / ______ they are mammals, not fish.
 = 고래는 공기로 숨을 쉬고, / 새끼를 낳고, / 젖을 먹인다. / ______ 고래는 물고기가 아니라 포유류이다
 w whale=고래; breathe=숨 쉬다; give birth to=낳다; mammal=포유류; feed=먹이다
@@ -289,6 +309,8 @@ K 앞 문장들은 이어지는 일들을 설명하고, 마지막은 그것이 �
 @sat-rw-581 expression.transitions 3
 > Glass bottles can be melted and reused again and again / without losing quality. / Most plastics, ______ / become weaker each time they are recycled.
 = 유리병은 몇 번이고 녹여 다시 쓸 수 있다 / 질이 떨어지지 않고. / 대부분의 플라스틱은 ______ / 재활용할 때마다 약해진다
+> A plastic bottle may become / part of a carpet or a park bench, / but it seldom becomes / a bottle again.
+= 플라스틱병은 될 수 있다 / 카펫이나 공원 의자의 일부가 / 하지만 좀처럼 되지 않는다 / 다시 병이
 w melt=녹이다; reuse=다시 쓰다; quality=질; plastic=플라스틱; recycle=재활용하다
 ? !transition
 A for example, #example-vs-restatement ~ '예를 들어'예요. 플라스틱은 질이 그대로인 재료의 예가 아니에요.
@@ -354,6 +376,8 @@ K 브란트는 시험을 한 번 하고 이어서 두 번째를 했어요. "Next
 @sat-rw-586 expression.transitions 4
 > Residents of the hill district have asked for a bus line since 1995. / They have written letters, collected signatures, and spoken at meetings. / ______ the nearest stop / is still a forty-minute walk away.
 = 언덕 지구의 주민들은 1995년부터 버스 노선을 요청해 왔다. / 그들은 편지를 쓰고, 서명을 모으고, 회의에서 발언했다. / ______ 가장 가까운 정류장은 / 아직도 걸어서 사십 분 거리에 있다
+> On market days, / some of them share a taxi, / and others walk home uphill / with their bags. / The city's answer has not changed: / the streets, / it says, / are too narrow.
+= 장날이면 / 어떤 사람들은 택시를 함께 탄다 / 그리고 어떤 사람들은 걸어서 언덕을 올라 집에 간다 / 짐을 들고 / 시의 대답은 바뀌지 않았다 / 길이 / 시는 말한다 / 너무 좁다고
 w resident=주민; district=지구; collect=모으다; signature=서명; stop=정류장
 ? !transition
 A Consequently, #cause-vs-sequence ~ '그 결과'예요. 노력했기 때문에 정류장이 먼 것이 아니에요.
@@ -380,6 +404,8 @@ K 앞 문장은 두 사전이 다르다고 하고, 이어서 하나씩 설명해
 @sat-rw-588 expression.transitions 3
 > The first version of the app crashed whenever a user typed an accent mark. / ______ people writing in Spanish, French, or Vietnamese / could not use it at all.
 = 그 앱의 첫 버전은 사용자가 강세 부호를 칠 때마다 멈췄다. / ______ 스페인어, 프랑스어, 베트남어로 쓰는 사람들은 / 그것을 전혀 쓸 수 없었다
+> The company fixed the problem / within a week / and now asks speakers of twelve languages / to test each new version.
+= 회사는 그 문제를 고쳤고 / 일주일 안에 / 이제는 열두 언어를 쓰는 사람들에게 부탁한다 / 새 버전을 시험해 달라고
 w version=버전; crash=(프로그램이) 멈추다; whenever=~할 때마다; accent mark=강세 부호; type=치다, 입력하다
 ? !transition
 A Nonetheless, #contrast-vs-addition ~ '그럼에도'예요. 쓸 수 없었던 것은 멈춤에서 자연히 따라오는 일이에요.

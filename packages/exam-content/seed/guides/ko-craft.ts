@@ -4,13 +4,17 @@ export const KO_CRAFT = String.raw`
 w director=관장; reputation=평판; review=검토하다; exhibit label=전시 설명문; rarely=거의 ~않다; approve=승인하다; draft=초안
 > The museum’s new director has a reputation / for being ______: / she reviews every exhibit label herself / and rarely approves a draft / without changes.
 = 그 박물관의 새 관장은 평판이 있다 / ______하다는, / 그녀는 모든 전시 설명문을 직접 검토한다 / 그리고 초안을 거의 승인하지 않는다 / 고치지 않고는
+> The last exhibit opened a month late / because she had found / a wrong date on one small card.
+= 지난번 전시는 한 달 늦게 열렸다 / 그가 발견했기 때문이다 / 작은 카드 한 장에서 틀린 날짜를
 g 관장은 모든 설명문을 직접 보고 거의 늘 고칠 만큼 꼼꼼한 사람이에요.
 B generous는 '너그러운'이에요. 거의 늘 고치게 하는 모습과 맞지 않아요.
 C indifferent는 '무관심한'이에요. 모두 직접 검토하는 모습과 반대예요.
 D spontaneous는 '즉흥적인'이에요. 하나하나 검토하는 모습과 맞지 않아요.
 
 @sat-rw-006
-w critic=비평가; initially=처음에; dismiss=대수롭지 않게 여기다; merely=단지; ornamental=장식용의; curved panel=곡면 판; energy use=에너지 사용량; cooling cost=냉방비; nearly a third=거의 3분의 1
+w critic=비평가; initially=처음에; dismiss=대수롭지 않게 여기다; merely=단지; ornamental=장식용의; curved panel=곡면 판; energy use=에너지 사용량; cooling cost=냉방비; nearly a third=거의 3분의 1; architect=건축가
+> When the Lindqvist Library opened in 1998, / its front wall attracted more attention / than anything inside it. / Hundreds of narrow metal strips / bend across the glass like reeds.
+= 린드크비스트 도서관이 1998년에 문을 열었을 때 / 앞쪽 벽은 더 많은 관심을 끌었다 / 안에 있는 어떤 것보다도 / 좁은 금속 띠 수백 개가 / 유리 위로 갈대처럼 휘어 있다
 > Critics initially dismissed the architect’s design / as merely ornamental, / but engineers later found / that its curved panels ______ the building’s energy use, / cutting cooling costs / by nearly a third.
 = 비평가들은 처음에 그 건축가의 설계를 대수롭지 않게 여겼다 / 단지 장식일 뿐이라고, / 하지만 공학자들은 나중에 알아냈다 / 곡면 판이 건물의 에너지 사용량을 ______, / 냉방비를 줄이면서 / 거의 3분의 1이나
 g 장식처럼 보이던 곡면 판이 실제로는 에너지 사용량을 줄여 주었어요.
@@ -31,6 +35,8 @@ D temporary는 '일시적인'이에요. 얼마나 오래 쓰는지는 글에 없
 w experiment=실험; fail=실패하다; remain=계속 ~하다; procedure=절차; dozens of times=수십 번; stable=안정된
 > Although the scientist’s early experiments failed, / she remained ______, / repeating the procedure / dozens of times / until she finally produced / a stable result.
 = 그 과학자의 초기 실험은 실패했지만, / 그녀는 계속 ______했다, / 절차를 되풀이하면서 / 수십 번 / 마침내 얻을 때까지 / 안정된 결과를
+> Her notebook from those two years / is now in a museum, / and nearly every page of it / ends with the word "again."
+= 그 두 해의 공책은 / 지금 박물관에 있다 / 그리고 거의 모든 쪽이 / "다시"라는 말로 끝난다
 g 과학자는 실패해도 포기하지 않고 수십 번 되풀이해 결과를 얻었어요.
 A famous는 '유명한'이에요. 되풀이해 실험한 것과 관계가 없어요.
 B careless는 '부주의한'이에요. 끈기 있게 실험한 모습과 맞지 않아요.
@@ -38,6 +44,8 @@ C discouraged는 '낙담한'이에요. Although는 실패와 반대되는 태도
 
 @sat-rw-123
 w committee=위원회; report=보고서; notably=눈에 띄게; summarize=요약하다; recommendation=권고 사항
+> City officials often complain / that the reports they receive / are too long to read / before a vote.
+= 시 공무원들은 자주 불평한다 / 받는 보고서가 / 읽기에 너무 길다고 / 투표 전에
 > The committee’s report was notably ______: / in just two pages, / it summarized a year of research / and listed five clear recommendations.
 = 위원회의 보고서는 눈에 띄게 ______했다, / 겨우 두 쪽으로 / 일 년의 연구를 요약했다 / 그리고 분명한 권고 사항 다섯 가지를 적었다
 g 보고서는 두 쪽 안에 일 년의 연구와 권고를 모두 담았어요.
@@ -47,17 +55,25 @@ D short-tempered는 '화를 잘 내는'이에요. 사람의 성격을 나타내�
 
 @sat-rw-124
 w critic=비평가; initially=처음에; dismiss=대수롭지 않게 여기다; composer=작곡가; experimental=실험적인; symphony=교향곡; decade=십 년; influence=영향; conservatory=음악 학교
+> At its first performance, in 1951, / Dag Solberg's Third Symphony / was played for forty minutes / to a half-empty hall.
+= 1951년 첫 공연 때 / 다그 솔베르그의 교향곡 3번은 / 40분 동안 연주되었다 / 반쯤 빈 공연장에서
 > Critics initially dismissed / the composer’s experimental symphony, / but over the following decades / its influence on younger musicians / proved so ______ / that it is now taught / in nearly every conservatory.
 = 비평가들은 처음에 대수롭지 않게 여겼다 / 그 작곡가의 실험적인 교향곡을, / 하지만 그 뒤 수십 년 동안 / 젊은 음악가들에게 준 영향은 / 매우 ______한 것으로 드러났다 / 그래서 지금은 가르친다 / 거의 모든 음악 학교에서
+> Film composers borrow from it too, / often without knowing / where the sounds first came from.
+= 영화 음악 작곡가들도 거기에서 빌려 온다 / 흔히 모르는 채로 / 그 소리가 처음에 어디서 왔는지
 g 처음에 무시당한 교향곡이 지금은 거의 모든 음악 학교에서 배울 만큼 널리 영향을 주었어요.
 A fleeting은 '잠깐뿐인'이에요. 수십 년 뒤에도 가르친다는 말과 반대예요.
 B dismissive는 '무시하는'이에요. 비평가의 태도이지 영향의 크기가 아니에요.
 D loud는 '소리가 큰'이에요. 영향을 꾸미는 말로는 맞지 않아요.
 
 @sat-rw-125
-w historian=역사가; account=(글로 쓴) 설명; careful=신중한; central claim=핵심 주장; acknowledge=인정하다; surviving=남아 있는; represent=나타내다; fraction=일부; merchant=상인
+w historian=역사가; account=(글로 쓴) 설명; careful=신중한; central claim=핵심 주장; acknowledge=인정하다; surviving=남아 있는; represent=나타내다; fraction=일부; merchant=상인; fragment=조각, 일부
+> In her book on the salt trade, / Adaeze Obi argues / that merchants in the desert towns / trusted one another / far more than they trusted any king.
+= 소금 무역에 관한 책에서 / 아다에제 오비는 주장한다 / 사막 도시의 상인들이 / 서로를 믿었다고 / 어떤 왕을 믿는 것보다 훨씬 더
 > The historian’s account is careful / to ______ its central claim, / acknowledging that the surviving letters / represent only a small fraction / of what the merchants actually wrote.
 = 그 역사가의 설명은 신중하다 / 핵심 주장을 ______하는 데, / 남아 있는 편지는 ~라고 인정하면서 / 아주 작은 일부일 뿐이라고 / 상인들이 실제로 쓴 것의
+> Even so, / she shows that the letters that remain / agree with one another / to a surprising degree.
+= 그렇더라도 / 그는 남아 있는 편지들이 보여 준다고 말한다 / 서로 일치한다는 것을 / 놀라울 정도로
 g 역사가는 남은 편지가 일부일 뿐이라고 인정하며 자기 주장에 조심스럽게 단서를 달아요.
 A exaggerate는 '과장하다'예요. 증거의 한계를 인정하는 태도와 반대예요.
 C publish는 '출간하다'예요. 뒤에 나오는 한계를 인정하는 내용과 이어지지 않아요.
@@ -67,6 +83,8 @@ D entitle은 '자격을 주다'예요. 답 단어의 다른 뜻(자격이 있다
 w design=설계하다; engineer=공학자; model=모형; wind tunnel=풍동(바람 시험 시설); far greater than=~보다 훨씬 큰; storm=폭풍; record=기록하다
 > The new bridge was designed / to ______ strong winds: / engineers tested models of it / in a wind tunnel / at speeds far greater / than any storm ever recorded / in the area.
 = 새 다리는 설계되었다 / 강한 바람을 ______하도록, / 공학자들은 다리 모형을 시험했다 / 풍동에서 / 훨씬 빠른 속도로 / 기록된 어떤 폭풍보다도 / 그 지역에서
+> The tests led them / to change the shape of the deck / before any steel was ordered.
+= 시험 결과 그들은 하게 되었다 / 다리 바닥의 모양을 바꾸는 일을 / 강철을 주문하기도 전에
 g 새 다리는 그 지역의 어떤 폭풍보다 센 바람도 견디도록 만들어졌어요.
 B predict는 '예측하다'예요. 다리가 바람을 예측하지는 않아요.
 C ignore는 '무시하다'예요. 바람에 맞춰 시험까지 했으므로 맞지 않아요.
@@ -85,6 +103,8 @@ D recent는 '최근의'예요. 고대 동전이라는 말과 반대예요.
 w novelist=소설가; rarely=거의 ~않다; stretch=뻗다, 이르다; follow=따라가며 그리다; generation=세대
 > Novelist Wen Hao's early stories / were ______, / rarely more than a few pages long, / but her later novels stretched / to hundreds of pages / and followed families / across several generations.
 = 소설가 원하오의 초기 이야기는 / ______했다, / 몇 쪽을 넘는 일이 거의 없었다, / 하지만 후기 소설은 이르렀다 / 수백 쪽에 / 그리고 가족을 따라갔다 / 여러 세대에 걸쳐
+> Readers who loved the first books / sometimes find the last ones hard to finish.
+= 초기 책을 사랑한 독자들은 / 때로 마지막 책들을 끝까지 읽기 어려워한다
 g 초기 이야기는 몇 쪽뿐이었지만 후기 소설은 수백 쪽으로 길어졌어요.
 A shallow는 '얕은, 깊이 없는'이에요. 글은 길이만 말할 뿐 나쁘게 평가하지 않아요.
 B plain은 '꾸밈없는'이에요. 문체를 나타내는 말이라 길이와 관계가 없어요.

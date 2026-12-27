@@ -4,6 +4,8 @@ export const RW_1 = String.raw`
 w path=길; cabin=오두막; hiker=등산객; side by side=나란히
 > The path to the cabin was so ______ / that hikers had to walk one behind another / instead of side by side.
 = 오두막으로 가는 길은 매우 ______해서 / 등산객들은 한 줄로 걸어야 했다 / 나란히 걷는 대신
+> Trees grew close on the left, / and on the right / there was a wall of rock. / Anyone who met another hiker / had to step back / and wait.
+= 왼쪽에는 나무가 바짝 붙어 자랐다 / 그리고 오른쪽에는 / 바위벽이 있었다 / 다른 등산객을 만난 사람은 / 뒤로 물러나서 / 기다려야 했다
 ? !word
 A scenic #related-word-trap ~ '경치가 좋은'이에요. 한 줄로 걸어야 하는 이유가 되지 않아요.
 *B confined
@@ -41,6 +43,8 @@ K 시장은 임기를 마치겠다고 했고, 이것은 소문과 반대예요. 
 
 @sat-rw-404 craft.words-in-context 3
 w violinist=바이올린 연주자; passage=(곡의) 대목; gesture=몸짓; effort=노력
+> Some performers want the audience / to see how hard they are working. / They close their eyes, / throw back their heads, / and finish with the bow high in the air.
+= 어떤 연주자는 청중이 바란다 / 얼마나 애쓰는지 봐 주기를 / 그들은 눈을 감고 / 머리를 뒤로 젖히고 / 활을 허공에 높이 든 채 끝낸다
 > Violinist Petra Holm's playing is remarkably ______. / Even in the most difficult passages, / she avoids dramatic gestures, / so listeners notice the music / rather than the effort behind it.
 = 바이올린 연주자 페트라 홀름의 연주는 놀랄 만큼 ______하다. / 가장 어려운 대목에서도 / 그녀는 극적인 몸짓을 피한다, / 그래서 듣는 사람은 음악에 주목한다 / 그 뒤의 노력보다는
 ? !word
@@ -54,6 +58,8 @@ K 극적인 몸짓을 피하고 얼마나 힘든지 드러내지 않아요. "Und
 
 @sat-rw-405 craft.words-in-context 4
 w fossil=화석; paleontologist=고생물학자; classify=분류하다; feature=특징; reptile=파충류
+> In 1931, / workers digging a well in the Karoo desert / broke open a stone / and found a skull / no larger than a walnut.
+= 1931년에 / 카루 사막에서 우물을 파던 일꾼들이 / 돌을 깨뜨렸고 / 두개골을 발견했다 / 호두보다 크지 않은
 > The fossil has long ______ paleontologists' attempts / to classify it. / Its teeth resemble those of early reptiles, / but its ear bones look like those of mammals, / and no proposed category / accounts for both features.
 = 그 화석은 고생물학자들의 시도를 오랫동안 ______해 왔다 / 그것을 분류하려는. / 이빨은 초기 파충류의 이빨을 닮았지만, / 귀뼈는 포유류의 귀뼈처럼 보이고, / 제안된 어떤 분류도 / 두 특징을 모두 설명하지 못한다
 ? !word
@@ -108,6 +114,8 @@ K "Yet"은 뜻밖의 내용을 이끌어요. 산호는 피해를 입었지만 �
 w treaty=조약; border=국경; dispute=분쟁
 > The 1874 treaty was meant to settle the border, / but its wording was so ______ / that each government could claim / the agreement supported its own map. / The dispute went on / for another thirty years.
 = 1874년 조약은 국경을 정하려는 것이었다, / 하지만 표현이 매우 ______해서 / 각 정부는 주장할 수 있었다 / 그 합의가 자기네 지도를 뒷받침한다고. / 분쟁은 계속되었다 / 삼십 년 더
+> It ended only / when both sides agreed to follow the river.
+= 그 다툼은 비로소 끝났다 / 양쪽이 강을 경계로 따르기로 했을 때
 ? !word
 A forceful #wrong-tone ~ '강력한'이에요. 표현이 강하다고 해서 서로 다르게 읽히지는 않아요.
 B outdated #related-word-trap ~ '시대에 뒤떨어진'이에요. 조약이 오래되어서 생긴 문제가 아니에요.
@@ -121,6 +129,8 @@ K 두 정부가 같은 말을 서로 다른 지도의 근거로 읽을 수 있�
 w sculptor=조각가; marble=대리석; scrap=조각, 자투리
 > While other sculptors of her time / ordered costly marble from abroad, / Ilse Brandt was ______: / she carved table legs, broken doors, / and scraps from a nearby shipyard.
 = 당대의 다른 조각가들이 / 외국에서 비싼 대리석을 주문하는 동안, / 일제 브란트는 ______했다, / 그녀는 탁자 다리와 부서진 문을 깎았다, / 그리고 근처 조선소에서 나온 자투리를
+> The best known of her works, / a horse with a door for a back, / cost her nothing but time.
+= 그의 작품 가운데 가장 유명한 것은 / 문짝으로 등을 만든 말인데 / 시간 말고는 아무것도 들지 않았다
 ? !word
 A extravagant ~ '사치스러운'이에요. 버려진 재료를 쓴 것과 반대예요.
 B secretive ~ '숨기는 것이 많은'이에요. 재료를 숨겼다는 말은 없어요.
@@ -212,6 +222,8 @@ K "In fact"는 청중의 생각을 바로잡아요. 사실은 농담을 미리 �
 w ferry=여객선; islander=섬사람; weekly=매주의; medicine=약
 > The weekly ferry is ______ to the people of Skarn Island. / It brings their food, their medicine, and their mail, / and no other boat makes the trip / in winter.
 = 매주 오는 여객선은 스칸섬 사람들에게 ______하다. / 그것은 음식과 약과 우편물을 가져온다, / 그리고 다른 배는 다니지 않는다 / 겨울에는
+> When a storm keeps it in the harbor, / the shop on the island / closes early.
+= 폭풍 때문에 배가 항구에 묶이면 / 섬의 가게는 / 일찍 문을 닫는다
 ? !word
 A familiar #common-meaning ~ '익숙한'이에요. 매주 보니 익숙할 수는 있지만, 뒤의 내용은 배가 꼭 필요한 이유예요.
 *B essential
@@ -238,6 +250,8 @@ K 독자는 차분한 목소리를 믿다가 서서히 문제를 알아차려요
 w enthusiasm=열정; organizer=주최자; cleanup=청소; dozen=열두 개
 > Enthusiasm for the river cleanup ______ after the first month. / More than ninety people came in April, / but by June / the organizers were lucky / to see a dozen.
 = 강 청소에 대한 열정은 첫 달이 지난 뒤 ______했다. / 4월에는 아흔 명 넘게 왔다, / 하지만 6월 무렵에는 / 주최자들은 운이 좋아야 / 열두 명쯤 볼 수 있었다
+> The river was as dirty as before, / so the organizers decided / to pay a small crew instead.
+= 강은 전과 똑같이 더러웠다 / 그래서 주최자들은 결정했다 / 대신 작은 작업 팀에 돈을 주기로
 ? !word
 A surged ~ '치솟았다'예요. 사람 수가 줄었다는 내용과 반대예요.
 B lingered #related-word-trap ~ '오래 남아 있었다'예요. 열정이 계속되었다면 사람이 줄지 않았을 거예요.
@@ -251,6 +265,8 @@ K 참가자가 90명 넘게 오다가 열두 명쯤으로 줄었어요. "Dwindle
 w archive=기록 보관소; damage=손상; digital copies=디지털 사본; original=원본
 > To ______ damage to its oldest maps, / the archive now asks visitors / to study digital copies / and brings out the originals / only a few times a year.
 = 가장 오래된 지도의 손상을 ______하기 위해 / 기록 보관소는 이제 방문자에게 요청한다 / 디지털 사본을 살펴보라고 / 그리고 원본을 꺼낸다 / 일 년에 몇 번만
+> The digital copies are so clear / that visitors can see / the marks of the pens that drew the coasts.
+= 디지털 사본은 아주 선명해서 / 방문객이 볼 수 있다 / 해안선을 그린 펜 자국까지
 ? !word
 *A minimize
 B investigate #related-word-trap ~ '조사하다'예요. 사본을 보게 하는 것은 손상을 조사하는 방법이 아니에요.
@@ -264,6 +280,8 @@ K 사본을 쓰고 원본을 드물게 꺼내면 지도를 덜 만지게 돼요.
 w psychologist=심리학자; participant=참가자; effect=영향; notice=알아차리다; experiment=실험
 > In psychologist Lior Adar's experiment, / the color of the room had a ______ effect on people's choices. / The difference was too small / for participants to notice, / yet it appeared / in every group that was tested.
 = 심리학자 리오르 아다르의 실험에서 / 방의 색은 사람들의 선택에 ______한 영향을 주었다. / 차이는 너무 작아서 / 참가자가 알아차리지 못했다, / 그러나 그것은 나타났다 / 실험한 모든 집단에서
+> People in the blue room / chose the cheaper of two gifts / slightly more often.
+= 파란 방에 있던 사람들은 / 두 선물 가운데 더 싼 것을 골랐다 / 조금 더 자주
 ? !word
 A dramatic ~ '극적인'이에요. 알아차리기에 너무 작았다는 말과 반대예요.
 *B subtle
@@ -303,6 +321,8 @@ K 붉은 황토는 그 지역 거의 어디에나 있어서 화가들이 어디�
 w telescope=망원경; faint=희미한; galaxy=은하; detect=감지하다; previous=이전의
 > The new telescope is so ______ / that it can detect light / from galaxies too faint / for any previous instrument to record.
 = 새 망원경은 매우 ______해서 / 빛을 감지할 수 있다 / 너무 희미한 은하에서 오는 / 이전의 어떤 기구도 기록하지 못할 만큼
+> It has already found / more than two hundred galaxies / in a part of the sky / that earlier maps showed as empty.
+= 그것은 이미 찾았다 / 200개가 넘는 은하를 / 하늘의 한 부분에서 / 이전 지도가 비어 있다고 보여 준
 ? !word
 A expensive #related-word-trap ~ '비싼'이에요. 비쌀 수는 있지만 희미한 빛을 감지하는 이유가 아니에요.
 B delicate #common-meaning ~ '부서지기 쉬운, 섬세한'이에요. 약하다고 해서 희미한 빛을 잡는 것은 아니에요.
@@ -353,6 +373,8 @@ K 그가 좋아하는 벌은 거의 쏘지 않고 다루기 쉬워요. "Docile"�
 
 @sat-rw-428 craft.words-in-context 4
 w drought=가뭄; root=뿌리; surface=표면
+> The hills above the village of Orvan / went without rain / for almost five months in 2017.
+= 오르반 마을 위의 언덕에는 / 비가 오지 않았다 / 2017년에 거의 다섯 달 동안
 > During the drought, / the shallow-rooted grasses on the hillside died within weeks. / The older shrubs, whose roots reach far below the surface, / were largely ______ / and even flowered on time.
 = 가뭄 동안 / 언덕의 뿌리가 얕은 풀은 몇 주 만에 죽었다. / 표면 아래 깊이 뿌리를 뻗은 오래된 관목들은 / 대체로 ______했다 / 그리고 제때 꽃을 피우기까지 했다
 ? !word

@@ -19,7 +19,8 @@ export const CONVENTIONS_RW_DRAFTS: Draft[] = [
     key: 'sat-rw-301',
     skillId: B,
     difficulty: 1,
-    passage: 'Marisol finished her shift at the ______ walked to the library to study.',
+    passage:
+      'Marisol gets up at four to make bread before the first customers arrive. Marisol finished her shift at the ______ walked to the library to study. She hopes to become a nurse.',
     stem: CONVENTIONS,
     choices: [
       ['A', 'bakery, she', 'comma-splice'],
@@ -35,7 +36,8 @@ export const CONVENTIONS_RW_DRAFTS: Draft[] = [
     key: 'sat-rw-302',
     skillId: B,
     difficulty: 1,
-    passage: 'The hikers reached the summit before ______ rested and ate lunch.',
+    passage:
+      'The trail up Mount Hallan is steep, so the group started walking at five in the morning. The hikers reached the summit before ______ rested and ate lunch. From the top they could see the ocean, which was almost fifty kilometers away.',
     stem: CONVENTIONS,
     choices: [
       ['A', 'noon. They'],
@@ -52,7 +54,7 @@ export const CONVENTIONS_RW_DRAFTS: Draft[] = [
     skillId: B,
     difficulty: 2,
     passage:
-      'The city council approved three changes to the main ______ wider sidewalks, new bus shelters, and a protected bike lane.',
+      "The city council approved three changes to the main ______ wider sidewalks, new bus shelters, and a protected bike lane. Work will begin in April at the north end, near the school, where most of last year's accidents happened.",
     stem: CONVENTIONS,
     choices: [
       ['A', 'street;', 'semicolon-misuse'],
@@ -85,7 +87,7 @@ export const CONVENTIONS_RW_DRAFTS: Draft[] = [
     skillId: B,
     difficulty: 2,
     passage:
-      'Engineer Tomas Vela designed the bridge to flex slightly in strong winds, ______ the structure can absorb sudden gusts without cracking.',
+      'Engineer Tomas Vela designed the bridge to flex slightly in strong winds, ______ the structure can absorb sudden gusts without cracking. On the windiest day of its first winter, the middle of the bridge moved almost half a meter to each side, just as Vela had planned.',
     stem: CONVENTIONS,
     choices: [
       ['A', 'so'],
@@ -102,7 +104,7 @@ export const CONVENTIONS_RW_DRAFTS: Draft[] = [
     skillId: B,
     difficulty: 3,
     passage:
-      'Ana Ruiz, a marine biologist at Halvorsen ______ has spent a decade studying how coral reefs recover after hurricanes.',
+      'Ana Ruiz, a marine biologist at Halvorsen ______ has spent a decade studying how coral reefs recover after hurricanes. Her team returns to the same forty sites every June and counts the young corals by hand.',
     stem: CONVENTIONS,
     choices: [
       ['A', 'University,'],
@@ -119,7 +121,7 @@ export const CONVENTIONS_RW_DRAFTS: Draft[] = [
     skillId: B,
     difficulty: 3,
     passage:
-      'The tiny sensors that the research team attached to each honeybee ______ the insects’ flight paths for three weeks.',
+      'The tiny sensors that the research team attached to each honeybee ______ the insects’ flight paths for three weeks. The insects turned out to be careful travelers. On cloudy days, when they could not see the sun, most of them followed rivers and roads to find the way home.',
     stem: CONVENTIONS,
     choices: [
       ['A', ', recorded', 'extra-comma'],
@@ -136,7 +138,7 @@ export const CONVENTIONS_RW_DRAFTS: Draft[] = [
     skillId: B,
     difficulty: 3,
     passage:
-      'The village’s oldest building—a stone mill constructed in ______ now houses a small museum of farm tools.',
+      'The village’s oldest building—a stone mill constructed in ______ now houses a small museum of farm tools. The mill wheel still turns, and on Sundays a volunteer uses it to make flour for the village school.',
     stem: CONVENTIONS,
     choices: [
       ['A', '1784;', 'semicolon-misuse'],
@@ -153,7 +155,7 @@ export const CONVENTIONS_RW_DRAFTS: Draft[] = [
     skillId: B,
     difficulty: 4,
     passage:
-      'In 1923, economist Lena Hartwig proposed a bold ______ governments should save money during economic booms so that they could spend more during downturns.',
+      'In 1923, economist Lena Hartwig proposed a bold ______ governments should save money during economic booms so that they could spend more during downturns. Few ministers listened. In good years, they told her, voters want new schools and lower taxes, and nobody has ever won an election by promising to wait.',
     stem: CONVENTIONS,
     choices: [
       ['A', 'idea,', 'comma-splice'],
@@ -204,7 +206,7 @@ export const CONVENTIONS_RW_DRAFTS: Draft[] = [
     skillId: B,
     difficulty: 5,
     passage:
-      'The festival’s three headliners were Ines Moreau, a cellist from ______ Kofi Mensah, a drummer from Accra; and Yuki Sato, a pianist from Osaka.',
+      'The festival’s three headliners were Ines Moreau, a cellist from ______ Kofi Mensah, a drummer from Accra; and Yuki Sato, a pianist from Osaka. None of the three had met before, yet on the last evening they played together for almost an hour without a single page of written music.',
     stem: CONVENTIONS,
     choices: [
       ['A', 'Lyon,', 'extra-comma'],
@@ -222,7 +224,8 @@ export const CONVENTIONS_RW_DRAFTS: Draft[] = [
     key: 'sat-rw-313',
     skillId: F,
     difficulty: 1,
-    passage: 'The list of supplies for the camping trip ______ on the refrigerator door.',
+    passage:
+      "Dana's family goes to the same lake every summer, and every summer they forget something. The list of supplies for the camping trip ______ on the refrigerator door. This year, everyone has promised to read it.",
     stem: CONVENTIONS,
     choices: [
       ['A', 'are', 'subject-verb-distance'],
@@ -239,7 +242,7 @@ export const CONVENTIONS_RW_DRAFTS: Draft[] = [
     skillId: F,
     difficulty: 1,
     passage:
-      'Lina and Omar worked as partners for months, and both ______ science projects were displayed at the state fair.',
+      'Lina and Omar worked as partners for months, and both ______ science projects were displayed at the state fair. Lina had grown beans in red light, and Omar had built a small machine that could water plants by itself.',
     stem: CONVENTIONS,
     choices: [
       ['A', 'students’'],
@@ -256,7 +259,7 @@ export const CONVENTIONS_RW_DRAFTS: Draft[] = [
     skillId: F,
     difficulty: 2,
     passage:
-      'During exam week, the city’s two public libraries extended ______ hours until midnight.',
+      'During exam week, the city’s two public libraries extended ______ hours until midnight. Students can also borrow a laptop and get free tea after nine in the evening. Last year, more than four hundred of them came on a single night.',
     stem: CONVENTIONS,
     choices: [
       ['A', 'its', 'pronoun-number'],
@@ -273,7 +276,7 @@ export const CONVENTIONS_RW_DRAFTS: Draft[] = [
     skillId: F,
     difficulty: 2,
     passage:
-      'In 1969, chemist Rosa Ibarra ______ a method for purifying water with sunlight, and she later shared it with villages across the region.',
+      'In 1969, chemist Rosa Ibarra ______ a method for purifying water with sunlight, and she later shared it with villages across the region. The method needs only clear bottles and six hours of bright weather, so it costs almost nothing.',
     stem: CONVENTIONS,
     choices: [
       ['A', 'develops', 'verb-tense-shift'],
@@ -306,7 +309,8 @@ export const CONVENTIONS_RW_DRAFTS: Draft[] = [
     key: 'sat-rw-318',
     skillId: F,
     difficulty: 3,
-    passage: 'Walking through the ancient redwood forest for the first time, ______',
+    passage:
+      'The trees in the park began to grow before the Roman Empire fell. Some are taller than a building of thirty floors, and a car could drive through the trunk of one of them. Walking through the ancient redwood forest for the first time, ______',
     stem: CONVENTIONS,
     choices: [
       ['A', 'the size of the trees amazed Priya.', 'dangling-modifier'],
@@ -323,7 +327,7 @@ export const CONVENTIONS_RW_DRAFTS: Draft[] = [
     skillId: F,
     difficulty: 3,
     passage:
-      'Marine iguanas, unlike ______ relatives on the mainland, can dive more than ten meters to feed on algae.',
+      'Marine iguanas, unlike ______ relatives on the mainland, can dive more than ten meters to feed on algae. They cannot stay in the cold water for long, so after each meal they lie on the black rocks until the sun has warmed them.',
     stem: CONVENTIONS,
     choices: [
       ['A', 'its', 'pronoun-number'],
@@ -340,7 +344,7 @@ export const CONVENTIONS_RW_DRAFTS: Draft[] = [
     skillId: F,
     difficulty: 4,
     passage:
-      'When archaeologists opened the sealed chamber in 2011, they ______ dozens of clay jars that still held traces of olive oil.',
+      'When archaeologists opened the sealed chamber in 2011, they ______ dozens of clay jars that still held traces of olive oil. The oil was too old to eat, but it was not useless to science. Small amounts of pollen in it told the team which plants had grown nearby when the jars were filled, about 2,300 years earlier.',
     stem: CONVENTIONS,
     choices: [
       ['A', 'find', 'verb-tense-shift'],
@@ -374,7 +378,7 @@ export const CONVENTIONS_RW_DRAFTS: Draft[] = [
     skillId: F,
     difficulty: 4,
     passage:
-      'Two research teams studied the same glacier independently for five years. The ______ findings, published together in 2024, showed that the ice was melting twice as fast as earlier models had predicted.',
+      'Two research teams studied the same glacier independently for five years. The ______ findings, published together in 2024, showed that the ice was melting twice as fast as earlier models had predicted. One group had used satellites, and the other had measured the ice by hand.',
     stem: CONVENTIONS,
     choices: [
       ['A', 'team’s', 'possessive-plural'],
@@ -390,7 +394,8 @@ export const CONVENTIONS_RW_DRAFTS: Draft[] = [
     key: 'sat-rw-323',
     skillId: F,
     difficulty: 5,
-    passage: 'Originally designed to measure ocean temperatures, ______',
+    passage:
+      'In 2004, engineers placed eighty yellow buoys in a line across the South Pacific. Each one carries a thermometer and, by chance, a microphone that is strong enough to record sounds from far away. Originally designed to measure ocean temperatures, ______',
     stem: CONVENTIONS,
     choices: [
       [
@@ -464,7 +469,7 @@ export const CONVENTIONS_RW_DRAFTS: Draft[] = [
     skillId: T,
     difficulty: 2,
     passage:
-      'Many desert animals avoid the midday heat. ______ the fennec fox spends the hottest hours of the day resting in cool underground burrows.',
+      "Many desert animals avoid the midday heat. ______ the fennec fox spends the hottest hours of the day resting in cool underground burrows. Its large ears help too, because they let heat escape from the animal's body.",
     stem: TRANSITION,
     choices: [
       ['A', 'In contrast,', 'contrast-vs-addition'],
@@ -481,7 +486,7 @@ export const CONVENTIONS_RW_DRAFTS: Draft[] = [
     skillId: T,
     difficulty: 2,
     passage:
-      'Engineer Hal Brooks first tested the new delivery drone indoors, where there was no wind. ______ he flew it over an open field to see how it handled strong gusts.',
+      'Engineer Hal Brooks first tested the new delivery drone indoors, where there was no wind. ______ he flew it over an open field to see how it handled strong gusts. The drone turned over twice, and Brooks went back to his desk to make its arms longer.',
     stem: TRANSITION,
     choices: [
       ['A', 'Therefore,', 'cause-vs-sequence'],
@@ -498,7 +503,7 @@ export const CONVENTIONS_RW_DRAFTS: Draft[] = [
     skillId: T,
     difficulty: 3,
     passage:
-      'Some economists predicted that a new tax on sugary drinks would have little effect on what people bought. ______ sales of those drinks in the city fell by nearly a third within a year.',
+      'Some economists predicted that a new tax on sugary drinks would have little effect on what people bought. ______ sales of those drinks in the city fell by nearly a third within a year. Sales of water and milk rose at the same time.',
     stem: TRANSITION,
     choices: [
       ['A', 'Moreover,', 'contrast-vs-addition'],
@@ -532,7 +537,7 @@ export const CONVENTIONS_RW_DRAFTS: Draft[] = [
     skillId: T,
     difficulty: 4,
     passage:
-      'The city’s new transit plan does not add a single bus route. ______ it focuses entirely on making existing routes run more often and more reliably.',
+      'The city’s new transit plan does not add a single bus route. ______ it focuses entirely on making existing routes run more often and more reliably. On the busiest street, a bus that used to come every twenty minutes will come every six.',
     stem: TRANSITION,
     choices: [
       ['A', 'Rather,'],

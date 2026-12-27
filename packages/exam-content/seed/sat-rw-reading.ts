@@ -178,7 +178,7 @@ export const READING_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.info.evidence-textual',
     difficulty: 1,
     passage:
-      'Biologist Rena Hollis claims that the garden spiders she studies rebuild their webs more quickly when insects are plentiful.',
+      'A garden spider may build a new web several times a week, because wind, rain, and large insects tear it. Biologist Rena Hollis claims that the garden spiders she studies rebuild their webs more quickly when insects are plentiful.',
     stem: "Which finding, if true, would most directly support Hollis's claim?",
     choices: [
       ['A', 'Garden spiders build webs in many different shapes and sizes.', 'topic-match-only'],
@@ -664,7 +664,7 @@ export const READING_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.craft.words-in-context',
     difficulty: 1,
     passage:
-      'The new bridge was designed to ______ strong winds: engineers tested models of it in a wind tunnel at speeds far greater than any storm ever recorded in the area.',
+      'The new bridge was designed to ______ strong winds: engineers tested models of it in a wind tunnel at speeds far greater than any storm ever recorded in the area. The tests led them to change the shape of the deck before any steel was ordered.',
     stem: 'Which choice completes the text with the most logical and precise word or phrase?',
     choices: [
       ['A', 'withstand'],
@@ -698,7 +698,7 @@ export const READING_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.craft.words-in-context',
     difficulty: 3,
     passage:
-      "Novelist Wen Hao's early stories were ______, rarely more than a few pages long, but her later novels stretched to hundreds of pages and followed families across several generations.",
+      "Novelist Wen Hao's early stories were ______, rarely more than a few pages long, but her later novels stretched to hundreds of pages and followed families across several generations. Readers who loved the first books sometimes find the last ones hard to finish.",
     stem: 'Which choice completes the text with the most logical and precise word or phrase?',
     choices: [
       ['A', 'shallow', 'wrong-tone'],

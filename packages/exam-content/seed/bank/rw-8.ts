@@ -40,6 +40,8 @@ E The claim needs both the old feeling of great size and the present smallness. 
 K 주장에는 예전에 크게 느낀 것과 지금 작아 보이는 것이 모두 필요해요. 한때 "took a summer's day"이던 복도를 네 걸음에 건너는 것이 둘 다 보여 줘요.
 
 @sat-rw-528 info.evidence-textual 4
+> Most exercise apps send users a message every day, / and most of those apps are deleted / within three months.
+= 운동 앱은 대부분 사용자에게 매일 메시지를 보낸다 / 그리고 그런 앱은 대부분 지워진다 / 석 달 안에
 > Psychologist Hiro Tanabe studies why people stop using exercise apps. / He proposes / that daily reminders help new users / but annoy people who have already formed the habit, / leading them to delete the app.
 = 심리학자 히로 다나베는 사람들이 왜 운동 앱을 그만 쓰는지 연구한다. / 그는 제안한다 / 날마다 오는 알림이 새 사용자에게는 도움이 되지만 / 이미 습관이 든 사람은 귀찮게 해서 / 앱을 지우게 한다고
 w reminder=알림; annoy=귀찮게 하다; habit=습관; delete=지우다; propose=제안하다
@@ -79,6 +81,8 @@ E Notes that tell "a learner which fingers to use" would be written for students
 K "a learner which fingers to use"를 알려 주는 메모는 전문가가 아니라 학생을 위한 것이에요. 게다가 5번 소나타 자체에 대한 사실이라 주장을 직접 뒷받침해요.
 
 @sat-rw-531 info.evidence-textual 3
+> Some animals change color / during the day. / The reasons can differ: / a dark body may be harder to see, / but it also takes in more heat / from the sun.
+= 어떤 동물은 색이 바뀐다 / 하루 사이에 / 이유는 다를 수 있다 / 어두운 몸은 눈에 덜 띌 수 있다 / 하지만 열도 더 많이 받는다 / 햇빛에서
 > Biologist Sefa Mensah claims / that the striped shore crab becomes darker / in order to blend in with its background, / not in order to stay warm.
 = 생물학자 세파 멘사는 주장한다 / 줄무늬 바닷가 게가 색이 짙어지는 것은 / 배경에 섞이기 위해서이지, / 몸을 따뜻하게 하기 위해서가 아니라고
 w striped=줄무늬가 있는; crab=게; blend in=섞여 들다; background=배경; in order to=~하기 위해
@@ -92,6 +96,8 @@ E If crabs darken on dark sand at any temperature, the background matters and wa
 K 온도와 상관없이 어두운 모래에서 색이 짙어진다면 중요한 것은 배경이지 따뜻함이 아니에요. 첫 번째 설명을 뒷받침하고 두 번째를 배제해요.
 
 @sat-rw-532 info.evidence-textual 5
+> The story takes place / in a fishing town in northern Spain, / where everyone knows everyone else's business / and a quarrel can last for years. / The water is described / on almost every page.
+= 이야기는 펼쳐진다 / 스페인 북부의 어촌에서 / 모두가 서로의 일을 알고 / 다툼이 몇 해씩 이어질 수 있는 곳이다 / 바닷물이 묘사된다 / 거의 모든 쪽에
 > *Harvest of Salt* is a 1958 novel by Iker Zubiri. / A critic claims / that Zubiri uses descriptions of the sea / to show how the main character, Nerea, / hides her anger from others.
 = *Harvest of Salt*는 이케르 수비리의 1958년 소설이다. / 한 비평가는 주장한다 / 수비리가 바다 묘사를 사용해 / 주인공 네레아가 어떻게 / 다른 사람들에게 분노를 숨기는지 보여 준다고
 w critic=비평가; description=묘사; main character=주인공; anger=분노; hide=숨기다
@@ -118,6 +124,8 @@ E The claim compares remembering with and without drawing. A quiz on which stude
 K 주장은 그림을 그렸을 때와 그리지 않았을 때의 기억을 견줘요. 그린 단어를 더 많이 알았다는 시험 결과가 그 차이를 보여 줘요.
 
 @sat-rw-534 info.evidence-textual 4
+> Planners have long noticed / that streets with bakeries, repair shops, and small groceries / are full of people on foot, / while streets with only houses / are often empty. / They disagree about the reason.
+= 도시 계획가들은 오래전부터 알아차렸다 / 빵집, 수리점, 작은 식료품점이 있는 거리는 / 걷는 사람으로 가득하다는 것을 / 집만 있는 거리는 / 흔히 비어 있는데 / 그들은 그 이유에 대해 의견이 다르다
 > Urban researcher Tomas Eke believes / that people walk more in neighborhoods with small shops / because the shops give them places to go, / not simply because active people choose to live there.
 = 도시 연구자 토마스 에케는 믿는다 / 작은 가게가 있는 동네에서 사람들이 더 많이 걷는 것은 / 가게가 갈 곳을 만들어 주기 때문이지, / 단순히 활동적인 사람이 그곳에 살기를 택하기 때문은 아니라고
 w neighborhood=동네; active=활동적인; choose=선택하다; researcher=연구자
@@ -144,6 +152,8 @@ E Aziz's reason is that actions end quickly. If actions are kept in view by repe
 K 아지즈가 든 까닭은 행동이 빨리 끝난다는 거예요. 행동을 되풀이해 계속 보이게 했을 때 차이가 사라진다면, 사물 이름이 쉽다는 사실만이 아니라 그 까닭을 뒷받침해요.
 
 @sat-rw-536 info.evidence-textual 3
+> June Okafor took more than nine thousand pictures / in the markets of Lagos, / and people still argue / about how she worked.
+= 준 오카포르는 사진을 9천 장 넘게 찍었다 / 라고스의 시장에서 / 그리고 사람들은 아직도 논쟁한다 / 그가 어떻게 작업했는지
 > In an essay about the photographer June Okafor, / a student claims / that Okafor preferred to photograph people / who did not know they were being watched.
 = 사진가 준 오카포에 대한 글에서 / 한 학생은 주장한다 / 오카포가 사람들을 찍기를 더 좋아했다고 / 누가 보고 있다는 것을 모르는
 w photographer=사진가; prefer=더 좋아하다; claim=주장하다; watch=지켜보다; subject=(사진에) 찍히는 사람
@@ -196,9 +206,11 @@ E If mint keeps butterflies away, cabbage next to mint should have fewer butterf
 K 박하가 나비를 쫓는다면 박하 옆 양배추에 나비가 더 적어야 해요. 이 관찰이 바로 그것을 보여 줘요.
 
 @sat-rw-540 info.evidence-textual 4
+> The planet Kora is so distant / that even the best telescopes show it / as a disk only a few dots wide. / Its surface is known to have / tall mountains near the equator, / and a thin layer of gas / covers all of it.
+= 코라 행성은 너무 멀어서 / 가장 좋은 망원경으로도 보인다 / 점 몇 개 너비의 원반으로만 / 그 표면에는 있는 것으로 알려져 있다 / 적도 근처에 높은 산들이 / 그리고 얇은 기체층이 / 전체를 덮고 있다
 > Astronomer Ruben Sato suggests / that a dim patch seen on the planet Kora / is a cloud / and not a feature of the ground.
 = 천문학자 루벤 사토는 제안한다 / 행성 코라에서 보이는 어두운 부분이 / 구름이고 / 땅의 지형이 아니라고
-w astronomer=천문학자; dim=어두운, 흐릿한; patch=부분, 조각; planet=행성; feature=지형, 특징
+w astronomer=천문학자; dim=어두운, 흐릿한; patch=부분, 조각; planet=행성; feature=지형, 특징; surface=표면
 ? Which observation, if true, would most directly support Sato's suggestion?
 A The dim patch is about the size of a small ocean. ~ 크기만으로는 구름인지 땅인지 가릴 수 없어요.
 *B The dim patch moved a third of the way around the planet in ten days, while nearby mountains stayed in place.

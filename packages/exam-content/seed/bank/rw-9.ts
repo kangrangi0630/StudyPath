@@ -102,6 +102,8 @@ K 듣고 믿은 비율을 구하려면 곱해요. 80%의 25%는 20%이고, 30%�
 | Harbor | 6 | 20 | 18 |
 | Stadium | 9 | 25 | 30 |
 | University | 12 | 42 | 28 |
+> Visitors to Pavo can choose / between two kinds of public transportation. / Buses share the streets with cars, / while trams have their own tracks / for most of the way. / Both leave from the central square / every ten minutes.
+= 파보에 온 방문객은 고를 수 있다 / 두 가지 대중교통 가운데 / 버스는 자동차와 도로를 함께 쓴다 / 전차는 전용 선로가 있는데 / 대부분의 구간에 / 둘 다 중앙 광장에서 출발한다 / 10분마다
 > A travel guide states / that trams in the city of Pavo are usually faster than buses. / The guide should note, however, / that there is one exception: ______
 = 한 여행 안내서는 말한다 / 파보시에서는 보통 트램이 버스보다 빠르다고. / 그러나 안내서는 밝혀야 한다 / 예외가 하나 있다는 것을, ______
 w route=노선; tram=트램, 노면 전차; exception=예외; distance=거리; stadium=경기장
@@ -140,6 +142,8 @@ K 앨퍼드는 2010년 이후를 말해요. 2010년, 2015년, 2020년에 새끼�
 | Cola | 27 |
 | Milk | 12 |
 | Iced tea | 20 |
+> Many people think of juice / as a healthy drink / and of soda as an unhealthy one. / The numbers on the labels / do not always agree.
+= 많은 사람이 주스를 생각한다 / 건강한 음료로 / 그리고 탄산음료는 건강하지 않은 것으로 / 상표에 적힌 숫자는 / 늘 그 생각과 같지는 않다
 > A student is comparing the sugar in four drinks. / The student writes / that apple juice is not a low-sugar choice: / it has ______
 = 한 학생이 네 가지 음료에 든 설탕을 견주고 있다. / 학생은 쓴다 / 사과 주스는 설탕이 적은 음료가 아니라고, / 그것에는 ______
 w drink=음료; compare=견주다; sugar=설탕, 당; low-sugar=설탕이 적은; choice=선택
@@ -197,6 +201,8 @@ K 이 생각은 판매와 날씨를 연결하므로 비의 양이 들어가야 �
 | Belmor | 20 | 26 |
 | Cassa | 45 | 44 |
 | Dunn | 12 | 18 |
+> Countries lose forest / when land is cleared for farms, / and they gain it / when trees are planted / or old fields are left alone.
+= 나라들은 숲을 잃는다 / 농장을 만들려고 땅을 개간할 때 / 그리고 숲을 얻는다 / 나무를 심거나 / 오래된 밭을 그대로 둘 때
 > In a report on four countries, / an environmental group states / that the countries with the least forest in 1990 / are the ones that have gained forest since. / The data in the table support this statement: ______
 = 네 나라에 대한 보고서에서 / 한 환경 단체는 말한다 / 1990년에 숲이 가장 적었던 나라들이 / 그 뒤로 숲이 늘어난 나라들이라고. / 표의 자료는 이 말을 뒷받침한다, ______
 w forest cover=숲의 비율; gain=늘어나다, 얻다; environmental=환경의; statement=말, 진술; report=보고서
@@ -272,6 +278,8 @@ K 늘어난 정도를 견줘요. 요리는 40개에서 330개로 8.25배가 되�
 | 50 | 4.4 | 830 |
 | 100 | 5.0 | 900 |
 | 150 | 5.2 | 850 |
+> Fertilizer helps wheat grow, / but it also costs money, / and every extra bag / must be paid for out of the harvest.
+= 비료는 밀이 자라게 돕는다 / 하지만 돈도 든다 / 그리고 한 자루를 더 쓸 때마다 / 수확한 것으로 값을 치러야 한다
 > A farm adviser tells growers / that the amount of fertilizer that produces the most wheat / is not necessarily the amount that earns the most money. / The data in the table illustrate the point: ______
 = 한 농업 상담사는 농부들에게 말한다 / 밀을 가장 많이 나게 하는 비료의 양이 / 반드시 돈을 가장 많이 벌어 주는 양은 아니라고. / 표의 자료는 이 점을 잘 보여 준다, ______
 w fertilizer=비료; harvest=수확하다; profit=이익; adviser=상담사; necessarily=반드시; earn=벌다

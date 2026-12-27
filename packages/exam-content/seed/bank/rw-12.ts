@@ -93,6 +93,8 @@ K 세 가지를 이어야 해요. 문제(물이 끼어듦), 동물(홍합), 해�
 = 그녀는 지금 가게가 여섯 곳이다
 > Her most popular bread is made with walnuts.
 = 가장 인기 있는 빵은 호두로 만든다
+> She learned to bake / from her grandfather.
+= 그는 빵 굽기를 배웠다 / 할아버지에게서
 w baker=제빵사; shop=가게; popular=인기 있는; walnut=호두; bread=빵
 ? The student wants to tell readers when Limburg opened her first shop. ${GOAL}
 A Ada Limburg, a baker, now has six shops. #missing-element ~ 지금 가게 수만 있고 첫 가게를 연 때가 없어요.

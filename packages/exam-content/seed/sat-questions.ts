@@ -85,7 +85,7 @@ const drafts: Draft[] = [
     skillId: 'sat.rw.info.evidence-textual',
     difficulty: 3,
     passage:
-      'In the novel *The Salt Road* by Leni Okafor, the main character, Tomas, often appears calm to others while privately feeling anxious.',
+      'A family of salt traders crosses a wide desert on foot in the hope of a better life on the coast. In the novel *The Salt Road* by Leni Okafor, the main character, Tomas, often appears calm to others while privately feeling anxious.',
     stem: 'Which quotation from *The Salt Road* most effectively illustrates the claim?',
     choices: [
       [
@@ -185,7 +185,7 @@ const drafts: Draft[] = [
     skillId: 'sat.rw.craft.words-in-context',
     difficulty: 1,
     passage:
-      'The museum’s new director has a reputation for being ______: she reviews every exhibit label herself and rarely approves a draft without changes.',
+      'The museum’s new director has a reputation for being ______: she reviews every exhibit label herself and rarely approves a draft without changes. The last exhibit opened a month late because she had found a wrong date on one small card.',
     stem: 'Which choice completes the text with the most logical and precise word or phrase?',
     choices: [
       ['A', 'meticulous'],
@@ -202,7 +202,7 @@ const drafts: Draft[] = [
     skillId: 'sat.rw.craft.words-in-context',
     difficulty: 4,
     passage:
-      'Critics initially dismissed the architect’s design as merely ornamental, but engineers later found that its curved panels ______ the building’s energy use, cutting cooling costs by nearly a third.',
+      'When the Lindqvist Library opened in 1998, its front wall attracted more attention than anything inside it. Hundreds of narrow metal strips bend across the glass like reeds. Critics initially dismissed the architect’s design as merely ornamental, but engineers later found that its curved panels ______ the building’s energy use, cutting cooling costs by nearly a third.',
     stem: 'Which choice completes the text with the most logical and precise word or phrase?',
     choices: [
       ['A', 'moderated'],
@@ -386,7 +386,7 @@ const drafts: Draft[] = [
     skillId: 'sat.rw.conventions.form-structure-sense',
     difficulty: 3,
     passage:
-      'The collection of handwritten letters, which the library acquired from a private donor last spring, ______ new details about the city’s early history.',
+      'The collection of handwritten letters, which the library acquired from a private donor last spring, ______ new details about the city’s early history. One of the letters describes a market that no map from that time shows.',
     stem: 'Which choice completes the text so that it conforms to the conventions of Standard English?',
     choices: [
       ['A', 'reveals'],
@@ -403,7 +403,7 @@ const drafts: Draft[] = [
     skillId: 'sat.rw.conventions.form-structure-sense',
     difficulty: 5,
     passage:
-      'Having studied the migration patterns of monarch butterflies for more than twenty years, ______',
+      'Each autumn, millions of monarch butterflies fly from Canada and the United States to the same few forests in Mexico, although none of them has made the trip before. Having studied the migration patterns of monarch butterflies for more than twenty years, ______',
     stem: 'Which choice completes the text so that it conforms to the conventions of Standard English?',
     choices: [
       [

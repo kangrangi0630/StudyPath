@@ -40,6 +40,8 @@ E "Each" is singular, as the verb "has" shows. The singular possessive for a thi
 K "Each"는 동사 "has"가 보여 주듯 단수예요. 물건 하나의 소유를 나타내는 말은 아포스트로피가 없는 "its"예요.
 
 @sat-rw-663 conventions.form-structure-sense 4
+> The fishing boat *Marit* / hit a rock before sunrise / and began to take on water / forty kilometers from the nearest harbor.
+= 어선 마리트호는 / 해 뜨기 전에 바위에 부딪혔고 / 물이 들어오기 시작했다 / 가장 가까운 항구에서 40킬로미터 떨어진 곳에서
 > By the time the rescue boat arrived, / the crew ______ the leak / and restarted the engine.
 = 구조선이 도착했을 무렵, / 선원들은 새는 곳을 ______ / 그리고 엔진을 다시 켰다
 w rescue boat=구조선; crew=선원들; leak=새는 곳; restart=다시 켜다; engine=엔진
@@ -53,8 +55,12 @@ E "By the time the rescue boat arrived" sets a point in the past. The repair was
 K "By the time the rescue boat arrived"는 과거의 한 시점이에요. 고치는 일은 그 전에 끝났으므로 과거완료 "had repaired"가 필요해요.
 
 @sat-rw-664 conventions.form-structure-sense 3
+> Last spring, / the old brick factory on Mill Street / had some unusual visitors.
+= 지난봄 / 밀 거리의 오래된 벽돌 공장에 / 특별한 손님들이 왔다
 > The two ______ nests were built / on opposite sides of the same chimney.
 = 두 ______ 둥지는 지어졌다 / 같은 굴뚝의 반대쪽에
+> The birds could hear each other / but could not see each other.
+= 그 새들은 서로의 소리를 들을 수 있었다 / 하지만 서로 볼 수는 없었다
 w nest=둥지; build=짓다; opposite=반대의; side=쪽; chimney=굴뚝
 ? !grammar
 A stork's #possessive-plural ~ 황새 한 마리의 소유를 나타내는 형태인데 황새는 두 마리예요.
@@ -66,8 +72,12 @@ E "Two" shows that there is more than one stork, and the nests belong to them. A
 K "Two"는 황새가 여럿임을 알려 주고, 둥지는 그 황새들의 것이에요. s로 끝나는 복수에는 아포스트로피만 붙여서 "storks'"로 써요.
 
 @sat-rw-665 conventions.form-structure-sense 5
+> Ilse Kremer designed eleven schools and a hospital, / and all of them are plain, square buildings.
+= 일제 크레머는 학교 열한 곳과 병원 하나를 설계했다 / 그리고 모두 수수하고 네모난 건물이다
 > Among the papers found in the architect's desk ______ a sketch of a tower / that was never built.
 = 건축가의 책상에서 발견된 문서들 가운데 탑의 스케치 한 장이 ______ / 결코 지어지지 않은
+> It is covered with balconies, birds, and stairs / that lead nowhere.
+= 그 그림은 발코니와 새와 계단으로 뒤덮여 있다 / 아무 데로도 이어지지 않는
 w paper=문서; architect=건축가; sketch=스케치; tower=탑; desk=책상
 ? !grammar
 *A was
@@ -81,6 +91,8 @@ K 어순이 뒤집혀 주어 "a sketch"가 동사 뒤에 있어요. "papers"는 
 @sat-rw-666 conventions.form-structure-sense 4
 > The volcano erupted in 1883, ______ ash so high into the air / that sunsets were red around the world for months.
 = 그 화산은 1883년에 폭발하여, 재를 아주 높이 ______, / 몇 달 동안 세계 곳곳의 노을이 붉었다
+> Painters in Norway and England / recorded the strange light, / and some people, / who did not yet know about the volcano, / thought that a nearby city / was on fire.
+= 노르웨이와 영국의 화가들은 / 그 이상한 빛을 기록했다 / 그리고 어떤 사람들은 / 아직 화산에 대해 몰랐던 / 가까운 도시가 / 불타고 있다고 생각했다
 w volcano=화산; erupt=폭발하다; ash=재; sunset=노을; around the world=세계 곳곳에서
 ? !grammar
 A it threw ~ 쉼표만으로 완전한 문장 두 개를 잇게 돼요.
@@ -94,6 +106,8 @@ K 중심 동사는 "erupted"예요. 나머지는 폭발하면서 함께 일어�
 @sat-rw-667 conventions.form-structure-sense 2
 > Last summer, my cousins and I ______ to the coast / and stayed for a week.
 = 지난여름에 사촌들과 나는 바닷가로 ______ / 그리고 일주일 동안 머물렀다
+> We swam every morning, / and in the evenings / my uncle taught us / how to cook the fish / that we had caught.
+= 우리는 아침마다 헤엄쳤다 / 그리고 저녁에는 / 삼촌이 우리에게 가르쳐 주었다 / 생선을 요리하는 법을 / 우리가 잡은
 w cousin=사촌; coast=바닷가; stay=머물다; week=일주일
 ? !grammar
 A drive #verb-tense-shift ~ 지난여름의 일인데 현재형이에요.
@@ -144,8 +158,12 @@ E Something "first published in 1922 and out of print" must be a book. The noun 
 K "First published in 1922 and out of print"한 것은 책이어야 해요. 그래서 쉼표 바로 뒤의 중심 명사는 "Ottilie Brandt's novel"처럼 "novel"이어야 해요.
 
 @sat-rw-671 conventions.form-structure-sense 3
+> Ten years ago, / most people in Tarn drove to work, / even when the trip was short.
+= 10년 전에 / 탄에 사는 사람은 대부분 차로 출근했다 / 거리가 짧을 때도
 > The number of cyclists in the city ______ every year since the new lanes opened.
 = 그 도시의 자전거 타는 사람 수는 새 도로가 열린 뒤 해마다 ______
+> Shops along the lanes / say that they have gained customers too.
+= 그 길가의 가게들은 / 손님도 늘었다고 말한다
 w number=수; cyclist=자전거 타는 사람; lane=(자전거) 도로; since=~한 뒤로
 ? !grammar
 A have risen #subject-verb-distance ~ cyclists에 맞춘 형태예요. 주어는 the number 하나예요.
@@ -159,6 +177,8 @@ K "The number"는 단수이고, "since the new lanes opened"는 과거부터 지
 @sat-rw-672 conventions.form-structure-sense 4
 > The ______ favorite part of the tour was the bell tower, / where they were allowed to ring the smallest bell.
 = ______ 가장 좋아한 견학 부분은 종탑이었다, / 가장 작은 종을 울려 볼 수 있었던
+> Their teachers, / who had climbed all 212 steps behind them, / were happy just to sit down.
+= 선생님들은 / 그들 뒤에서 계단 212개를 모두 올라온 / 그저 앉는 것만으로도 기뻤다
 w favorite=가장 좋아하는; tour=견학; bell tower=종탑; allow=허락하다; ring=울리다
 ? !grammar
 A childrens' #possessive-plural ~ children은 이미 복수라서 s를 붙여 복수로 만들지 않아요.
@@ -172,6 +192,8 @@ K "Children"은 s가 없어도 이미 복수예요. 소유를 나타내려면 �
 @sat-rw-673 conventions.form-structure-sense 5
 > The botanist recommended that the greenhouse ______ closed / until the source of the mold was found.
 = 식물학자는 온실을 닫아 ______ 권했다 / 곰팡이가 어디에서 오는지 찾을 때까지
+> The director agreed at once, / although the rare orchids were in flower / and hundreds of tickets had been sold. / It took the staff nine days to learn / that the mold had arrived / in a bag of soil.
+= 책임자는 바로 동의했다 / 희귀한 난초가 꽃을 피우고 있었고 / 표가 수백 장 팔렸는데도 / 직원들이 알아내는 데 아흐레가 걸렸다 / 곰팡이가 들어왔다는 것을 / 흙 한 자루에 섞여
 w botanist=식물학자; recommend=권하다; greenhouse=온실; source=근원; mold=곰팡이
 ? !grammar
 A is ~ 권하는 내용을 말하는 that 뒤에서는 동사의 기본형을 써요.
@@ -209,6 +231,8 @@ E The pronoun must refer to "a scientist," a single person. "He or she" matches 
 K 대명사는 한 사람인 "a scientist"를 가리켜야 해요. "He or she"는 수와 인칭이 모두 맞고, "we"와 "you"는 다른 사람으로 바뀌어요.
 
 @sat-rw-676 conventions.form-structure-sense 5
+> For forty years, / collectors tried to copy the deep red bowls / that came from Anselm Roth's workshop, / and every one of them failed.
+= 40년 동안 / 수집가들은 진한 빨간색 그릇을 똑같이 만들려고 했다 / 안젤름 로트의 작업장에서 나온 / 그리고 모두 실패했다
 > The glassmaker's secret, which he shared with neither his sons nor his partner, ______ in a recipe / written on the back of a tax bill.
 = 유리 제작자의 비밀은, 아들들에게도 동업자에게도 말하지 않은, 조리법에 ______, / 세금 고지서 뒷면에 적힌
 w glassmaker=유리 제작자; secret=비밀; share=나누다; partner=동업자; tax bill=세금 고지서
@@ -222,6 +246,8 @@ E The subject "secret" is singular, and the sentence is told in the past ("share
 K 주어 "secret"은 단수이고 문장은 과거("shared")의 이야기예요. "Lay"는 '있다'라는 뜻인 "lie"의 과거형이에요.
 
 @sat-rw-677 conventions.form-structure-sense 4
+> Golden eagles leave their eggs / if people come too close, / and they may not return for hours.
+= 검독수리는 알을 두고 떠난다 / 사람이 너무 가까이 오면 / 그리고 몇 시간 동안 돌아오지 않을 수도 있다
 > To reach the nest without frightening the eagles, ______
 = 독수리를 놀라게 하지 않고 둥지에 닿으려고, ______
 w reach=닿다; nest=둥지; frighten=놀라게 하다; eagle=독수리
@@ -250,6 +276,8 @@ K 주어는 복수인 "birds"예요. "in the garden"은 어디에 있는지 알�
 @sat-rw-679 conventions.form-structure-sense 4
 > The report compares the ______ of three neighboring countries / over the past decade.
 = 그 보고서는 세 이웃 나라의 ______ 를 견준다 / 지난 십 년 동안의
+> It asks why one of them grew quickly / while the other two did not, / and it finds most of the answer / in how each one paid for its schools.
+= 왜 그중 하나는 빨리 성장했는지 묻는다 / 다른 둘은 그러지 못했는데 / 그리고 답의 대부분을 찾는다 / 각각이 학교에 돈을 댄 방식에서
 w report=보고서; compare=견주다; neighboring=이웃한; country=나라; decade=십 년
 ? !grammar
 A economy's #possessive-plural ~ 소유를 나타내는 형태인데 뒤에 가진 물건이 없어요.

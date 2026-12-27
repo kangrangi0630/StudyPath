@@ -113,8 +113,10 @@ describe('새로 쓴 모의고사 문제 (4회부터)', () => {
   );
 
   it('읽기·쓰기 지문은 공개 명세의 길이(표준 단어 25~150개)다', () => {
-    const off = fresh
-      .filter((q) => sectionOf(q.skillId) === 'sat.rw')
+    // 1~3회도 같은 기준이다 (2026-12-27에 지문을 늘렸다)
+    const off = SAT_MOCK_FORMS.flatMap((f) =>
+      STAGES.flatMap((stage) => f.sections['sat.rw'][stage].map(question)),
+    )
       .map((q) => [q.key, standardWords(q.passage ?? '')] as const)
       .filter(([, words]) => words < 25 || words > 150);
     expect(off).toEqual([]);

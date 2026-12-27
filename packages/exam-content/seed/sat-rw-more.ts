@@ -148,7 +148,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.info.evidence-textual',
     difficulty: 1,
     passage:
-      'A biologist claims that crows can recognize individual human faces and remember people who have threatened them.',
+      'Crows are known for their skill at solving puzzles and for the loud calls that they use to warn one another of danger. A biologist claims that crows can recognize individual human faces and remember people who have threatened them.',
     stem: 'Which finding, if true, would most directly support the biologist’s claim?',
     choices: [
       ['A', 'Crows are found on every continent except Antarctica.', 'topic-match-only'],
@@ -228,7 +228,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.info.evidence-textual',
     difficulty: 4,
     passage:
-      'Researchers studying a population of lizards on a small island hypothesize that after a hurricane, the surviving lizards were those with larger toe pads, which help them grip branches in strong winds.',
+      'Strong storms can change a group of animals in a single day, because some animals survive them and others do not. Researchers studying a population of lizards on a small island hypothesize that after a hurricane, the surviving lizards were those with larger toe pads, which help them grip branches in strong winds.',
     stem: 'Which finding, if true, would most strongly support the researchers’ hypothesis?',
     choices: [
       [
@@ -301,7 +301,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.info.evidence-quantitative',
     difficulty: 2,
     passage:
-      '| Year | Bicycle trips (millions) | Car trips (millions) |\n|---|---|---|\n| 2018 | 12 | 140 |\n| 2020 | 18 | 120 |\n| 2022 | 25 | 118 |\n\nA city planner claims that bicycle use in the city grew quickly between 2018 and 2022.',
+      '| Year | Bicycle trips (millions) | Car trips (millions) |\n|---|---|---|\n| 2018 | 12 | 140 |\n| 2020 | 18 | 120 |\n| 2022 | 25 | 118 |\n\nIn 2018, a city built its first long bicycle path, and in the next four years it added thirty kilometers more. A city planner claims that bicycle use in the city grew quickly between 2018 and 2022.',
     stem: 'Which choice most effectively uses data from the table to support the planner’s claim?',
     choices: [
       [
@@ -330,7 +330,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.info.evidence-quantitative',
     difficulty: 3,
     passage:
-      '| Study method | Average quiz score (%) — Week 1 | Average quiz score (%) — Week 4 |\n|---|---|---|\n| Rereading notes | 68 | 70 |\n| Practice testing | 66 | 81 |\n| Highlighting | 69 | 69 |\n\nAn education researcher argues that practice testing leads to greater improvement over time than the other two methods.',
+      '| Study method | Average quiz score (%) — Week 1 | Average quiz score (%) — Week 4 |\n|---|---|---|\n| Rereading notes | 68 | 70 |\n| Practice testing | 66 | 81 |\n| Highlighting | 69 | 69 |\n\nFor one month, three groups of students studied the same material in different ways. The groups took a quiz at the end of each week. An education researcher argues that practice testing leads to greater improvement over time than the other two methods.',
     stem: 'Which choice best describes data from the table that support the researcher’s argument?',
     choices: [
       [
@@ -358,7 +358,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.info.evidence-quantitative',
     difficulty: 4,
     passage:
-      '| Region | Share of electricity from solar, 2015 (%) | Share of electricity from solar, 2023 (%) |\n|---|---|---|\n| North | 2 | 9 |\n| Coast | 6 | 11 |\n| Valley | 4 | 20 |\n\nAn energy analyst notes that the region with the largest growth in its share of solar power was not the region that relied on solar the most in 2015. ______',
+      '| Region | Share of electricity from solar, 2015 (%) | Share of electricity from solar, 2023 (%) |\n|---|---|---|\n| North | 2 | 9 |\n| Coast | 6 | 11 |\n| Valley | 4 | 20 |\n\nBetween 2015 and 2023, all three regions of one country built new solar farms, but they did not begin from the same place or move at the same speed. An energy analyst notes that the region with the largest growth in its share of solar power was not the region that relied on solar the most in 2015. ______',
     stem: 'Which choice most effectively uses data from the table to complete the statement?',
     choices: [
       ['A', 'The Coast had the largest share of solar in 2023 at 11%.', 'misreads-axis'],
@@ -567,7 +567,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.craft.words-in-context',
     difficulty: 2,
     passage:
-      'Although the scientist’s early experiments failed, she remained ______, repeating the procedure dozens of times until she finally produced a stable result.',
+      'Although the scientist’s early experiments failed, she remained ______, repeating the procedure dozens of times until she finally produced a stable result. Her notebook from those two years is now in a museum, and nearly every page of it ends with the word "again."',
     stem: 'Which choice completes the text with the most logical and precise word or phrase?',
     choices: [
       ['A', 'famous', 'common-meaning'],
@@ -584,7 +584,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.craft.words-in-context',
     difficulty: 3,
     passage:
-      'The committee’s report was notably ______: in just two pages, it summarized a year of research and listed five clear recommendations.',
+      'City officials often complain that the reports they receive are too long to read before a vote. The committee’s report was notably ______: in just two pages, it summarized a year of research and listed five clear recommendations.',
     stem: 'Which choice completes the text with the most logical and precise word or phrase?',
     choices: [
       ['A', 'lengthy', 'related-word-trap'],
@@ -601,7 +601,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.craft.words-in-context',
     difficulty: 4,
     passage:
-      'Critics initially dismissed the composer’s experimental symphony, but over the following decades its influence on younger musicians proved so ______ that it is now taught in nearly every conservatory.',
+      "At its first performance, in 1951, Dag Solberg's Third Symphony was played for forty minutes to a half-empty hall. Critics initially dismissed the composer’s experimental symphony, but over the following decades its influence on younger musicians proved so ______ that it is now taught in nearly every conservatory. Film composers borrow from it too, often without knowing where the sounds first came from.",
     stem: 'Which choice completes the text with the most logical and precise word or phrase?',
     choices: [
       ['A', 'fleeting', 'wrong-tone'],
@@ -618,7 +618,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.craft.words-in-context',
     difficulty: 5,
     passage:
-      'The historian’s account is careful to ______ its central claim, acknowledging that the surviving letters represent only a small fraction of what the merchants actually wrote.',
+      'In her book on the salt trade, Adaeze Obi argues that merchants in the desert towns trusted one another far more than they trusted any king. The historian’s account is careful to ______ its central claim, acknowledging that the surviving letters represent only a small fraction of what the merchants actually wrote. Even so, she shows that the letters that remain agree with one another to a surprising degree.',
     stem: 'Which choice completes the text with the most logical and precise word or phrase?',
     choices: [
       ['A', 'exaggerate', 'wrong-tone'],
@@ -1158,7 +1158,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.conventions.boundaries',
     difficulty: 2,
     passage:
-      'The museum’s new exhibit features three kinds of ______ woven baskets, carved masks, and painted pottery from the region.',
+      'The museum’s new exhibit features three kinds of ______ woven baskets, carved masks, and painted pottery from the region. Visitors may touch the baskets, but the masks stay behind glass, because the paint on them comes off easily.',
     stem: 'Which choice completes the text so that it conforms to the conventions of Standard English?',
     choices: [
       ['A', 'objects;', 'semicolon-misuse'],
@@ -1192,7 +1192,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.conventions.boundaries',
     difficulty: 4,
     passage:
-      'Marine biologist Yuki ______ who has studied coral reefs for twenty years, recently published a guide for divers.',
+      'Marine biologist Yuki ______ who has studied coral reefs for twenty years, recently published a guide for divers. It has pictures of three hundred fish, and its pages are made of plastic, so a diver can read it under water.',
     stem: 'Which choice completes the text so that it conforms to the conventions of Standard English?',
     choices: [
       ['A', 'Tanaka;', 'semicolon-misuse'],
@@ -1209,7 +1209,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.conventions.boundaries',
     difficulty: 5,
     passage:
-      'The expedition faced two serious ______ supplies ran low after a storm destroyed one of the camps, and two members of the team developed altitude sickness.',
+      'The expedition faced two serious ______ supplies ran low after a storm destroyed one of the camps, and two members of the team developed altitude sickness. The leader, Ingrid Falk, had planned for both. She sent the sick climbers down at once and divided the food that was left into eleven equal parts, one for each day of the way back.',
     stem: 'Which choice completes the text so that it conforms to the conventions of Standard English?',
     choices: [
       ['A', 'problems:'],
@@ -1260,7 +1260,7 @@ export const MORE_RW_DRAFTS: Draft[] = [
     skillId: 'sat.rw.conventions.form-structure-sense',
     difficulty: 3,
     passage:
-      'The set of sketches made by the architect during her travels ______ now on display at the national library.',
+      'The set of sketches made by the architect during her travels ______ now on display at the national library. Most of them show doors and windows, which she drew while she waited for trains.',
     stem: 'Which choice completes the text so that it conforms to the conventions of Standard English?',
     choices: [
       ['A', 'are', 'subject-verb-distance'],

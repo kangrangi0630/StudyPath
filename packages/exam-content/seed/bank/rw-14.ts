@@ -16,6 +16,8 @@ K "The rain stopped before lunch"와 "The children ran outside"는 둘 다 완�
 @sat-rw-637 conventions.boundaries 1
 > Mateo packed a tent, a ______ a flashlight / for the camping trip.
 = 마테오는 텐트, ______, 손전등을 챙겼다 / 캠핑 여행을 위해
+> He left the heavy cooking pots at home, / because his sister had promised / to bring sandwiches for everyone.
+= 그는 무거운 냄비는 집에 두었다 / 누나가 약속했기 때문이다 / 모두를 위해 샌드위치를 가져오겠다고
 w pack=챙기다, 싸다; tent=텐트; flashlight=손전등; camping trip=캠핑 여행
 ? !grammar
 A map; and #semicolon-misuse ~ 짧은 항목을 늘어놓을 때는 세미콜론이 아니라 쉼표를 써요.
@@ -29,6 +31,8 @@ K 세 가지를 늘어놓을 때는 쉼표로 항목을 나누고, 마지막 쉼
 @sat-rw-638 conventions.boundaries 2
 > When the power went ______ students finished the experiment / by candlelight.
 = 전기가 ______ 때, 학생들은 실험을 마쳤다 / 촛불을 켜고
+> They had to measure how fast / a small piece of ice melted / in salt water, / and their teacher did not want them / to start again the next day.
+= 그들은 얼마나 빨리인지 재야 했다 / 작은 얼음 조각이 녹는 것이 / 소금물에서 / 그리고 선생님은 원하지 않았다 / 다음 날 다시 시작하는 것을
 w power=전기; student=학생; experiment=실험; candlelight=촛불
 ? !grammar
 *A out, the
@@ -55,6 +59,8 @@ K "A whale skeleton found in 2021"은 새 전시물이 무엇인지 설명해요
 @sat-rw-640 conventions.boundaries 3
 > Honeyguides are small birds that lead people to wild ______ people open the hives, / and the birds eat the wax left behind.
 = 꿀잡이새는 사람을 야생 ______로 이끄는 작은 새이다, 사람들은 벌집을 열고 / 새는 남은 밀랍을 먹는다
+> The birds even have a special call / that they use / only when a person is following.
+= 그 새들은 특별한 울음소리까지 있다 / 그들이 내는 / 사람이 따라올 때만
 w lead=이끌다; wild=야생의; hive=벌집; wax=밀랍; left behind=남겨진
 ? !grammar
 A bees, #comma-splice ~ 쉼표만으로 완전한 문장을 이었어요.
@@ -68,6 +74,8 @@ K 빈칸 앞은 완전한 문장이고 "people open the hives"부터 새 문장�
 @sat-rw-641 conventions.boundaries 4
 > The mayor promised to repair the road by ______ the money for the work / had already been spent on a new parking lot.
 = 시장은 ______까지 도로를 고치겠다고 약속했다, 그 공사에 쓸 돈은 / 이미 새 주차장에 쓰였다
+> When reporters asked about it, / she said that the road would be finished / "in time," / but she did not name a year.
+= 기자들이 그 일을 묻자 / 그는 도로가 완성될 것이라고 말했다 / "때가 되면" / 하지만 몇 년인지는 말하지 않았다
 w mayor=시장(시의 대표); promise=약속하다; repair=고치다; already=이미; parking lot=주차장
 ? !grammar
 A spring, however, #comma-splice ~ however는 접속사가 아니어서 쉼표만으로 두 문장을 이을 수 없어요.
@@ -81,6 +89,8 @@ K 완전한 문장 두 개가 만나는 자리예요. 세미콜론으로 나누�
 @sat-rw-642 conventions.boundaries 5
 > Rainfall in the valley has not changed in fifty years. The river, ______ has shrunk by half, / because farms upstream now take more water.
 = 골짜기의 강우량은 오십 년 동안 달라지지 않았다. 그 강은 ______ 절반으로 줄었다, / 상류의 농장들이 이제 물을 더 많이 쓰기 때문이다
+> In late summer / people can now walk across it / in places where their grandparents / needed a boat.
+= 늦여름에는 / 이제 사람들이 걸어서 건널 수 있다 / 할아버지 할머니가 / 배가 필요했던 곳에서
 w rainfall=강우량; valley=골짜기; upstream=상류의; by half=절반으로
 ? !grammar
 A though; #semicolon-misuse ~ 세미콜론이 주어와 동사를 갈라놓아요.
@@ -94,6 +104,8 @@ K 여기서 "though"는 "however"라는 뜻으로 주어 "river"와 동사 "has 
 @sat-rw-643 conventions.boundaries 3
 > The team tested the new helmet in three ______ on ice, on gravel, / and on wet grass.
 = 그 팀은 새 헬멧을 세 ______에서 시험했다, 얼음 위, 자갈 위, / 그리고 젖은 풀 위
+> It performed well in the first two. / On the grass, however, / riders fell more often than they had / with the older model, / because water ran down / into the eye opening.
+= 앞의 두 곳에서는 잘 작동했다 / 하지만 풀밭에서는 / 타는 사람들이 더 자주 넘어졌다 / 예전 모델을 썼을 때보다 / 물이 흘러내렸기 때문이다 / 눈 부분의 구멍으로
 w team=팀; test=시험하다; helmet=헬멧; gravel=자갈; wet=젖은
 ? !grammar
 *A settings:
@@ -105,8 +117,12 @@ E The words before the blank make a complete sentence, and the list tells what t
 K 빈칸 앞은 완전한 문장이고, 목록은 "three settings"가 무엇인지 말해요. 콜론이 목록을 이끌어요.
 
 @sat-rw-644 conventions.boundaries 4
+> A visitor to the city library / can see the difference / between two books on the same shelf.
+= 시 도서관을 찾은 사람은 / 차이를 볼 수 있다 / 같은 선반에 있는 두 책의
 > Paper made from cotton lasts for ______ made from wood pulp / turns yellow within decades.
 = 면으로 만든 종이는 ______ 동안 간다, 목재 펄프로 만든 종이는 / 수십 년 안에 누렇게 변한다
+> The older book is often the one / that still looks new.
+= 더 오래된 책이 흔히 / 아직 새것처럼 보이는 쪽이다
 w cotton=면; last=오래가다; wood pulp=목재 펄프; decade=십 년; yellow=노란
 ? !grammar
 A centuries, paper #comma-splice ~ 쉼표만으로 완전한 문장 두 개를 이었어요.
@@ -172,6 +188,8 @@ K 두 부분이 모두 완전한 문장이에요. 쉼표 뒤에 "and"를 쓰는 
 @sat-rw-649 conventions.boundaries 4
 > Sculptor Amara Bello works mainly with salt, / a material that most artists ______ it dissolves in damp air.
 = 조각가 아마라 벨로는 주로 소금으로 작업한다, / 대부분의 예술가가 ______ 재료, 그것은 습한 공기에서 녹는다
+> Bello does not mind. / She photographs each figure / on the day she finishes it / and again every week, / until all that is left / is a wet mark on the floor.
+= 벨로는 신경 쓰지 않는다 / 그는 조각마다 사진을 찍는다 / 완성한 날에 / 그리고 매주 다시 / 남은 것이 오직 / 바닥의 젖은 자국뿐일 때까지
 w sculptor=조각가; mainly=주로; material=재료; dissolve=녹다; damp=습한
 ? !grammar
 A avoid, #comma-splice ~ 쉼표만으로 완전한 문장 두 개를 이었어요.
@@ -185,6 +203,8 @@ K "because it dissolves in damp air"는 예술가들이 소금을 피하는 까�
 @sat-rw-650 conventions.boundaries 5
 > The committee's report, released in ______ that the old tunnels be mapped / before any new ones are dug.
 = ______에 나온 위원회의 보고서는, 오래된 굴을 지도로 그리라고 / 새 굴을 파기 전에
+> Nobody knows how many tunnels there are. / Some were built to carry water, / others to hide people during wars, / and at least one was dug by a farmer / who simply wanted / to visit his brother.
+= 터널이 몇 개나 있는지 아무도 모른다 / 어떤 것은 물을 나르려고 만들었다 / 어떤 것은 전쟁 때 사람을 숨기려고 / 그리고 적어도 하나는 어떤 농부가 팠다 / 그저 원했던 / 형을 찾아가기를
 w committee=위원회; report=보고서; release=발표하다; tunnel=굴, 터널; map=지도로 그리다
 ? !grammar
 A May recommends ~ 끼어든 말을 앞 쉼표로 열었으니 동사 앞에서 쉼표로 닫아야 해요.
@@ -222,6 +242,8 @@ E The sentence before the list is complete, and the list names the "three invent
 K 목록 앞은 완전한 문장이고, 목록은 "three inventors"가 누구인지 말해요. 콜론이 목록을 이끌고, 쉼표가 들어 있는 항목은 세미콜론으로 나눠요.
 
 @sat-rw-653 conventions.boundaries 5
+> In 1911, / a visiting expert announced / that the portrait in the church at Vell / had probably been painted by a student / and not by the famous Jan Oster himself.
+= 1911년에 / 찾아온 전문가가 발표했다 / 벨에 있는 교회의 초상화는 / 아마 제자가 그렸을 것이라고 / 유명한 얀 오스테르 자신이 아니라
 > Whether the painting is a copy or an ______ no longer matters to the villagers, / who have loved it for two centuries.
 = 그 그림이 복제품인지 ______인지는 마을 사람들에게 더는 중요하지 않다, / 이백 년 동안 그것을 사랑해 온
 w painting=그림; copy=복제품; no longer=더는 ~않다; matter=중요하다; century=백 년
@@ -237,6 +259,8 @@ K "Whether the painting is a copy or an original" 전체가 동사 "matters"의 
 @sat-rw-654 conventions.boundaries 3
 > The lighthouse keeper wrote one line in his logbook every ______ for thirty-one years / he never missed a day.
 = 등대지기는 ______마다 일지에 한 줄을 썼다, 삼십일 년 동안 / 하루도 빠뜨리지 않았다
+> Most of the lines are about the weather. / A few of them mention a ship, / and one says only / that his daughter had been born.
+= 대부분은 날씨에 관한 줄이다 / 몇 줄에는 배가 나온다 / 그리고 한 줄은 오직 이렇게 말한다 / 딸이 태어났다고
 w lighthouse keeper=등대지기; logbook=일지; miss=빠뜨리다; line=줄
 ? !grammar
 A night, #comma-splice ~ 쉼표만으로 완전한 문장 두 개를 이었어요.
@@ -289,6 +313,8 @@ K 뒷부분 "By 1931, only the hotel remained"는 나중의 때로 옮겨 가는
 @sat-rw-658 conventions.boundaries 3
 > The violin maker chooses her wood by ______ she taps each board / and listens for a clear, ringing note.
 = 그 바이올린 제작자는 ______로 나무를 고른다, 판자를 하나씩 두드리고 / 맑게 울리는 음을 듣는다
+> Most of the boards that she tests / are sold to furniture makers, / and only about one in thirty / becomes part of a violin.
+= 그가 시험하는 판자는 대부분 / 가구 만드는 사람에게 팔린다 / 그리고 서른 개 가운데 하나쯤만 / 바이올린의 일부가 된다
 w violin maker=바이올린 제작자; tap=두드리다; board=판자; ringing=울리는; note=음
 ? !grammar
 *A sound:

@@ -3,6 +3,8 @@ export const RW_16 = String.raw`
 @sat-rw-680 conventions.form-structure-sense 5
 > What the early maps of the island show ______ not its true shape / but the route that sailors took around it.
 = 그 섬의 초기 지도가 보여 주는 것은 섬의 참모습이 ______ 아니라 / 선원들이 돌아간 길이다
+> A captain did not care / whether a hill was drawn / in the right place. / He cared where the rocks were, / and those maps show / every rock along the way.
+= 선장은 신경 쓰지 않았다 / 언덕이 그려져 있는지는 / 올바른 자리에 / 그는 바위가 어디 있는지에 신경 썼다 / 그리고 그 지도들은 보여 준다 / 가는 길의 모든 바위를
 w island=섬; shape=모양; route=길; sailor=선원; true=참된
 ? !grammar
 *A is
@@ -66,8 +68,12 @@ E "Last year" names a finished time in the past, so the simple past "raised" is 
 K "Last year"는 과거의 끝난 때를 말하므로 과거형 "raised"가 필요해요. 끝난 때를 말할 때는 현재완료를 쓰지 않아요.
 
 @sat-rw-685 conventions.form-structure-sense 3
+> The Linden Street Chess Club / has met in the same wooden building / for sixty years.
+= 린든 거리 체스 클럽은 / 같은 나무 건물에서 모여 왔다 / 60년 동안
 > The ______ roof was damaged in the storm, / so its members met in a school gym for a month.
 = ______ 지붕이 폭풍에 망가졌다, / 그래서 회원들은 한 달 동안 학교 체육관에서 모였다
+> Nobody missed a game.
+= 아무도 경기를 거르지 않았다
 w roof=지붕; damage=망가뜨리다; storm=폭풍; member=회원; gym=체육관
 ? !grammar
 *A club's
@@ -133,6 +139,8 @@ K 늘어놓은 항목은 형태가 같아야 해요. 앞의 두 개가 "to mix"�
 @sat-rw-690 conventions.form-structure-sense 2
 > My neighbor and her brother ______ a small garden / behind the library.
 = 내 이웃과 그의 남동생은 작은 정원을 ______ / 도서관 뒤에서
+> They grow tomatoes, mint, and yellow roses. / Anyone who helps them on Saturday / may take some vegetables home.
+= 그들은 토마토와 박하와 노란 장미를 기른다 / 토요일에 그들을 돕는 사람은 누구나 / 채소를 좀 집에 가져가도 된다
 w neighbor=이웃; brother=남자 형제; garden=정원; behind=뒤에; library=도서관
 ? !grammar
 A tends #subject-verb-distance ~ brother 하나에 맞춘 형태예요. 주어는 두 사람이에요.
@@ -170,6 +178,8 @@ E Two past events are ordered here: the droughts came first, and the city was ab
 K 과거의 두 일에 순서가 있어요. 가뭄이 먼저이고 도시가 버려진 것이 나중이에요. "Had suffered"가 더 앞선 일을 나타내요.
 
 @sat-rw-693 conventions.form-structure-sense 5
+> The *Solveig* left Bergen for Hull / in November 1902 / with sixty people on board. / Clouds covered the stars, / and a piece of iron / that someone had left near the compass / pulled its needle to the west.
+= 솔베이그호는 베르겐을 떠나 헐로 향했다 / 1902년 11월에 / 예순 명을 태우고 / 구름이 별을 가렸다 / 그리고 쇳조각 하나가 / 누군가 나침반 가까이에 둔 / 바늘을 서쪽으로 끌어당겼다
 > Neither the captain nor the passengers ______ aware / that the ship had changed course during the night.
 = 선장도 승객들도 알지 ______ / 밤사이에 배가 방향을 바꾸었다는 것을
 w captain=선장; passenger=승객; aware=알고 있는; course=방향, 항로; during=~동안
@@ -209,6 +219,8 @@ E The words between the commas do not change the subject, which is "engineer," a
 K 쉼표 사이의 말은 주어를 바꾸지 않아요. 주어는 단수 명사 "engineer"이므로 동사도 단수인 "has agreed"여야 해요.
 
 @sat-rw-696 conventions.form-structure-sense 4
+> Every January, / artists come to the town of Harsk / to cut animals and castles / out of ice from the lake. / This year's favorite was a swan / with open wings.
+= 1월마다 / 예술가들이 하르스크 마을에 온다 / 동물과 성을 깎으려고 / 호수의 얼음으로 / 올해 가장 사랑받은 것은 백조였다 / 날개를 펼친
 > Carved from a single block of ice, ______
 = 얼음 한 덩어리로 깎은, ______
 w carve=깎다, 조각하다; single=하나의; block=덩어리; ice=얼음
@@ -222,8 +234,12 @@ E Only the swan was "carved from a single block of ice." It must come right afte
 K "Carved from a single block of ice"인 것은 백조뿐이에요. 첫머리의 설명을 받도록 백조가 쉼표 바로 뒤에 와야 해요.
 
 @sat-rw-697 conventions.form-structure-sense 4
+> Mr. Adeyemi has repaired watches / in the same small room since 1981, / and visitors usually notice the noise first.
+= 아데예미 씨는 시계를 고쳐 왔다 / 1981년부터 같은 작은 방에서 / 그리고 손님들은 보통 소리를 먼저 알아챈다
 > Every one of the clocks in the repair shop ______ a different time.
 = 수리점에 있는 시계는 하나하나가 다른 시각을 ______
+> He says that he stopped trying / to make them agree years ago, / and that he looks at the sun / when he wants to know / whether to go to lunch.
+= 그는 그만두었다고 말한다 / 시계들을 맞추려는 일을 몇 해 전에 / 그리고 해를 본다고 한다 / 알고 싶을 때는 / 점심을 먹으러 갈지
 w clock=시계; repair shop=수리점; different=다른; time=시각
 ? !grammar
 *A shows
@@ -237,6 +253,8 @@ K 주어는 "every one"이고, 시계가 많아도 단수로 봐요. 그래서 �
 @sat-rw-698 conventions.form-structure-sense 5
 > The council first voted to save the old market, then to sell it, / and finally ______ it to the merchants / who had worked there all along.
 = 의회는 처음에는 옛 시장을 지키기로, 다음에는 팔기로, / 마지막에는 상인들에게 ______ 표결했다 / 줄곧 그곳에서 일해 온
+> The price was one coin. / In return, / the merchants had to repair the roof / and keep the doors open six days a week, / which they have now done / for forty-one years.
+= 값은 동전 하나였다 / 그 대신 / 상인들은 지붕을 고쳐야 했다 / 그리고 일주일에 엿새 문을 열어야 했다 / 그들은 지금까지 그렇게 해 왔다 / 41년 동안
 w council=의회; vote=표결하다; market=시장; merchant=상인; all along=줄곧
 ? !grammar
 A giving ~ 앞의 두 항목은 to로 시작하는데 이것만 형태가 달라요.
