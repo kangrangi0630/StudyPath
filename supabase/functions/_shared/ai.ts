@@ -3,6 +3,7 @@
 // 개인정보처리방침의 회사 이름도 함께 바꿔야 한다: 학생은 그 회사로 보내는 데 동의했다.
 import { anthropicProvider } from './anthropic.ts';
 import { env } from './http.ts';
+import { repairLatexIn } from './latex.ts';
 import { openaiProvider } from './openai.ts';
 
 export type Effort = 'low' | 'medium' | 'high';
@@ -77,7 +78,7 @@ export async function askJson<T>(
   const text = await provider().json({ ...input, effort: input.effort ?? 'low' });
   if (!text) return null;
   try {
-    return JSON.parse(text) as T;
+    return repairLatexIn(JSON.parse(text) as T);
   } catch {
     return null;
   }

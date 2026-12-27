@@ -14,6 +14,7 @@ module.exports = defineConfig([
       'android/*',
       'supabase/functions/*',
       'scripts/tutor-eval.ts',
+      'scripts/ai-quality/**',
     ],
   },
 ]);

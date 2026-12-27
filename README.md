@@ -242,6 +242,14 @@ select cron.schedule(
 OPENAI_API_KEY=... deno run --sloppy-imports -A --config supabase/functions/deno.json scripts/tutor-eval.ts ko
 ```
 
+손글씨 풀이 분석과 읽기 도움 옮기기 점검 (실제 API 호출, 한 건에 한 번. 글이 자연스러운지는 결과 파일을 읽어 확인):
+
+```bash
+mkdir -p /tmp/ink && swift scripts/ai-quality/render-work.swift scripts/ai-quality/work-cases.json /tmp/ink
+OPENAI_API_KEY=... deno run --sloppy-imports -A --config supabase/functions/deno.json scripts/ai-quality/run.ts work /tmp/ink /tmp/work.json
+OPENAI_API_KEY=... deno run --sloppy-imports -A --config supabase/functions/deno.json scripts/ai-quality/run.ts guide /tmp/ja.json ja sat-rw-1303,sat-rw-1249
+```
+
 ## E2E 테스트 (Maestro)
 
 ```bash
