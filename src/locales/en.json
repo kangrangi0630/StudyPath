@@ -186,6 +186,8 @@
     "start": "Start diagnostic",
     "resume": "Continue diagnostic",
     "later": "Do it later",
+    "tryFirst": "Try 5 questions first",
+    "tryFirstNote": "Takes about 5 minutes, with an explanation after each question.",
     "exit": "Save and exit",
     "noQuestions": "No questions are available yet.",
     "finishing": "Calculating your results…",
@@ -304,16 +306,16 @@
   },
   "limits": {
     "questionsTitle": "You've used today's free questions",
-    "questionsBody": "Free accounts get 20 new questions a day. Reviews are always free and unlimited, or upgrade to Premium for the full question bank.",
+    "questionsBody": "Free accounts get 20 new questions a day. Reviews are always free and unlimited, and Premium removes the daily limit on new questions.",
     "tutorTitle": "You've reached today's tutor limit",
-    "tutorBody": "The free plan includes {{limit}} tutor messages a day. Upgrade to Premium for unlimited tutoring."
+    "tutorBody": "You have used all {{limit}} of today's AI tutor messages. They come back tomorrow. Premium gives you many more each day."
   },
   "paywall": {
     "title": "Study On Premium",
     "upgrade": "Upgrade to Premium",
     "benefits": {
-      "tutor": "Unlimited AI tutor hints and explanations",
-      "questions": "Endless new questions in every skill, with no daily limit"
+      "tutor": "Many more AI tutor hints and explanations each day",
+      "questions": "New questions with no daily limit"
     },
     "freeIncludes": "Free plan: diagnostic test, 20 new questions and 10 tutor messages a day, unlimited reviews.",
     "plans": {

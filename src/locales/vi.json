@@ -186,6 +186,8 @@
     "start": "Bắt đầu chẩn đoán",
     "resume": "Làm tiếp bài chẩn đoán",
     "later": "Để sau",
+    "tryFirst": "Làm thử 5 câu trước",
+    "tryFirstNote": "Mất khoảng 5 phút, có giải thích ngay sau mỗi câu.",
     "exit": "Lưu và thoát",
     "noQuestions": "Chưa có câu hỏi nào.",
     "finishing": "Đang tính kết quả…",
@@ -304,16 +306,16 @@
   },
   "limits": {
     "questionsTitle": "Bạn đã dùng hết câu miễn phí hôm nay",
-    "questionsBody": "Tài khoản miễn phí được 20 câu mới mỗi ngày. Ôn tập luôn miễn phí và không giới hạn; nâng cấp Premium để dùng toàn bộ ngân hàng câu hỏi.",
+    "questionsBody": "Tài khoản miễn phí được 20 câu mới mỗi ngày. Ôn tập luôn miễn phí và không giới hạn; Premium bỏ giới hạn câu mới mỗi ngày.",
     "tutorTitle": "Bạn đã dùng hết lượt hỏi gia sư hôm nay",
-    "tutorBody": "Gói miễn phí có {{limit}} tin nhắn gia sư mỗi ngày. Nâng cấp Premium để hỏi không giới hạn."
+    "tutorBody": "Bạn đã dùng hết {{limit}} lượt gia sư AI hôm nay. Ngày mai bạn có thể dùng tiếp. Premium cho nhiều lượt hơn hẳn mỗi ngày."
   },
   "paywall": {
     "title": "Study On Premium",
     "upgrade": "Nâng cấp Premium",
     "benefits": {
-      "tutor": "Gợi ý và giải thích của gia sư AI không giới hạn",
-      "questions": "Câu hỏi mới không giới hạn cho mọi kỹ năng, không giới hạn mỗi ngày"
+      "tutor": "Nhiều gợi ý và giải thích của gia sư AI hơn hẳn mỗi ngày",
+      "questions": "Làm câu hỏi mới không giới hạn mỗi ngày"
     },
     "freeIncludes": "Gói miễn phí: bài kiểm tra chẩn đoán, 20 câu mới và 10 tin nhắn gia sư mỗi ngày, ôn tập không giới hạn.",
     "plans": {

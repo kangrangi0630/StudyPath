@@ -186,6 +186,8 @@
     "start": "开始诊断",
     "resume": "继续诊断",
     "later": "稍后再做",
+    "tryFirst": "先试做 5 道题",
+    "tryFirstNote": "大约 5 分钟，每做完一题就能看讲解。",
     "exit": "保存并退出",
     "noQuestions": "暂时没有可做的题目。",
     "finishing": "正在计算结果…",
@@ -304,16 +306,16 @@
   },
   "limits": {
     "questionsTitle": "今天的免费题目已用完",
-    "questionsBody": "免费账号每天可做 20 道新题。复习始终免费且不限次数；升级高级版可使用全部题库。",
+    "questionsBody": "免费账号每天可做 20 道新题。复习始终免费且不限次数；高级版做新题也没有每日上限。",
     "tutorTitle": "今天的辅导次数已用完",
-    "tutorBody": "免费版每天可向辅导老师提问 {{limit}} 次。升级高级版即可无限使用。"
+    "tutorBody": "今天的 {{limit}} 次 AI 辅导已用完，明天会恢复。高级版每天可用的次数多得多。"
   },
   "paywall": {
     "title": "Study On 高级版",
     "upgrade": "升级到高级版",
     "benefits": {
-      "tutor": "无限次 AI 辅导提示与讲解",
-      "questions": "所有技能的新题无限练习，没有每日上限"
+      "tutor": "每天可用的 AI 辅导提示与讲解比免费版多得多",
+      "questions": "做新题没有每日上限"
     },
     "freeIncludes": "免费版：诊断测试，每天 20 道新题和 10 次辅导，复习不限次数。",
     "plans": {

@@ -10,6 +10,7 @@ import { colors, shadow } from '@/components/theme';
 import { NotAffiliatedNotice } from '@/components/NotAffiliatedNotice';
 import { DIAGNOSTIC_ITEMS_PER_SECTION } from '@/domain/adaptive';
 import { useOpenDiagnostic } from '@/features/diagnostic/api';
+import { TRY_FIRST } from '@/features/plan/start';
 import { useExam } from '@/features/study/api';
 
 /** 진단 안내: 시작(또는 이어 풀기) / 나중에 하기 */
@@ -79,6 +80,19 @@ export default function DiagnosticIntroScreen() {
             onPress={() => router.push('/diagnostic/run')}
             loading={open.isLoading}
           />
+          {resuming ? null : (
+            <>
+              <Button
+                variant="secondary"
+                size="lg"
+                label={t('diagnostic.tryFirst')}
+                onPress={() => router.push(TRY_FIRST)}
+              />
+              <Text className="text-center text-sm text-neutral-500 dark:text-neutral-400">
+                {t('diagnostic.tryFirstNote')}
+              </Text>
+            </>
+          )}
           <Button
             variant="link"
             label={t('diagnostic.later')}

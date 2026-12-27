@@ -32,3 +32,9 @@ export function nextTask(today: TodaySet): { task: TodayTask; count: number } | 
   if (today.vocabCards > 0) return { task: 'vocab', count: today.vocabCards };
   return null;
 }
+
+/** 25분 진단이 부담스러운 학생이 먼저 풀어 볼 짧은 세트. 답을 낼 때마다 해설이 나온다 */
+export const TRY_FIRST: Href = {
+  pathname: '/practice/session',
+  params: { kind: 'today', count: '5' },
+};

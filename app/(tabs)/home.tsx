@@ -20,7 +20,7 @@ import { OutboxCard } from '@/features/offline/OutboxCard';
 import { useMockHistory } from '@/features/mock/api';
 import { useMockPool } from '@/features/mock/pool';
 import { useStudyPlan } from '@/features/plan/api';
-import { todayHref } from '@/features/plan/start';
+import { todayHref, TRY_FIRST } from '@/features/plan/start';
 import { useProfile } from '@/features/profile/api';
 import {
   practisedOn,
@@ -828,6 +828,15 @@ function DiagnosticCard() {
             {open.data ? t('diagnostic.resume') : t('diagnostic.start')}
           </Text>
         </PressScale>
+        {open.data ? null : (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push(TRY_FIRST)}
+            className="min-h-touch items-center justify-center pt-1 active:opacity-70"
+          >
+            <Text className="text-base font-semibold text-white">{t('diagnostic.tryFirst')}</Text>
+          </Pressable>
+        )}
       </View>
     </View>
   );
