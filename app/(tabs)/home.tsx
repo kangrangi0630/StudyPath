@@ -406,11 +406,17 @@ function ScoreEvidence() {
             t('home.changeUnclearNote', { margin: change.margin }),
             colors.muted,
           ]
-        : [
-            t(change.status === 'up' ? 'home.changeUp' : 'home.changeDown', { points }),
-            t('home.changeNote', { baseline: change.baseline, margin: change.margin }),
-            change.status === 'up' ? colors.success : colors.warning,
-          ];
+        : change.status === 'likely-up' || change.status === 'likely-down'
+          ? [
+              t(change.status === 'likely-up' ? 'home.changeLikelyUp' : 'home.changeLikelyDown'),
+              t('home.changeLikelyNote'),
+              colors.brand,
+            ]
+          : [
+              t(change.status === 'up' ? 'home.changeUp' : 'home.changeDown', { points }),
+              t('home.changeNote', { baseline: change.baseline, margin: change.margin }),
+              change.status === 'up' ? colors.success : colors.warning,
+            ];
   return (
     <View className={`${card} gap-3 p-5`}>
       <EvidenceRow icon="chart" tint={tint} title={title} note={note} />

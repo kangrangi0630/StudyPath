@@ -89,18 +89,31 @@ describe('scoreChange: 정말 올랐는가', () => {
     });
   });
 
-  it('오차보다 큰 변화만 올랐다·내렸다고 한다', () => {
+  it('오차보다 크면 그런 것 같다고만 하고, 2주 뒤에도 그대로여야 올랐다·내렸다고 한다', () => {
     const start = answers('2026-12-01', 10, 0.5);
-    const later = (rate: number) =>
-      scoreChange([...start, ...answers('2027-02-01', 20, rate)], sections, '2027-02-01');
-    expect(later(0.9)).toMatchObject({ status: 'up' });
-    expect(later(0.2)).toMatchObject({ status: 'down' });
-    const small = later(0.55)!;
+    const later = (rate: number, today: string) =>
+      scoreChange([...start, ...answers('2027-02-01', 20, rate)], sections, today);
+    expect(later(0.9, '2027-02-01')).toMatchObject({ status: 'likely-up' });
+    expect(later(0.9, '2027-02-14')).toMatchObject({ status: 'likely-up' });
+    expect(later(0.9, '2027-02-15')).toMatchObject({ status: 'up' });
+    expect(later(0.2, '2027-02-01')).toMatchObject({ status: 'likely-down' });
+    expect(later(0.2, '2027-02-15')).toMatchObject({ status: 'down' });
+    const small = later(0.55, '2027-02-15')!;
     expect(small.status).toBe('unclear');
     if (small.status !== 'measuring') {
       expect(small.change).toBeGreaterThan(0);
       expect(small.change).toBeLessThanOrEqual(small.margin);
     }
+  });
+
+  it('2주 전에 반대쪽이었으면 확실하다고 하지 않는다', () => {
+    const flip = [
+      ...answers('2026-12-01', 10, 0.5),
+      ...answers('2027-01-20', 20, 0.1),
+      ...answers('2027-02-10', 20, 1),
+    ];
+    expect(scoreChange(flip, sections, '2027-02-05')).toMatchObject({ status: 'down' });
+    expect(scoreChange(flip, sections, '2027-02-12')).toMatchObject({ status: 'likely-up' });
   });
 
   it('첫 4주 동안 오른 것은 기준에 들어가고 변화로 세지 않는다', () => {

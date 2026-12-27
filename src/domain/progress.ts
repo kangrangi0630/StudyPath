@@ -80,26 +80,31 @@ export const BASELINE_DAYS = 28;
 
 /**
  * 화면의 점수 범위는 80% 구간(1.28)이다. 그 폭으로 견주면 실력이 그대로인 학생도 셋에 하나꼴로
- * 언젠가 '올랐다'는 말을 듣는다. 95% 구간(1.96)으로 넓혀 확실할 때만 말한다.
+ * 언젠가 '올랐다'는 말을 듣는다. 매주 다시 견주므로 95% 구간(1.96) 한 번으로도 24주 동안 10~19%가 그랬다.
+ * 그래서 95%를 넘으면 '그런 것 같다'까지만 말하고, 98%(2.33)를 2주 간격으로 두 번 넘어야 '올랐다'고 한다.
+ * 비교한 값은 README '가상 학생 시뮬레이션'에 있다 (2026-12-27).
  */
-const SURE = 1.96 / 1.28;
+const LIKELY = 1.96 / 1.28;
+const SURE = 2.33 / 1.28;
+/** 이만큼 전에도 같은 방향으로 확실했어야 한다 */
+export const CONFIRM_DAYS = 14;
 
 export type ScoreChange =
   /** 아직 비교할 기준이 없다 */
   | { status: 'measuring'; daysLeft: number }
-  /** baseline: 첫 4주까지의 추정, margin: 두 추정의 오차를 합친 폭 */
+  /**
+   * baseline: 첫 4주까지의 추정, margin: 두 추정의 오차를 합친 폭 (95%).
+   * likely-up·likely-down: 오차보다 크지만 아직 우연일 수 있다
+   */
   | {
-      status: 'up' | 'down' | 'unclear';
+      status: 'up' | 'down' | 'likely-up' | 'likely-down' | 'unclear';
       since: IsoDate;
       baseline: number;
       change: number;
       margin: number;
     };
 
-/**
- * 예상 점수가 정말 달라졌는가. 첫 4주의 추정을 기준으로 삼고,
- * 차이가 두 추정의 오차를 합친 폭보다 클 때만 올랐다(내렸다)고 말한다.
- */
+/** 예상 점수가 정말 달라졌는가. 첫 4주의 추정을 기준으로 삼아 지금과 견준다 */
 export function scoreChange(
   responses: readonly DatedResponse[],
   sections: Sections,
@@ -111,15 +116,28 @@ export function scoreChange(
   const since = addDays(sorted[0].date, BASELINE_DAYS);
   const daysLeft = daysBetween(today, since);
   if (daysLeft >= 0) return { status: 'measuring', daysLeft: daysLeft + 1 };
-  const base = currentEstimate(
-    sorted.filter((r) => r.date <= since),
-    sections,
-    rule,
-  )!.total;
-  const now = currentEstimate(sorted, sections, rule)!.total;
+
+  const at = (date: IsoDate) =>
+    currentEstimate(
+      sorted.filter((r) => r.date <= date),
+      sections,
+      rule,
+    )!.total;
   const half = (s: { low: number; high: number }) => (s.high - s.low) / 2;
-  const margin = Math.round(SURE * Math.hypot(half(base), half(now)));
-  const change = now.estimate - base.estimate;
-  const status = Math.abs(change) <= margin ? 'unclear' : change > 0 ? 'up' : 'down';
-  return { status, since, baseline: base.estimate, change, margin };
+  const base = at(since);
+  const compare = (date: IsoDate) => {
+    const now = at(date);
+    return { change: now.estimate - base.estimate, error: Math.hypot(half(base), half(now)) };
+  };
+  const { change, error } = compare(today);
+  const margin = Math.round(LIKELY * error);
+  const result = { since, baseline: base.estimate, change, margin };
+  if (Math.abs(change) <= margin) return { status: 'unclear', ...result };
+
+  const direction = change > 0 ? 'up' : 'down';
+  const earlier = addDays(today, -CONFIRM_DAYS);
+  const sure = (c: { change: number; error: number }) =>
+    Math.sign(c.change) === Math.sign(change) && Math.abs(c.change) > SURE * c.error;
+  const confirmed = sure({ change, error }) && earlier > since && sure(compare(earlier));
+  return { status: confirmed ? direction : `likely-${direction}`, ...result };
 }

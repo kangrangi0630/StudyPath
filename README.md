@@ -250,6 +250,22 @@ OPENAI_API_KEY=... deno run --sloppy-imports -A --config supabase/functions/deno
 OPENAI_API_KEY=... deno run --sloppy-imports -A --config supabase/functions/deno.json scripts/ai-quality/run.ts guide /tmp/ja.json ja sat-rw-1303,sat-rw-1249
 ```
 
+## 가상 학생 시뮬레이션
+
+`scripts/sim/threeStudents.ts`는 앱의 `src/domain` 규칙을 그대로 써서 미국·일본·한국 학생의 24주를 흉내 냅니다.
+전체 표: `SIM_TABLE=1 npx jest scripts/sim/threeStudents`. **학습 속도와 예제의 효과는 가정값이라 실제 점수가
+오른다는 증거가 아닙니다.** 규칙끼리 견주는 데만 씁니다. 2026-12-27에 이렇게 정했습니다.
+
+- **문제 고르기는 이미 한계에 가깝다**: 앱이 학생의 진짜 실력을 안다고 쳐도 1~4점만 더 오릅니다. 세션 안에서 난이도를
+  더 자주 바꾸는 규칙도 효과가 없어 넣지 않았습니다.
+- **예제 먼저** (`teach.ts`): 약한 스킬(숙련도 0.45 미만)의 첫 문제 앞과 두 문제를 이어서 틀린 뒤에 풀이가 있는 예제를
+  보여 줍니다. 예제 하나가 새 문제 1개만큼 가르치면 2~5점, 2개만큼이면 4~11점 더 오르고, 전혀 못 가르치면 1점쯤 덜 오릅니다.
+- **밀린 복습** (`reviewLoad.ts`): 이미 익힌 문제와 아직 너무 어려운 문제를 뺍니다. 24주 뒤 밀린 문제가
+  일본 471 → 116, 한국 389 → 114, 미국 369 → 158개가 되고 오른 점수는 같거나 조금 높습니다.
+- **'올랐어요'** (`progress.ts`): 날마다 확인하는 학생 기준으로, 실력이 그대로인데 한 번이라도 '올랐다'고 들은 비율이
+  10~20% → 0~8%입니다. 대신 실력이 는 학생이 24주 안에 확실하다는 말을 듣는 비율도 47~90% → 13~60%로 줄어,
+  그 전에는 '오르고 있는 것 같아요'라고 알려 줍니다.
+
 ## E2E 테스트 (Maestro)
 
 ```bash
