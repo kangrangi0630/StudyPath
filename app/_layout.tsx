@@ -13,6 +13,7 @@ import { startAuthListener, useAuthStore } from '@/features/auth/store';
 import { useOutboxSync } from '@/features/offline/useOutboxSync';
 import { acceptedLegal, useProfile } from '@/features/profile/api';
 import { configurePurchases } from '@/features/subscription/purchases';
+import { UpdateGate } from '@/features/update/UpdateGate';
 import { identify } from '@/lib/analytics';
 import { watchGlobalErrors } from '@/lib/errorReport';
 import { setMonitoringUser, wrapRoot } from '@/lib/monitoring';
@@ -97,7 +98,11 @@ function RootLayout() {
     <SafeAreaProvider>
       <QueryClientProvider client={queryClient}>
         <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-          {restored ? <RootStack /> : null}
+          {restored ? (
+            <UpdateGate>
+              <RootStack />
+            </UpdateGate>
+          ) : null}
         </ThemeProvider>
       </QueryClientProvider>
     </SafeAreaProvider>

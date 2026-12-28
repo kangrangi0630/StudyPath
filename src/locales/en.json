@@ -61,6 +61,11 @@
     "title": "Something went wrong on this screen",
     "body": "The answers you submitted are saved. If trying again does not help, close the app and open it again."
   },
+  "update": {
+    "title": "Please update Study On",
+    "body": "This version has a problem we have fixed. Update the app to keep studying. Your study records are safe.",
+    "open": "Open the store"
+  },
   "auth": {
     "title": "Welcome to Study On",
     "subtitle": "Sign in to save your progress across devices.",
@@ -914,6 +919,10 @@
     "answeredCount": "{{count}} answered"
   },
   "reminder": {
+    "askTitle": "Remind you again tomorrow at {{time}}?",
+    "askBody": "You studied today. We skip the reminder on days you have already studied.",
+    "askYes": "Remind me",
+    "askNo": "Not now",
     "title": "Study reminders",
     "time": "Remind me at",
     "body": "A gentle nudge at your chosen time. It skips days you have already studied and warns you before a streak breaks.",

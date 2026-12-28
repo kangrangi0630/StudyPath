@@ -305,7 +305,24 @@ EAS 환경 변수(대시보드 › Environment variables)에 `.env.example`의 `
 Sentry 소스맵 업로드가 필요하면 `@sentry/react-native` 설정 플러그인과 `SENTRY_AUTH_TOKEN`을 추가합니다
 (지금은 플러그인 없이 오류 수집만 합니다).
 
+### 출시한 뒤 운영
+
+Supabase SQL 편집기에서 실행합니다.
+
+```sql
+select * from public.open_reports();        -- 처리할 문제 신고 (여러 학생이 신고한 것부터)
+update public.content_reports set status = 'resolved' where id = any ('{1,2}');  -- report_ids에 나온 번호
+select * from public.business_metrics();    -- 가입, 재방문, AI 비용
+-- 큰 문제가 있는 옛 버전을 막고 업데이트를 안내하기 (1.0.1보다 낮은 iOS 앱)
+update public.app_releases set min_version = '1.0.1', store_url = 'https://apps.apple.com/...' where platform = 'ios';
+```
+
+`min_version`을 올리기 전에 새 버전이 스토어에 실제로 올라와 있는지 확인합니다. 아니면 학생이 앱을 못 씁니다.
+스토어에 적을 글과 심사 답변 초안은 `docs/store/listing.md`에 있습니다.
+
 ### 스토어 제출 체크리스트
+
+- [ ] Supabase 유료 요금제: 무료 요금제에는 자동 백업이 없고, 오래 쓰지 않으면 프로젝트가 멈춤
 
 - [ ] Apple Developer Program(유료) 가입, `app.json`의 `bundleIdentifier`/`package` 확정, Apple 로그인 사용 설정
 - [ ] App Store Connect / Google Play Console 앱 생성, 구독 상품 3종(월간·3개월·연간)과 국가별 가격

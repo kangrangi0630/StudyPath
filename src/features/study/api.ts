@@ -34,11 +34,13 @@ export function useQuestionPool(selected?: ExamDef) {
     queryKey: ['questions', exam.id, userId],
     enabled: Boolean(userId),
     staleTime: 30 * 60_000,
-    queryFn: () => fetchQuestionPool(exam, 'all'),
+    queryFn: ({ client, queryKey }) =>
+      fetchQuestionPool(exam, 'all', client.getQueryData<Question[]>(queryKey)),
   });
 }
 
 export type AttemptRow = {
+  id?: number;
   question_id: string;
   is_correct: boolean;
   attempt_number: number;
@@ -48,23 +50,28 @@ export type AttemptRow = {
   created_at: string;
 };
 
-/** 최근 학습 기록 (오래된 순) */
+/**
+ * 학습 기록 전체 (오래된 순). 한번 남은 기록은 바뀌지 않으므로 기기에 있는 것 뒤의 새 기록만 받는다.
+ */
 export function useAttempts() {
   const userId = useAuthStore((s) => s.session?.user.id);
   return useQuery({
     queryKey: ['attempts', userId],
     enabled: Boolean(userId),
-    queryFn: async (): Promise<AttemptRow[]> => {
+    queryFn: async ({ client, queryKey }): Promise<AttemptRow[]> => {
+      const known = client.getQueryData<AttemptRow[]>(queryKey) ?? [];
+      const last = known.at(-1)?.id ?? 0;
       const rows = await fetchAllRows<AttemptRow>((from, to) =>
         supabase
           .from('attempts')
           .select(
-            'question_id, is_correct, attempt_number, hint_level_used, context, time_spent_ms, created_at',
+            'id, question_id, is_correct, attempt_number, hint_level_used, context, time_spent_ms, created_at',
           )
-          .order('id', { ascending: false })
+          .gt('id', last)
+          .order('id')
           .range(from, to),
       );
-      return rows.reverse();
+      return last ? [...known, ...rows] : rows;
     },
   });
 }

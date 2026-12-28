@@ -61,6 +61,11 @@
     "title": "Đã có lỗi khi mở màn hình này",
     "body": "Các câu trả lời bạn đã nộp vẫn được lưu. Nếu thử lại không được, hãy đóng rồi mở lại ứng dụng."
   },
+  "update": {
+    "title": "Hãy cập nhật ứng dụng",
+    "body": "Phiên bản này có lỗi và đã được sửa trong bản mới. Hãy cập nhật để học tiếp. Dữ liệu học của bạn vẫn còn nguyên.",
+    "open": "Mở cửa hàng"
+  },
   "auth": {
     "title": "Chào mừng đến với Study On",
     "subtitle": "Đăng nhập để lưu tiến độ học trên mọi thiết bị.",
@@ -914,6 +919,10 @@
     "answeredCount": "{{count}} câu"
   },
   "reminder": {
+    "askTitle": "Nhắc bạn vào {{time}} ngày mai nhé?",
+    "askBody": "Hôm nay bạn đã học rồi. Ngày nào đã học thì ứng dụng sẽ không nhắc.",
+    "askYes": "Nhắc tôi",
+    "askNo": "Để sau",
     "title": "Nhắc học",
     "time": "Giờ nhắc",
     "body": "Nhắc nhẹ vào giờ bạn chọn. Bỏ qua những ngày bạn đã học và báo trước khi chuỗi ngày học sắp bị đứt.",

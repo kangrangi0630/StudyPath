@@ -6,11 +6,14 @@ import type { QuestionContent } from '@/components/QuestionView';
 import type { DiagnosticItem, DiagnosticResponse } from '@/domain/adaptive';
 import type { DiagnosticResult } from '@/domain/scoring';
 import { useAuthStore } from '@/features/auth/store';
+import { syncRows } from '@/lib/incremental';
 import { fetchAllRows } from '@/lib/paging';
 import { supabase } from '@/lib/supabase';
 
 export type DiagnosticQuestion = DiagnosticItem &
   QuestionContent & {
+    /** 서버에서 마지막으로 바뀐 시각 (바뀐 문항만 받을 때 쓴다) */
+    updatedAt?: string;
     generated?: boolean;
     /** 서버가 만든 모의고사 회차의 문항 */
     mockOnly?: boolean;
@@ -27,48 +30,82 @@ type QuestionRow = {
   answer_format: 'choice' | 'numeric';
   choices: { id: string; text: string }[] | null;
   source: 'original' | 'generated' | 'twin' | 'pool' | 'mock';
+  updated_at: string;
 };
 
-/** 시험의 공개 문항 (정답 없이). 스킬의 영역·도메인은 콘텐츠 정의에서 붙인다 */
+/**
+ * 시험의 공개 문항 (정답 없이). 스킬의 영역·도메인은 콘텐츠 정의에서 붙인다.
+ * 기기에 있는 목록(cached)을 주면 그 뒤에 바뀐 문항만 받는다.
+ */
 export async function fetchQuestionPool(
   exam: ExamDef,
   kind: 'original' | 'mock' | 'all' = 'original',
+  cached?: readonly DiagnosticQuestion[],
 ): Promise<DiagnosticQuestion[]> {
   const skills = new Map(listSkills(exam).map((path) => [path.skill.id, path]));
-  const rows = await fetchAllRows<QuestionRow>((from, to) => {
-    const query = supabase
-      .from('questions')
-      .select('id, skill_id, difficulty, passage, stem, answer_format, choices, source')
-      .in('skill_id', [...skills.keys()]);
-    // 진단은 사람이 만든 원본 문제로만, 모의고사는 서버 회차의 문항까지
-    const filtered =
-      kind === 'all'
-        ? query
-        : query.in('source', kind === 'mock' ? ['original', 'mock'] : ['original']);
-    return filtered.order('id').range(from, to);
+  // 진단은 사람이 만든 원본 문제로만, 모의고사는 서버 회차의 문항까지
+  const sources =
+    kind === 'all'
+      ? ['original', 'generated', 'twin', 'pool', 'mock']
+      : kind === 'mock'
+        ? ['original', 'mock']
+        : ['original'];
+  const skillIds = [...skills.keys()];
+  const load = async (since?: string) => {
+    const rows = await fetchAllRows<QuestionRow>((from, to) => {
+      const query = supabase
+        .from('questions')
+        .select(COLUMNS)
+        .in('skill_id', skillIds)
+        .in('source', sources);
+      return (since ? query.gt('updated_at', since) : query).order('id').range(from, to);
+    });
+    return rows.flatMap((row) => {
+      const path = skills.get(row.skill_id);
+      return path ? [toQuestion(row, path)] : [];
+    });
+  };
+  return syncRows(cached, {
+    version: async () => {
+      const { data, count, error } = await supabase
+        .from('questions')
+        .select('updated_at', { count: 'exact' })
+        .in('skill_id', skillIds)
+        .in('source', sources)
+        .order('updated_at', { ascending: false })
+        .limit(1);
+      if (error) throw error;
+      return { count, latest: (data as { updated_at: string }[])[0]?.updated_at ?? null };
+    },
+    changed: load,
+    all: () => load(),
   });
-  return rows.flatMap((row) => {
-    const path = skills.get(row.skill_id);
-    if (!path) return [];
-    return [
-      {
-        id: row.id,
-        sectionId: path.sectionId,
-        domainId: path.domainId,
-        skillId: row.skill_id,
-        difficulty: row.difficulty as Difficulty,
-        passage: row.passage,
-        stem: row.stem,
-        answerFormat: row.answer_format,
-        choiceCount: row.choices?.length,
-        choices: row.choices,
-        // 공용 독해 풀(pool)과 서버 회차(mock)도 AI가 만든 문제라 같은 표시를 단다
-        generated: ['generated', 'pool', 'mock'].includes(row.source),
-        mockOnly: row.source === 'mock',
-        twin: row.source === 'twin',
-      },
-    ];
-  });
+}
+
+const COLUMNS =
+  'id, skill_id, difficulty, passage, stem, answer_format, choices, source, updated_at';
+
+function toQuestion(
+  row: QuestionRow,
+  path: { sectionId: string; domainId: string },
+): DiagnosticQuestion {
+  return {
+    id: row.id,
+    updatedAt: row.updated_at,
+    sectionId: path.sectionId,
+    domainId: path.domainId,
+    skillId: row.skill_id,
+    difficulty: row.difficulty as Difficulty,
+    passage: row.passage,
+    stem: row.stem,
+    answerFormat: row.answer_format,
+    choiceCount: row.choices?.length,
+    choices: row.choices,
+    // 공용 독해 풀(pool)과 서버 회차(mock)도 AI가 만든 문제라 같은 표시를 단다
+    generated: ['generated', 'pool', 'mock'].includes(row.source),
+    mockOnly: row.source === 'mock',
+    twin: row.source === 'twin',
+  };
 }
 
 /** 진단 시작. 열린 세션이 있으면 그 세션 (이어 풀기) */

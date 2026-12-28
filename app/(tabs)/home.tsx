@@ -15,7 +15,7 @@ import { MIN_RETRIED } from '@/domain/recovery';
 import { useCoachBrief } from '@/features/ai/api';
 import { useLatestDiagnostic, useOpenDiagnostic } from '@/features/diagnostic/api';
 import { useWeeklyReport } from '@/features/engagement/api';
-import { NewBadgeCard } from '@/features/engagement/components';
+import { NewBadgeCard, ReminderNudge } from '@/features/engagement/components';
 import { OutboxCard } from '@/features/offline/OutboxCard';
 import { useMockHistory } from '@/features/mock/api';
 import { useMockPool } from '@/features/mock/pool';
@@ -87,6 +87,7 @@ export default function HomeScreen() {
         <OutboxCard />
         <Appear index={0}>{latest.data === null ? <DiagnosticCard /> : <TodayCard />}</Appear>
         <NewBadgeCard />
+        <ReminderNudge />
         <Appear index={1}>
           <View className="gap-3">
             <Metrics />

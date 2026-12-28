@@ -14,9 +14,12 @@ type PerUser = {
 type EngagementState = {
   users: Record<string, PerUser>;
   reminder: ReminderSettings;
+  /** 홈에서 알림을 켤지 물어봤는가 (한 번만 묻는다) */
+  reminderAsked: boolean;
   clearLegacySaved: (userId: string) => void;
   markBadgesSeen: (userId: string, ids: readonly BadgeId[]) => void;
   setReminder: (reminder: ReminderSettings) => void;
+  markReminderAsked: () => void;
 };
 
 const EMPTY: PerUser = { saved: [], seenBadges: null };
@@ -27,6 +30,7 @@ export const useEngagementStore = create<EngagementState>()(
     (set, get) => ({
       users: {},
       reminder: { enabled: false, hour: 20, minute: 0 },
+      reminderAsked: false,
       clearLegacySaved: (userId) => {
         const user = get().users[userId];
         if (!user || user.saved.length === 0) return;
@@ -38,12 +42,17 @@ export const useEngagementStore = create<EngagementState>()(
         set({ users: { ...get().users, [userId]: { ...user, seenBadges } } });
       },
       setReminder: (reminder) => set({ reminder }),
+      markReminderAsked: () => set({ reminderAsked: true }),
     }),
     {
       name: 'studypath-engagement',
       version: 1,
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: (s) => ({ users: s.users, reminder: s.reminder }),
+      partialize: (s) => ({
+        users: s.users,
+        reminder: s.reminder,
+        reminderAsked: s.reminderAsked,
+      }),
     },
   ),
 );

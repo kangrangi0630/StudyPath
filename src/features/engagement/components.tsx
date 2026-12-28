@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Linking, Switch, Text, View } from 'react-native';
+import { Alert, Linking, Platform, Switch, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
@@ -11,6 +11,7 @@ import { Confetti, GrowBar, PopIn, PressScale } from '@/components/motion';
 import { colors, shadow } from '@/components/theme';
 import type { Badge, BadgeId, Level } from '@/domain/achievements';
 import type { WeeklyReport } from '@/domain/weekly';
+import { useStreak } from '@/features/study/api';
 
 import { useAchievements, useNewBadges, useWeeklyReport } from './api';
 import { ensureReminderPermission } from './reminders';
@@ -360,7 +361,8 @@ export function MiniStat({
 
 const HOURS = [7, 12, 17, 19, 20, 21, 22];
 
-export function ReminderCard() {
+/** 알림을 켜고 끈다. 기기에서 알림을 막아 두었으면 설정을 여는 길을 알려 준다 */
+function useReminderToggle() {
   const { t } = useTranslation();
   const reminder = useEngagementStore((s) => s.reminder);
   const setReminder = useEngagementStore((s) => s.setReminder);
@@ -386,9 +388,55 @@ export function ReminderCard() {
       setBusy(false);
     }
   };
+  return { reminder, setReminder, busy, toggle };
+}
 
-  const hourLabel = (h: number) =>
-    new Intl.DateTimeFormat(undefined, { hour: 'numeric' }).format(new Date(2026, 0, 1, h));
+const hourLabel = (h: number) =>
+  new Intl.DateTimeFormat(undefined, { hour: 'numeric' }).format(new Date(2026, 0, 1, h));
+
+/**
+ * 오늘 공부한 학생에게 한 번만 묻는다: 내일도 알려 줄까요? 알림 설정은 프로필 안에 있어 찾기 어렵다.
+ * 켜거나 닫으면 다시 나오지 않는다.
+ */
+export function ReminderNudge() {
+  const { t } = useTranslation();
+  const streak = useStreak();
+  const asked = useEngagementStore((s) => s.reminderAsked);
+  const markAsked = useEngagementStore((s) => s.markReminderAsked);
+  const { reminder, busy, toggle } = useReminderToggle();
+  if (Platform.OS === 'web' || asked || reminder.enabled || !streak.data?.activeToday) return null;
+  return (
+    <View style={shadow} className="gap-4 rounded-3xl bg-white p-5 dark:bg-neutral-900">
+      <View className="flex-row items-center gap-3">
+        <Icon name="bell" size={22} color={colors.brand} />
+        <View className="flex-1 gap-0.5">
+          <Text className="text-base font-bold text-ink dark:text-white">
+            {t('reminder.askTitle', { time: hourLabel(reminder.hour) })}
+          </Text>
+          <Text className="text-sm leading-5 text-neutral-500 dark:text-neutral-400">
+            {t('reminder.askBody')}
+          </Text>
+        </View>
+      </View>
+      <View className="flex-row gap-2">
+        <View className="flex-1">
+          <Button
+            label={t('reminder.askYes')}
+            loading={busy}
+            onPress={() => void toggle(true).then(markAsked)}
+          />
+        </View>
+        <View className="flex-1">
+          <Button variant="ghost" label={t('reminder.askNo')} onPress={markAsked} />
+        </View>
+      </View>
+    </View>
+  );
+}
+
+export function ReminderCard() {
+  const { t } = useTranslation();
+  const { reminder, setReminder, busy, toggle } = useReminderToggle();
 
   return (
     <Card
