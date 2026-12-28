@@ -8,7 +8,6 @@ import { HintPanel } from '@/features/practice/HintSteps';
 import { useLocalizedExplanation } from '@/features/study/explanation';
 import { hintLevelSeen } from '@/features/tutor/hintUse';
 import { defineWord } from '@/features/vocab/api';
-import { AI_ENABLED } from '@/lib/features';
 
 const mockInvoke = jest.fn();
 const mockExplanation = { correct_answer: 'A', explanation: 'Because.', translated: null };
@@ -19,6 +18,7 @@ jest.mock('react-i18next', () => ({
   }),
 }));
 jest.mock('expo-sqlite', () => ({}));
+jest.mock('@/lib/features', () => ({ AI_ENABLED: false }));
 jest.mock('@/features/auth/store', () => ({
   useAuthStore: (pick: (s: unknown) => unknown) => pick({ session: { user: { id: 'u1' } } }),
 }));
@@ -50,8 +50,6 @@ function wrapper({ children }: { children: ReactNode }) {
 }
 
 describe('AI 스위치가 꺼져 있을 때', () => {
-  it('기본값은 꺼짐이다', () => expect(AI_ENABLED).toBe(false));
-
   it('저장된 번역이 없으면 기다리지 않고 영어 해설로 끝낸다', async () => {
     const { result } = await renderHook(() => useLocalizedExplanation('q1', 'ja', true), {
       wrapper,

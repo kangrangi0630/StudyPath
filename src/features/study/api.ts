@@ -1,6 +1,6 @@
 import { examById } from '@exam-content/index';
 import type { ExamDef, MockForm } from '@exam-content/types';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { queryOptions, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
 import { localDate } from '@/domain/dates';
@@ -26,17 +26,19 @@ export function useExam(): ExamDef {
 export type Question = DiagnosticQuestion;
 export type AttemptContext = 'practice' | 'review';
 
-export function useQuestionPool(selected?: ExamDef) {
-  const current = useExam();
-  const exam = selected ?? current;
-  const userId = useAuthStore((s) => s.session?.user.id);
-  return useQuery({
+export const questionPoolQuery = (exam: ExamDef, userId: string | undefined) =>
+  queryOptions({
     queryKey: ['questions', exam.id, userId],
     enabled: Boolean(userId),
     staleTime: 30 * 60_000,
     queryFn: ({ client, queryKey }) =>
-      fetchQuestionPool(exam, 'all', client.getQueryData<Question[]>(queryKey)),
+      fetchQuestionPool(exam, client.getQueryData<Question[]>(queryKey)),
   });
+
+export function useQuestionPool(selected?: ExamDef) {
+  const current = useExam();
+  const userId = useAuthStore((s) => s.session?.user.id);
+  return useQuery(questionPoolQuery(selected ?? current, userId));
 }
 
 export type AttemptRow = {

@@ -27,12 +27,12 @@ import {
   AlreadyAnsweredError,
   completeDiagnostic,
   type DiagnosticQuestion,
-  fetchQuestionPool,
   fetchSessionResponses,
+  isOriginal,
   startDiagnostic,
   submitDiagnosticAnswer,
 } from '@/features/diagnostic/api';
-import { useExam, useInvalidateStudy } from '@/features/study/api';
+import { questionPoolQuery, useExam, useInvalidateStudy } from '@/features/study/api';
 import { track } from '@/lib/analytics';
 import { examName } from '@/lib/examNames';
 
@@ -64,11 +64,12 @@ export default function DiagnosticRunScreen() {
     staleTime: Infinity,
     gcTime: 0,
     retry: 1,
-    queryFn: async () => {
-      const [pool, sessionId] = await Promise.all([
-        fetchQuestionPool(exam),
+    queryFn: async ({ client }) => {
+      const [all, sessionId] = await Promise.all([
+        client.fetchQuery(questionPoolQuery(exam, userId)),
         startDiagnostic(exam.id),
       ]);
+      const pool = all.filter(isOriginal);
       const responses = await fetchSessionResponses(sessionId, pool);
       // 모의고사에 쓸 문제는 진단에 내지 않는다
       const reserved = lockedIds(formStatuses(usableForms(MOCK_FORMS[exam.id] ?? [], pool), []));

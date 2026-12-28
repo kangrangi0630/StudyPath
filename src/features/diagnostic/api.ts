@@ -33,31 +33,22 @@ type QuestionRow = {
   updated_at: string;
 };
 
+/** 진단에는 사람이 만든 원본 문제만 낸다 */
+export const isOriginal = (q: DiagnosticQuestion) => !q.generated && !q.twin;
+
 /**
  * 시험의 공개 문항 (정답 없이). 스킬의 영역·도메인은 콘텐츠 정의에서 붙인다.
  * 기기에 있는 목록(cached)을 주면 그 뒤에 바뀐 문항만 받는다.
  */
 export async function fetchQuestionPool(
   exam: ExamDef,
-  kind: 'original' | 'mock' | 'all' = 'original',
   cached?: readonly DiagnosticQuestion[],
 ): Promise<DiagnosticQuestion[]> {
   const skills = new Map(listSkills(exam).map((path) => [path.skill.id, path]));
-  // 진단은 사람이 만든 원본 문제로만, 모의고사는 서버 회차의 문항까지
-  const sources =
-    kind === 'all'
-      ? ['original', 'generated', 'twin', 'pool', 'mock']
-      : kind === 'mock'
-        ? ['original', 'mock']
-        : ['original'];
   const skillIds = [...skills.keys()];
   const load = async (since?: string) => {
     const rows = await fetchAllRows<QuestionRow>((from, to) => {
-      const query = supabase
-        .from('questions')
-        .select(COLUMNS)
-        .in('skill_id', skillIds)
-        .in('source', sources);
+      const query = supabase.from('questions').select(COLUMNS).in('skill_id', skillIds);
       return (since ? query.gt('updated_at', since) : query).order('id').range(from, to);
     });
     return rows.flatMap((row) => {
@@ -71,7 +62,6 @@ export async function fetchQuestionPool(
         .from('questions')
         .select('updated_at', { count: 'exact' })
         .in('skill_id', skillIds)
-        .in('source', sources)
         .order('updated_at', { ascending: false })
         .limit(1);
       if (error) throw error;

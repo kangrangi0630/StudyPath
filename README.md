@@ -103,7 +103,7 @@ SQL 파일을 직접 고치지 말고 원본을 고친 뒤 `npm run db:build`를
 
 ### AI 기능 스위치
 
-`EXPO_PUBLIC_AI_ENABLED=true`일 때만 AI 튜터·AI 해설 번역·문장 구조 도우미 등이 보입니다. 비워 두면(기본값)
+`EXPO_PUBLIC_AI_ENABLED=false`로 빌드하지 않는 한 AI 튜터·AI 해설 번역·문장 구조 도우미 등이 보입니다. `false`면
 AI 함수를 한 번도 부르지 않고, 준비된 개념·힌트·해설로만 동작합니다. 스위치는 `src/lib/features.ts` 한 곳입니다.
 
 ### AI 하루 지출 상한과 사업 숫자
@@ -133,10 +133,10 @@ EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321 npx expo start --port 8090
 ```
 
 `http://127.0.0.1:54321/_calls`에서 앱이 부른 서버 함수 목록을 볼 수 있습니다. AI 함수는 503을 돌려줍니다.
-`DEV_BACKEND_FAKE_AI=1`로 켜면 튜터·풀이 분석 함수를 실제로 실행하고 AI 답만 정해 둔 글로 바꿉니다. 이때 앱은 `EXPO_PUBLIC_AI_ENABLED=true`로 켭니다.
+`DEV_BACKEND_FAKE_AI=1`로 켜면 튜터·풀이 분석 함수를 실제로 실행하고 AI 답만 정해 둔 글로 바꿉니다. 앱은 그대로 두면 AI가 켜져 있습니다.
 
 튜터와 풀이 분석은 학생이 앱에서 동의한 뒤에만 동작합니다 (`profiles.ai_consent_at`, 서버 함수가 확인).
-배포 순서: 마이그레이션 → 함수(`tutor-chat`, `check-reasoning`, `explain-choice`, `coach-brief`, `mistake-patterns`, `reading-guide`) → `EXPO_PUBLIC_AI_ENABLED=true` 빌드.
+배포 순서: 마이그레이션 → 함수(`tutor-chat`, `check-reasoning`, `explain-choice`, `coach-brief`, `mistake-patterns`, `reading-guide`) → 앱 빌드.
 
 ## Google 로그인
 

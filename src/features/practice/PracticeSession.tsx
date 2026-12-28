@@ -27,7 +27,6 @@ import { wantsVariant } from '@/domain/srs';
 import { shouldTeach } from '@/domain/teach';
 import { useSavedQuestions } from '@/features/engagement/api';
 import { AiError, fetchReviewVariants, useGenerateMore } from '@/features/ai/api';
-import { fetchQuestionPool } from '@/features/diagnostic/api';
 import {
   DEFAULT_MASTERY,
   pickPracticeItems,
@@ -49,6 +48,7 @@ import {
   type Question,
   remainingNewQuestions,
   useExam,
+  questionPoolQuery,
   useInvalidateStudy,
   useProgress,
   useStudyLanguage,
@@ -350,6 +350,7 @@ function SessionRunner({
   const exam = useExam();
   const router = useRouter();
   const invalidate = useInvalidateStudy();
+  const queryClient = useQueryClient();
   const [queue, setQueue] = useState(initialQueue);
   const [index, setIndex] = useState(0);
   const [outcomes, setOutcomes] = useState<QuestionOutcome[]>([]);
@@ -417,7 +418,7 @@ function SessionRunner({
       },
       {
         onSuccess: async (ids) => {
-          const fresh = await fetchQuestionPool(exam, 'all');
+          const fresh = await queryClient.fetchQuery(questionPoolQuery(exam, userId));
           const byId = new Map(fresh.map((q) => [q.id, q]));
           const items = ids.flatMap((id) => {
             const question = byId.get(id);
@@ -741,7 +742,7 @@ function SessionRunner({
       { questionId: current.question.id },
       {
         onSuccess: async (ids) => {
-          const fresh = await fetchQuestionPool(exam, 'all');
+          const fresh = await queryClient.fetchQuery(questionPoolQuery(exam, userId));
           const question = fresh.find((q) => q.id === ids[0]);
           if (!question) return;
           setQueue((prev) => [
