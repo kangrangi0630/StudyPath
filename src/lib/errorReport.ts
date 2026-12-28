@@ -8,12 +8,12 @@ const MAX_PER_RUN = 20;
 const sent = new Set<string>();
 
 /**
- * 출시용 앱에서는 꺼져 있다. 개인정보 처리방침에 적고 사용자가 승인한 뒤 EXPO_PUBLIC_ERROR_REPORTS=1로 켠다.
+ * 개인정보 처리방침 3번에 적은 기능이다. EXPO_PUBLIC_ERROR_REPORTS=0으로 빌드하면 꺼진다.
  * 개발 중에는 로컬 점검 서버에만 적는다.
  */
 const enabled = __DEV__
   ? (process.env.EXPO_PUBLIC_SUPABASE_URL ?? '').startsWith('http://127.0.0.1:')
-  : process.env.EXPO_PUBLIC_ERROR_REPORTS === '1';
+  : process.env.EXPO_PUBLIC_ERROR_REPORTS !== '0';
 
 /** 서버가 정상으로 돌려주는 답과 끊긴 인터넷은 고칠 오류가 아니다 */
 const EXPECTED =

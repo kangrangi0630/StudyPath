@@ -118,7 +118,8 @@ AI 함수를 한 번도 부르지 않고, 준비된 개념·힌트·해설로만
 
 ### 학생 앱의 오류 보기
 
-**지금은 꺼져 있습니다.** 개인정보 처리방침(`src/features/legal/content.ts`)에 적은 뒤 `EXPO_PUBLIC_ERROR_REPORTS=1`로 빌드하면 켜집니다.
+출시용 앱에서 켜져 있고 개인정보 처리방침 3번에 적혀 있습니다. `EXPO_PUBLIC_ERROR_REPORTS=0`으로 빌드하면 꺼집니다.
+스토어의 개인정보 표시에는 '진단 정보, 사용자와 연결되지 않음'으로 적습니다.
 앱에서 난 오류는 종류별 횟수만 `app_errors` 테이블에 셉니다. 누가 겪었는지, 학생이 쓴 글, 이메일, id는 적지 않습니다.
 `select * from public.app_errors order by day desc, count desc;`로 봅니다. 90일이 지나면 지웁니다.
 

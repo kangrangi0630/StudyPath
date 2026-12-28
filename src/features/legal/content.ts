@@ -6,7 +6,7 @@
  *
  * 고칠 때:
  * - 모으는 정보, 보내는 곳, 보관 기간이 바뀌면 여기부터 고치고 스토어의 개인정보 표시도 맞춘다.
- *   (Sentry나 PostHog 키를 넣으면 오류 기록·사용 통계가 나가기 시작한다. 켜기 전에 3·4번에 적는다.)
+ *   (이름 없는 오류 횟수는 3번에 적혀 있다. Sentry나 PostHog 키를 넣으면 오류 기록·사용 통계가 다른 회사로 나가기 시작한다. 켜기 전에 3·4번에 적는다.)
  * - 이용자에게 다시 동의받아야 하는 변경이면 LEGAL_VERSION을 바꾼다. 그러면 앱이 모두에게 다시 묻는다.
  *
  * 이 파일은 Node가 직접 읽을 수 있게 런타임 import를 두지 않는다.
@@ -14,6 +14,8 @@
 
 /** 동의받는 판 (YYYY-MM-DD) */
 export const LEGAL_VERSION = '2026-12-26';
+/** 다시 동의받지 않아도 되는 내용(누구인지 알 수 없는 오류 횟수)을 처리방침에 더한 날 */
+const PRIVACY_UPDATED = '2026-12-28';
 
 export type LegalKind = 'terms' | 'privacy';
 export type LegalLanguage = 'ko' | 'en';
@@ -59,7 +61,7 @@ export function legalDocument(
 
 const privacyKo = (o: Operator): LegalDocument => ({
   title: '개인정보 처리방침',
-  intro: `Study On(이하 ‘앱’)은 SAT, ACT, TOEIC, 영검을 준비하는 학생을 위한 학습 앱입니다. 이 방침은 앱이 어떤 정보를 왜 모으고, 어디에 보내며, 언제 지우는지 설명합니다. 시행일: ${LEGAL_VERSION}`,
+  intro: `Study On(이하 ‘앱’)은 SAT, ACT, TOEIC, 영검을 준비하는 학생을 위한 학습 앱입니다. 이 방침은 앱이 어떤 정보를 왜 모으고, 어디에 보내며, 언제 지우는지 설명합니다. 시행일: ${LEGAL_VERSION} (고친 날: ${PRIVACY_UPDATED})`,
   sections: [
     {
       heading: '1. 운영자와 개인정보 보호 책임자',
@@ -88,6 +90,7 @@ const privacyKo = (o: Operator): LegalDocument => ({
           '약관·개인정보·AI 동의 여부와 시각: 동의한 사실을 확인하기 위해',
           '문제 오류 신고 내용: 문제를 고치기 위해',
           '구독 상태: 유료 기능을 열기 위해. 카드 정보는 받지 않습니다.',
+          '앱 오류의 종류와 횟수, 오류가 난 기능, 기기 종류(iOS·Android), 앱 버전: 고장을 찾아 고치기 위해. 누가 겪었는지는 기록하지 않으며, 90일이 지난 기록은 새 기록이 들어올 때 지웁니다.',
         ],
         '서버에 접속할 때 IP 주소 같은 접속 기록이 보안을 위해 자동으로 남을 수 있습니다. 연락처, 정확한 위치, 사진, 마이크, 광고 식별자는 모으지 않으며, 광고를 위해 정보를 팔거나 나누지 않습니다.',
       ],
@@ -147,7 +150,7 @@ const privacyKo = (o: Operator): LegalDocument => ({
 
 const privacyEn = (o: Operator): LegalDocument => ({
   title: 'Privacy Policy',
-  intro: `Study On (the "app") is a study app for students preparing for the SAT, ACT, TOEIC and EIKEN. This policy explains what we collect, why, who receives it and when we delete it. Effective: ${LEGAL_VERSION}`,
+  intro: `Study On (the "app") is a study app for students preparing for the SAT, ACT, TOEIC and EIKEN. This policy explains what we collect, why, who receives it and when we delete it. Effective: ${LEGAL_VERSION} (updated ${PRIVACY_UPDATED})`,
   sections: [
     {
       heading: '1. Who we are',
@@ -176,6 +179,7 @@ const privacyEn = (o: Operator): LegalDocument => ({
           'Whether and when you agreed to the terms, this policy and AI processing: to keep a record of consent',
           'Reports about a question: to fix our content',
           'Subscription status: to unlock paid features. We never receive your card details.',
+          'The type and number of app errors, the feature where they happened, the device platform (iOS or Android) and the app version: to find and fix problems. We do not record who had the error, and records older than 90 days are deleted when new ones arrive.',
         ],
         'Connection records such as your IP address may be logged automatically for security when you reach our server. We do not collect contacts, precise location, photos, microphone audio or advertising identifiers, and we do not sell or share data for advertising.',
       ],
