@@ -258,8 +258,9 @@ export function buildSeedSql(seedQuestions = SAT_SEED_QUESTIONS, label = 'SAT') 
 }
 
 /** 읽기 도움. 사람이 검수를 마친 행은 다시 넣어도 덮어쓰지 않는다 */
-export function buildGuidesSql() {
-  const rows = Object.entries(GUIDES_KO).map(([key, guide]) => [
+export function buildGuidesSql(keys = Object.keys(GUIDES_KO)) {
+  const guides = keys.filter((key) => GUIDES_KO[key]).map((key) => [key, GUIDES_KO[key]]);
+  const rows = guides.map(([key, guide]) => [
     lit(questionUuid(key)),
     "'ko'",
     jsonLit(guide.before),
@@ -297,7 +298,8 @@ export function vocabEntries() {
   return entries;
 }
 
-export function buildWordsSql() {
+/** only: 이 단어들만 넣는다 (새 문제만 올릴 때) */
+export function buildWordsSql(only) {
   const row = (word, language, definition, example) => [
     lit(word),
     lit(language),
@@ -311,7 +313,7 @@ export function buildWordsSql() {
       SAT_WORDS.map((w) => row(w.word, language, SAT_GLOSSES[w.word][language], w.example)),
     ),
     ...[...GUIDE_WORDS_JA].map(([word, meaning]) => row(word, 'ja', meaning, null)),
-  ];
+  ].filter(([word]) => !only || only.has(word));
   return [
     HEADER,
     '-- 직접 쓴 단어 뜻 (packages/exam-content/words, seed/guides). 같은 단어의 자동 생성 뜻보다 우선한다.',
