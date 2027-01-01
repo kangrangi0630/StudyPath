@@ -222,10 +222,13 @@ Deno.serve(async (req) => {
   const rng = seededRng(seed);
   const twins: Twin[] = [];
   const stems = new Set<string>();
+  /** 한 번에 만드는 문제끼리는 문장 틀이 다르게 한다 */
+  const kinds = new Set<string>();
   for (let i = 0; i < count * 4 && twins.length < count; i += 1) {
-    const twin = makeTwin(skillId, difficulty, rng);
+    const twin = makeTwin(skillId, difficulty, rng, { avoid: kinds });
     if (twin && !stems.has(twin.stem + (twin.passage ?? ''))) {
       stems.add(twin.stem + (twin.passage ?? ''));
+      kinds.add(twin.kind);
       twins.push(twin);
     }
   }

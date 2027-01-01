@@ -15,9 +15,12 @@ const skills = new Set([SAT, ACT].flatMap(listSkills).map((p) => p.skill.id));
 const tags = new Set([SAT, ACT].flatMap(listMisconceptions).map((m) => m.id));
 const SEEDS = 120;
 
-function all(skillId: string, difficulty: number): Twin[] {
+/** 기본 틀만: facts의 이름이 틀마다 달라 아래 검산은 기본 틀로 한다 (나머지는 twinKinds.test.ts) */
+const base = (skillId: string, difficulty: number) => all(skillId, difficulty, 'base');
+
+function all(skillId: string, difficulty: number, only?: string): Twin[] {
   return Array.from({ length: SEEDS }, (_, seed) => {
-    const twin = makeTwin(skillId, difficulty, seededRng(seed * 7919 + difficulty));
+    const twin = makeTwin(skillId, difficulty, seededRng(seed * 7919 + difficulty), { only });
     expect(twin).not.toBeNull();
     return twin!;
   });
@@ -45,15 +48,15 @@ describe('쌍둥이 문제 생성기', () => {
 
   it('지수·복소수·행렬: 정답을 다시 계산한다', () => {
     const id = 'act.math.number.real-complex';
-    for (const t of [...all(id, 1), ...all(id, 2)]) {
+    for (const t of [...base(id, 1), ...base(id, 2)]) {
       const { p, q, s, down } = t.facts as Record<string, number>;
       expect(answerText(t)).toBe(`$x^{${down ? p * s - q : p + q}}$`);
     }
-    for (const t of all(id, 3)) {
+    for (const t of base(id, 3)) {
       const { base, n, d } = t.facts as Record<string, number>;
       expect(num(answerText(t))).toBeCloseTo(base ** (n / d), 6);
     }
-    for (const t of all(id, 4)) {
+    for (const t of base(id, 4)) {
       const { a, b, c, d, re, im } = t.facts as Record<string, number>;
       // (a+bi)(c+di)를 i=0, i=1 대입 없이 실수부·허수부로 검산
       expect([re, im]).toEqual([a * c - b * d, a * d + b * c]);
@@ -64,7 +67,7 @@ describe('쌍둥이 문제 생성기', () => {
           : `${re === 0 ? '' : re}${im < 0 ? '-' : re === 0 ? '' : '+'}${Math.abs(im) === 1 ? '' : Math.abs(im)}i`;
       expect(text).toBe(expected);
     }
-    for (const t of all(id, 5)) {
+    for (const t of base(id, 5)) {
       const { b, f, k } = t.facts as Record<string, number>;
       expect(num(answerText(t))).toBe(k * b - f);
     }
@@ -111,14 +114,14 @@ describe('쌍둥이 문제 생성기', () => {
 
   it('정답 위치가 고르게 섞인다', () => {
     const counts: Record<string, number> = { A: 0, B: 0, C: 0, D: 0 };
-    for (const t of all('sat.math.psda.percentages', 2)) counts[t.answer] += 1;
+    for (const t of base('sat.math.psda.percentages', 2)) counts[t.answer] += 1;
     for (const v of Object.values(counts)) expect(v).toBeGreaterThan(SEEDS / 8);
   });
 
   // ── 정답 검산: 매개변수로 문제를 다시 풀어 정답 선택지와 비교 ──────
   it('일차방정식: 정답이 방정식을 만족한다', () => {
     for (const d of [1, 2, 4]) {
-      for (const t of all('sat.math.algebra.linear-one-var', d)) {
+      for (const t of base('sat.math.algebra.linear-one-var', d)) {
         const { a, b, c, d: rhs, x } = t.facts as Record<string, number>;
         expect(a * (x + b)).toBe(c * x + rhs);
         const expected = d <= 2 ? x : (t.facts.target as number);
@@ -129,7 +132,7 @@ describe('쌍둥이 문제 생성기', () => {
 
   it('연립방정식: 정답이 두 식을 만족한다', () => {
     for (const d of [2, 3, 4]) {
-      for (const t of all('sat.math.algebra.systems', d)) {
+      for (const t of base('sat.math.algebra.systems', d)) {
         const f = t.facts as Record<string, number>;
         expect(f.a1 * f.x + f.b1 * f.y).toBe(f.c1);
         expect(f.a2 * f.x + f.b2 * f.y).toBe(f.c2);
@@ -140,7 +143,7 @@ describe('쌍둥이 문제 생성기', () => {
   });
 
   it('부등식: 최대 횟수는 예산 안이고 하나 더하면 넘는다', () => {
-    for (const t of all('sat.math.algebra.inequalities', 3)) {
+    for (const t of base('sat.math.algebra.inequalities', 3)) {
       const { fee, per, budget, best } = t.facts as Record<string, number>;
       expect(fee + per * best).toBeLessThanOrEqual(budget);
       expect(fee + per * (best + 1)).toBeGreaterThan(budget);
@@ -149,44 +152,44 @@ describe('쌍둥이 문제 생성기', () => {
   });
 
   it('이차방정식: 근의 합·최댓값·중근 상수', () => {
-    for (const t of all('sat.math.advanced.nonlinear-equations', 2)) {
+    for (const t of base('sat.math.advanced.nonlinear-equations', 2)) {
       const { r1, r2 } = t.facts as Record<string, number>;
       expect(r1 * r1 - (r1 + r2) * r1 + r1 * r2).toBe(0);
       expect(num(answerText(t))).toBe(r1 + r2);
     }
-    for (const t of all('sat.math.advanced.nonlinear-equations', 4)) {
+    for (const t of base('sat.math.advanced.nonlinear-equations', 4)) {
       const { r1, r2 } = t.facts as Record<string, number>;
       expect(num(answerText(t))).toBe(Math.max(r1, r2));
     }
-    for (const t of all('sat.math.advanced.nonlinear-equations', 5)) {
+    for (const t of base('sat.math.advanced.nonlinear-equations', 5)) {
       const root = t.facts.root as number;
       expect((2 * root) ** 2 - 4 * Number(t.answer)).toBe(0);
     }
   });
 
   it('평균: 추가 점수를 넣으면 새 평균이 된다', () => {
-    for (const t of all('sat.math.psda.one-var-data', 4)) {
+    for (const t of base('sat.math.psda.one-var-data', 4)) {
       const { k, m1, m2 } = t.facts as Record<string, number>;
       expect((k * m1 + Number(t.answer)) / (k + 1)).toBe(m2);
     }
   });
 
   it('확률: 표의 조건부 확률', () => {
-    for (const t of all('sat.math.psda.probability', 3)) {
+    for (const t of base('sat.math.psda.probability', 3)) {
       const { c, d } = t.facts as Record<string, number>;
       expect(answerText(t)).toBe(`$${frac(c, c + d)}$`);
     }
   });
 
   it('통계적 주장: 무작위 배정일 때만 인과 결론', () => {
-    for (const t of all('sat.math.psda.statistical-claims', 3)) {
+    for (const t of base('sat.math.psda.statistical-claims', 3)) {
       const assigned = t.facts.assigned === 1;
       expect(answerText(t).includes('caused')).toBe(assigned);
     }
   });
 
   it('직각삼각형: 피타고라스', () => {
-    for (const t of all('sat.math.geometry.right-triangles-trig', 2)) {
+    for (const t of base('sat.math.geometry.right-triangles-trig', 2)) {
       const { a, b, c } = t.facts as Record<string, number>;
       expect(a * a + b * b).toBe(c * c);
       expect(num(answerText(t))).toBe(c);

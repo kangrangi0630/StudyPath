@@ -8,23 +8,27 @@
  *   나머지 독해·듣기 스킬은 AI 생성으로.
  */
 
-export type Rng = () => number;
+import {
+  type Built,
+  coef,
+  frac,
+  gcd,
+  int,
+  m,
+  money,
+  nonZero,
+  type Option,
+  pick,
+  type Rng,
+  round2,
+  sgn,
+  type Template,
+  type Twin,
+  type TwinChoice,
+} from './twinTools.ts';
+import { KINDS } from './twinKinds.ts';
 
-export type TwinChoice = { id: 'A' | 'B' | 'C' | 'D'; text: string; misconception?: string };
-
-export type Twin = {
-  skillId: string;
-  difficulty: number;
-  passage: string | null;
-  stem: string;
-  format: 'choice' | 'numeric';
-  choices: TwinChoice[] | null;
-  /** 선택형이면 'A'~'D', 주관식이면 숫자 문자열 */
-  answer: string;
-  explanation: string;
-  /** 테스트에서 정답을 따로 검산하기 위한 매개변수 */
-  facts: Record<string, number | string | undefined>;
-};
+export { frac, type Rng, type Twin, type TwinChoice };
 
 /** mulberry32: 시드가 같으면 같은 수열 */
 export function seededRng(seed: number): Rng {
@@ -37,33 +41,6 @@ export function seededRng(seed: number): Rng {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-
-// ── 도우미 ─────────────────────────────────────────────────────────
-const int = (r: Rng, lo: number, hi: number) => lo + Math.floor(r() * (hi - lo + 1));
-const pick = <T>(r: Rng, xs: readonly T[]): T => xs[Math.floor(r() * xs.length)];
-const nonZero = (r: Rng, lo: number, hi: number) => {
-  let v = 0;
-  while (v === 0) v = int(r, lo, hi);
-  return v;
-};
-const gcd = (a: number, b: number): number => (b === 0 ? Math.abs(a) : gcd(b, a % b));
-
-/** 기약분수 LaTeX (정수면 정수) */
-export function frac(n: number, d: number): string {
-  if (d === 0) return 'undefined';
-  if (d < 0) return frac(-n, -d);
-  const g = gcd(n, d) || 1;
-  const [p, q] = [n / g, d / g];
-  if (q === 1) return String(p);
-  return `${p < 0 ? '-' : ''}\\frac{${Math.abs(p)}}{${q}}`;
-}
-const m = (s: string | number) => `$${s}$`;
-const sgn = (v: number) => (v < 0 ? `- ${Math.abs(v)}` : `+ ${v}`);
-const coef = (c: number, v: string) => (c === 1 ? v : c === -1 ? `-${v}` : `${c}${v}`);
-const money = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(2));
-const round2 = (v: number) => Math.round(v * 100) / 100;
-
-type Option = { text: string; misconception?: string };
 
 /** 정답 + 오답 3개 → 섞인 선택지. 겹치는 오답은 예비 오답으로 바꾼다 */
 function assemble(
@@ -99,13 +76,6 @@ function assemble(
     answer: ids[pos],
   };
 }
-
-type Built = Omit<Twin, 'skillId' | 'difficulty' | 'format' | 'choices' | 'answer'> & {
-  answer: string;
-  distractors?: Option[];
-  spare?: string[];
-};
-type Template = (r: Rng, difficulty: number) => Built;
 
 // ── 수학: 대수 ─────────────────────────────────────────────────────
 const linearOneVar: Template = (r, diff) => {
@@ -1495,31 +1465,71 @@ export function supportsTwin(skillId: string): boolean {
   return skillId in TEMPLATES;
 }
 
-/** 스킬·난이도(1~5)의 쌍둥이 문제 하나. 지원하지 않는 스킬이면 null */
-export function makeTwin(skillId: string, difficulty: number, rng: Rng): Twin | null {
-  const template = TEMPLATES[skillId];
-  if (!template) return null;
+/** 숫자 답을 선택지 없이 쓰게 할 비율. 실제 SAT 수학은 약 4분의 1이 주관식이다 */
+const ENTRY_SHARE = 0.25;
+const WHOLE = /^\$(-?\d+)\$$/;
+
+/** 이 스킬·난이도에서 낼 수 있는 문장 틀: 기본 틀 하나 + twinKinds.ts의 틀 */
+export function kindsFor(skillId: string, difficulty: number): string[] {
+  const sat = ACT_TEMPLATES[skillId] ?? skillId;
+  return [
+    'base',
+    ...KINDS.filter((k) => k.skill === sat && k.from <= difficulty && difficulty <= k.to).map(
+      (k) => k.id,
+    ),
+  ];
+}
+
+const KIND_BY_ID = new Map(KINDS.map((k) => [k.id, k]));
+
+/**
+ * 스킬·난이도(1~5)의 쌍둥이 문제 하나. 지원하지 않는 스킬이면 null.
+ * avoid: 방금 나온 문장 틀 (다른 틀이 남아 있으면 피한다), only: 이 틀만 쓴다 (테스트·시드용)
+ */
+export function makeTwin(
+  skillId: string,
+  difficulty: number,
+  rng: Rng,
+  { avoid, only }: { avoid?: ReadonlySet<string>; only?: string } = {},
+): Twin | null {
+  if (!supportsTwin(skillId)) return null;
   const diff = Math.min(5, Math.max(1, Math.round(difficulty)));
-  for (let attempt = 0; attempt < 20; attempt += 1) {
-    try {
-      const built = template(rng, diff);
-      const base = {
-        skillId,
-        difficulty: diff,
-        passage: built.passage,
-        stem: built.stem,
-        explanation: built.explanation,
-        facts: built.facts,
-      };
-      if (!built.distractors) {
-        if (!Number.isFinite(Number(built.answer))) continue;
-        return { ...base, format: 'numeric', choices: null, answer: built.answer };
-      }
-      const { choices, answer } = assemble(rng, built.answer, built.distractors, built.spare ?? []);
-      return { ...base, format: 'choice', choices, answer };
-    } catch {
-      // 선택지가 겹치는 드문 조합이면 다시 뽑는다
-    }
+  const all = only ? [only] : kindsFor(skillId, diff);
+  const fresh = all.filter((k) => !avoid?.has(k));
+  for (let attempt = 0; attempt < 60; attempt += 1) {
+    const kind = only ?? pick(rng, fresh.length ? fresh : all);
+    const twin = tryTwin(skillId, diff, rng, kind);
+    if (twin) return twin;
   }
   return null;
+}
+
+function tryTwin(skillId: string, diff: number, rng: Rng, kind: string): Twin | null {
+  const extra = KIND_BY_ID.get(kind);
+  try {
+    const built = (extra?.build ?? TEMPLATES[skillId])(rng, diff);
+    const base = {
+      skillId,
+      difficulty: diff,
+      kind,
+      passage: built.passage,
+      stem: built.stem,
+      explanation: built.explanation,
+      facts: built.facts,
+    };
+    if (!built.distractors) {
+      if (!Number.isFinite(Number(built.answer))) return null;
+      return { ...base, format: 'numeric', choices: null, answer: built.answer };
+    }
+    const whole = WHOLE.exec(built.answer)?.[1];
+    if (extra?.entry && whole && skillId.startsWith('sat.') && rng() < ENTRY_SHARE) {
+      // "Which is the best estimate"처럼 선택지를 가리키는 문항은 entry를 켜지 않는다
+      return { ...base, format: 'numeric', choices: null, answer: whole };
+    }
+    const { choices, answer } = assemble(rng, built.answer, built.distractors, built.spare ?? []);
+    return { ...base, format: 'choice', choices, answer };
+  } catch {
+    // 조건에 맞지 않거나 선택지가 겹치는 드문 조합이면 다시 뽑는다
+    return null;
+  }
 }

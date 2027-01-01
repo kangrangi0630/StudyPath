@@ -253,7 +253,9 @@ for (const [skillId, count] of Object.entries(PLAN)) {
   let made = 0;
   for (let seed = 0; made < count; seed += 1) {
     if (seed > 5000) throw new Error(`${skillId}: 서로 다른 문제를 ${count}개 만들지 못했다`);
-    const twin = makeTwin(skillId, (made % 5) + 1, seededRng(base + seed * 7919));
+    const twin = makeTwin(skillId, (made % 5) + 1, seededRng(base + seed * 7919), {
+      only: 'base',
+    });
     // 문장 틀이 같은 문제를 피한다: 숫자를 지운 본문이 처음 나온 것만 (조합이 모자라면 허용)
     const shape = twin && `${twin.passage ?? ''}|${twin.stem}`.replace(/\d+/g, '#');
     if (!twin || twin.format !== 'choice') continue;
