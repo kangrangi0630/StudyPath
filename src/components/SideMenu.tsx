@@ -59,7 +59,7 @@ function MenuItem({
       style={on ? { backgroundColor: fill } : undefined}
     >
       <View>
-        <Icon name={tab.icon} size={rail ? 22 : 21} color={fg} />
+        <Icon name={tab.icon} size={rail ? 22 : 21} color={fg} onLight={on} />
         {badge && rail ? (
           <View className="absolute -right-3 -top-1.5 min-w-[18px] items-center rounded-full bg-streak px-1">
             <Text className="text-[11px] font-bold text-white">{badge}</Text>
