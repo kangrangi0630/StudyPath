@@ -470,8 +470,8 @@ export function PracticeQuestion({
               minHeight: 56,
               flexDirection: 'row',
               alignItems: 'center',
-              gap: isSplit ? 8 : 6,
-              paddingHorizontal: isSplit ? 16 : 10,
+              gap: isSplit ? 8 : 2,
+              paddingHorizontal: isSplit ? 16 : 4,
             }}
           >
             <View

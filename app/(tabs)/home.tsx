@@ -146,7 +146,7 @@ function Header({ date, title }: { date: string; title: string }) {
         <Text
           accessibilityRole="header"
           className={`font-extrabold tracking-tight text-ink dark:text-white ${
-            isSplit ? 'text-[34px]' : 'text-[28px] leading-9'
+            isSplit ? 'text-[34px]' : 'text-[25px] leading-8'
           }`}
         >
           {title}
@@ -260,7 +260,7 @@ function TodayCard() {
             {next ? (
               <>
                 <Text
-                  className="mt-auto text-[40px] font-extrabold leading-[48px] text-white"
+                  className={`mt-auto font-extrabold text-white ${isSplit ? 'text-[40px] leading-[48px]' : 'text-[32px] leading-[40px]'}`}
                   style={{ letterSpacing: -1.2 }}
                 >
                   {next.label} {next.total - next.done}
@@ -903,7 +903,7 @@ function DiagnosticCard() {
         </View>
         <View className="gap-2">
           <Text
-            className="text-[40px] font-extrabold leading-[48px] text-white"
+            className={`font-extrabold text-white ${isSplit ? 'text-[40px] leading-[48px]' : 'text-[32px] leading-[40px]'}`}
             style={{ letterSpacing: -1.2 }}
           >
             {t('diagnostic.homeTitle')}

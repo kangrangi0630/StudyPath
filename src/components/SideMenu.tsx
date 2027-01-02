@@ -135,7 +135,12 @@ export function SideMenu({ tabs, rail }: { tabs: MenuTab[]; rail: boolean }) {
               <MenuItem tab={tab} rail={rail} />
             </TabTrigger>
           ))}
-          {rail ? null : (
+          {rail ? (
+            <>
+              <View className="mx-3 my-2 h-px bg-neutral-300/70 dark:bg-white/10" />
+              <Shortcuts rail />
+            </>
+          ) : (
             <>
               <View className="mx-2 my-3 h-px bg-neutral-300/70 dark:bg-white/10" />
               <Sections />
@@ -200,7 +205,7 @@ function Sections() {
 }
 
 /** 바로 가기: 약점 리포트 · 모의고사 · 학습 계획 · 단어 카드 */
-function Shortcuts() {
+function Shortcuts({ rail = false }: { rail?: boolean }) {
   const { t } = useTranslation();
   const router = useRouter();
   const dark = useColorScheme() === 'dark';
@@ -210,6 +215,35 @@ function Shortcuts() {
     { label: t('plan.title'), icon: 'calendar', href: '/plan', color: '#5F37C0' },
     { label: t('menu.cards'), icon: 'cards', href: '/vocab/cards', color: '#09736A' },
   ];
+  if (rail) {
+    return (
+      <View className="items-center gap-1">
+        {items.map((item) => (
+          <Pressable
+            key={item.label}
+            accessibilityRole="button"
+            accessibilityLabel={item.label}
+            onPress={() => router.push(item.href)}
+            className="min-h-[64px] w-full items-center justify-center gap-1 rounded-[20px] active:bg-white/60 dark:active:bg-white/5"
+          >
+            <View
+              className="h-10 w-10 items-center justify-center rounded-[14px]"
+              style={{ backgroundColor: softOf(item.color, dark) }}
+            >
+              <Icon name={item.icon} size={18} color={textOf(item.color, dark)} />
+            </View>
+            <Text
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              className="px-1 text-[11px] font-medium text-neutral-600 dark:text-neutral-300"
+            >
+              {item.label}
+            </Text>
+          </Pressable>
+        ))}
+      </View>
+    );
+  }
   return (
     <View className="mt-3 gap-0.5">
       <Text className="mb-1 px-3 text-[13px] font-semibold text-neutral-600 dark:text-neutral-400">
