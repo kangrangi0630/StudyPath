@@ -297,7 +297,7 @@
     "todayProgress": "今日 {{total}}個中 {{done}}個完了",
     "nextUp": "次にやること",
     "nextReviewBody": "以前間違えた問題です。もう一度解いてみる時期です。",
-    "nextNewBody": "いちばん苦手なスキルから選んだ新しい問題です。",
+    "nextNewBody": "今日の重点スキルから選んだ新しい問題です。",
     "nextVocabBody": "保存した単語のうち、今日復習する単語です。",
     "mockToday": "今日は模擬試験を受ける",
     "approx": "概算",

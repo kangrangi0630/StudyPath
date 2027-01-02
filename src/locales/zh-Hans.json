@@ -297,7 +297,7 @@
     "todayProgress": "今天已完成 {{done}}/{{total}}",
     "nextUp": "接下来",
     "nextReviewBody": "这些是你之前做错的题，现在该再做一遍了。",
-    "nextNewBody": "从你最薄弱的技能中挑选的新题目。",
+    "nextNewBody": "从今天的重点技能中挑选的新题目。",
     "nextVocabBody": "你之前保存的词汇，今天需要复习了。",
     "mockToday": "今天做一次模拟考试",
     "approx": "近似值",

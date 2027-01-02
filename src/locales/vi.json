@@ -297,7 +297,7 @@
     "todayProgress": "Hôm nay đã xong {{done}}/{{total}}",
     "nextUp": "Tiếp theo",
     "nextReviewBody": "Các câu bạn từng làm sai đã quay lại. Đến lúc thử lại rồi.",
-    "nextNewBody": "Những câu hỏi mới được chọn từ kỹ năng yếu nhất của bạn.",
+    "nextNewBody": "Câu hỏi mới từ các kỹ năng trọng tâm hôm nay.",
     "nextVocabBody": "Những từ bạn đã lưu lại, cần ôn tập hôm nay.",
     "mockToday": "Hôm nay làm bài thi thử",
     "approx": "Gần đúng",

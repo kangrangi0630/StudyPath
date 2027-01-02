@@ -297,7 +297,7 @@
     "todayProgress": "{{done}} of {{total}} done today",
     "nextUp": "Next up",
     "nextReviewBody": "Questions you missed are back. Time to try them again.",
-    "nextNewBody": "New questions picked from your weakest skills.",
+    "nextNewBody": "New questions from today's focus skills.",
     "nextVocabBody": "Words you saved, due for review today.",
     "mockToday": "Take a mock test today",
     "approx": "Approximate",

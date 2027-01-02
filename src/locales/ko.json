@@ -297,7 +297,7 @@
     "todayProgress": "오늘 {{total}}개 중 {{done}}개 완료",
     "nextUp": "다음 할 일",
     "nextReviewBody": "전에 틀린 문제예요. 다시 풀어 볼 때가 됐어요.",
-    "nextNewBody": "가장 약한 스킬에서 고른 새 문제예요.",
+    "nextNewBody": "오늘 집중할 스킬에서 고른 새 문제예요.",
     "nextVocabBody": "저장한 단어 중 오늘 복습할 단어예요.",
     "mockToday": "오늘은 모의고사 보기",
     "approx": "근사치",
