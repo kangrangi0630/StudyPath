@@ -58,6 +58,15 @@ describe('prioritizeSkills: 배점·휴식·바닥난 문제', () => {
     expect(prioritizeSkills(list('2026-12-12'), 'foundation', '2026-12-19')[0]).toBe('weak');
   });
 
+  it('리포트에서 뚜렷한 약점은 하루 쉬면 배점이 비슷한 스킬보다 먼저 나온다', () => {
+    const list = (lastPractised: string, weak: boolean) => [
+      s('weak', { mastery: 0.3, lastPractised, weak }),
+      s('mid', { mastery: 0.45 }),
+    ];
+    expect(prioritizeSkills(list('2026-12-17', false), 'foundation', '2026-12-19')[0]).toBe('mid');
+    expect(prioritizeSkills(list('2026-12-17', true), 'foundation', '2026-12-19')[0]).toBe('weak');
+  });
+
   it('측정 전 스킬은 앞으로, 새 문제가 없는 스킬은 뒤로', () => {
     expect(
       prioritizeSkills(

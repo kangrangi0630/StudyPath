@@ -7,6 +7,7 @@ import { buildStudyPlan, mockDue, type StudyPlan } from '@/domain/planner';
 import { scoreShares } from '@/domain/priority';
 import { currentEstimate } from '@/domain/progress';
 import { studyPace } from '@/domain/studyPace';
+import { findWeaknesses } from '@/domain/weakness';
 import { useAuthStore } from '@/features/auth/store';
 import { useProfile } from '@/features/profile/api';
 import { useActiveReview } from '@/features/review/active';
@@ -66,6 +67,11 @@ export function useStudyPlan() {
             const date = localDate(new Date(a.created_at));
             if (skill && a.context === 'practice' && date < today) drilled.set(skill, date);
           }
+          const weak = new Set(
+            findWeaknesses(before, [], new Map())
+              .filter((w) => w.confidence === 'clear')
+              .map((w) => w.skillId),
+          );
           const startedOn = before[0]?.date ?? today;
           return buildStudyPlan({
             today,
@@ -80,6 +86,7 @@ export function useStudyPlan() {
               lastPractised: lastPractised.get(p.skill.id),
               idleDays: daysBetween(drilled.get(p.skill.id) ?? startedOn, today),
               exhausted: !TWIN_SKILL_IDS.has(p.skill.id) && !withUnseen.has(p.skill.id),
+              weak: weak.has(p.skill.id),
             })),
             pace: studyPace(
               attempts.data

@@ -29,6 +29,8 @@ export type PlannerSkill = {
   idleDays?: number;
   /** 지금 낼 새 문제가 없는 스킬 (템플릿도, 안 푼 문제도 없음) */
   exhausted?: boolean;
+  /** 리포트가 '약점이 뚜렷하다'고 말한 스킬 (weakness.ts) */
+  weak?: boolean;
 };
 
 export type PlannerInput = {
@@ -110,6 +112,8 @@ const REST_FACTOR: Readonly<Record<number, number>> = {
 };
 /** 아직 한 번도 측정하지 못한 스킬은 먼저 확인해 본다 */
 const UNMEASURED_FACTOR = 1.5;
+/** 리포트에서 뚜렷한 약점이라고 말한 스킬은 오늘의 세트에도 더 자주 나온다 (쉬는 날 배수는 그대로) */
+const WEAK_FACTOR = 2;
 /** 새 문제가 바닥난 스킬은 뒤로 미룬다 (서버가 새로 채울 수 있어 아예 빼지는 않는다) */
 const EXHAUSTED_FACTOR = 0.3;
 /** 이만큼 연습에 안 나온 스킬은 점수 몫이 작아도 먼저 낸다. 그대로 두면 몇 달씩 한 번도 안 나오는 스킬이 생긴다 */
@@ -140,6 +144,7 @@ export function prioritizeSkills(
       (phase === 'final' ? 1 - Math.abs(m - 0.55) : 1) *
       rest *
       (s.mastery === undefined ? UNMEASURED_FACTOR : 1) *
+      (s.weak ? WEAK_FACTOR : 1) *
       (s.exhausted ? EXHAUSTED_FACTOR : 1)
     );
   };
