@@ -2425,6 +2425,108 @@ low|低い
 chance|偶然；機会
 nurse|看護師
 visit|訪れる；訪問
+lime tree|ライムの木（シナノキの仲間）
+traveler|旅人
+main road|大通り
+driftwood|流木
+wood-fired|まきを燃やす
+punched card|穴をあけたカード
+burrow|巣穴
+bladder|ぼうこう
+occupation|職業
+soprano|ソプラノ歌手
+opera house|オペラ劇場
+debut|初舞台
+limestone|石灰石
+meltwater|雪や氷が解けた水
+sediment|堆積物
+lake bed|湖の底
+printing|印刷
+typeface|書体
+letterform|文字の形
+designer|デザイナー
+readable|読みやすい
+negotiate|交渉する
+male bee|雄のハチ
+seat|席
+musician|音楽家
+partnership|協力関係
+navigator|航海士
+mutiny|船員の反乱
+shoreline|海岸線
+cloud|雲
+nursery|育てる場所
+calf|クジラの子
+costume|衣装
+scenery|舞台装置
+refrigerate|冷蔵する
+rural|田舎の
+antenna|アンテナ
+crocus|クロッカス
+operator|運営者
+darken|暗くなる
+jury|陪審
+verdict|評決
+courtroom|法廷
+ant|アリ
+forage|食べ物を探し回る
+ledger|帳簿
+widow|夫を亡くした女性
+notation|記譜法
+symbol|記号
+loud|音の大きい
+vowel|母音
+longitude|経度
+navigation|航海
+prize|賞金
+flight|飛行
+proposal|提案
+member|委員、メンバー
+bat|コウモリ
+wing|羽、翼
+ambiguity|あいまいさ
+governor|総督
+evade|逃れる
+potato|ジャガイモ
+wire|針金
+fresco|フレスコ画
+memory|記憶
+beach|浜辺
+erosion|浸食
+gardener|庭師
+warmth|暖かさ
+serialize|連載する
+installment|連載の一回分
+parlor|応接間
+aunt|おば
+cousin|いとこ
+invent|作り出す
+street|通り
+river|川
+grave|墓
+tooth|歯
+fish|魚
+laptop|ノートパソコン
+beehive|ミツバチの巣箱
+roof|屋根
+timber|木材
+carpenter|大工
+infant|赤ん坊
+mother tongue|母語
+painted|塗られた
+runoff|流れ出た水
+agronomist|農学者
+maker|作る人
+spruce|トウヒ（木の種類）
+tone|音色
+sundial|日時計
+water clock|水時計
+cloudy|曇った
+fox|キツネ
+ear|耳
+arctic|北極の
+heat|熱
+fur|毛皮、毛
 `;
 
 export const GUIDE_WORDS_JA: ReadonlyMap<string, string> = new Map(

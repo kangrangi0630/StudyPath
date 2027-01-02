@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { before, describe, test } from 'node:test';
 
+import { SAT_RETIRED } from '../../packages/exam-content/seed/retired.ts';
 import { DB_SEED_QUESTIONS } from '../../scripts/build-sql.mjs';
 
 import {
@@ -51,7 +52,7 @@ describe('RLS와 권한', () => {
                     values ('sat.math.algebra.linear-one-var', 1, 'draft question', 'numeric', 'draft')`);
     await asUser(db, alice, async () => {
       const { rows } = await db.query('select status from public.questions');
-      assert.equal(rows.length, DB_SEED_QUESTIONS.length);
+      assert.equal(rows.length, DB_SEED_QUESTIONS.length - SAT_RETIRED.size);
       assert.ok(rows.every((r) => r.status === 'published'));
     });
   });

@@ -6,8 +6,8 @@ const skillPaths = new Map(listSkills(SAT).map((p) => [p.skill.id, p]));
 const misconceptionIds = new Set(listMisconceptions(SAT).map((m) => m.id));
 
 describe('SAT 시드 문제', () => {
-  it('R&W 1073, Math 1035, 스킬마다 4개 이상', () => {
-    expect(SAT_SEED_QUESTIONS).toHaveLength(2108);
+  it('R&W 1145, Math 1071, 스킬마다 4개 이상', () => {
+    expect(SAT_SEED_QUESTIONS).toHaveLength(2216);
     for (const skillId of skillPaths.keys()) {
       expect(SAT_SEED_QUESTIONS.filter((q) => q.skillId === skillId).length).toBeGreaterThanOrEqual(
         4,
@@ -18,7 +18,7 @@ describe('SAT 시드 문제', () => {
       acc[section] = (acc[section] ?? 0) + 1;
       return acc;
     }, {});
-    expect(bySection).toEqual({ 'sat.rw': 1073, 'sat.math': 1035 });
+    expect(bySection).toEqual({ 'sat.rw': 1145, 'sat.math': 1071 });
   });
 
   it('실전 길이 모의고사(모듈 2개)를 채울 수 있다: R&W 54, Math 44 이상', () => {

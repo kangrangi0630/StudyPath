@@ -9,6 +9,9 @@ import { MATH_8 } from './math-8.ts';
 import { MATH_9 } from './math-9.ts';
 import { MATH_10 } from './math-10.ts';
 import { RW_18 } from './rw-18.ts';
+import { RW_19 } from './rw-19.ts';
+import { RW_20 } from './rw-20.ts';
+import { MATH_11 } from './math-11.ts';
 import { MOCK_4_MATH } from './mock-4-math.ts';
 import { MOCK_4_RW_1 } from './mock-4-rw-1.ts';
 import { MOCK_4_RW_2 } from './mock-4-rw-2.ts';
@@ -87,6 +90,9 @@ export const BANK = mergeBanks([
   parseBank('rw', RW_17),
   // 모의고사에만 쓰는 새 문제 (seed/mock-forms.ts)
   parseBank('rw', RW_18),
+  parseBank('rw', RW_19),
+  parseBank('rw', RW_20),
+  parseBank('math', MATH_11),
   parseBank('math', MOCK_4_MATH),
   parseBank('rw', MOCK_4_RW_1),
   parseBank('rw', MOCK_4_RW_2),

@@ -4,6 +4,7 @@
  */
 import { listSkills, SAT } from '@exam-content/index';
 import { SAT_COMMON_SET } from '@exam-content/seed/common-set';
+import { SAT_RETIRED } from '@exam-content/seed/retired';
 import { SAT_SEED_QUESTIONS } from '@exam-content/seed/sat-questions';
 
 import {
@@ -21,14 +22,16 @@ import { findWeaknesses, recheckWeaknesses, RECHECK_COUNT } from '@/domain/weakn
 
 const paths = listSkills(SAT);
 const pathOf = new Map(paths.map((p) => [p.skill.id, p]));
-const pool: DiagnosticItem[] = SAT_SEED_QUESTIONS.map((q) => ({
-  id: q.key,
-  skillId: q.skillId,
-  domainId: pathOf.get(q.skillId)!.domainId,
-  sectionId: pathOf.get(q.skillId)!.sectionId,
-  difficulty: q.difficulty,
-  answerFormat: q.format,
-}));
+const pool: DiagnosticItem[] = SAT_SEED_QUESTIONS.filter((q) => !SAT_RETIRED.has(q.key)).map(
+  (q) => ({
+    id: q.key,
+    skillId: q.skillId,
+    domainId: pathOf.get(q.skillId)!.domainId,
+    sectionId: pathOf.get(q.skillId)!.sectionId,
+    difficulty: q.difficulty,
+    answerFormat: q.format,
+  }),
+);
 const common = pool.filter((q) => SAT_COMMON_SET.includes(q.id));
 const SHARES = scoreShares(SAT.sections);
 
@@ -55,12 +58,14 @@ function student(seed: number, mean: number) {
 }
 
 const STUDENTS = 400;
+/** 약점을 말한 횟수가 적어 400명으로는 비율이 ±5%p쯤 흔들린다. 문제 순서만 바뀌어도 결과가 달라지지 않게 늘린다 */
+const PRECISION_STUDENTS = 2000;
 const MEANS = [-0.5, 0.3, 1];
 
 /** 공통 60문제 + 스킬마다 연습 extra개를 푼 뒤, 말한 약점이 정말 강점이 아닌 비율 */
 function precision(extra: number) {
   const out = { clear: [0, 0], likely: [0, 0], spoken: 0 };
-  for (let i = 0; i < STUDENTS; i += 1) {
+  for (let i = 0; i < PRECISION_STUDENTS; i += 1) {
     const s = student(i + 1, MEANS[i % MEANS.length]);
     const items = [
       ...common,
@@ -83,7 +88,7 @@ function precision(extra: number) {
     nClear: out.clear[1],
     likely: out.likely[0] / Math.max(1, out.likely[1]),
     nLikely: out.likely[1],
-    spoken: out.spoken / STUDENTS,
+    spoken: out.spoken / PRECISION_STUDENTS,
   };
 }
 

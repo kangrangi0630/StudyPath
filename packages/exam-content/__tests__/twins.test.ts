@@ -4,6 +4,7 @@ import { TWIN_SKILL_IDS } from '../twin-skills';
 import {
   ACT_TEMPLATES,
   frac,
+  kindsFor,
   makeTwin,
   seededRng,
   supportsTwin,
@@ -44,6 +45,25 @@ describe('쌍둥이 문제 생성기', () => {
         for (const t of all(id, d)) expect(t.format).toBe('choice');
       }
     }
+  });
+
+  it('SAT 읽기·쓰기 지문은 실제 시험 길이(25~150단어)이고 오답 대부분에 원인이 있다', () => {
+    for (const id of TWIN_SKILLS.filter((s) => s.startsWith('sat.rw.'))) {
+      for (const d of [1, 2, 3, 4, 5]) {
+        for (const t of all(id, d)) {
+          const words = t.passage!.split(/\s+/).length;
+          expect([t.passage, words >= 25 && words <= 150]).toEqual([t.passage, true]);
+          // 같은 원인은 한 문제에 한 번만 단다
+          const blank = t.choices!.filter((c) => c.id !== t.answer && !c.misconception);
+          expect(blank.length).toBeLessThanOrEqual(1);
+        }
+      }
+    }
+  });
+
+  it('다각형의 내각은 SAT 범위가 아니라 ACT에만 나온다', () => {
+    expect(kindsFor('sat.math.geometry.lines-angles-triangles', 4)).not.toContain('lat-polygon');
+    expect(kindsFor('act.math.geometry.triangles', 4)).toContain('lat-polygon');
   });
 
   it('지수·복소수·행렬: 정답을 다시 계산한다', () => {

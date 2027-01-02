@@ -27,6 +27,14 @@ import {
   type TwinChoice,
 } from './twinTools.ts';
 import { KINDS } from './twinKinds.ts';
+import {
+  type Relation,
+  SAT_AGREEMENT,
+  SAT_CLAUSES,
+  SAT_INSERTS,
+  SAT_PRONOUNS,
+  SAT_TRANSITIONS,
+} from './twinWords.ts';
 
 export { frac, type Rng, type Twin, type TwinChoice };
 
@@ -1185,7 +1193,6 @@ const formStructure: Template = (r, diff) => {
   };
 };
 
-type Relation = 'contrast' | 'result' | 'addition' | 'example';
 const TRANSITION_WORDS: Record<Relation, string[]> = {
   contrast: ['However,', 'In contrast,', 'Nevertheless,'],
   result: ['As a result,', 'Therefore,', 'Consequently,'],
@@ -1282,6 +1289,130 @@ const transitions: Template = (r) => {
     distractors,
     spare: ['Meanwhile,', 'Similarly,'],
     explanation: `The second sentence ${label[it.rel]} the first, so "${answer}" fits. The other choices signal a different relationship (${others.join(', ')}).`,
+    facts: { rel: it.rel },
+  };
+};
+
+// ── SAT R&W: 실제 시험의 지문 길이(25~150단어)에 맞춘 문법·연결어. 재료는 twinWords.ts ─────
+const GRAMMAR_STEM =
+  'Which choice completes the text so that it conforms to the conventions of Standard English?';
+
+const satBoundaries: Template = (r, diff) => {
+  if (diff >= 4 || (diff === 3 && r() < 0.5)) {
+    const it = pick(r, SAT_INSERTS);
+    const words = it.insert.split(' ');
+    const last = words.pop()!;
+    const [verb, ...rest] = it.tail.split(' ');
+    return {
+      passage: `${it.lead} ${it.head}, ${words.join(' ')} ______ ${rest.join(' ')}.`,
+      stem: GRAMMAR_STEM,
+      answer: `${last}, ${verb}`,
+      distractors: [
+        { text: `${last} ${verb}`, misconception: 'unclosed-insert' },
+        { text: `${last}; ${verb}`, misconception: 'semicolon-misuse' },
+        { text: `${last}: ${verb}`, misconception: 'colon-misuse' },
+      ],
+      explanation: `The main sentence is "${it.head} ${it.tail}." The words "${it.insert}" add extra information in the middle of it. A comma opens this detail, so a comma must also close it. A semicolon or a colon would cut the subject off from its verb, "${verb}."`,
+      facts: { form: 'insert' },
+    };
+  }
+  const { lead, a, b } = pick(r, SAT_CLAUSES);
+  const words = a.split(' ');
+  const last = words.pop()!;
+  const [first, ...rest] = b.split(' ');
+  const form = pick(r, ['semicolon', 'period'] as const);
+  return {
+    passage: `${lead} ${words.join(' ')} ______ ${rest.join(' ')}.`,
+    stem: GRAMMAR_STEM,
+    answer: form === 'semicolon' ? `${last}; ${first}` : `${last}. ${cap(first)}`,
+    distractors: [
+      { text: `${last}, ${first}`, misconception: 'comma-splice' },
+      { text: `${last} ${first}`, misconception: 'run-on' },
+      { text: `${last}: and ${first}`, misconception: 'colon-misuse' },
+    ],
+    explanation: `"${a}" and "${cap(b)}" are both complete sentences, so a ${form} is needed between them. A comma alone creates a comma splice, no punctuation creates a run-on, and a colon followed by "and" is not standard.`,
+    facts: { form },
+  };
+};
+
+const satFormStructure: Template = (r, diff) => {
+  if (diff <= 2 && r() < 0.5) {
+    const it = pick(r, SAT_PRONOUNS);
+    const [right, wrong] = it.plural ? ['their', 'its'] : ['its', 'their'];
+    return {
+      passage: `${it.lead} ${it.before} ______ ${it.after}.`,
+      stem: GRAMMAR_STEM,
+      answer: right,
+      distractors: [
+        { text: wrong, misconception: 'pronoun-number' },
+        { text: 'it’s', misconception: 'possessive-plural' },
+        { text: 'they’re', misconception: 'possessive-plural' },
+      ],
+      explanation: `The pronoun refers to "${it.group}," which is ${it.plural ? 'plural' : 'singular'}, and it shows possession, so "${right}" is correct. "It’s" means "it is" and "they’re" means "they are"; neither shows possession.`,
+      facts: { plural: it.plural ? 1 : 0 },
+    };
+  }
+  const it = pick(r, SAT_AGREEMENT);
+  const [right, wrong] = it.sing ? [it.third, it.base] : [it.base, it.third];
+  return {
+    passage: `${it.lead} ${it.head} ${it.mod} ______ ${it.rest}.`,
+    stem: GRAMMAR_STEM,
+    answer: right,
+    distractors: [
+      { text: wrong, misconception: 'subject-verb-distance' },
+      { text: it.ing, misconception: 'missing-verb' },
+      { text: `to ${it.base}`, misconception: 'mismatched-form' },
+    ],
+    explanation: `The subject is "${it.head}," which is ${it.sing ? 'singular' : 'plural'}. The words "${it.mod}" only describe it, so the nearby noun "${it.near}" does not decide the verb. The verb must be "${right}." Neither "${it.ing}" nor "to ${it.base}" can be the main verb of a sentence.`,
+    facts: { sing: it.sing ? 1 : 0 },
+  };
+};
+
+/** 정답이 하나로 정해지도록, 그 관계에서 어느 정도 통하는 말은 오답으로 쓰지 않는다 */
+const SAT_TRANSITION_WRONG: Record<Relation, Option[]> = {
+  contrast: [
+    { text: 'Therefore,', misconception: 'cause-vs-sequence' },
+    { text: 'For example,', misconception: 'example-vs-restatement' },
+    { text: 'In other words,', misconception: 'example-vs-restatement' },
+  ],
+  result: [
+    { text: 'However,', misconception: 'contrast-vs-addition' },
+    { text: 'For example,', misconception: 'example-vs-restatement' },
+    { text: 'In other words,', misconception: 'example-vs-restatement' },
+  ],
+  addition: [
+    { text: 'However,', misconception: 'contrast-vs-addition' },
+    { text: 'Therefore,', misconception: 'cause-vs-sequence' },
+    { text: 'For example,', misconception: 'example-vs-restatement' },
+  ],
+  example: [
+    { text: 'However,', misconception: 'contrast-vs-addition' },
+    { text: 'Similarly,', misconception: 'false-comparison' },
+    { text: 'In other words,', misconception: 'example-vs-restatement' },
+  ],
+};
+const SAT_TRANSITION_RIGHT: Record<Relation, string[]> = {
+  contrast: ['However,'],
+  result: ['As a result,', 'Consequently,'],
+  addition: ['In addition,', 'Moreover,'],
+  example: ['For example,', 'For instance,'],
+};
+
+const satTransitions: Template = (r) => {
+  const it = pick(r, SAT_TRANSITIONS);
+  const answer = pick(r, SAT_TRANSITION_RIGHT[it.rel]);
+  const why: Record<Relation, string> = {
+    contrast: 'differs from what the sentence before it leads the reader to expect',
+    result: 'tells what happened because of the sentence before it',
+    addition: 'adds a second, separate point to the sentence before it',
+    example: 'gives one case of the general statement before it',
+  };
+  return {
+    passage: `${it.lead} ${it.a} ______ ${it.b}`,
+    stem: 'Which choice completes the text with the most logical transition?',
+    answer,
+    distractors: SAT_TRANSITION_WRONG[it.rel],
+    explanation: `The last sentence ${why[it.rel]}, so "${answer.replace(',', '')}" fits. The other choices signal a different relationship between the two sentences.`,
     facts: { rel: it.rel },
   };
 };
@@ -1439,6 +1570,13 @@ export const ACT_TEMPLATES: Readonly<Record<string, string>> = {
 };
 for (const [act, sat] of Object.entries(ACT_TEMPLATES)) TEMPLATES[act] = choiceOnly(TEMPLATES[sat]);
 TEMPLATES['act.math.number.real-complex'] = realComplex;
+// ACT에 짧은 틀을 넘겨준 뒤 SAT 읽기·쓰기만 실제 지문 길이의 틀로 바꾼다
+TEMPLATES['sat.rw.conventions.boundaries'] = satBoundaries;
+TEMPLATES['sat.rw.conventions.form-structure-sense'] = satFormStructure;
+TEMPLATES['sat.rw.expression.transitions'] = satTransitions;
+
+/** SAT 범위 밖이라 ACT에만 내는 문장 틀 (다각형의 내각) */
+const ACT_ONLY_KINDS = new Set(['lat-polygon']);
 
 /** 주관식이 없는 시험용: 숫자 답에 가까운 값으로 선택지를 만든다 (숫자 답은 모두 정수) */
 function choiceOnly(template: Template): Template {
@@ -1474,9 +1612,13 @@ export function kindsFor(skillId: string, difficulty: number): string[] {
   const sat = ACT_TEMPLATES[skillId] ?? skillId;
   return [
     'base',
-    ...KINDS.filter((k) => k.skill === sat && k.from <= difficulty && difficulty <= k.to).map(
-      (k) => k.id,
-    ),
+    ...KINDS.filter(
+      (k) =>
+        k.skill === sat &&
+        k.from <= difficulty &&
+        difficulty <= k.to &&
+        !(skillId === sat && ACT_ONLY_KINDS.has(k.id)),
+    ).map((k) => k.id),
   ];
 }
 

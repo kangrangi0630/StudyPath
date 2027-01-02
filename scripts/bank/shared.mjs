@@ -2,12 +2,13 @@
 import { SAT } from '../../packages/exam-content/sat.ts';
 import { BANK } from '../../packages/exam-content/seed/bank/index.ts';
 import { SAT_MOCK_FORMS } from '../../packages/exam-content/seed/mock-forms.ts';
+import { SAT_RETIRED } from '../../packages/exam-content/seed/retired.ts';
 import { SAT_SEED_QUESTIONS } from '../../packages/exam-content/seed/sat-questions.ts';
 
 const inMocks = new Set(JSON.stringify(SAT_MOCK_FORMS).match(/sat-(?:math|rw)-[0-9a-z-]+/g));
 export const ALL = SAT_SEED_QUESTIONS;
-/** 모의고사에 쓰지 않는, 연습에 나오는 문제 */
-export const PRACTICE = ALL.filter((q) => !inMocks.has(q.key));
+/** 모의고사에 쓰지 않고 숨기지도 않은, 연습에 나오는 문제 */
+export const PRACTICE = ALL.filter((q) => !inMocks.has(q.key) && !SAT_RETIRED.has(q.key));
 export const SKILLS = SAT.sections.flatMap((s) => s.domains.flatMap((d) => d.skills));
 export { BANK };
 

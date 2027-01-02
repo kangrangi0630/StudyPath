@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { before, describe, test } from 'node:test';
 
+import { SAT_RETIRED } from '../../packages/exam-content/seed/retired.ts';
 import {
   asAnon,
   asService,
@@ -446,7 +447,10 @@ describe('보호자 동의', () => {
 
 describe('요금제 한도·해설·신고', () => {
   const keys = [
-    ...Array.from({ length: 15 }, (_, i) => `sat-rw-${String(i + 1).padStart(3, '0')}`),
+    // 012·013은 학생에게 내지 않는 문제라 뺀다 (packages/exam-content/seed/retired.ts)
+    ...Array.from({ length: 15 }, (_, i) => `sat-rw-${String(i + 1).padStart(3, '0')}`).filter(
+      (key) => !SAT_RETIRED.has(key),
+    ),
     ...Array.from({ length: 15 }, (_, i) => `sat-math-${String(i + 1).padStart(3, '0')}`),
   ];
   let questions;

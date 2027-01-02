@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { DB_EXAMS, DB_SEED_QUESTIONS } from '../../scripts/build-sql.mjs';
+import { SAT_RETIRED } from '../../packages/exam-content/seed/retired.ts';
 import { createDb } from './helpers.mjs';
 
 const total = DB_SEED_QUESTIONS.length;
@@ -24,7 +25,7 @@ test('마이그레이션과 시드가 빈 DB에 적용된다', async () => {
   assert.equal(c.exams, DB_EXAMS.length);
   assert.equal(c.skills, skillCount);
   assert.ok(c.misconceptions >= 90);
-  assert.equal(c.questions, total);
+  assert.equal(c.questions, total - SAT_RETIRED.size);
   assert.equal(c.keys, total);
   assert.ok(c.tags > 30);
 });

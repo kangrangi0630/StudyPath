@@ -26,6 +26,7 @@ import {
   TOEIC_SEED_QUESTIONS,
 } from '../packages/exam-content/seed/more-exams.ts';
 import { SAT_MOCK_FORMS } from '../packages/exam-content/seed/mock-forms.ts';
+import { SAT_RETIRED } from '../packages/exam-content/seed/retired.ts';
 import { SAT_SEED_QUESTIONS } from '../packages/exam-content/seed/sat-questions.ts';
 import { TOEIC } from '../packages/exam-content/toeic.ts';
 import { GUIDE_WORDS_JA } from '../packages/exam-content/words/guide-glosses-ja.ts';
@@ -227,7 +228,7 @@ export function buildSeedSql(seedQuestions = SAT_SEED_QUESTIONS, label = 'SAT') 
       lit(q.stem),
       lit(q.format),
       choices ? jsonLit(choices) : 'null',
-      "'published'",
+      lit(SAT_RETIRED.has(q.key) ? 'retired' : 'published'),
       "'original'",
     ]);
     const translations = Object.fromEntries(
