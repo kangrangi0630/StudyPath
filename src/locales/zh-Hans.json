@@ -805,6 +805,7 @@
     "whyWrongBody": "选一个。错因记录会告诉你哪个习惯让你丢分最多。",
     "saveFailed": "保存失败，请重试。",
     "reason": {
+      "english": "没看懂英文句子",
       "concept": "概念不会",
       "misread": "读错题目",
       "careless": "粗心/计算失误",
@@ -816,6 +817,7 @@
     "reasonCount": "{{count}} 次 · {{pct}}%",
     "reasonsMore": "再记录几次，就能看到最主要的原因。",
     "reasonTip": {
+      "english": "大多数错误是因为没看懂英文。用阅读帮助把长句拆开读，并把生词存进单词本复习。",
       "concept": "大多数错误源于概念。做新题前，先用导师的概念问答复习该技能，再做 3 道类似题。",
       "misread": "你常常读错题。作答前先标出题目真正问的内容（如“2x 的值”“不正确的是”）。",
       "careless": "粗心是最大的失分点。用最后 10 秒检查正负号和单位——这是最容易拿回的分数。",
@@ -903,7 +905,7 @@
     }
   },
   "weekly": {
-    "title": "每周报告",
+    "title": "弱点报告",
     "answered": "做题数",
     "time": "学习时间",
     "activeDays": "学习天数",
@@ -1131,5 +1133,72 @@
     "show": "查看解法",
     "start": "开始做题",
     "skip": "跳过"
+  },
+  "weak": {
+    "eyebrow": "最大的弱点",
+    "title": {
+      "clear": "这里明显是弱点",
+      "likely": "这里可能是弱点",
+      "checking": "还在确认中"
+    },
+    "score": "{{attempts}} 道新题中答对了 {{correct}} 道。",
+    "basis": {
+      "clear": "如果这部分是强项，出现这种结果的可能性不到 5%。",
+      "likely": "也可能是偶然，但更可能是弱点。多做几道题就会更清楚。",
+      "checking": "记录还太少，不能说这是弱点。再做 {{count}} 道题会更清楚。"
+    },
+    "causeTitle": "做错的原因",
+    "cause": {
+      "reading": "没有正确理解英文句子或题目",
+      "concept": "不懂概念或解题方法",
+      "slip": "计算或正负号出错",
+      "time": "答得太急"
+    },
+    "causeCount": "{{count}} 道题",
+    "causeUnknown": "原因还不明显。在错题中选择“为什么做错了？”，结果会更准确。",
+    "repeated": "在 {{count}} 道题中重复的错误：{{name}}",
+    "tip": {
+      "reading": "选答案前，先用母语说一遍题目在问什么。长按生词可以保存词义。",
+      "concept": "做新题前，先花 3 分钟读这部分的课程。",
+      "slip": "提交前用 10 秒只检查正负号和最后一步计算。",
+      "time": "选好答案后，再读一遍题目再提交。"
+    },
+    "evidence": "作为依据的题目",
+    "evidenceRow": "难度 {{level}} · {{date}}",
+    "evidenceNoTag": "无法判断选这个答案的原因",
+    "evidenceOpen": "重做这些题",
+    "tasks": "接下来要做的事",
+    "task": {
+      "review": "完成 {{count}} 道复习题",
+      "lesson": "阅读课程：{{skill}}",
+      "practice": "{{skill}}：做 {{count}} 道题",
+      "check": "确认是否进步：{{skill}}",
+      "common": "更仔细地确认弱点"
+    },
+    "taskNote": {
+      "review": "趁还没忘，重做错题",
+      "lesson": "约 3 分钟",
+      "practice": "只练这个薄弱部分",
+      "check": "不看提示做 {{count}} 道新题",
+      "common": "所有学生都做的共同题还剩 {{left}} 道，每次 12 道"
+    },
+    "recheck": "进步了吗？",
+    "recheckNote": "比较一周以前的记录和最近 7 天第一次见到的题目。",
+    "recheckRow": "之前 {{b}}/{{bn}} · 最近 {{a}}/{{an}}",
+    "verdict": {
+      "better": "似乎有进步",
+      "worse": "变得更吃力",
+      "unsure": "还无法判断",
+      "waiting": "可以确认了"
+    },
+    "others": "其他弱点",
+    "numbers": "本周学习",
+    "emptyTitle": "还没有找到弱点",
+    "emptyBody": "完成诊断后，可以在这里看到弱点、原因和接下来要做的事。",
+    "start": "开始诊断",
+    "goodTitle": "没有明显的弱点",
+    "goodBody": "目前做过的题没有显示弱点。试试更难的题来确认吧。",
+    "overall": "最近 4 周做错的原因",
+    "overallNote": "在 {{total}} 道错题中，只统计能判断原因的题。"
   }
 }

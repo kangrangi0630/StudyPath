@@ -3,7 +3,14 @@
  * (AI 없이 동작. 메타인지 훈련용)
  */
 
-export const MISTAKE_REASONS = ['concept', 'misread', 'careless', 'time', 'guess'] as const;
+export const MISTAKE_REASONS = [
+  'english',
+  'concept',
+  'misread',
+  'careless',
+  'time',
+  'guess',
+] as const;
 export type MistakeReason = (typeof MISTAKE_REASONS)[number];
 
 export function isMistakeReason(value: unknown): value is MistakeReason {

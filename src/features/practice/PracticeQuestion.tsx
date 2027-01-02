@@ -84,6 +84,8 @@ type Props = {
   /** 시간제한 연습: 이 문제를 시작할 때 남은 시간. 힌트 없이 풀고, 다 쓰면 onTimeUp */
   timeLeftMs?: number;
   onTimeUp?: () => void;
+  /** 실력을 확인하는 문제: 힌트·레슨·읽기 도움 없이 푼다 */
+  noHelp?: boolean;
 };
 
 function formatElapsed(ms: number) {
@@ -107,8 +109,10 @@ export function PracticeQuestion({
   isLast,
   timeLeftMs,
   onTimeUp,
+  noHelp = false,
 }: Props) {
   const timed = timeLeftMs !== undefined;
+  const alone = timed || noHelp;
   const { t } = useTranslation();
   const router = useRouter();
   const language = useStudyLanguage();
@@ -350,16 +354,17 @@ export function PracticeQuestion({
     onClose: () => setHintOpen(false),
   };
 
-  const readingProps = readingHelp
-    ? {
-        questionId: question.id,
-        language,
-        guide: readingHelp,
-        state: readingState,
-        onChange: setReadingState,
-        onClose: () => setReadingOpen(false),
-      }
-    : null;
+  const readingProps =
+    readingHelp && (!noHelp || revealed)
+      ? {
+          questionId: question.id,
+          language,
+          guide: readingHelp,
+          state: readingState,
+          onChange: setReadingState,
+          onClose: () => setReadingOpen(false),
+        }
+      : null;
   // iPad 세로에서 오른쪽 창이 열리면 도구 막대가 절반 폭이 된다 (13인치 세로 1032pt도).
   // 도구는 아이콘만 남겨 잘리지 않게 한다 (이름은 스크린리더 라벨로)
   const tightHeader = isSplit && sideOpen && width < 1200;
@@ -512,7 +517,7 @@ export function PracticeQuestion({
               </Text>
             ) : null}
           </Pressable>
-          {timed && !revealed ? null : (
+          {alone && !revealed ? null : (
             <ToolButton
               compact={tightHeader}
               icon="lightbulb"
@@ -521,7 +526,7 @@ export function PracticeQuestion({
               onPress={() => setLessonOpen(true)}
             />
           )}
-          {AI_ENABLED && !question.passage && !revealed ? (
+          {AI_ENABLED && !question.passage && !revealed && !noHelp ? (
             <ToolButton
               compact={tightHeader}
               icon="text"
@@ -691,7 +696,7 @@ export function PracticeQuestion({
             </>
           ) : (
             <View className="flex-row gap-2">
-              {timed ? null : (
+              {alone ? null : (
                 <View className="flex-[0.9]">
                   <Button
                     variant="secondary"

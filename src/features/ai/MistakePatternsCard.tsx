@@ -9,7 +9,7 @@ import { Icon } from '@/components/Icon';
 import { Appear } from '@/components/motion';
 import { colors } from '@/components/theme';
 import { type MistakePattern, useGenerateQuestion, useMistakePatterns } from '@/features/ai/api';
-import { useStudyLanguage } from '@/features/study/api';
+import { useProgress, useStudyLanguage } from '@/features/study/api';
 import { track } from '@/lib/analytics';
 import { examName } from '@/lib/examNames';
 import { misconceptionName } from '@/lib/misconceptionNames';
@@ -66,10 +66,15 @@ function PatternRow({ pattern }: { pattern: MistakePattern }) {
   const generate = useGenerateQuestion();
   const [starting, setStarting] = useState(false);
   const note = pattern.note;
+  const open = useProgress().pool;
 
   const practice = async () => {
     setStarting(true);
-    let ids = pattern.question_ids;
+    // 아직 보지 않은 모의고사·진단 문제는 연습에 내지 않는다
+    const allowed = new Set(open?.map((q) => q.id));
+    let ids = (pattern.candidate_ids ?? pattern.question_ids)
+      .filter((id) => allowed.has(id))
+      .slice(0, 4);
     try {
       // AI 새 문제 1개를 더한다. 키가 없거나 한도면 기존 문제만으로 연습
       const id = await generate.mutateAsync({

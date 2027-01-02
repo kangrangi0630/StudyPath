@@ -14,6 +14,7 @@ import { skillPriorities } from '@/domain/priority';
 import { MIN_RETRIED } from '@/domain/recovery';
 import { useCoachBrief } from '@/features/ai/api';
 import { useLatestDiagnostic, useOpenDiagnostic } from '@/features/diagnostic/api';
+import { WeaknessCard } from '@/features/insights/WeaknessCard';
 import { useWeeklyReport } from '@/features/engagement/api';
 import { NewBadgeCard, ReminderNudge } from '@/features/engagement/components';
 import { OutboxCard } from '@/features/offline/OutboxCard';
@@ -90,6 +91,7 @@ export default function HomeScreen() {
         <ReminderNudge />
         <Appear index={1}>
           <View className="gap-3">
+            <WeaknessCard />
             <Metrics />
             <ScoreEvidence />
           </View>

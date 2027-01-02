@@ -1,3 +1,4 @@
+import { COMMON_SETS } from '@exam-content/common-set';
 import { type ExamDef, listeningMode } from '@exam-content/index';
 import { MOCK_FORMS } from '@exam-content/mock-forms';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -20,6 +21,7 @@ import {
   type DiagnosticResponse,
   pickNextItem,
 } from '@/domain/adaptive';
+import { diagnosticCandidates } from '@/domain/commonSet';
 import { formStatuses, lockedIds, usableForms } from '@/domain/mockForms';
 import { buildDiagnosticResult } from '@/domain/scoring';
 import { useAuthStore } from '@/features/auth/store';
@@ -32,7 +34,7 @@ import {
   startDiagnostic,
   submitDiagnosticAnswer,
 } from '@/features/diagnostic/api';
-import { questionPoolQuery, useExam, useInvalidateStudy } from '@/features/study/api';
+import { questionPoolQuery, useAttempts, useExam, useInvalidateStudy } from '@/features/study/api';
 import { track } from '@/lib/analytics';
 import { examName } from '@/lib/examNames';
 
@@ -56,11 +58,12 @@ export default function DiagnosticRunScreen() {
   const exam = useExam();
   const sectionIds = exam.sections.map((s) => s.id);
   const userId = useAuthStore((s) => s.session?.user.id);
+  const attempts = useAttempts();
 
   // 세션 시작(또는 이어 풀기)과 문항·기존 응답 불러오기
   const setup = useQuery({
     queryKey: ['diagnostic', 'run', userId, exam.id],
-    enabled: Boolean(userId),
+    enabled: Boolean(userId) && Boolean(attempts.data),
     staleTime: Infinity,
     gcTime: 0,
     retry: 1,
@@ -73,7 +76,13 @@ export default function DiagnosticRunScreen() {
       const responses = await fetchSessionResponses(sessionId, pool);
       // 모의고사에 쓸 문제는 진단에 내지 않는다
       const reserved = lockedIds(formStatuses(usableForms(MOCK_FORMS[exam.id] ?? [], pool), []));
-      const candidates = pool.filter((q) => !reserved.has(q.id));
+      const candidates = diagnosticCandidates(
+        pool.filter((q) => !reserved.has(q.id)),
+        new Set(COMMON_SETS[exam.id]),
+        new Set((attempts.data ?? []).map((a) => a.question_id)),
+        new Set(responses.map((r) => r.item.id)),
+        DIAGNOSTIC_ITEMS_PER_SECTION,
+      );
       return { pool, candidates, sessionId, responses };
     },
   });
@@ -84,7 +93,7 @@ export default function DiagnosticRunScreen() {
   const [finishing, setFinishing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  if (setup.isLoading || finishing) {
+  if (setup.isLoading || attempts.isLoading || finishing) {
     return (
       <Centered>
         <ActivityIndicator accessibilityLabel={t('common.loading')} />
@@ -103,7 +112,10 @@ export default function DiagnosticRunScreen() {
         <Text className="text-center text-base text-neutral-700 dark:text-neutral-300">
           {setup.data?.pool.length === 0 ? t('diagnostic.noQuestions') : t('auth.genericError')}
         </Text>
-        <Button label={t('guardian.refresh')} onPress={() => void setup.refetch()} />
+        <Button
+          label={t('guardian.refresh')}
+          onPress={() => void (attempts.data ? setup : attempts).refetch()}
+        />
         <Button
           variant="secondary"
           label={t('diagnostic.exit')}

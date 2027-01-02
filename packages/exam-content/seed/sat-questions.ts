@@ -1,7 +1,7 @@
 import type { ChoiceId, Difficulty, SeedQuestion } from '../types';
 
 import { BANK } from './bank/index.ts';
-import { SAT_CAUSES } from './sat-causes.ts';
+import { CORRECTED_CAUSES, SAT_CAUSES } from './sat-causes.ts';
 import { GEN_MATH_DRAFTS } from './sat-math-gen.ts';
 import { MORE_MATH_DRAFTS } from './sat-math-more.ts';
 import { CONVENTIONS_RW_DRAFTS } from './sat-rw-conventions.ts';
@@ -49,15 +49,16 @@ function build(d: Draft): SeedQuestion {
   };
 }
 
-/** 작성할 때 비워 둔 오답 선택지의 원인을 채운다. 문제를 쓴 사람이 단 태그가 먼저다 */
+/** 오답 선택지의 원인: 고친 것 → 문제를 쓸 때 단 것 → 나중에 채운 것 순서로 쓴다 */
 function withCauses(q: SeedQuestion): SeedQuestion {
   const causes = SAT_CAUSES[q.key];
-  if (!causes) return q;
+  const corrected = CORRECTED_CAUSES[q.key];
+  if (!causes && !corrected) return q;
   return {
     ...q,
     choices: q.choices?.map((c) => {
-      const slug = causes[c.id];
-      return slug && !c.misconceptionId ? { ...c, misconceptionId: `${q.skillId}.${slug}` } : c;
+      const slug = corrected?.[c.id] ?? (c.misconceptionId ? undefined : causes?.[c.id]);
+      return slug ? { ...c, misconceptionId: `${q.skillId}.${slug}` } : c;
     }),
   };
 }

@@ -21,11 +21,13 @@ export default function PracticeSessionScreen() {
     domainIds?: string;
     band?: string;
     timed?: string;
+    check?: string;
   }>();
   const kind = KINDS.includes(params.kind as SessionKind) ? (params.kind as SessionKind) : 'today';
   const split = (v?: string) => (v ? v.split(',').filter(Boolean) : undefined);
   const count = params.count ? Number(params.count) : undefined;
-  const lesson = useLessonFirst(kind === 'skill' ? params.skillId : undefined);
+  const check = params.check === '1';
+  const lesson = useLessonFirst(kind === 'skill' && !check ? params.skillId : undefined);
   return (
     <>
       <PracticeSession
@@ -38,6 +40,7 @@ export default function PracticeSessionScreen() {
           domainIds: split(params.domainIds),
           band: params.band && params.band in LEVEL_BANDS ? (params.band as LevelBand) : undefined,
           timed: params.timed === '1',
+          check,
           count: count && count > 0 && count <= 50 ? count : undefined,
         }}
       />

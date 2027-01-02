@@ -321,6 +321,8 @@ export type MistakePattern = {
   skill_name: string;
   count: number;
   question_ids: string[];
+  /** 연습할 수 있는 문제 전체 (예전 서버에는 없다) */
+  candidate_ids?: string[];
   note: { title: string; why: string; checklist: string[] } | null;
 };
 

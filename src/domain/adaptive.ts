@@ -185,6 +185,14 @@ export type SkillMastery = {
 /** 스킬 숙련도의 사전분포 폭. 작을수록 영역 평균 쪽으로 강하게 당긴다 */
 const SKILL_PRIOR_SD = 0.7;
 
+/** 한 스킬의 능력: 그 스킬의 응답만 쓰되 영역 능력 쪽으로 당긴다 */
+export function estimateSkillAbility(
+  skillResponses: readonly DiagnosticResponse[],
+  sectionTheta: number,
+): AbilityEstimate {
+  return estimateAbility(skillResponses, sectionTheta, SKILL_PRIOR_SD);
+}
+
 export function estimateSkillMastery(responses: readonly DiagnosticResponse[]): SkillMastery[] {
   const bySection = groupBy(responses, (r) => r.item.sectionId);
   const result: SkillMastery[] = [];
@@ -192,7 +200,7 @@ export function estimateSkillMastery(responses: readonly DiagnosticResponse[]): 
   for (const [sectionId, sectionResponses] of bySection) {
     const sectionTheta = estimateAbility(sectionResponses).theta;
     for (const [skillId, skillResponses] of groupBy(sectionResponses, (r) => r.item.skillId)) {
-      const estimate = estimateAbility(skillResponses, sectionTheta, SKILL_PRIOR_SD);
+      const estimate = estimateSkillAbility(skillResponses, sectionTheta);
       result.push({
         skillId,
         domainId: skillResponses[0].item.domainId,

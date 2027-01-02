@@ -805,6 +805,7 @@
     "whyWrongBody": "Chọn một lý do. Nhật ký lỗi sẽ cho thấy thói quen nào làm bạn mất điểm nhiều nhất.",
     "saveFailed": "Không lưu được. Hãy thử lại.",
     "reason": {
+      "english": "Không hiểu câu tiếng Anh",
       "concept": "Chưa nắm khái niệm",
       "misread": "Đọc sai đề",
       "careless": "Sơ suất / tính nhầm",
@@ -816,6 +817,7 @@
     "reasonCount": "{{count}} lần · {{pct}}%",
     "reasonsMore": "Ghi thêm vài lỗi để thấy nguyên nhân lớn nhất.",
     "reasonTip": {
+      "english": "Phần lớn lỗi do chưa hiểu tiếng Anh. Hãy dùng Hỗ trợ đọc để chia câu dài, và lưu từ mới để ôn.",
       "concept": "Phần lớn lỗi do khái niệm. Trước khi làm câu mới, ôn kỹ năng bằng chế độ khái niệm của gia sư rồi làm 3 câu tương tự.",
       "misread": "Bạn hay đọc sai đề. Trước khi chọn, hãy gạch chân điều đề thực sự hỏi (ví dụ “giá trị của 2x”, “KHÔNG đúng”).",
       "careless": "Sơ suất là chỗ mất điểm lớn nhất. Dành 10 giây cuối kiểm tra dấu và đơn vị — đây là điểm dễ lấy lại nhất.",
@@ -903,7 +905,7 @@
     }
   },
   "weekly": {
-    "title": "Báo cáo tuần",
+    "title": "Báo cáo điểm yếu",
     "answered": "Câu đã làm",
     "time": "Thời gian học",
     "activeDays": "Ngày đã học",
@@ -1131,5 +1133,72 @@
     "show": "Xem lời giải",
     "start": "Bắt đầu làm",
     "skip": "Bỏ qua"
+  },
+  "weak": {
+    "eyebrow": "Điểm yếu lớn nhất",
+    "title": {
+      "clear": "Đây rõ ràng là điểm yếu",
+      "likely": "Đây có vẻ là điểm yếu",
+      "checking": "Vẫn đang kiểm tra"
+    },
+    "score": "Bạn làm đúng {{correct}} trong {{attempts}} câu mới.",
+    "basis": {
+      "clear": "Nếu giỏi phần này, khả năng có kết quả như vậy chưa đến 5%.",
+      "likely": "Có thể là ngẫu nhiên, nhưng khả năng là điểm yếu cao hơn. Làm thêm câu sẽ rõ hơn.",
+      "checking": "Chưa đủ dữ liệu để gọi đây là điểm yếu. Làm thêm {{count}} câu sẽ rõ hơn."
+    },
+    "causeTitle": "Lý do làm sai",
+    "cause": {
+      "reading": "Hiểu sai câu tiếng Anh hoặc câu hỏi",
+      "concept": "Chưa nắm khái niệm hoặc cách giải",
+      "slip": "Sai khi tính hoặc nhầm dấu",
+      "time": "Trả lời quá vội"
+    },
+    "causeCount": "{{count}} câu",
+    "causeUnknown": "Lý do chưa rõ. Hãy chọn “Vì sao bạn sai?” ở các câu sai để kết quả chính xác hơn.",
+    "repeated": "Lỗi lặp lại ở {{count}} câu: {{name}}",
+    "tip": {
+      "reading": "Trước khi chọn, hãy nói bằng tiếng mẹ đẻ xem câu hỏi đang hỏi gì. Nhấn giữ từ mới để lưu nghĩa.",
+      "concept": "Đọc bài học 3 phút của phần này trước khi làm câu mới.",
+      "slip": "Dành 10 giây cuối chỉ để kiểm tra dấu và phép tính cuối.",
+      "time": "Sau khi chọn, hãy đọc lại câu hỏi một lần rồi mới nộp."
+    },
+    "evidence": "Các câu làm căn cứ",
+    "evidenceRow": "Độ khó {{level}} · {{date}}",
+    "evidenceNoTag": "Chưa rõ vì sao bạn chọn đáp án này",
+    "evidenceOpen": "Làm lại các câu này",
+    "tasks": "Việc cần làm tiếp theo",
+    "task": {
+      "review": "Hoàn thành {{count}} câu ôn tập",
+      "lesson": "Đọc bài học: {{skill}}",
+      "practice": "{{skill}}: làm {{count}} câu",
+      "check": "Kiểm tra tiến bộ: {{skill}}",
+      "common": "Kiểm tra kỹ hơn các điểm yếu"
+    },
+    "taskNote": {
+      "review": "Làm lại câu sai trước khi quên",
+      "lesson": "Khoảng 3 phút",
+      "practice": "Chỉ luyện phần còn yếu",
+      "check": "{{count}} câu mới, không có gợi ý",
+      "common": "Còn {{left}} câu chung mà mọi học sinh đều làm, mỗi lần 12 câu"
+    },
+    "recheck": "Bạn có tiến bộ không?",
+    "recheckNote": "So sánh kết quả từ hơn một tuần trước với các câu mới trong 7 ngày qua.",
+    "recheckRow": "Trước {{b}}/{{bn}} · Gần đây {{a}}/{{an}}",
+    "verdict": {
+      "better": "Có vẻ tiến bộ",
+      "worse": "Đang khó hơn",
+      "unsure": "Chưa thể kết luận",
+      "waiting": "Đến lúc kiểm tra"
+    },
+    "others": "Điểm yếu khác",
+    "numbers": "Việc học tuần này",
+    "emptyTitle": "Chưa tìm thấy điểm yếu",
+    "emptyBody": "Làm xong bài chẩn đoán để xem điểm yếu, lý do và việc cần làm tiếp theo.",
+    "start": "Bắt đầu chẩn đoán",
+    "goodTitle": "Không có điểm yếu rõ ràng",
+    "goodBody": "Các câu đã làm chưa cho thấy điểm yếu. Hãy thử câu khó hơn để kiểm tra.",
+    "overall": "Lý do làm sai trong 4 tuần qua",
+    "overallNote": "Trong {{total}} câu sai, chỉ tính những câu biết rõ lý do."
   }
 }

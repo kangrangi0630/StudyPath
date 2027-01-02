@@ -805,6 +805,7 @@
     "whyWrongBody": "Pick one. Your mistake log shows which habit costs you the most points.",
     "saveFailed": "Could not save. Try again.",
     "reason": {
+      "english": "Didn't understand the English",
       "concept": "Didn't know the concept",
       "misread": "Misread the question",
       "careless": "Careless slip",
@@ -816,6 +817,7 @@
     "reasonCount": "{{count}} · {{pct}}%",
     "reasonsMore": "Tag a few more mistakes to see your biggest pattern.",
     "reasonTip": {
+      "english": "Most misses come from not understanding the English. Use reading help to break up long sentences, and save new words to review.",
       "concept": "Most misses come from concepts. Before new questions, review the skill with the tutor’s concept mode, then do 3 similar questions.",
       "misread": "You often misread. Before choosing, underline what the question actually asks (e.g. “the value of 2x”, “NOT true”).",
       "careless": "Careless slips are your biggest leak. Spend the last 10 seconds checking signs and units — they are the cheapest points to win back.",
@@ -903,7 +905,7 @@
     }
   },
   "weekly": {
-    "title": "Weekly report",
+    "title": "Weakness report",
     "answered": "Questions",
     "time": "Study time",
     "activeDays": "Active days",
@@ -1131,5 +1133,72 @@
     "show": "Show the solution",
     "start": "Now try it",
     "skip": "Skip"
+  },
+  "weak": {
+    "eyebrow": "Biggest weakness",
+    "title": {
+      "clear": "This is clearly a weak spot",
+      "likely": "This looks like a weak spot",
+      "checking": "Still checking"
+    },
+    "score": "You got {{correct}} of {{attempts}} new questions right.",
+    "basis": {
+      "clear": "A student who is strong here would score this low less than 5% of the time.",
+      "likely": "It could still be chance, but a weakness is more likely. More questions will make it clear.",
+      "checking": "There is not enough evidence to call this a weakness yet. Questions still needed: {{count}}."
+    },
+    "causeTitle": "Why you missed them",
+    "cause": {
+      "reading": "Misunderstood the English or the question",
+      "concept": "Did not know the concept or method",
+      "slip": "Slipped on a calculation or sign",
+      "time": "Answered too fast"
+    },
+    "causeCount": "Questions: {{count}}",
+    "causeUnknown": "The reason is not clear yet. Choose “Why did you miss it?” on missed questions to make this more accurate.",
+    "repeated": "Repeated on {{count}} questions: {{name}}",
+    "tip": {
+      "reading": "Before you choose, say in your own language what the question asks. Press and hold a new word to save its meaning.",
+      "concept": "Read the 3-minute lesson for this skill before you try new questions.",
+      "slip": "Spend the last 10 seconds checking only signs and the final calculation.",
+      "time": "After you choose, read the question once more before you submit."
+    },
+    "evidence": "The evidence",
+    "evidenceRow": "Level {{level}} · {{date}}",
+    "evidenceNoTag": "The reason for this answer is not known",
+    "evidenceOpen": "Try these questions again",
+    "tasks": "What to do next",
+    "task": {
+      "review": "Finish your reviews ({{count}})",
+      "lesson": "Read the lesson: {{skill}}",
+      "practice": "{{skill}}: {{count}} questions",
+      "check": "Check your progress: {{skill}}",
+      "common": "Take a closer look at your weak spots"
+    },
+    "taskNote": {
+      "review": "Redo missed questions before you forget them",
+      "lesson": "About 3 minutes",
+      "practice": "Practice only this weak spot",
+      "check": "{{count}} new questions without hints",
+      "common": "{{left}} of the shared questions every student answers are left, in sets of 12"
+    },
+    "recheck": "Are you improving?",
+    "recheckNote": "This compares records more than a week old with new questions from the last 7 days.",
+    "recheckRow": "Before {{b}}/{{bn}} · Recent {{a}}/{{an}}",
+    "verdict": {
+      "better": "Looks better",
+      "worse": "Getting harder",
+      "unsure": "Too early to tell",
+      "waiting": "Ready to check"
+    },
+    "others": "Other weak spots",
+    "numbers": "This week’s study",
+    "emptyTitle": "No weak spots found yet",
+    "emptyBody": "Finish the diagnostic to see your weak spots, the reasons, and what to do next.",
+    "start": "Start the diagnostic",
+    "goodTitle": "No clear weak spot",
+    "goodBody": "The questions so far show no sign of a weakness. Try harder questions to check.",
+    "overall": "Why you missed questions in the last 4 weeks",
+    "overallNote": "Of {{total}} missed questions, only those with a known reason are counted."
   }
 }

@@ -78,13 +78,19 @@ Deno.serve(async (req) => {
 
   // 패턴마다 연습할 문제: 그 오개념과 연결된 공개 문제 중 아직 맞히지 못한 것을 먼저
   const ids = top.map(([id]) => id);
-  const [{ data: links }, { data: solved }] = await Promise.all([
-    admin
-      .from('question_misconceptions')
-      .select('misconception_id, questions!inner(id, status, owner_id)')
-      .in('misconception_id', ids)
-      .eq('questions.status', 'published')
-      .limit(200),
+  const [links, { data: solved }] = await Promise.all([
+    // 흔한 원인 하나에 문제가 수십 개 달린다. 한꺼번에 받으면 다른 원인의 문제가 잘려 나간다
+    Promise.all(
+      ids.map(async (id) => {
+        const { data } = await admin
+          .from('question_misconceptions')
+          .select('misconception_id, questions!inner(id, status, owner_id)')
+          .eq('misconception_id', id)
+          .eq('questions.status', 'published')
+          .limit(100);
+        return data ?? [];
+      }),
+    ).then((lists) => lists.flat()),
     admin
       .from('attempts')
       .select('question_id')
@@ -97,7 +103,7 @@ Deno.serve(async (req) => {
     ((solved ?? []) as { question_id: string }[]).map((r) => r.question_id),
   );
   const questionsFor = new Map<string, string[]>();
-  for (const l of (links ?? []) as unknown as {
+  for (const l of links as unknown as {
     misconception_id: string;
     questions: { id: string; owner_id: string | null };
   }[]) {
@@ -108,10 +114,7 @@ Deno.serve(async (req) => {
   }
   const pick = (id: string) => {
     const all = [...new Set(questionsFor.get(id) ?? [])];
-    return [...all.filter((q) => !solvedSet.has(q)), ...all.filter((q) => solvedSet.has(q))].slice(
-      0,
-      MAX_QUESTIONS,
-    );
+    return [...all.filter((q) => !solvedSet.has(q)), ...all.filter((q) => solvedSet.has(q))];
   };
 
   // 모델 설명 (캐시 → 빠진 것만 새로)
@@ -184,7 +187,9 @@ Deno.serve(async (req) => {
       skill_id: c.skillId,
       skill_name: c.skillName,
       count: c.count,
-      question_ids: pick(id),
+      question_ids: pick(id).slice(0, MAX_QUESTIONS),
+      // 앱이 아직 보지 않은 모의고사·진단 문제를 빼고 고를 수 있게 넉넉히 준다
+      candidate_ids: pick(id),
       note: notes[id] ?? null,
     })),
   });

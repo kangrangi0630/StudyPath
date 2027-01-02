@@ -1,6 +1,10 @@
+import { COMMON_SETS } from '@exam-content/common-set';
 import type { ExamDef } from '@exam-content/types';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMemo } from 'react';
 
+import { commonProgress } from '@/domain/commonSet';
+import { addDays, localDate } from '@/domain/dates';
 import {
   isMistakeReason,
   type MistakeReason,
@@ -9,10 +13,17 @@ import {
 } from '@/domain/mistakes';
 import { secondsPerQuestion } from '@/domain/mock';
 import { analyzePacing, type TimedResponse } from '@/domain/pacing';
+import { skillPriorities } from '@/domain/priority';
+import { findWeaknesses, nextTasks, recheckWeaknesses, summarizeCauses } from '@/domain/weakness';
 import { useAuthStore } from '@/features/auth/store';
-import { useAttempts, useExam, useQuestionPool } from '@/features/study/api';
+import { useActiveReview } from '@/features/review/active';
+import { dueRows } from '@/features/review/api';
+import { useAttempts, useExam, useProgress, useQuestionPool } from '@/features/study/api';
+import { useToday } from '@/hooks/useToday';
 import { track } from '@/lib/analytics';
 import { supabase } from '@/lib/supabase';
+
+import { datedMistakes } from './mistakes';
 
 /** 영역별 실전 페이스(문항당 초) — 시험 명세의 모듈 구성에서 */
 export function pacingTargets(exam: ExamDef): Map<string, number> {
@@ -125,4 +136,93 @@ export function useWeakPoint(attemptId: number, enabled: boolean) {
       );
     },
   });
+}
+
+/** 오답에 붙은 태그 (시도 → 태그). 리포트는 최근 문제만 보므로 최근 것만 받는다 */
+function useMistakeTags() {
+  const userId = useAuthStore((s) => s.session?.user.id);
+  return useQuery({
+    queryKey: ['misconceptions', userId, 'tags'],
+    enabled: Boolean(userId),
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('user_misconceptions')
+        .select('attempt_id, misconception_id')
+        .not('attempt_id', 'is', null)
+        .order('id', { ascending: false })
+        .limit(1000);
+      if (error) throw error;
+      return data as { attempt_id: number; misconception_id: string }[];
+    },
+  });
+}
+
+/** 원인을 모아 보는 기간 */
+export const CAUSE_DAYS = 28;
+
+/** 약점 리포트: 약점·증거·원인·나아졌는지·다음 할 일. 모두 기기에서 계산하고 AI를 쓰지 않는다 */
+export function useWeaknessReport() {
+  const exam = useExam();
+  const progress = useProgress();
+  const attempts = useAttempts();
+  const tags = useMistakeTags();
+  const reasons = useMistakeReasons();
+  const review = useActiveReview();
+  const today = useToday();
+  const data = useMemo(() => {
+    const pool = progress.allQuestions;
+    if (!progress.data || !pool || !attempts.data || !tags.data || !reasons.mistakes) {
+      return undefined;
+    }
+    const { responses, mastery, seen } = progress.data;
+    const mistakes = datedMistakes(
+      attempts.data,
+      pool,
+      new Map(tags.data.map((r) => [r.attempt_id, r.misconception_id])),
+      new Map(
+        [...reasons.byAttempt].flatMap(([id, reason]) =>
+          isMistakeReason(reason) ? [[id, reason] as const] : [],
+        ),
+      ),
+      pacingTargets(exam),
+    );
+    const gains = new Map(
+      skillPriorities(exam.sections, mastery, { rule: exam.score }).map((p) => [p.skillId, p.gain]),
+    );
+    const weaknesses = findWeaknesses(responses, mistakes, gains);
+    const rechecks = recheckWeaknesses(responses, today);
+    const counts = new Map<string, number>();
+    for (const r of responses) counts.set(r.item.skillId, (counts.get(r.item.skillId) ?? 0) + 1);
+    const common = commonProgress(pool, COMMON_SETS[exam.id] ?? [], seen, counts);
+    return {
+      answered: responses.length,
+      weaknesses,
+      rechecks,
+      common,
+      mistakes: new Map(mistakes.map((m) => [m.questionId, m])),
+      causes: summarizeCauses(mistakes.filter((m) => m.date > addDays(today, -CAUSE_DAYS))),
+      tasks: nextTasks({
+        weaknesses,
+        rechecks,
+        commonLeft: common.total - common.done,
+        dueReviews: dueRows(review.data, localDate()).length,
+      }),
+    };
+    // reasons는 렌더마다 새로 만든다. 내용이 바뀌는 때는 쿼리가 갱신될 때뿐이라 기록 수로 본다
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    exam,
+    progress.data,
+    progress.allQuestions,
+    attempts.data,
+    tags.data,
+    review.data,
+    today,
+    reasons.mistakes?.length,
+  ]);
+  return {
+    data,
+    isError: progress.isError || tags.isError,
+    refetch: () => Promise.all([progress.refetch(), tags.refetch()]),
+  };
 }

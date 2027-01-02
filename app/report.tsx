@@ -4,13 +4,13 @@ import { ActivityIndicator, ScrollView, Share, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
-import { Appear } from '@/components/motion';
 import { useAchievements, useWeeklyReport } from '@/features/engagement/api';
 import { Delta, MiniStat, WeekBars } from '@/features/engagement/components';
+import { WeaknessReport } from '@/features/insights/WeaknessReport';
 import { useStreak } from '@/features/study/api';
 import { useHeaderOptions } from '@/hooks/useHeaderOptions';
 
-/** 주간 리포트: 이번 주와 지난주 비교, 하루별 막대, 공유 */
+/** 주간 리포트: 약점·증거·원인·다음 할 일이 먼저, 이번 주 공부량과 공유는 그 뒤 */
 export default function WeeklyReportScreen() {
   const { t } = useTranslation();
   const header = useHeaderOptions();
@@ -57,17 +57,16 @@ export default function WeeklyReportScreen() {
           <ActivityIndicator accessibilityLabel={t('common.loading')} />
         ) : (
           <>
-            <Appear index={0}>
-              <Card
-                tone="brand"
-                icon="chart"
-                eyebrow={t('weekly.range', { from: report.from, to: report.to })}
-                title={headline}
-              >
-                <WeekBarsOnBrand report={report} />
-              </Card>
-            </Appear>
-            <Appear index={1}>
+            <WeaknessReport />
+            <Card
+              icon="calendar"
+              eyebrow={t('weekly.range', { from: report.from, to: report.to })}
+              title={t('weak.numbers')}
+            >
+              <Text className="text-[15px] leading-6 text-neutral-700 dark:text-neutral-300">
+                {headline}
+              </Text>
+              <WeekBars report={report} height={56} />
               <View className="flex-row gap-2">
                 <MiniStat
                   value={String(report.thisWeek.answered)}
@@ -79,56 +78,23 @@ export default function WeeklyReportScreen() {
                   label={t('practice.accuracy')}
                   delta={<Delta value={report.deltas.accuracy} suffix="%p" />}
                 />
-              </View>
-            </Appear>
-            <Appear index={2}>
-              <View className="flex-row gap-2">
                 <MiniStat
                   value={t('profile.minutes', { count: report.thisWeek.minutes })}
                   label={t('weekly.time')}
                   delta={<Delta value={report.deltas.minutes} />}
                 />
-                <MiniStat
-                  value={t('weekly.days', { count: report.thisWeek.activeDays })}
-                  label={t('weekly.activeDays')}
-                  delta={<Delta value={report.thisWeek.activeDays - report.lastWeek.activeDays} />}
-                />
               </View>
-            </Appear>
-            <Appear index={3}>
-              <Card icon="calendar" title={t('weekly.lastWeekTitle')}>
-                <Row label={t('weekly.answered')} value={String(report.lastWeek.answered)} />
-                <Row
-                  label={t('practice.accuracy')}
-                  value={report.lastWeek.accuracy === null ? '—' : `${report.lastWeek.accuracy}%`}
-                />
-                <Row
-                  label={t('weekly.time')}
-                  value={t('profile.minutes', { count: report.lastWeek.minutes })}
-                />
-              </Card>
-            </Appear>
-            <Button size="lg" icon="share" label={t('weekly.share')} onPress={share} />
+            </Card>
+            <Button
+              variant="secondary"
+              size="lg"
+              icon="share"
+              label={t('weekly.share')}
+              onPress={share}
+            />
           </>
         )}
       </ScrollView>
     </>
-  );
-}
-
-function WeekBarsOnBrand({ report }: { report: NonNullable<ReturnType<typeof useWeeklyReport>> }) {
-  return (
-    <View className="rounded-2xl bg-white/10 p-3">
-      <WeekBars report={report} height={72} onBrand />
-    </View>
-  );
-}
-
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <View className="flex-row items-center justify-between">
-      <Text className="text-sm text-neutral-600 dark:text-neutral-300">{label}</Text>
-      <Text className="text-sm font-bold text-ink dark:text-white">{value}</Text>
-    </View>
   );
 }

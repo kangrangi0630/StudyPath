@@ -72,6 +72,8 @@ export type SessionParams = {
   band?: LevelBand;
   /** 실전 속도로 시간을 재고, 시간이 끝나면 세트를 마친다 */
   timed?: boolean;
+  /** 실력 확인: 예제·힌트 없이 처음 보는 문제를 푼다 */
+  check?: boolean;
 };
 
 /** 이 세션이 다루는 문제의 범위 */
@@ -699,6 +701,7 @@ function SessionRunner({
   const showExample =
     (params.kind === 'today' || params.kind === 'skill' || params.kind === 'section') &&
     budgetMs === null &&
+    !params.check &&
     current.context === 'practice' &&
     getLesson(skillId, language) !== null &&
     shouldTeach({
@@ -823,6 +826,7 @@ function SessionRunner({
             aiBusy={generate.isPending}
             onLimitReached={() => setLimitReached(true)}
             isLast={isLast}
+            noHelp={params.check}
           />
         )}
       </KeyboardSafe>

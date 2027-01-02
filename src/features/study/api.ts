@@ -1,8 +1,10 @@
+import { COMMON_SETS } from '@exam-content/common-set';
 import { examById } from '@exam-content/index';
 import type { ExamDef, MockForm } from '@exam-content/types';
 import { queryOptions, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
+import { withoutCommon } from '@/domain/commonSet';
 import { localDate } from '@/domain/dates';
 import { formStatuses, openItems, usableForms } from '@/domain/mockForms';
 import { currentEstimate, type DatedResponse, scoreChange, scoreTrend } from '@/domain/progress';
@@ -162,11 +164,15 @@ export function useProgress(selected?: ExamDef) {
           };
         })()
       : undefined;
-  // 아직 보지 않은 모의고사의 문제는 연습에 내지 않는다
+  // 아직 보지 않은 모의고사의 문제와 풀지 않은 공통 진단 문제는 연습에 내지 않는다
   const open = useMemo(() => {
     if (!pool.data || !attempts.data) return undefined;
-    return openItems(pool.data, examFormStatuses(forms, pool.data, attempts.data));
-  }, [forms, pool.data, attempts.data]);
+    return withoutCommon(
+      openItems(pool.data, examFormStatuses(forms, pool.data, attempts.data)),
+      new Set(COMMON_SETS[exam.id]),
+      new Set(attempts.data.map((a) => a.question_id)),
+    );
+  }, [exam.id, forms, pool.data, attempts.data]);
   return {
     data,
     /** 연습에 낼 수 있는 문제 */

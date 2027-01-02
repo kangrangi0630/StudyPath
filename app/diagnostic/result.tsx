@@ -247,6 +247,13 @@ export default function DiagnosticResultScreen() {
         <View className="gap-2">
           <Button
             size="lg"
+            icon="target"
+            label={t('weekly.title')}
+            onPress={() => router.push('/report')}
+          />
+          <Button
+            variant="secondary"
+            size="lg"
             icon="calendar"
             label={t('diagnostic.makePlan')}
             onPress={() => router.push('/plan')}

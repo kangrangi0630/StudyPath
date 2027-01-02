@@ -336,7 +336,7 @@ export const SAT_CAUSES: Readonly<Record<string, Partial<Record<ChoiceId, string
   'sat-rw-481': { A: 'contradicts-text' },
   'sat-rw-482': { C: 'not-in-text' },
   'sat-rw-483': { B: 'contradicts-text', C: 'not-in-text' },
-  'sat-rw-484': { A: 'assumes-disagreement', B: 'not-in-text', C: 'contradicts-text' },
+  'sat-rw-484': { A: 'assumes-disagreement', B: 'assumes-disagreement', C: 'not-in-text' },
   'sat-rw-485': { A: 'assumes-disagreement', D: 'assumes-disagreement' },
   'sat-rw-486': { C: 'contradicts-text', D: 'contradicts-text' },
   'sat-rw-487': { A: 'merges-texts', C: 'not-in-text' },
@@ -1479,4 +1479,20 @@ export const SAT_CAUSES: Readonly<Record<string, Partial<Record<ChoiceId, string
   'sat-math-1413': { C: 'stops-early' },
   'sat-math-1561': { C: 'wrong-setup' },
   'sat-math-1610': { A: 'calculation-slip' },
+};
+
+/**
+ * 공통 60문제를 다시 읽으며 고친 원인 (2027-01-02). 문제를 쓸 때 단 원인보다 이것이 우선한다.
+ */
+export const CORRECTED_CAUSES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  'sat-rw-155': { A: 'verb-number' },
+  'sat-rw-674': { C: 'verb-number' },
+  'sat-rw-154': { D: 'dangling-modifier' },
+  'sat-rw-427': { D: 'opposite-of-clues' },
+  'sat-rw-411': { D: 'no-clue' },
+  'sat-rw-402': { B: 'no-clue' },
+  'sat-rw-430': { C: 'no-clue' },
+  'sat-rw-595': { C: 'ignores-goal' },
+  'sat-math-452': { B: 'coefficient-meaning' },
+  'sat-math-537': { A: 'calculation-slip' },
 };
