@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, Text, View } from 'react-native';
+import { Image, View } from 'react-native';
 import Animated, {
   FadeInRight,
   FadeOutLeft,
@@ -12,6 +12,7 @@ import { Icon, type IconName } from '@/components/Icon';
 import { Float, GradientHero, Pulse } from '@/components/motion';
 import { colors } from '@/components/theme';
 import { AI_ENABLED } from '@/lib/features';
+import { Text } from '@/components/Text';
 
 const FEATURES = [
   AI_ENABLED
@@ -54,7 +55,7 @@ export function WelcomeHero() {
           </Animated.View>
           <View>
             <Text className="text-xl font-extrabold text-white">Study On</Text>
-            <Text className="text-xs font-semibold text-indigo-100">{t('welcome.tag')}</Text>
+            <Text className="text-xs font-semibold text-white/75">{t('welcome.tag')}</Text>
           </View>
         </View>
 
@@ -89,7 +90,7 @@ export function WelcomeHero() {
               <Text className="text-2xl font-extrabold leading-8 text-white">
                 {t(feature.title)}
               </Text>
-              <Text className="text-sm leading-5 text-indigo-100">{t(feature.body)}</Text>
+              <Text className="text-sm leading-5 text-white/75">{t(feature.body)}</Text>
             </View>
           </Animated.View>
         </View>

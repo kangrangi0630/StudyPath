@@ -1,11 +1,12 @@
 import { useTranslation } from 'react-i18next';
-import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
 import { signOut } from '@/features/auth/api';
 import { GuardianRequestForm } from '@/features/auth/GuardianRequestForm';
 import { useProfile, useRecheckGuardian } from '@/features/profile/api';
+import { Text } from '@/components/Text';
 
 /**
  * 보호자 동의 대기·거절 화면.
@@ -19,7 +20,7 @@ export default function GuardianScreen() {
   const denied = profile.data?.guardian_consent === 'denied';
 
   return (
-    <SafeAreaView className="flex-1 bg-canvas dark:bg-black">
+    <SafeAreaView className="flex-1 bg-canvas dark:bg-neutral-950">
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         className="flex-1"

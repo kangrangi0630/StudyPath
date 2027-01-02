@@ -1,7 +1,6 @@
 // 앱 전체에서 쓰는 모션 부품. 모두 Reanimated로 UI 스레드에서 돌고,
 // 기기의 '동작 줄이기' 설정을 따른다 (ReduceMotion.System 기본값 + useReducedMotion).
 import * as Haptics from 'expo-haptics';
-import { LinearGradient } from 'expo-linear-gradient';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import {
   type AccessibilityRole,
@@ -10,7 +9,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native';
@@ -28,6 +26,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { colors } from './theme';
+import { Text } from '@/components/Text';
 
 // ---------- 햅틱 ----------
 
@@ -217,12 +216,15 @@ export function Float({
   return <Animated.View style={[style, animated]}>{children}</Animated.View>;
 }
 
-/** 브랜드 그라데이션 배경 위에 빛 방울이 떠다니는 히어로 */
+/**
+ * 강조 카드: 먹색(또는 영역 색) 한 가지로 칠한 면. 그라데이션·떠다니는 빛 방울은 쓰지 않는다
+ * (탐구모아와 같은 차분한 디자인, 2027-01-02). colors의 첫 색만 쓴다.
+ */
 export function GradientHero({
   children,
   style,
-  colors: gradient = [colors.brand, colors.ai],
-  rounded = 28,
+  colors: fill = [colors.brand, colors.brand],
+  rounded = 24,
 }: {
   children?: ReactNode;
   style?: StyleProp<ViewStyle>;
@@ -230,36 +232,11 @@ export function GradientHero({
   rounded?: number;
 }) {
   return (
-    <View style={[{ borderRadius: rounded, overflow: 'hidden' }, style]}>
-      <LinearGradient
-        colors={gradient}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={StyleSheet.absoluteFill}
-      />
-      <Float
-        distance={10}
-        period={5200}
-        style={[orb, { width: 180, height: 180, top: -60, right: -50, opacity: 0.18 }]}
-      />
-      <Float
-        distance={8}
-        period={4300}
-        delay={600}
-        style={[orb, { width: 110, height: 110, bottom: -30, left: -30, opacity: 0.14 }]}
-      />
-      <Float
-        distance={5}
-        period={3600}
-        delay={1200}
-        style={[orb, { width: 46, height: 46, top: 40, left: '55%', opacity: 0.16 }]}
-      />
+    <View style={[{ borderRadius: rounded, overflow: 'hidden', backgroundColor: fill[0] }, style]}>
       {children}
     </View>
   );
 }
-
-const orb: ViewStyle = { position: 'absolute', borderRadius: 999, backgroundColor: '#FFFFFF' };
 
 // ---------- 값 변화 ----------
 

@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
-import { Text, useColorScheme, useWindowDimensions, View } from 'react-native';
+import { useColorScheme, useWindowDimensions, View } from 'react-native';
 import { WebView } from 'react-native-webview';
 
 import { splitEmphasis, stripEmphasis } from '@/lib/emphasis';
 import { hasMath, mathDocument, plainText, renderMathBody, splitMath } from '@/lib/math';
 import { speakableText } from '@/lib/speech';
+import { Text } from '@/components/Text';
 
 type MathTextProps = {
   text: string;

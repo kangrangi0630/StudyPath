@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
@@ -24,6 +24,7 @@ import { useAuthStore } from '@/features/auth/store';
 import { useLayout } from '@/hooks/useLayout';
 import { gradeVocabCard, useVocabCards, type VocabCard } from '@/features/vocab/api';
 import { AI_ENABLED } from '@/lib/features';
+import { Text } from '@/components/Text';
 
 /** 단어 플래시카드 (기기 캐시로 오프라인에서도 동작) */
 export default function VocabCardsScreen() {
@@ -63,7 +64,7 @@ function Deck({ initial, onExit }: { initial: VocabCard[]; onExit: () => void })
 
   if (deck.length === 0) {
     return (
-      <SafeAreaView className="flex-1 justify-center gap-4 bg-canvas p-6 dark:bg-black">
+      <SafeAreaView className="flex-1 justify-center gap-4 bg-canvas p-6 dark:bg-neutral-950">
         <EmptyState
           icon="check"
           tone="success"
@@ -77,7 +78,7 @@ function Deck({ initial, onExit }: { initial: VocabCard[]; onExit: () => void })
   if (index >= deck.length) {
     const ratio = known / deck.length;
     return (
-      <SafeAreaView className="flex-1 items-center justify-center gap-5 bg-canvas p-6 dark:bg-black">
+      <SafeAreaView className="flex-1 items-center justify-center gap-5 bg-canvas p-6 dark:bg-neutral-950">
         {ratio >= 0.6 ? <Confetti /> : null}
         <PopIn>
           <View
@@ -146,7 +147,7 @@ function Deck({ initial, onExit }: { initial: VocabCard[]; onExit: () => void })
   );
 
   return (
-    <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-canvas dark:bg-black">
+    <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-canvas dark:bg-neutral-950">
       <SessionHeader
         onClose={onExit}
         progress={index / deck.length}

@@ -6,7 +6,6 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  Text,
   useWindowDimensions,
   View,
 } from 'react-native';
@@ -44,6 +43,7 @@ import {
   LANGUAGE_LABELS,
   SUPPORTED_LANGUAGES,
 } from '@/lib/languages';
+import { Text } from '@/components/Text';
 
 /** 이후 지원할 시험 (선택 불가, "준비 중" 표시) */
 const UPCOMING_EXAMS = ['TOEFL', 'AP', 'IELTS'] as const;
@@ -263,7 +263,7 @@ export default function OnboardingScreen() {
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-canvas dark:bg-black">
+    <SafeAreaView className="flex-1 bg-canvas dark:bg-neutral-950">
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         className="flex-1"
@@ -278,7 +278,7 @@ export default function OnboardingScreen() {
             style={{ flexGrow: 1, gap: 24, paddingTop: isSplit ? Math.round(height * 0.14) : 0 }}
           >
             <View className="gap-3">
-              <Text className="text-sm font-medium text-brand">
+              <Text className="text-sm font-medium text-brand dark:text-neutral-100">
                 {t('onboarding.stepOf', { current: step + 1, total: STEPS })}
               </Text>
               <View
@@ -296,7 +296,7 @@ export default function OnboardingScreen() {
             >
               <View className="gap-5">
                 <PopIn>
-                  <View className="h-14 w-14 items-center justify-center rounded-2xl bg-brand-soft dark:bg-indigo-950">
+                  <View className="h-14 w-14 items-center justify-center rounded-2xl bg-brand-soft dark:bg-neutral-800">
                     <Icon name={STEP_ICONS[step]} size={26} color={colors.brand} />
                   </View>
                 </PopIn>

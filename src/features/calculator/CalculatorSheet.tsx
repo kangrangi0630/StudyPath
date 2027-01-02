@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 
 import { GraphPanel } from './GraphPanel';
 import { useInstantPress } from './keypad';
@@ -12,6 +12,7 @@ import { FORMULAS } from '@/components/ReferenceSheet';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { Sheet } from '@/components/Sheet';
 import { evaluate, formatResult } from '@/domain/calc';
+import { Text } from '@/components/Text';
 
 const KEYS: readonly (readonly string[])[] = [
   ['sin', 'cos', 'tan', '√', 'π'],
@@ -200,7 +201,9 @@ function BasicCalculator({ withReference }: { withReference?: boolean }) {
             onPress={() => setShowFormulas((v) => !v)}
             className="min-h-touch justify-center"
           >
-            <Text className="text-base font-semibold text-brand">{t('tools.referenceTitle')}</Text>
+            <Text className="text-base font-semibold text-brand dark:text-neutral-100">
+              {t('tools.referenceTitle')}
+            </Text>
           </Pressable>
           {showFormulas ? (
             <ScrollView className="flex-1">
@@ -228,7 +231,7 @@ function CalcKey({
   const bg = {
     default: 'bg-white border border-neutral-200 dark:bg-neutral-800 dark:border-neutral-700',
     muted: 'bg-neutral-100 dark:bg-neutral-900',
-    brand: 'bg-brand',
+    brand: 'bg-brand dark:bg-neutral-600',
   }[tone];
   return (
     <Pressable

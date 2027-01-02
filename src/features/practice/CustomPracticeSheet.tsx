@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, Switch, Text, View } from 'react-native';
+import { Pressable, Switch, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { haptic } from '@/components/motion';
@@ -18,6 +18,7 @@ import { localDate } from '@/domain/dates';
 import { pacingTargets } from '@/features/insights/api';
 import { remainingNewQuestions, useExam, useProgress, useUsage } from '@/features/study/api';
 import { examName } from '@/lib/examNames';
+import { Text } from '@/components/Text';
 
 const BANDS: LevelBand[] = ['easy', 'medium', 'hard'];
 

@@ -315,7 +315,17 @@
     "changeWaitNote": "처음 4주 때와 달라 보이지만 아직 며칠뿐이에요. 일주일 이어지는지 보고 알려 줄게요.",
     "changeUnclearNote": "처음 4주 때와의 차이가 오차(±{{margin}}점) 안이에요. 연습할수록 더 정확해져요.",
     "timedScore": "시간을 재고 본 모의고사 {{low}}–{{high}}",
-    "timedScoreNote": "{{date}} · 실전 시간으로 본 점수라 예상 점수와 다를 수 있어요."
+    "timedScoreNote": "{{date}} · 실전 시간으로 본 점수라 예상 점수와 다를 수 있어요.",
+    "diagMinutes": "약 25분",
+    "diagGetTitle": "진단으로 알 수 있는 것",
+    "diagGetScore": "예상 점수 구간",
+    "diagGetScoreBody": "영역마다 지금 점수를 어림해요",
+    "diagGetWeak": "점수를 잃는 곳",
+    "diagGetWeakBody": "먼저 연습할 부분을 찾아요",
+    "diagGetPlan": "오늘의 계획",
+    "diagGetPlanBody": "결과에 맞춰 매일 할 문제를 짜요",
+    "diagCount_one": "{{count}}문제",
+    "diagCount_other": "{{count}}문제"
   },
   "limits": {
     "questionsTitle": "오늘의 무료 문제를 모두 풀었어요",
@@ -1200,5 +1210,20 @@
     "goodBody": "지금까지 푼 문제에서는 약점 신호가 없어요. 더 어려운 문제로 확인해 보세요.",
     "overall": "최근 4주 동안 틀린 까닭",
     "overallNote": "틀린 {{total}}문제 가운데 까닭을 알 수 있는 것만 셌어요."
+  },
+  "menu": {
+    "sections": "영역",
+    "shortcuts": "바로 가기",
+    "cards": "단어 카드",
+    "thisWeek": "이번 주",
+    "solved_one": "{{count}}문제",
+    "solved_other": "{{count}}문제",
+    "estimate": "예상 {{low}}–{{high}}",
+    "notYet": "아직 재지 않았어요",
+    "reportBody": "점수를 깎는 곳과 그 근거",
+    "mockBody": "시간을 재고 실전처럼",
+    "planBody": "시험까지 날마다 할 일",
+    "cardsBody": "푼 문제에서 모은 낱말",
+    "tutorBody": "개념을 물어보기"
   }
 }

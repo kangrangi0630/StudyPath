@@ -1,15 +1,16 @@
 import type { ReactNode } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Icon, type IconName } from './Icon';
 import { CountUp, GrowBar, PressScale } from './motion';
 import { colors } from './theme';
+import { Text } from '@/components/Text';
 
 type Tone = 'default' | 'brand' | 'ai' | 'muted';
 
 const surface: Record<Tone, string> = {
   default: 'bg-white dark:bg-neutral-900',
-  brand: 'bg-brand',
+  brand: 'bg-brand dark:bg-neutral-600',
   ai: 'bg-ai-soft dark:bg-violet-950',
   muted: 'bg-neutral-100 dark:bg-neutral-900',
 };
@@ -58,7 +59,7 @@ export function Card({
                   ? 'bg-white/20'
                   : tone === 'ai'
                     ? 'bg-white dark:bg-violet-900'
-                    : 'bg-brand-soft dark:bg-indigo-950'
+                    : 'bg-brand-soft dark:bg-neutral-800'
               }`}
             >
               <Icon name={icon} size={18} color={iconTint[tone]} />
@@ -69,7 +70,7 @@ export function Card({
               <Text
                 className={`text-sm font-bold ${
                   tone === 'brand'
-                    ? 'text-indigo-200'
+                    ? 'text-white/75'
                     : tone === 'ai'
                       ? 'text-ai'
                       : 'text-neutral-500 dark:text-neutral-400'
@@ -124,7 +125,7 @@ export function ListRow({
       className="min-h-[56px] flex-row items-center gap-3 py-2"
     >
       {icon ? (
-        <View className="h-10 w-10 items-center justify-center rounded-2xl bg-brand-soft dark:bg-indigo-950">
+        <View className="h-10 w-10 items-center justify-center rounded-2xl bg-brand-soft dark:bg-neutral-800">
           <Icon name={icon} size={19} color={colors.brand} />
         </View>
       ) : null}
@@ -151,7 +152,7 @@ export function Pill({
   tone?: 'brand' | 'streak' | 'ai' | 'neutral' | 'onBrand';
 }) {
   const styles = {
-    brand: ['bg-brand-soft dark:bg-indigo-950', 'text-brand dark:text-indigo-200', colors.brand],
+    brand: ['bg-brand-soft dark:bg-neutral-800', 'text-brand dark:text-neutral-100', colors.brand],
     streak: ['bg-orange-50 dark:bg-orange-950', 'text-streak', colors.streak],
     ai: ['bg-ai-soft dark:bg-violet-950', 'text-ai dark:text-violet-200', colors.ai],
     neutral: [
@@ -200,7 +201,7 @@ export function Stat({
         </Text>
       )}
       <Text
-        className={`text-xs font-medium ${onBrand ? 'text-indigo-100' : 'text-neutral-500 dark:text-neutral-400'}`}
+        className={`text-xs font-medium ${onBrand ? 'text-white/75' : 'text-neutral-500 dark:text-neutral-400'}`}
       >
         {label}
       </Text>

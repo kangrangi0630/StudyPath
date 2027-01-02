@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Text, TextInput } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { ChoiceChips } from '@/components/ChoiceChips';
 import { Sheet } from '@/components/Sheet';
 import { reportContent, type ReportReason } from '@/features/study/api';
 import { AI_ENABLED } from '@/lib/features';
+import { Text, TextInput } from '@/components/Text';
 
 export type ReportTarget = {
   kind: 'explanation' | 'tutor' | 'definition' | 'question';

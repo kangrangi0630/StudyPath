@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, Text, useColorScheme, View } from 'react-native';
+import { Pressable, ScrollView, useColorScheme, View } from 'react-native';
 import { WebView } from 'react-native-webview';
 
 import { INK_PAGE, type InkMessage, inkScript, type InkTool } from './inkPage';
@@ -11,6 +11,7 @@ import { MathText } from '@/components/MathText';
 import { haptic } from '@/components/motion';
 import { Sheet } from '@/components/Sheet';
 import { colors } from '@/components/theme';
+import { Text } from '@/components/Text';
 
 const INKS = [
   { key: 'ink.black', light: '#0F172A', dark: '#F5F5F5' },
@@ -75,7 +76,7 @@ function InkPad({ questionId, onWork }: Props) {
             >
               <View
                 className={`h-8 w-8 items-center justify-center rounded-full border-2 ${
-                  on ? 'border-brand dark:border-indigo-400' : 'border-transparent'
+                  on ? 'border-brand dark:border-neutral-500' : 'border-transparent'
                 }`}
               >
                 <View
@@ -170,7 +171,7 @@ function PadButton({
       }`}
     >
       <View
-        className={`h-9 w-9 items-center justify-center rounded-full ${active ? 'bg-brand' : ''}`}
+        className={`h-9 w-9 items-center justify-center rounded-full ${active ? 'bg-brand' : ''} dark:bg-neutral-600`}
       >
         <Icon name={icon} size={18} color={active ? colors.white : colors.muted} />
       </View>
@@ -195,7 +196,9 @@ export function InkPanel({ onClose, ...props }: Props & { onClose: () => void })
           onPress={onClose}
           className="min-h-touch min-w-touch items-center justify-center"
         >
-          <Text className="text-base font-semibold text-brand">{t('common.close')}</Text>
+          <Text className="text-base font-semibold text-brand dark:text-neutral-100">
+            {t('common.close')}
+          </Text>
         </Pressable>
       </View>
       <InkPad {...props} />

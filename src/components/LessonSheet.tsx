@@ -1,6 +1,6 @@
 import { getLesson, getSummary } from '@exam-content/lessons';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
@@ -8,6 +8,7 @@ import { Sheet } from '@/components/Sheet';
 import { SkillSummary } from '@/components/SkillSummary';
 import { colors } from '@/components/theme';
 import { examEnglish, examName } from '@/lib/examNames';
+import { Text } from '@/components/Text';
 
 /**
  * 스킬 개념 레슨: 핵심 생각 → 푸는 순서 → 예제 → 함정. 앱에 들어 있어 AI나 네트워크 없이 열린다.
@@ -52,7 +53,7 @@ export function LessonSheet({
             <Heading label={t('lesson.steps')} />
             {lesson.steps.map((step, i) => (
               <View key={i} className="flex-row gap-3">
-                <View className="h-7 w-7 items-center justify-center rounded-full bg-brand">
+                <View className="h-7 w-7 items-center justify-center rounded-full bg-brand dark:bg-neutral-600">
                   <Text maxFontSizeMultiplier={1.4} className="text-sm font-extrabold text-white">
                     {i + 1}
                   </Text>

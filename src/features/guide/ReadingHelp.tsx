@@ -1,6 +1,6 @@
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
@@ -11,6 +11,7 @@ import type { GuideSentence, GuideWord, ReadingGuide } from '@/features/guide/ap
 import { recordHint } from '@/features/tutor/hintUse';
 import { saveVocab, useVocabCards } from '@/features/vocab/api';
 import { type EmphasisRun, splitEmphasis, stripEmphasis } from '@/lib/emphasis';
+import { Text } from '@/components/Text';
 
 /** 보고 있는 쪽과 한국어를 펼친 문장. 판을 닫았다 열어도 남도록 문제 화면이 갖는다 */
 export type ReadingHelpState = { view: 'words' | 'chunks'; opened: ReadonlySet<number> };
@@ -205,7 +206,7 @@ function Sentence({
       className="gap-1.5 rounded-2xl bg-neutral-50 p-3.5 active:opacity-70 dark:bg-neutral-900"
     >
       {chunks.map((chunk, i) => (
-        <View key={i} className="border-l-2 border-indigo-200 pl-3 dark:border-indigo-800">
+        <View key={i} className="border-l-2 border-neutral-300 pl-3 dark:border-neutral-500">
           <Text className="text-base leading-6 text-neutral-900 dark:text-neutral-100">
             {chunk.runs.map((run, r) => (
               <Text
@@ -220,14 +221,14 @@ function Sentence({
             ))}
           </Text>
           {open ? (
-            <Text className="text-[15px] leading-6 text-indigo-700 dark:text-indigo-300">
+            <Text className="text-[15px] leading-6 text-ink dark:text-neutral-100">
               {chunk.meaning}
             </Text>
           ) : null}
         </View>
       ))}
       {open ? null : (
-        <Text className="pt-0.5 text-sm font-semibold text-brand dark:text-indigo-300">
+        <Text className="pt-0.5 text-sm font-semibold text-brand dark:text-neutral-100">
           {t('readingHelp.tapSentence')}
         </Text>
       )}
@@ -269,7 +270,9 @@ export function ReadingHelpPanel({ onClose, ...props }: Props) {
           onPress={onClose}
           className="min-h-touch min-w-touch items-center justify-center"
         >
-          <Text className="text-base font-semibold text-brand">{t('common.close')}</Text>
+          <Text className="text-base font-semibold text-brand dark:text-neutral-100">
+            {t('common.close')}
+          </Text>
         </Pressable>
       </View>
       <ScrollView contentContainerClassName="gap-3 p-4 pb-10">
@@ -293,8 +296,8 @@ export function ReadingHelpSheet({ onClose, ...props }: Props): ReactNode {
 export function GistCard({ gist, reviewed }: { gist: string; reviewed: boolean }) {
   const { t } = useTranslation();
   return (
-    <View className="gap-1 rounded-2xl bg-indigo-50 p-4 dark:bg-indigo-950">
-      <Text className="text-sm font-bold text-brand dark:text-indigo-300">
+    <View className="gap-1 rounded-2xl bg-brand-soft p-4 dark:bg-neutral-800">
+      <Text className="text-sm font-bold text-brand dark:text-neutral-100">
         {t('readingHelp.gist')}
       </Text>
       <Text className="text-base leading-6 text-neutral-900 dark:text-neutral-100">{gist}</Text>

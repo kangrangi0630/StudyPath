@@ -1,14 +1,14 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, RefreshControl, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { BrandFill } from '@/components/BrandFill';
 import { Icon, type IconName } from '@/components/Icon';
 import { LessonSheet } from '@/components/LessonSheet';
 import { Appear, GrowBar, PressScale } from '@/components/motion';
-import { colors, sectionColor } from '@/components/theme';
+import { colors, SECTION_COLORS, sectionColor, TAB_COLORS, TAB_TINT } from '@/components/theme';
+import { DIAGNOSTIC_ITEMS_PER_SECTION } from '@/domain/adaptive';
 import { planMock } from '@/domain/mock';
 import { skillPriorities } from '@/domain/priority';
 import { MIN_RETRIED } from '@/domain/recovery';
@@ -37,6 +37,9 @@ import { useToday } from '@/hooks/useToday';
 import { useLayout } from '@/hooks/useLayout';
 import { examName } from '@/lib/examNames';
 import { AI_ENABLED } from '@/lib/features';
+import { TintedBackdrop } from '@/components/Glass';
+import { ShortcutTiles } from '@/components/SideMenu';
+import { Text } from '@/components/Text';
 
 const card = 'rounded-[28px] bg-white dark:bg-neutral-900';
 
@@ -61,7 +64,8 @@ export default function HomeScreen() {
   });
 
   return (
-    <SafeAreaView edges={['top', 'left', 'right']} className="flex-1 bg-canvas dark:bg-black">
+    <SafeAreaView edges={['top', 'left', 'right']} className="flex-1">
+      <TintedBackdrop color={TAB_TINT('home')} />
       <ScrollView
         contentContainerClassName={`mx-auto w-full gap-5 pb-32 pt-4 ${
           isWide ? 'max-w-6xl px-10' : isSplit ? 'px-8' : 'max-w-3xl px-5'
@@ -94,6 +98,7 @@ export default function HomeScreen() {
             <WeaknessCard />
             <Metrics />
             <ScoreEvidence />
+            <ShortcutTiles />
           </View>
         </Appear>
         <Appear index={2}>
@@ -122,7 +127,7 @@ function Header({ date, title }: { date: string; title: string }) {
         isSplit ? 'min-h-touch px-4' : 'min-h-[32px] px-3'
       }`}
     >
-      <View className="h-2.5 w-2.5 rounded-full bg-brand" />
+      <View className="h-2.5 w-2.5 rounded-full bg-brand dark:bg-neutral-600" />
       <Text className={`font-bold text-ink dark:text-white ${isSplit ? 'text-base' : 'text-sm'}`}>
         {exam.name}
       </Text>
@@ -219,43 +224,116 @@ function TodayCard() {
     return t('home.startVocab', { count });
   };
 
+  // 다음 할 일마다 고유 색: 복습 = 주황, 새 문제 = 파랑, 단어 = 청록 (메뉴의 탭 색과 같다)
+  const heroColor = !next
+    ? colors.success
+    : next.key === 'review'
+      ? TAB_COLORS.review
+      : next.key === 'new'
+        ? TAB_COLORS.practice
+        : colors.math;
+  const heroIcon: IconName = next?.icon ?? 'check';
+
   return (
-    <View className={`${card} overflow-hidden`}>
-      {/* 휴대폰에서는 '다음 할 일'이 맨 위로 온다 */}
-      <View className={isSplit ? 'flex-row' : 'flex-col-reverse'}>
-        {/* 왼쪽: 제목 · 진행 막대 · 할 일 목록 */}
-        <View className={`gap-5 p-6 ${isSplit ? 'flex-1' : ''}`}>
-          <View className="flex-row items-start justify-between gap-3">
-            <View className="gap-1">
-              <Text className="text-sm font-bold text-brand dark:text-indigo-300">
-                {t('home.todayTitle')}
+    <View>
+      <View className={isSplit ? 'flex-row gap-4' : 'gap-4'}>
+        {/* 큰 고유 색 카드: 다음 할 일 하나 + 이어진 진행 막대 + 흰 단추 */}
+        <View
+          className={`justify-between gap-6 overflow-hidden rounded-[28px] p-7 ${isSplit ? 'flex-[1.35]' : ''}`}
+          style={{ backgroundColor: heroColor, minHeight: isSplit ? 320 : undefined }}
+        >
+          {/* 옅은 선 그림 */}
+          <View pointerEvents="none" className="absolute -right-4 top-4" style={{ opacity: 0.16 }}>
+            <Icon name={heroIcon} size={isSplit ? 170 : 120} color={colors.white} />
+          </View>
+          <View className="gap-2">
+            <View className="flex-row items-center gap-2">
+              <Text className="text-sm font-bold text-white/85">{t('home.nextUp')}</Text>
+              {plan.daysLeft !== null ? (
+                <View className="rounded-full bg-white px-2.5 py-0.5">
+                  <Text className="text-[13px] font-bold" style={{ color: heroColor }}>
+                    {t('home.daysLeft', { count: plan.daysLeft })}
+                  </Text>
+                </View>
+              ) : null}
+            </View>
+            {next ? (
+              <>
+                <Text
+                  className="mt-auto text-[40px] font-extrabold leading-[48px] text-white"
+                  style={{ letterSpacing: -1.2 }}
+                >
+                  {next.label} {next.total - next.done}
+                </Text>
+                <Text className="text-[16px] font-medium leading-6 text-white/85">
+                  {next.key === 'review'
+                    ? t('home.nextReviewBody')
+                    : next.key === 'new'
+                      ? t('home.nextNewBody')
+                      : t('home.nextVocabBody')}
+                </Text>
+              </>
+            ) : (
+              <Text className="text-[30px] font-extrabold leading-10 text-white">
+                {t('home.allDone')}
               </Text>
-              <Text className="text-[28px] font-extrabold tracking-tight text-ink dark:text-white">
-                {next
-                  ? t('home.todayMinutes', { minutes: left.estimatedMinutes })
-                  : t('home.allDoneShort')}
+            )}
+          </View>
+          <View className="gap-5">
+            <View className="gap-2">
+              <GrowBar
+                value={ratio}
+                color={colors.white}
+                track="rgba(255,255,255,0.28)"
+                height={8}
+              />
+              <Text className="text-[13px] font-semibold text-white/85">
+                {t('home.todayProgress', { done: finished, total })}
               </Text>
             </View>
+            {next ? (
+              <PressScale
+                accessibilityRole="button"
+                onPress={next.onPress}
+                className={`min-h-[54px] flex-row items-center justify-center gap-2 rounded-[17px] bg-white px-6 ${
+                  isSplit ? 'self-start' : ''
+                }`}
+              >
+                <Text className="text-[17px] font-bold text-ink">{nextLabel(next)}</Text>
+              </PressScale>
+            ) : null}
+          </View>
+        </View>
+
+        {/* 오늘 할 것: 체크 목록 */}
+        <View className={`${card} gap-3 p-6 ${isSplit ? 'flex-1' : ''}`}>
+          <View className="flex-row items-center justify-between gap-3">
+            <Text
+              className="text-[19px] font-bold text-ink dark:text-white"
+              style={{ letterSpacing: -0.4 }}
+            >
+              {t('home.todayTitle')}
+            </Text>
             <Pressable
               accessibilityRole="link"
               onPress={() => router.push('/plan')}
-              className="min-h-touch flex-row items-center gap-1.5 active:opacity-60"
+              className="min-h-touch flex-row items-center gap-1 active:opacity-60"
             >
-              <Icon name="calendar" size={16} color={colors.brand} />
-              <Text className="text-sm font-semibold text-brand dark:text-indigo-300">
+              <Text
+                className="text-[15px] font-semibold"
+                style={{ color: heroColor === colors.success ? colors.brand : heroColor }}
+              >
                 {t('home.seePlan')}
               </Text>
             </Pressable>
           </View>
-          <View className="gap-2">
-            <GrowBar value={ratio} color={ratio >= 1 ? colors.success : colors.brand} height={10} />
-            <Text className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
-              {t('home.todayProgress', { done: finished, total })}
-              {plan.daysLeft !== null ? `  ·  ${t('home.daysLeft', { count: plan.daysLeft })}` : ''}
-            </Text>
-          </View>
+          <Text className="-mt-2 text-[15px] font-medium text-neutral-600 dark:text-neutral-400">
+            {next
+              ? t('home.todayMinutes', { minutes: left.estimatedMinutes })
+              : t('home.allDoneShort')}
+          </Text>
           <View>
-            {tasks.map((task) => {
+            {tasks.map((task, i) => {
               const complete = task.done >= task.total;
               return (
                 <Pressable
@@ -263,26 +341,33 @@ function TodayCard() {
                   accessibilityRole="button"
                   accessibilityState={{ checked: complete }}
                   onPress={task.onPress}
-                  className="min-h-[52px] flex-row items-center gap-3 rounded-2xl px-1 active:bg-neutral-50 dark:active:bg-neutral-800"
+                  className={`min-h-[58px] flex-row items-center gap-3.5 active:opacity-70 ${
+                    i > 0 ? 'border-t border-neutral-200 dark:border-neutral-800' : ''
+                  }`}
                 >
-                  {complete ? (
-                    <Icon name="check" size={26} color={colors.success} />
-                  ) : (
-                    <View className="h-[26px] w-[26px] rounded-full border-2 border-neutral-300 dark:border-neutral-600" />
-                  )}
+                  <View
+                    className={`h-[26px] w-[26px] items-center justify-center rounded-[8px] ${
+                      complete
+                        ? 'bg-ink dark:bg-neutral-100'
+                        : 'border-2 border-neutral-300 dark:border-neutral-600'
+                    }`}
+                  >
+                    {complete ? <Icon name="checkmark" size={14} color={colors.white} /> : null}
+                  </View>
                   <Text
                     className={`flex-1 text-[17px] font-semibold ${
-                      complete ? 'text-neutral-400 line-through' : 'text-ink dark:text-white'
+                      complete ? 'text-neutral-400' : 'text-ink dark:text-white'
                     }`}
                   >
                     {task.label}
                   </Text>
                   <Text
-                    className="text-[17px] font-bold text-neutral-500 dark:text-neutral-400"
+                    className="text-[16px] font-bold text-neutral-500 dark:text-neutral-400"
                     style={{ fontVariant: ['tabular-nums'] }}
                   >
                     {task.done}/{task.total}
                   </Text>
+                  <Icon name="chevron" size={13} color={colors.muted} />
                 </Pressable>
               );
             })}
@@ -290,20 +375,20 @@ function TodayCard() {
               <Pressable
                 accessibilityRole="button"
                 onPress={() => router.push('/mock')}
-                className="min-h-[52px] flex-row items-center gap-3 rounded-2xl px-1 active:bg-neutral-50 dark:active:bg-neutral-800"
+                className="min-h-[58px] flex-row items-center gap-3.5 border-t border-neutral-200 active:opacity-70 dark:border-neutral-800"
               >
-                <View className="h-[26px] w-[26px] items-center justify-center rounded-full bg-accent">
-                  <Icon name="timer" size={14} color={colors.ink} />
+                <View className="h-[26px] w-[26px] items-center justify-center rounded-[8px] bg-accent-soft">
+                  <Icon name="timer" size={14} color={colors.warning} />
                 </View>
                 <Text className="flex-1 text-[17px] font-semibold text-ink dark:text-white">
                   {t('home.mockToday')}
                 </Text>
-                <Icon name="chevron" size={14} color={colors.muted} />
+                <Icon name="chevron" size={13} color={colors.muted} />
               </Pressable>
             ) : null}
           </View>
           {left.focusSkillIds.length ? (
-            <View className="gap-2 border-t border-neutral-100 pt-4 dark:border-neutral-800">
+            <View className="gap-2 border-t border-neutral-200 pt-4 dark:border-neutral-800">
               <Text className="text-sm font-semibold text-neutral-500 dark:text-neutral-400">
                 {t('lesson.beforeStart')}
               </Text>
@@ -314,7 +399,7 @@ function TodayCard() {
                     accessibilityRole="button"
                     accessibilityLabel={t('lesson.reviewSkill', { skill: examName(id) })}
                     onPress={() => setLessonSkill(id)}
-                    className="min-h-touch flex-row items-center gap-1.5 rounded-full bg-amber-50 px-3.5 active:opacity-70 dark:bg-neutral-800"
+                    className="min-h-touch flex-row items-center gap-1.5 rounded-[14px] bg-neutral-100 px-3.5 active:opacity-70 dark:bg-neutral-800"
                   >
                     <Icon name="lightbulb" size={14} color={colors.warning} />
                     <Text className="text-sm font-semibold text-ink dark:text-white">
@@ -324,45 +409,6 @@ function TodayCard() {
                 ))}
               </View>
             </View>
-          ) : null}
-        </View>
-
-        {/* 오른쪽: "다음 할 일" 하나를 크게 + 버튼 */}
-        <View className={`justify-between gap-6 overflow-hidden p-6 ${isSplit ? 'w-[38%]' : ''}`}>
-          <BrandFill />
-          <View className="gap-2">
-            <View className="flex-row items-center gap-1.5">
-              <View className="h-2 w-2 rounded-full bg-accent" />
-              <Text className="text-sm font-bold text-accent">{t('home.nextUp')}</Text>
-            </View>
-            {next ? (
-              <>
-                <Text className="text-[40px] font-extrabold leading-[46px] tracking-tight text-white">
-                  {next.label} {next.total - next.done}
-                </Text>
-                <Text className="text-[15px] leading-6 text-indigo-100">
-                  {next.key === 'review'
-                    ? t('home.nextReviewBody')
-                    : next.key === 'new'
-                      ? t('home.nextNewBody')
-                      : t('home.nextVocabBody')}
-                </Text>
-              </>
-            ) : (
-              <Text className="text-[28px] font-extrabold leading-9 text-white">
-                {t('home.allDone')}
-              </Text>
-            )}
-          </View>
-          {next ? (
-            <PressScale
-              accessibilityRole="button"
-              onPress={next.onPress}
-              className="min-h-[60px] flex-row items-center justify-center gap-2 rounded-2xl bg-white px-5"
-            >
-              <Icon name="play" size={18} color={colors.brand} />
-              <Text className="text-lg font-extrabold text-brand">{nextLabel(next)}</Text>
-            </PressScale>
           ) : null}
         </View>
       </View>
@@ -712,7 +758,7 @@ function SkillMap() {
           onPress={() => router.push('/(tabs)/practice')}
           className="min-h-touch flex-row items-center gap-1 active:opacity-60"
         >
-          <Text className="text-sm font-semibold text-brand dark:text-indigo-300">
+          <Text className="text-sm font-semibold text-brand dark:text-neutral-100">
             {t('achievements.seeAll')}
           </Text>
           <Icon name="chevron" size={12} color={colors.brand} />
@@ -770,8 +816,8 @@ function SkillMap() {
                         {examName(domain.id)}
                       </Text>
                       {practiceFirst ? (
-                        <View className="rounded-full bg-brand-soft px-2 py-0.5 dark:bg-indigo-950">
-                          <Text className="text-xs font-bold text-brand dark:text-indigo-300">
+                        <View className="rounded-full bg-brand-soft px-2 py-0.5 dark:bg-neutral-800">
+                          <Text className="text-xs font-bold text-brand dark:text-neutral-100">
                             {t('insights.liftFirst')}
                           </Text>
                         </View>
@@ -816,7 +862,7 @@ function UsageLine() {
           tutorLimit: usage.data.tutor_messages_limit,
         })}
       </Text>
-      <Text className="text-sm font-semibold text-brand dark:text-indigo-300">
+      <Text className="text-sm font-semibold text-brand dark:text-neutral-100">
         {t('paywall.upgrade')}
       </Text>
     </Pressable>
@@ -830,40 +876,101 @@ function DiagnosticCard() {
   const router = useRouter();
   const open = useOpenDiagnostic(exam.id);
   const { isSplit } = useLayout();
+  const hero = SECTION_COLORS[0];
+  const ids = exam.sections.map((s) => s.id);
+  const gets: { icon: IconName; title: string; body: string }[] = [
+    { icon: 'chart', title: t('home.diagGetScore'), body: t('home.diagGetScoreBody') },
+    { icon: 'scope', title: t('home.diagGetWeak'), body: t('home.diagGetWeakBody') },
+    { icon: 'calendar', title: t('home.diagGetPlan'), body: t('home.diagGetPlanBody') },
+  ];
   return (
-    <View className={`${card} overflow-hidden ${isSplit ? 'flex-row' : ''}`}>
-      <View className={`gap-2 p-6 ${isSplit ? 'flex-1' : ''}`}>
-        <Text className="text-sm font-bold text-brand dark:text-indigo-300">
-          {t('home.firstStep')}
-        </Text>
-        <Text className="text-[28px] font-extrabold tracking-tight text-ink dark:text-white">
-          {t('diagnostic.homeTitle')}
-        </Text>
-        <Text className="text-base leading-6 text-neutral-600 dark:text-neutral-300">
-          {t('diagnostic.homeBody')}
-        </Text>
-      </View>
-      <View className={`justify-center overflow-hidden p-6 ${isSplit ? 'w-[38%]' : ''}`}>
-        <BrandFill />
-        <PressScale
-          accessibilityRole="button"
-          onPress={() => router.push(open.data ? '/diagnostic/run' : '/diagnostic')}
-          className="min-h-[64px] flex-row items-center justify-center gap-2 rounded-2xl bg-white px-5"
-        >
-          <Icon name="play" size={18} color={colors.brand} />
-          <Text className="text-lg font-extrabold text-brand">
-            {open.data ? t('diagnostic.resume') : t('diagnostic.start')}
-          </Text>
-        </PressScale>
-        {open.data ? null : (
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => router.push(TRY_FIRST)}
-            className="min-h-touch items-center justify-center pt-1 active:opacity-70"
+    <View className={isSplit ? 'flex-row gap-4' : 'gap-4'}>
+      {/* 큰 고유 색 카드: 진단 시작 */}
+      <View
+        className={`justify-between gap-6 overflow-hidden rounded-[28px] p-7 ${isSplit ? 'flex-[1.35]' : ''}`}
+        style={{ backgroundColor: hero, minHeight: isSplit ? 340 : undefined }}
+      >
+        <View pointerEvents="none" className="absolute -right-4 top-4" style={{ opacity: 0.16 }}>
+          <Icon name="target" size={isSplit ? 170 : 120} color={colors.white} />
+        </View>
+        <View className="flex-row items-center gap-2">
+          <Text className="text-sm font-bold text-white/85">{t('home.firstStep')}</Text>
+          <View className="rounded-full bg-white px-2.5 py-0.5">
+            <Text className="text-[13px] font-bold" style={{ color: hero }}>
+              {t('home.diagMinutes')}
+            </Text>
+          </View>
+        </View>
+        <View className="gap-2">
+          <Text
+            className="text-[40px] font-extrabold leading-[48px] text-white"
+            style={{ letterSpacing: -1.2 }}
           >
-            <Text className="text-base font-semibold text-white">{t('diagnostic.tryFirst')}</Text>
-          </Pressable>
-        )}
+            {t('diagnostic.homeTitle')}
+          </Text>
+          <Text className="text-[16px] font-medium leading-6 text-white/85">
+            {t('diagnostic.homeBody')}
+          </Text>
+        </View>
+        <View className={isSplit ? 'flex-row items-center gap-3' : 'gap-2'}>
+          <PressScale
+            accessibilityRole="button"
+            onPress={() => router.push(open.data ? '/diagnostic/run' : '/diagnostic')}
+            className="min-h-[54px] flex-row items-center justify-center rounded-[17px] bg-white px-7"
+          >
+            <Text className="text-[17px] font-bold text-ink">
+              {open.data ? t('diagnostic.resume') : t('diagnostic.start')}
+            </Text>
+          </PressScale>
+          {open.data ? null : (
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => router.push(TRY_FIRST)}
+              className="min-h-[54px] items-center justify-center rounded-[17px] bg-white/15 px-5 active:opacity-70"
+            >
+              <Text className="text-[16px] font-bold text-white">{t('diagnostic.tryFirst')}</Text>
+            </Pressable>
+          )}
+        </View>
+      </View>
+
+      {/* 진단으로 알게 되는 것 + 영역별 문제 수 */}
+      <View className={`${card} gap-1 p-6 ${isSplit ? 'flex-1' : ''}`}>
+        <Text
+          className="mb-2 text-[19px] font-bold text-ink dark:text-white"
+          style={{ letterSpacing: -0.4 }}
+        >
+          {t('home.diagGetTitle')}
+        </Text>
+        {gets.map((g) => (
+          <View key={g.title} className="min-h-[58px] flex-row items-center gap-3.5">
+            <View className="h-11 w-11 items-center justify-center rounded-[14px] bg-neutral-100 dark:bg-neutral-800">
+              <Icon name={g.icon} size={19} color={colors.ink} />
+            </View>
+            <View className="flex-1">
+              <Text className="text-[16px] font-bold text-ink dark:text-white">{g.title}</Text>
+              <Text className="text-[14px] leading-5 text-neutral-600 dark:text-neutral-400">
+                {g.body}
+              </Text>
+            </View>
+          </View>
+        ))}
+        <View className="mt-3 gap-2 border-t border-neutral-200 pt-4 dark:border-neutral-800">
+          {exam.sections.map((section) => (
+            <View key={section.id} className="flex-row items-center gap-2.5">
+              <View
+                className="h-2.5 w-2.5 rounded-full"
+                style={{ backgroundColor: sectionColor(section.id, ids) }}
+              />
+              <Text className="flex-1 text-[15px] font-semibold text-ink dark:text-white">
+                {examName(section.id)}
+              </Text>
+              <Text className="text-[15px] font-bold text-neutral-600 dark:text-neutral-400">
+                {t('home.diagCount', { count: DIAGNOSTIC_ITEMS_PER_SECTION })}
+              </Text>
+            </View>
+          ))}
+        </View>
       </View>
     </View>
   );

@@ -5,15 +5,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
@@ -28,6 +20,7 @@ import { track } from '@/lib/analytics';
 import { captureError } from '@/lib/monitoring';
 import { examName } from '@/lib/examNames';
 import { misconceptionName } from '@/lib/misconceptionNames';
+import { Text, TextInput } from '@/components/Text';
 
 // 학생이 자주 묻는 후속 질문 (눌러서 바로 보내기)
 const QUICK_REPLIES = {
@@ -104,7 +97,9 @@ export function TutorChat(props: TutorChatProps) {
           onPress={props.onClose}
           className="min-h-touch min-w-touch items-center justify-center"
         >
-          <Text className="text-base font-semibold text-brand">{t('common.close')}</Text>
+          <Text className="text-base font-semibold text-brand dark:text-neutral-100">
+            {t('common.close')}
+          </Text>
         </Pressable>
       </View>
       {consent.granted || consent.isLoading ? null : (
@@ -298,7 +293,9 @@ function Conversation({
           onPress={onClose}
           className="min-h-touch min-w-touch items-center justify-center"
         >
-          <Text className="text-base font-semibold text-brand">{t('common.close')}</Text>
+          <Text className="text-base font-semibold text-brand dark:text-neutral-100">
+            {t('common.close')}
+          </Text>
         </Pressable>
       </View>
 
@@ -337,7 +334,7 @@ function Conversation({
             m.role === 'user' ? (
               <View
                 key={i}
-                className="max-w-[85%] self-end rounded-3xl rounded-tr-md bg-brand px-4 py-3"
+                className="max-w-[85%] self-end rounded-3xl rounded-tr-md bg-brand px-4 py-3 dark:bg-neutral-600"
               >
                 <Text className="text-base text-white">{m.content}</Text>
               </View>

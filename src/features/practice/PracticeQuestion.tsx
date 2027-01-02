@@ -2,12 +2,13 @@ import { listeningMode } from '@exam-content/index';
 import { useRouter } from 'expo-router';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
 import { CalculatorDock, CalculatorSheet } from '@/features/calculator/CalculatorSheet';
 import { ExplanationBody } from '@/components/ExplanationBody';
+import { Glass } from '@/components/Glass';
 import { Icon, type IconName } from '@/components/Icon';
 import { LessonSheet } from '@/components/LessonSheet';
 import { Feedback, haptic, PopIn } from '@/components/motion';
@@ -52,6 +53,7 @@ import { examName } from '@/lib/examNames';
 import { AI_ENABLED } from '@/lib/features';
 import { type Marks, NO_MARKS } from '@/lib/marks';
 import { isNetworkError } from '@/lib/offline/network';
+import { Text } from '@/components/Text';
 
 /** queued: 인터넷이 없어 답을 보관했다. 연결되면 채점한다 */
 type Phase = 'answering' | 'retry' | 'queued' | 'revealed';
@@ -460,117 +462,128 @@ export function PracticeQuestion({
   return (
     <View className="flex-1 flex-row">
       <View className="flex-1">
-        {/* 도구 막대: 스킬·난이도 · 타이머 · 선지 지우기 · 나중에 보기 */}
-        <View
-          className={`flex-row items-center border-b border-neutral-100 pb-2 dark:border-neutral-900 ${
-            isSplit ? 'gap-2 px-6' : 'gap-1.5 px-3'
-          }`}
-        >
-          <View
-            accessible
-            accessibilityLabel={`${examName(question.skillId)}. ${t('practice.difficulty', { level: question.difficulty })}`}
-            className="flex-1 flex-row items-center gap-2 overflow-hidden"
-          >
-            {question.generated ? (
-              <View className="h-7 w-7 items-center justify-center rounded-full bg-ai-soft dark:bg-violet-950">
-                <Icon name="sparkles" size={13} color={colors.ai} />
-              </View>
-            ) : null}
-            {question.twin ? (
-              <View className="rounded-full bg-indigo-50 px-2 py-1 dark:bg-indigo-950">
-                <Text className="text-xs font-bold text-brand">{t('practice.twinBadge')}</Text>
-              </View>
-            ) : null}
-            <View className="shrink gap-0.5">
-              <Text
-                numberOfLines={1}
-                maxFontSizeMultiplier={1.3}
-                className={`font-bold text-neutral-700 dark:text-neutral-200 ${
-                  isSplit ? 'text-base' : 'text-[13px]'
-                }`}
-              >
-                {examName(question.skillId)}
-              </Text>
-              <DifficultyDots level={question.difficulty} />
-            </View>
-          </View>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={timerVisible ? t('practice.hideTimer') : t('practice.showTimer')}
-            onPress={() => setTimerVisible((v) => !v)}
-            className="min-h-touch flex-row items-center justify-center gap-1 rounded-full px-2.5 active:bg-neutral-100 dark:active:bg-neutral-800"
-          >
-            <Icon name={timerVisible ? 'timer' : 'eyeSlash'} size={15} color={colors.muted} />
-            {timerVisible ? (
-              <Text
-                style={{ fontVariant: ['tabular-nums'] }}
-                accessibilityLabel={
-                  left === null ? undefined : t('custom.timeLeft', { time: formatElapsed(left) })
-                }
-                className={`text-[15px] font-semibold ${
-                  left !== null && left < 60_000
-                    ? 'text-red-600 dark:text-red-400'
-                    : 'text-neutral-600 dark:text-neutral-300'
-                }`}
-              >
-                {formatElapsed(left ?? now - startedAt)}
-              </Text>
-            ) : null}
-          </Pressable>
-          {alone && !revealed ? null : (
-            <ToolButton
-              compact={tightHeader}
-              icon="lightbulb"
-              label={t('lesson.title')}
-              active={lessonOpen}
-              onPress={() => setLessonOpen(true)}
-            />
-          )}
-          {AI_ENABLED && !question.passage && !revealed && !noHelp ? (
-            <ToolButton
-              compact={tightHeader}
-              icon="text"
-              label={t('guide.mathShort')}
-              active={guideOpen}
-              onPress={() => setGuideOpen(true)}
-            />
-          ) : null}
-          {hasCalculator ? (
-            <ToolButton
-              compact={tightHeader}
-              icon="math"
-              label={t('tools.calculatorTitle')}
-              active={showDockedCalc || calcOpen}
-              onPress={() => (dockable && !sideOpen ? setCalcDocked((v) => !v) : setCalcOpen(true))}
-            />
-          ) : null}
-          <ToolButton
-            compact={tightHeader}
-            icon="pencil"
-            label={t('ink.title')}
-            active={inkOpen}
-            onPress={toggleInk}
-          />
-          {question.answerFormat === 'choice' && !revealed ? (
-            <ToolButton
-              compact={tightHeader}
-              icon="strike"
-              label={t('practice.strike')}
-              active={strikeMode}
-              onPress={() => setStrikeMode((v) => !v)}
-            />
-          ) : null}
-          <ToolButton
-            compact={tightHeader}
-            icon={flagged ? 'bookmark' : 'bookmarkOutline'}
-            label={flagged ? t('practice.flagged') : t('practice.flag')}
-            active={flagged}
-            activeColor={colors.warning}
-            onPress={() => {
-              haptic.select();
-              onToggleFlag();
+        {/* 도구 막대: 스킬·난이도 · 타이머 · 선지 지우기 · 나중에 보기 (유리 알약) */}
+        <View className={isSplit ? 'px-5 pb-2' : 'px-3 pb-2'}>
+          <Glass
+            radius={28}
+            style={{
+              minHeight: 56,
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: isSplit ? 8 : 6,
+              paddingHorizontal: isSplit ? 16 : 10,
             }}
-          />
+          >
+            <View
+              accessible
+              accessibilityLabel={`${examName(question.skillId)}. ${t('practice.difficulty', { level: question.difficulty })}`}
+              className="flex-1 flex-row items-center gap-2 overflow-hidden"
+            >
+              {question.generated ? (
+                <View className="h-7 w-7 items-center justify-center rounded-full bg-ai-soft dark:bg-violet-950">
+                  <Icon name="sparkles" size={13} color={colors.ai} />
+                </View>
+              ) : null}
+              {question.twin ? (
+                <View className="rounded-full bg-brand-soft px-2 py-1 dark:bg-neutral-800">
+                  <Text className="text-xs font-bold text-brand dark:text-neutral-100">
+                    {t('practice.twinBadge')}
+                  </Text>
+                </View>
+              ) : null}
+              <View className="shrink gap-0.5">
+                <Text
+                  numberOfLines={1}
+                  maxFontSizeMultiplier={1.3}
+                  className={`font-bold text-neutral-700 dark:text-neutral-200 ${
+                    isSplit ? 'text-base' : 'text-[13px]'
+                  }`}
+                >
+                  {examName(question.skillId)}
+                </Text>
+                <DifficultyDots level={question.difficulty} />
+              </View>
+            </View>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={timerVisible ? t('practice.hideTimer') : t('practice.showTimer')}
+              onPress={() => setTimerVisible((v) => !v)}
+              className="min-h-touch flex-row items-center justify-center gap-1 rounded-full px-2.5 active:bg-neutral-100 dark:active:bg-neutral-800"
+            >
+              <Icon name={timerVisible ? 'timer' : 'eyeSlash'} size={15} color={colors.muted} />
+              {timerVisible ? (
+                <Text
+                  style={{ fontVariant: ['tabular-nums'] }}
+                  accessibilityLabel={
+                    left === null ? undefined : t('custom.timeLeft', { time: formatElapsed(left) })
+                  }
+                  className={`text-[15px] font-semibold ${
+                    left !== null && left < 60_000
+                      ? 'text-red-600 dark:text-red-400'
+                      : 'text-neutral-600 dark:text-neutral-300'
+                  }`}
+                >
+                  {formatElapsed(left ?? now - startedAt)}
+                </Text>
+              ) : null}
+            </Pressable>
+            {alone && !revealed ? null : (
+              <ToolButton
+                compact={tightHeader}
+                icon="lightbulb"
+                label={t('lesson.title')}
+                active={lessonOpen}
+                onPress={() => setLessonOpen(true)}
+              />
+            )}
+            {AI_ENABLED && !question.passage && !revealed && !noHelp ? (
+              <ToolButton
+                compact={tightHeader}
+                icon="text"
+                label={t('guide.mathShort')}
+                active={guideOpen}
+                onPress={() => setGuideOpen(true)}
+              />
+            ) : null}
+            {hasCalculator ? (
+              <ToolButton
+                compact={tightHeader}
+                icon="math"
+                label={t('tools.calculatorTitle')}
+                active={showDockedCalc || calcOpen}
+                onPress={() =>
+                  dockable && !sideOpen ? setCalcDocked((v) => !v) : setCalcOpen(true)
+                }
+              />
+            ) : null}
+            <ToolButton
+              compact={tightHeader}
+              icon="pencil"
+              label={t('ink.title')}
+              active={inkOpen}
+              onPress={toggleInk}
+            />
+            {question.answerFormat === 'choice' && !revealed ? (
+              <ToolButton
+                compact={tightHeader}
+                icon="strike"
+                label={t('practice.strike')}
+                active={strikeMode}
+                onPress={() => setStrikeMode((v) => !v)}
+              />
+            ) : null}
+            <ToolButton
+              compact={tightHeader}
+              icon={flagged ? 'bookmark' : 'bookmarkOutline'}
+              label={flagged ? t('practice.flagged') : t('practice.flag')}
+              active={flagged}
+              activeColor={colors.warning}
+              onPress={() => {
+                haptic.select();
+                onToggleFlag();
+              }}
+            />
+          </Glass>
         </View>
 
         <View className="flex-1 flex-row">
@@ -611,13 +624,13 @@ export function PracticeQuestion({
                     accessibilityState={{ expanded: readingOpen }}
                     onPress={toggleReading}
                     className={`min-h-touch flex-row items-center gap-2 self-start rounded-full px-4 active:opacity-70 ${
-                      readingOpen ? 'bg-brand' : 'bg-brand-soft dark:bg-indigo-950'
+                      readingOpen ? 'bg-brand' : 'bg-brand-soft dark:bg-neutral-800'
                     }`}
                   >
                     <Icon name="text" size={16} color={readingOpen ? colors.white : colors.brand} />
                     <Text
                       className={`text-[15px] font-bold ${
-                        readingOpen ? 'text-white' : 'text-brand dark:text-indigo-300'
+                        readingOpen ? 'text-white' : 'text-brand dark:text-neutral-100'
                       }`}
                     >
                       {t('readingHelp.title')}
@@ -871,18 +884,14 @@ function ToolButton({
   );
 }
 
-/** 난이도 1–5를 점 다섯 개로 */
+/** 난이도 1–5를 이어진 막대 하나로 (점을 줄지어 놓지 않는다) */
 function DifficultyDots({ level }: { level: number }) {
   return (
-    <View className="flex-row gap-0.5">
-      {[1, 2, 3, 4, 5].map((i) => (
-        <View
-          key={i}
-          className={`h-1.5 w-3 rounded-full ${
-            i <= level ? 'bg-brand dark:bg-indigo-400' : 'bg-neutral-200 dark:bg-neutral-800'
-          }`}
-        />
-      ))}
+    <View className="h-1.5 w-12 overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800">
+      <View
+        className="h-full rounded-full bg-ink dark:bg-neutral-300"
+        style={{ width: `${(Math.max(1, Math.min(5, level)) / 5) * 100}%` }}
+      />
     </View>
   );
 }
@@ -912,82 +921,87 @@ function ResultPanel({
   const wide = useLayout().isSplit;
   const tone =
     phase === 'retry' ? 'retry' : phase === 'revealed' ? (correct ? 'correct' : 'wrong') : null;
-  const surface = {
-    correct: 'bg-green-50 dark:bg-green-950',
-    wrong: 'bg-red-50 dark:bg-red-950',
-    retry: 'bg-amber-50 dark:bg-amber-950',
-  };
+  // 초록·빨강은 맞고 틀림에만 쓴다 (유리 막대 위 글자 색)
   const ink = {
-    correct: 'text-green-800 dark:text-green-200',
-    wrong: 'text-red-800 dark:text-red-200',
-    retry: 'text-amber-800 dark:text-amber-200',
+    correct: 'text-[#0B7440] dark:text-[#6FD89C]',
+    wrong: 'text-[#C9202F] dark:text-[#FF8F99]',
+    retry: 'text-amber-700 dark:text-amber-300',
   };
-  const disc = { correct: '#16A34A', wrong: '#E11D48', retry: '#D97706' };
+  const disc = { correct: colors.success, wrong: colors.danger, retry: colors.warning };
   return (
     <View
-      style={{ paddingBottom: Math.max(insets.bottom, 12) }}
-      className={`gap-3 pt-3 ${split ? 'flex-row items-center px-6' : 'px-4'} ${
-        tone
-          ? surface[tone]
-          : 'border-t border-neutral-100 bg-white dark:border-neutral-900 dark:bg-neutral-950'
-      }`}
+      style={{ paddingBottom: Math.max(insets.bottom, 10) }}
+      className={`pt-2 ${wide ? 'px-5' : 'px-3'}`}
     >
-      {tone ? (
-        <View className={split ? 'flex-1' : wide ? 'w-full max-w-[640px] self-center' : undefined}>
-          <Feedback feedback={tone === 'correct' ? 'correct' : 'wrong'}>
-            <View
-              accessibilityLiveRegion="polite"
-              accessible
-              className="flex-row items-center gap-3"
-            >
-              <PopIn>
-                <View
-                  className="h-10 w-10 items-center justify-center rounded-full"
-                  style={{ backgroundColor: disc[tone] }}
-                >
-                  <Icon
-                    name={tone === 'correct' ? 'check' : tone === 'wrong' ? 'close' : 'refresh'}
-                    size={tone === 'correct' ? 22 : 18}
-                    color={colors.white}
-                  />
+      <Glass
+        radius={34}
+        style={{
+          padding: 10,
+          paddingLeft: split ? 20 : 10,
+          gap: 12,
+          flexDirection: split ? 'row' : 'column',
+          alignItems: split ? 'center' : 'stretch',
+        }}
+      >
+        {tone ? (
+          <View
+            className={split ? 'flex-1' : wide ? 'w-full max-w-[640px] self-center' : undefined}
+          >
+            <Feedback feedback={tone === 'correct' ? 'correct' : 'wrong'}>
+              <View
+                accessibilityLiveRegion="polite"
+                accessible
+                className="flex-row items-center gap-3"
+              >
+                <PopIn>
+                  <View
+                    className="h-10 w-10 items-center justify-center rounded-full"
+                    style={{ backgroundColor: disc[tone] }}
+                  >
+                    <Icon
+                      name={tone === 'correct' ? 'check' : tone === 'wrong' ? 'close' : 'refresh'}
+                      size={tone === 'correct' ? 22 : 18}
+                      color={colors.white}
+                    />
+                  </View>
+                </PopIn>
+                <View className="flex-1 gap-0.5">
+                  <Text className={`text-lg font-extrabold ${ink[tone]}`}>
+                    {tone === 'correct'
+                      ? t('practice.correct')
+                      : tone === 'wrong'
+                        ? t('practice.incorrect')
+                        : t('practice.tryAgain')}
+                  </Text>
+                  <Text className={`text-sm ${ink[tone]}`}>
+                    {tone === 'retry'
+                      ? t('practice.tryAgainBody')
+                      : tone === 'wrong'
+                        ? [
+                            showAnswer && correctAnswer
+                              ? t('practice.correctAnswerIs', { answer: correctAnswer })
+                              : null,
+                            t('practice.addedToReview'),
+                          ]
+                            .filter(Boolean)
+                            .join(' · ')
+                        : t('practice.seeExplanation')}
+                  </Text>
                 </View>
-              </PopIn>
-              <View className="flex-1 gap-0.5">
-                <Text className={`text-lg font-extrabold ${ink[tone]}`}>
-                  {tone === 'correct'
-                    ? t('practice.correct')
-                    : tone === 'wrong'
-                      ? t('practice.incorrect')
-                      : t('practice.tryAgain')}
-                </Text>
-                <Text className={`text-sm ${ink[tone]}`}>
-                  {tone === 'retry'
-                    ? t('practice.tryAgainBody')
-                    : tone === 'wrong'
-                      ? [
-                          showAnswer && correctAnswer
-                            ? t('practice.correctAnswerIs', { answer: correctAnswer })
-                            : null,
-                          t('practice.addedToReview'),
-                        ]
-                          .filter(Boolean)
-                          .join(' · ')
-                      : t('practice.seeExplanation')}
-                </Text>
               </View>
-            </View>
-          </Feedback>
-        </View>
-      ) : split ? (
-        <View className="flex-1" />
-      ) : null}
-      {split ? (
-        <View className="w-[46%] max-w-[560px] gap-3">{children}</View>
-      ) : wide ? (
-        <View className="w-full max-w-[640px] gap-3 self-center">{children}</View>
-      ) : (
-        children
-      )}
+            </Feedback>
+          </View>
+        ) : split ? (
+          <View className="flex-1" />
+        ) : null}
+        {split ? (
+          <View className="w-[46%] max-w-[560px] gap-3">{children}</View>
+        ) : wide ? (
+          <View className="w-full max-w-[640px] gap-3 self-center">{children}</View>
+        ) : (
+          children
+        )}
+      </Glass>
     </View>
   );
 }

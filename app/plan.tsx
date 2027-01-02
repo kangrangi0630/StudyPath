@@ -1,6 +1,6 @@
 import { Stack, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Card, Pill, Stat } from '@/components/Card';
@@ -12,6 +12,7 @@ import { useStudyPlan } from '@/features/plan/api';
 import { nextTask, todayHref } from '@/features/plan/start';
 import { examName } from '@/lib/examNames';
 import { useHeaderOptions } from '@/hooks/useHeaderOptions';
+import { Text } from '@/components/Text';
 
 const START_LABEL = {
   review: 'home.startReview',
@@ -45,7 +46,7 @@ export default function PlanScreen() {
         }}
       />
       <ScrollView
-        className="flex-1 bg-canvas dark:bg-black"
+        className="flex-1 bg-canvas dark:bg-neutral-950"
         contentContainerClassName="mx-auto w-full max-w-2xl gap-4 p-5 pb-16"
       >
         {isLoading || !plan ? (
@@ -66,7 +67,7 @@ export default function PlanScreen() {
                 }
                 title={t(`plan.phase.${plan.phase}`)}
               >
-                <Text className="text-[15px] leading-6 text-indigo-50">
+                <Text className="text-[15px] leading-6 text-white/75">
                   {t(`plan.phaseBody.${plan.phase}`)}
                 </Text>
                 <Pressable
@@ -129,7 +130,7 @@ export default function PlanScreen() {
                       >
                         <Text
                           className={`text-xs font-bold ${
-                            today ? 'text-indigo-100' : 'text-neutral-500 dark:text-neutral-400'
+                            today ? 'text-white/75' : 'text-neutral-500 dark:text-neutral-400'
                           }`}
                         >
                           {today ? t('plan.today') : label.weekday}

@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Alert, Linking, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Linking, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
@@ -36,6 +36,7 @@ import type { LegalKind } from '@/features/legal/content';
 import { LegalSheet } from '@/features/legal/LegalSheet';
 import { useToday } from '@/hooks/useToday';
 import { AI_ENABLED } from '@/lib/features';
+import { Text } from '@/components/Text';
 
 const SUPPORT_EMAIL = process.env.EXPO_PUBLIC_SUPPORT_EMAIL ?? '';
 
@@ -96,6 +97,7 @@ export default function ProfileScreen() {
   );
   return (
     <Screen
+      tab="profile"
       title={t('tabs.profile')}
       aside={
         <>
@@ -138,7 +140,7 @@ export default function ProfileScreen() {
     >
       {/* 머리: 이니셜 아바타 · 이름 · 이메일 · 학습 요약 한 줄 */}
       <View className="flex-row items-center gap-4 px-1">
-        <View className="h-16 w-16 items-center justify-center rounded-full bg-brand">
+        <View className="h-16 w-16 items-center justify-center rounded-full bg-brand dark:bg-neutral-600">
           <Text className="text-2xl font-extrabold text-white">
             {name.slice(0, 1).toUpperCase()}
           </Text>

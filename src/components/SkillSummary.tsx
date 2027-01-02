@@ -1,11 +1,12 @@
 import { getSummary, type SummaryLine } from '@exam-content/lessons';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
 import { MathText } from '@/components/MathText';
 import { colors } from '@/components/theme';
 import { examName } from '@/lib/examNames';
+import { Text } from '@/components/Text';
 
 /** 나란히 적은 공식은 한 줄에 하나씩(좁은 화면에서 잘리지 않게), 분수는 본문 크기로 그린다 */
 const formulaText = (latex: string) =>

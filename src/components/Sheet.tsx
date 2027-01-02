@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
+import { Modal, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { WindowControlsSpace } from './WindowControlsSpace';
+import { Text } from '@/components/Text';
 
 type SheetProps = {
   visible: boolean;
@@ -44,7 +45,9 @@ export function Sheet({ visible, title, onClose, children, fixed }: SheetProps) 
             onPress={onClose}
             className="min-h-touch min-w-touch items-center justify-center"
           >
-            <Text className="text-base font-semibold text-brand">{t('common.close')}</Text>
+            <Text className="text-base font-semibold text-brand dark:text-neutral-100">
+              {t('common.close')}
+            </Text>
           </Pressable>
         </View>
         {fixed ? (

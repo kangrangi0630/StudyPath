@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Linking, Platform, Switch, Text, View } from 'react-native';
+import { Alert, Linking, Platform, Switch, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
@@ -16,6 +16,7 @@ import { useStreak } from '@/features/study/api';
 import { useAchievements, useNewBadges, useWeeklyReport } from './api';
 import { ensureReminderPermission } from './reminders';
 import { useEngagementStore } from './store';
+import { Text } from '@/components/Text';
 
 export const BADGE_ICONS: Record<BadgeId, IconName> = {
   first_step: 'footprints',
@@ -111,7 +112,7 @@ export function LevelCard() {
           ) : null}
         </View>
         <View className="flex-row items-center gap-1">
-          <Text className="text-sm font-semibold text-brand">
+          <Text className="text-sm font-semibold text-brand dark:text-neutral-100">
             {t('achievements.badgeCount', { earned: earned.length, total: data.badges.length })}
           </Text>
           <Icon name="chevron" size={13} color={colors.brand} />
@@ -258,12 +259,12 @@ export function WeekBars({
                       ? 'bg-white/20'
                       : today
                         ? 'bg-white'
-                        : 'bg-indigo-200'
+                        : 'bg-neutral-200'
                     : d.answered === 0
                       ? 'bg-neutral-200 dark:bg-neutral-800'
                       : today
-                        ? 'bg-brand'
-                        : 'bg-indigo-300'
+                        ? 'bg-brand dark:bg-neutral-600'
+                        : 'bg-white/40'
                 }
               />
             </View>
@@ -272,7 +273,7 @@ export function WeekBars({
                 onBrand
                   ? today
                     ? 'font-bold text-white'
-                    : 'text-indigo-100'
+                    : 'text-white/75'
                   : today
                     ? 'font-bold text-brand'
                     : 'text-neutral-500 dark:text-neutral-400'

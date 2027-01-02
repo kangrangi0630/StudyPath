@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { Button } from './Button';
 import { Icon } from './Icon';
 import { colors } from './theme';
 
 import { playListening, type ScriptLine, stopListening } from '@/lib/listening';
+import { Text } from '@/components/Text';
 
 type Props = {
   lines: readonly ScriptLine[];
@@ -59,7 +60,7 @@ export function ListeningPlayer({ lines, once, played, onPlayed }: Props) {
         : t('listening.play');
 
   return (
-    <View className="gap-3 rounded-3xl bg-brand-soft p-5 dark:bg-indigo-950">
+    <View className="gap-3 rounded-3xl bg-brand-soft p-5 dark:bg-neutral-800">
       <View className="flex-row items-center gap-3">
         <View className="h-11 w-11 items-center justify-center rounded-2xl bg-white dark:bg-neutral-900">
           <Icon name="headphones" size={22} color={colors.brand} />
@@ -83,7 +84,7 @@ export function ListeningPlayer({ lines, once, played, onPlayed }: Props) {
           onPress={() => setSlow((v) => !v)}
           className="min-h-touch items-center justify-center"
         >
-          <Text className="text-sm font-semibold text-brand dark:text-indigo-300">
+          <Text className="text-sm font-semibold text-brand dark:text-neutral-100">
             {slow ? t('listening.normalSpeed') : t('listening.slower')}
           </Text>
         </Pressable>

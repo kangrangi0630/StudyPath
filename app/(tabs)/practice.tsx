@@ -1,20 +1,22 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BrandFill } from '@/components/BrandFill';
 import { Button } from '@/components/Button';
 import { Icon, type IconName } from '@/components/Icon';
 import { GrowBar, PressScale } from '@/components/motion';
-import { colors, sectionColor } from '@/components/theme';
+import { colors, sectionColor, TAB_TINT } from '@/components/theme';
 import { planMock } from '@/domain/mock';
 import { masteryLevel } from '@/domain/scoring';
 import { CustomPracticeSheet } from '@/features/practice/CustomPracticeSheet';
 import { remainingNewQuestions, useExam, useProgress, useUsage } from '@/features/study/api';
 import { useLayout } from '@/hooks/useLayout';
 import { examEnglish, examName } from '@/lib/examNames';
+import { TintedBackdrop } from '@/components/Glass';
+import { Text } from '@/components/Text';
 
 const card = 'rounded-[28px] bg-white dark:bg-neutral-900';
 
@@ -54,7 +56,8 @@ export default function PracticeScreen() {
   const tileWidth = isWide ? '33.333%' : isSplit ? '50%' : '100%';
 
   return (
-    <SafeAreaView edges={['top', 'left', 'right']} className="flex-1 bg-canvas dark:bg-black">
+    <SafeAreaView edges={['top', 'left', 'right']} className="flex-1">
+      <TintedBackdrop color={TAB_TINT('practice')} />
       <ScrollView
         contentContainerClassName={`mx-auto w-full gap-5 pb-32 pt-4 ${
           isWide ? 'max-w-6xl px-10' : isSplit ? 'px-8' : 'max-w-3xl px-5'
@@ -152,61 +155,61 @@ export default function PracticeScreen() {
               </View>
               <View className="-m-1.5 flex-row flex-wrap">
                 {shownSkills(section).map(({ domain, skill }) => {
-                    const mastery = progress.data?.mastery.get(skill.id);
-                    const total = pool.filter((q) => q.skillId === skill.id).length;
-                    const unseen = pool.filter(
-                      (q) => q.skillId === skill.id && !seen.has(q.id),
-                    ).length;
-                    const level =
-                      mastery === undefined
-                        ? t('practice.notMeasured')
-                        : t(`diagnostic.level.${masteryLevel(mastery)}`);
-                    const english = examEnglish(skill.id);
-                    return (
-                      <View key={skill.id} style={{ width: tileWidth }} className="p-1.5">
-                        <PressScale
-                          accessibilityRole="button"
-                          accessibilityLabel={`${examName(skill.id)}. ${examName(domain.id)}. ${level}. ${t('practice.unseen', { count: unseen, total })}`}
-                          onPress={() => start({ kind: 'skill', skillId: skill.id })}
-                          scaleTo={0.97}
-                          className={`${card} min-h-[132px] justify-between gap-3 p-5`}
-                        >
-                          <View className="gap-1">
+                  const mastery = progress.data?.mastery.get(skill.id);
+                  const total = pool.filter((q) => q.skillId === skill.id).length;
+                  const unseen = pool.filter(
+                    (q) => q.skillId === skill.id && !seen.has(q.id),
+                  ).length;
+                  const level =
+                    mastery === undefined
+                      ? t('practice.notMeasured')
+                      : t(`diagnostic.level.${masteryLevel(mastery)}`);
+                  const english = examEnglish(skill.id);
+                  return (
+                    <View key={skill.id} style={{ width: tileWidth }} className="p-1.5">
+                      <PressScale
+                        accessibilityRole="button"
+                        accessibilityLabel={`${examName(skill.id)}. ${examName(domain.id)}. ${level}. ${t('practice.unseen', { count: unseen, total })}`}
+                        onPress={() => start({ kind: 'skill', skillId: skill.id })}
+                        scaleTo={0.97}
+                        className={`${card} min-h-[132px] justify-between gap-3 p-5`}
+                      >
+                        <View className="gap-1">
+                          <Text
+                            numberOfLines={1}
+                            className="text-xs font-bold text-neutral-600 dark:text-neutral-400"
+                          >
+                            {examName(domain.id)}
+                          </Text>
+                          <Text
+                            numberOfLines={2}
+                            className="text-[17px] font-bold leading-6 text-ink dark:text-white"
+                          >
+                            {examName(skill.id)}
+                          </Text>
+                          {english ? (
                             <Text
                               numberOfLines={1}
-                              className="text-xs font-bold text-neutral-600 dark:text-neutral-400"
+                              className="text-xs text-neutral-500 dark:text-neutral-400"
                             >
-                              {examName(domain.id)}
+                              {english}
                             </Text>
-                            <Text
-                              numberOfLines={2}
-                              className="text-[17px] font-bold leading-6 text-ink dark:text-white"
-                            >
-                              {examName(skill.id)}
+                          ) : null}
+                        </View>
+                        <View className="gap-1.5">
+                          <GrowBar value={mastery ?? 0} color={tint} height={6} />
+                          <View className="flex-row justify-between">
+                            <Text className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                              {level}
                             </Text>
-                            {english ? (
-                              <Text
-                                numberOfLines={1}
-                                className="text-xs text-neutral-500 dark:text-neutral-400"
-                              >
-                                {english}
-                              </Text>
-                            ) : null}
+                            <Text className="text-xs text-neutral-500 dark:text-neutral-400">
+                              {t('practice.unseen', { count: unseen, total })}
+                            </Text>
                           </View>
-                          <View className="gap-1.5">
-                            <GrowBar value={mastery ?? 0} color={tint} height={6} />
-                            <View className="flex-row justify-between">
-                              <Text className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
-                                {level}
-                              </Text>
-                              <Text className="text-xs text-neutral-500 dark:text-neutral-400">
-                                {t('practice.unseen', { count: unseen, total })}
-                              </Text>
-                            </View>
-                          </View>
-                        </PressScale>
-                      </View>
-                    );
+                        </View>
+                      </PressScale>
+                    </View>
+                  );
                 })}
               </View>
               {orderedSkills(section).length > firstShown ? (
@@ -276,7 +279,7 @@ function BigStart({
       <View className="flex-row items-start justify-between">
         <View className="flex-1 gap-1">
           <Text
-            className={`text-sm font-bold ${primary ? 'text-accent' : 'text-brand dark:text-indigo-300'}`}
+            className={`text-sm font-bold ${primary ? 'text-accent' : 'text-brand dark:text-neutral-100'}`}
           >
             {eyebrow}
           </Text>
@@ -291,7 +294,7 @@ function BigStart({
         <View
           className={`h-12 w-12 items-center justify-center rounded-full ${
             primary ? 'bg-white' : 'bg-brand'
-          }`}
+          } dark:bg-neutral-600`}
         >
           <Icon
             name={primary ? 'play' : icon}
@@ -302,7 +305,7 @@ function BigStart({
       </View>
       <Text
         className={`text-[15px] leading-6 ${
-          primary ? 'text-indigo-100' : 'text-neutral-600 dark:text-neutral-300'
+          primary ? 'text-white/75' : 'text-neutral-600 dark:text-neutral-300'
         }`}
       >
         {body}

@@ -3,7 +3,6 @@ import { getSummary } from '@exam-content/lessons';
 import { useRouter } from 'expo-router';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Text } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Card, Pill } from '@/components/Card';
@@ -16,6 +15,7 @@ import { WEAK_MASTERY } from '@/domain/scoring';
 import { useExam, useProgress, useStudyLanguage } from '@/features/study/api';
 import { useLayout } from '@/hooks/useLayout';
 import { examEnglish, examName } from '@/lib/examNames';
+import { Text } from '@/components/Text';
 
 /** 개념 탭: 스킬마다 2~3분 레슨. 모두 앱에 들어 있어 AI와 네트워크 없이 열린다 */
 export function LearnScreen({
@@ -55,6 +55,7 @@ export function LearnScreen({
 
   return (
     <Screen
+      tab="tutor"
       wide
       title={title ?? t('basic.learnTab')}
       subtitle={subtitle ?? t('basic.learnSubtitle')}
@@ -69,7 +70,7 @@ export function LearnScreen({
           eyebrow={t('basic.learnFirst')}
           title={examName(first.skillId)}
         >
-          <Text className="text-[15px] leading-6 text-indigo-100">{t('basic.learnFirstBody')}</Text>
+          <Text className="text-[15px] leading-6 text-white/75">{t('basic.learnFirstBody')}</Text>
           <Button
             variant="inverse"
             size="lg"

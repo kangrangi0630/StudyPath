@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { TextField } from '@/components/TextField';
 
 import { type GuardianPurpose, requestGuardianConsent } from './guardian';
+import { Text } from '@/components/Text';
 
 /** 보호자 이메일을 받아 동의 요청을 보낸다 (계정 승인과 AI 사용 동의가 함께 쓴다) */
 export function GuardianRequestForm({
@@ -44,7 +45,7 @@ export function GuardianRequestForm({
 
   if (sentTo) {
     return (
-      <View className="gap-3 rounded-2xl bg-indigo-50 p-4 dark:bg-indigo-950">
+      <View className="gap-3 rounded-2xl bg-brand-soft p-4 dark:bg-neutral-800">
         <Text
           accessibilityLiveRegion="polite"
           className="text-base leading-6 text-neutral-800 dark:text-neutral-100"

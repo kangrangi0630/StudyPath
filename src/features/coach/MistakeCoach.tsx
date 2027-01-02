@@ -1,6 +1,6 @@
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Text, View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 
 import { Block, ReviewResult } from './ReviewResult';
 
@@ -17,6 +17,7 @@ import { track } from '@/lib/analytics';
 import { examName } from '@/lib/examNames';
 import { AI_ENABLED } from '@/lib/features';
 import { misconceptionName } from '@/lib/misconceptionNames';
+import { Text } from '@/components/Text';
 
 type Props = {
   questionId: string;

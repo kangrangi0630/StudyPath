@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Icon, type IconName } from '@/components/Icon';
@@ -15,6 +15,7 @@ import { AI_ENABLED } from '@/lib/features';
 import { supabase } from '@/lib/supabase';
 
 import { isCurrentConsent } from './consentSince';
+import { Text } from '@/components/Text';
 
 /** 나이에 따른 AI 사용 조건 (서버의 ai_access). 'ok'가 아니면 동의해도 켤 수 없다 */
 export type AiAccess =

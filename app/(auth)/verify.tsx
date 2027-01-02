@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -12,6 +12,7 @@ import { colors } from '@/components/theme';
 import { TextField } from '@/components/TextField';
 import { sendEmailCode, verifyEmailCode } from '@/features/auth/api';
 import { normalizeOtp } from '@/features/auth/validation';
+import { Text } from '@/components/Text';
 
 export default function VerifyScreen() {
   const { t } = useTranslation();
@@ -57,7 +58,7 @@ export default function VerifyScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-canvas dark:bg-black">
+    <SafeAreaView className="flex-1 bg-canvas dark:bg-neutral-950">
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         className="flex-1"
@@ -69,7 +70,7 @@ export default function VerifyScreen() {
           <View className="items-center gap-4">
             <PopIn>
               <Pulse amount={1.05} period={2200}>
-                <View className="h-20 w-20 items-center justify-center rounded-[28px] bg-brand-soft dark:bg-indigo-950">
+                <View className="h-20 w-20 items-center justify-center rounded-[28px] bg-brand-soft dark:bg-neutral-800">
                   <Icon name="bubble" size={34} color={colors.brand} />
                 </View>
               </Pulse>

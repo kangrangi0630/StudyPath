@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useOutbox } from './outbox';
 
@@ -8,6 +8,7 @@ import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { colors } from '@/components/theme';
 import { useAuthStore } from '@/features/auth/store';
+import { Text } from '@/components/Text';
 
 /** 인터넷이 없을 때 낸 답의 상태: 채점을 기다리는 중 → 채점 결과 */
 export function OutboxCard() {

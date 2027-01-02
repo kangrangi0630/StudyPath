@@ -1,7 +1,7 @@
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Pressable, Text, View } from 'react-native';
+import { Alert, Pressable, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Card, Pill } from '@/components/Card';
@@ -28,6 +28,7 @@ import { dayLabel } from '@/lib/dateLabel';
 import { examName } from '@/lib/examNames';
 import { AI_ENABLED } from '@/lib/features';
 import { misconceptionName } from '@/lib/misconceptionNames';
+import { Text } from '@/components/Text';
 
 type Tab = 'today' | 'misconceptions' | 'vocab' | 'insights';
 
@@ -36,7 +37,7 @@ export default function ReviewScreen() {
   const [tab, setTab] = useState<Tab>('today');
   const { count: dueCount } = useTodayReview();
   return (
-    <Screen wide title={t('tabs.review')} subtitle={t('review.subtitle')}>
+    <Screen wide tab="review" title={t('tabs.review')} subtitle={t('review.subtitle')}>
       <SegmentedControl
         label={t('review.view')}
         options={[
@@ -93,7 +94,7 @@ function TodayReview({ onSeeMisconceptions }: { onSeeMisconceptions: () => void 
           >
             <View className={isSplit && !isWide ? 'flex-row items-center gap-6' : 'gap-3'}>
               <Text
-                className={`text-[15px] leading-6 text-indigo-100 ${isSplit && !isWide ? 'flex-1' : ''}`}
+                className={`text-[15px] leading-6 text-white/75 ${isSplit && !isWide ? 'flex-1' : ''}`}
               >
                 {waiting > 0 ? t('review.waiting') : t('review.howItWorks')}
               </Text>
@@ -442,7 +443,7 @@ function Misconceptions() {
                   }
                   className="min-h-touch justify-center self-start active:opacity-60"
                 >
-                  <Text className="text-sm font-semibold text-brand dark:text-indigo-300">
+                  <Text className="text-sm font-semibold text-brand dark:text-neutral-100">
                     {t(AI_ENABLED ? 'review.askConcept' : 'basic.readConcept')}
                   </Text>
                 </Pressable>

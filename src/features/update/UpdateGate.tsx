@@ -2,11 +2,12 @@ import { useQuery } from '@tanstack/react-query';
 import Constants from 'expo-constants';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Linking, Platform, Text, View } from 'react-native';
+import { Linking, Platform, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { mustUpdate } from '@/domain/appVersion';
 import { supabase } from '@/lib/supabase';
+import { Text } from '@/components/Text';
 
 type Release = { min_version: string; store_url: string | null };
 
@@ -34,7 +35,7 @@ export function UpdateGate({ children }: { children: ReactNode }) {
 
   const url = release.data?.store_url;
   return (
-    <View className="flex-1 items-center justify-center gap-4 bg-canvas p-6 dark:bg-black">
+    <View className="flex-1 items-center justify-center gap-4 bg-canvas p-6 dark:bg-neutral-950">
       <Text
         accessibilityRole="header"
         className="text-center text-xl font-bold text-ink dark:text-white"

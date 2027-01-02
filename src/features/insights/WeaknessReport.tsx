@@ -3,7 +3,7 @@ import type { CauseKind } from '@exam-content/cause-kinds';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Text, View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Card, ListRow, Pill } from '@/components/Card';
@@ -16,6 +16,7 @@ import { useWeaknessReport } from '@/features/insights/api';
 import { useExam, useStudyLanguage } from '@/features/study/api';
 import { examName } from '@/lib/examNames';
 import { misconceptionName } from '@/lib/misconceptionNames';
+import { Text } from '@/components/Text';
 
 type Report = NonNullable<ReturnType<typeof useWeaknessReport>['data']>;
 

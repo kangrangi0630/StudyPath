@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Icon, type IconName } from './Icon';
 import { Float } from './motion';
 import { colors } from './theme';
+import { Text } from '@/components/Text';
 
 /** 비어 있는 목록 자리: 아이콘 + 제목 + 설명 (+ 행동 버튼) */
 export function EmptyState({
@@ -20,7 +21,7 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   const tint = {
-    brand: [colors.brand, 'bg-brand-soft dark:bg-indigo-950'],
+    brand: [colors.brand, 'bg-brand-soft dark:bg-neutral-800'],
     ai: [colors.ai, 'bg-ai-soft dark:bg-violet-950'],
     success: [colors.success, 'bg-green-50 dark:bg-green-950'],
     streak: [colors.streak, 'bg-orange-50 dark:bg-orange-950'],

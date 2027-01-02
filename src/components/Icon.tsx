@@ -1,7 +1,8 @@
 import { SymbolView } from 'expo-symbols';
-import { Text } from 'react-native';
+import { useColorScheme } from 'react-native';
 
 import { colors } from './theme';
+import { Text } from '@/components/Text';
 
 // 앱에서 쓰는 아이콘 이름 → iOS SF Symbol / Android Material Symbol
 const ICONS = {
@@ -19,6 +20,7 @@ const ICONS = {
   repeat: { ios: 'arrow.triangle.2.circlepath', android: 'replay' },
   calendar: { ios: 'calendar', android: 'calendar_month' },
   check: { ios: 'checkmark.circle.fill', android: 'check_circle' },
+  checkmark: { ios: 'checkmark', android: 'check' },
   chevron: { ios: 'chevron.right', android: 'chevron_right' },
   lightbulb: { ios: 'lightbulb.fill', android: 'lightbulb' },
   crown: { ios: 'crown.fill', android: 'workspace_premium' },
@@ -69,12 +71,18 @@ export function Icon({
   name,
   size = 20,
   color = colors.ink,
+  onLight = false,
 }: {
   name: IconName;
   size?: number;
   color?: string;
+  /** 어두운 화면에서도 밝은 판 위에 있는 아이콘: 먹색을 그대로 둔다 */
+  onLight?: boolean;
 }) {
   const icon = ICONS[name];
+  // 어두운 화면: 먹색 아이콘은 밝게 (먹색 위에 먹색이 되지 않게)
+  const dark = useColorScheme() === 'dark';
+  const tint = dark && !onLight && (color === colors.ink || color === colors.brand) ? '#ECEEF3' : color;
   return (
     <SymbolView
       // 아이콘은 장식: 옆의 글자가 뜻을 전한다
@@ -82,9 +90,9 @@ export function Icon({
       importantForAccessibility="no-hide-descendants"
       name={{ ios: icon.ios, android: icon.android }}
       size={size}
-      tintColor={color}
+      tintColor={tint}
       type="monochrome"
-      fallback={<Text style={{ fontSize: size * 0.8, color }}>•</Text>}
+      fallback={<Text style={{ fontSize: size * 0.8, color: tint }}>•</Text>}
       style={{ width: size, height: size }}
     />
   );

@@ -1,8 +1,9 @@
-import { ActivityIndicator, Text, View } from 'react-native';
+import { ActivityIndicator, useColorScheme, View } from 'react-native';
 
 import { Icon, type IconName } from './Icon';
 import { PressScale } from './motion';
 import { colors } from './theme';
+import { Text } from '@/components/Text';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'link' | 'inverse' | 'ai';
 
@@ -17,8 +18,8 @@ type ButtonProps = {
 };
 
 const container: Record<Variant, string> = {
-  primary: 'bg-brand',
-  secondary: 'bg-brand-soft dark:bg-indigo-950',
+  primary: 'bg-brand dark:bg-neutral-100',
+  secondary: 'bg-brand-soft dark:bg-neutral-800',
   ghost: 'border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900',
   link: '',
   inverse: 'bg-white',
@@ -26,10 +27,10 @@ const container: Record<Variant, string> = {
 };
 
 const text: Record<Variant, string> = {
-  primary: 'text-white',
-  secondary: 'text-brand dark:text-indigo-200',
+  primary: 'text-white dark:text-ink',
+  secondary: 'text-brand dark:text-neutral-100',
   ghost: 'text-ink dark:text-white',
-  link: 'text-brand',
+  link: 'text-brand dark:text-neutral-100',
   inverse: 'text-brand-deep',
   ai: 'text-white',
 };
@@ -53,6 +54,14 @@ export function Button({
   size = 'md',
 }: ButtonProps) {
   const inactive = disabled || loading;
+  const dark = useColorScheme() === 'dark';
+  // 어두운 화면: 먹색 단추는 밝은 판에 먹색 글자, 옅은 단추는 흰 글자
+  const tone =
+    dark && variant === 'primary'
+      ? colors.ink
+      : dark && (variant === 'secondary' || variant === 'link' || variant === 'ghost')
+        ? colors.white
+        : iconColor[variant];
   return (
     <PressScale
       accessibilityLabel={label}
@@ -67,10 +76,17 @@ export function Button({
       innerStyle={inactive ? { opacity: 0.5 } : undefined}
     >
       {loading ? (
-        <ActivityIndicator color={iconColor[variant]} />
+        <ActivityIndicator color={tone} />
       ) : (
         <View className="flex-row items-center gap-2">
-          {icon ? <Icon name={icon} size={18} color={iconColor[variant]} /> : null}
+          {icon ? (
+            <Icon
+              name={icon}
+              size={18}
+              color={tone}
+              onLight={variant === 'primary' || variant === 'inverse'}
+            />
+          ) : null}
           <Text className={`font-bold ${size === 'lg' ? 'text-lg' : 'text-base'} ${text[variant]}`}>
             {label}
           </Text>

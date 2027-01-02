@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
+import { Alert, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
@@ -11,6 +11,7 @@ import { signOut } from '@/features/auth/api';
 import type { LegalKind } from '@/features/legal/content';
 import { LegalLink } from '@/features/legal/LegalSheet';
 import { useAcceptLegal } from '@/features/profile/api';
+import { Text } from '@/components/Text';
 
 const FACTS = ['collect', 'purpose', 'keep', 'abroad', 'refuse'] as const;
 
@@ -45,7 +46,7 @@ export default function ConsentScreen() {
     ]);
 
   return (
-    <SafeAreaView className="flex-1 bg-canvas dark:bg-black">
+    <SafeAreaView className="flex-1 bg-canvas dark:bg-neutral-950">
       <ScrollView contentContainerClassName="mx-auto w-full max-w-lg grow justify-center gap-6 p-6">
         <View className="gap-2">
           <Text

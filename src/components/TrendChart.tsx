@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import type { ScorePoint } from '@/domain/progress';
+import { Text } from '@/components/Text';
 
 /** 주별 예상 점수 막대 그래프 (라이브러리 없이 View로) */
 export function TrendChart({
@@ -17,7 +18,7 @@ export function TrendChart({
     // 한 주치만 있으면 막대 하나가 어색하다: 추세 대신 안내만
     return (
       <View className="flex-row items-center gap-3 rounded-2xl border border-dashed border-neutral-200 px-4 py-3 dark:border-neutral-700">
-        <View className="h-2.5 w-2.5 rounded-full bg-brand" />
+        <View className="h-2.5 w-2.5 rounded-full bg-brand dark:bg-neutral-600" />
         <Text className="flex-1 text-sm text-neutral-500 dark:text-neutral-400">
           {t('home.trendNeedsMore')}
         </Text>
@@ -35,11 +36,11 @@ export function TrendChart({
         {points.map((p) => (
           <View key={p.week} className="flex-1 items-center justify-end" style={{ height }}>
             <View
-              className="w-full rounded-t bg-brand/20"
+              className="w-full rounded-t bg-brand/20 dark:bg-neutral-600"
               style={{ height: Math.max(4, y(p.high) - y(p.low)), marginBottom: y(p.low) }}
             />
             <View className="absolute w-full items-center" style={{ bottom: y(p.estimate) - 4 }}>
-              <View className="h-2 w-2 rounded-full bg-brand" />
+              <View className="h-2 w-2 rounded-full bg-brand dark:bg-neutral-600" />
             </View>
           </View>
         ))}

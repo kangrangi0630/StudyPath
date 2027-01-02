@@ -11,7 +11,6 @@ import {
   Alert,
   Pressable,
   ScrollView,
-  Text,
   useColorScheme,
   View,
 } from 'react-native';
@@ -25,7 +24,7 @@ import { KeyboardSafe } from '@/components/KeyboardSafe';
 import { haptic } from '@/components/motion';
 import { QuestionView } from '@/components/QuestionView';
 import { ReferenceSheet } from '@/components/ReferenceSheet';
-import { colors } from '@/components/theme';
+import { colors, TAB_COLORS } from '@/components/theme';
 import { WindowControlsSpace } from '@/components/WindowControlsSpace';
 import type { DiagnosticResponse } from '@/domain/adaptive';
 import {
@@ -62,6 +61,8 @@ import { track } from '@/lib/analytics';
 import { examName } from '@/lib/examNames';
 import { type Marks, NO_MARKS } from '@/lib/marks';
 import { isNetworkError } from '@/lib/offline/network';
+import { TintedBackdrop } from '@/components/Glass';
+import { Text } from '@/components/Text';
 
 const EMPTY = new Set<string>();
 /** 쉬는 시간 (영역과 영역 사이, 실제 시험과 같이) */
@@ -589,7 +590,7 @@ export default function MockRunScreen() {
         <Text
           accessibilityLabel={t('mock.breakLeft', { time: formatClock(rest) })}
           style={{ fontVariant: ['tabular-nums'] }}
-          className="text-6xl font-extrabold text-brand dark:text-indigo-300"
+          className="text-6xl font-extrabold text-brand dark:text-neutral-100"
         >
           {formatClock(rest)}
         </Text>
@@ -611,7 +612,7 @@ export default function MockRunScreen() {
   if (phase === 'ready') {
     return (
       <Centered>
-        <View className="h-16 w-16 items-center justify-center rounded-3xl bg-brand-soft dark:bg-indigo-950">
+        <View className="h-16 w-16 items-center justify-center rounded-3xl bg-brand-soft dark:bg-neutral-800">
           <Icon name={section.icon} size={28} color={colors.brand} />
         </View>
         <Text className="text-sm font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
@@ -641,7 +642,8 @@ export default function MockRunScreen() {
   const timerShown = showTimer || lowTime;
 
   return (
-    <SafeAreaView edges={['top']} className="flex-1 bg-white dark:bg-neutral-950">
+    <SafeAreaView edges={['top']} className="flex-1 bg-canvas dark:bg-neutral-950">
+      <TintedBackdrop color={TAB_COLORS.practice} />
       <KeyboardSafe>
         {/* 머리: 닫기 · 영역/모듈 · 시간 · 도구 */}
         <View className="flex-row items-center gap-1 border-b border-neutral-100 px-2 pb-2 dark:border-neutral-900">
@@ -913,7 +915,7 @@ function ModuleCheck({
           })}
         </View>
         <View className="flex-row flex-wrap gap-4">
-          <Legend swatch="bg-brand" label={t('mock.answered')} />
+          <Legend swatch="bg-brand dark:bg-neutral-600" label={t('mock.answered')} />
           <Legend swatch="border-2 border-dashed border-neutral-300" label={t('mock.unanswered')} />
           <View className="flex-row items-center gap-1.5">
             <Icon name="flag" size={12} color="#E11D48" />
@@ -972,7 +974,7 @@ function HeaderButton({
       accessibilityState={active === undefined ? undefined : { selected: active }}
       className={`min-h-touch min-w-touch items-center justify-center rounded-full active:opacity-60 ${
         active ? 'bg-brand' : ''
-      }`}
+      } dark:bg-neutral-600`}
     >
       <Icon name={icon} size={18} color={active || dark ? colors.white : colors.ink} />
     </Pressable>
@@ -993,7 +995,7 @@ function BottomBar({ children }: { children: ReactNode }) {
 
 function Centered({ children }: { children: ReactNode }) {
   return (
-    <SafeAreaView className="flex-1 items-center justify-center gap-4 bg-canvas p-6 dark:bg-black">
+    <SafeAreaView className="flex-1 items-center justify-center gap-4 bg-canvas p-6 dark:bg-neutral-950">
       {children}
     </SafeAreaView>
   );

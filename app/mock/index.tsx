@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Alert, Pressable, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
@@ -20,6 +20,7 @@ import { loadMockSession, type MockSession } from '@/features/mock/session';
 import { useAuthStore } from '@/features/auth/store';
 import { examFormStatuses, useAttempts, useExam } from '@/features/study/api';
 import { examName } from '@/lib/examNames';
+import { Text } from '@/components/Text';
 
 /** 모의고사 소개: 구성·시간·규칙, 지난 결과 */
 export default function MockIntroScreen() {
@@ -61,7 +62,7 @@ export default function MockIntroScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-canvas dark:bg-black">
+    <SafeAreaView className="flex-1 bg-canvas dark:bg-neutral-950">
       <View className="flex-row items-center px-3">
         <WindowControlsSpace />
         <Button
@@ -127,7 +128,7 @@ export default function MockIntroScreen() {
               const section = exam.sections.find((s) => s.id === p.sectionId)!;
               return (
                 <View key={p.sectionId} className="flex-row items-center gap-3">
-                  <View className="h-9 w-9 items-center justify-center rounded-xl bg-brand-soft dark:bg-indigo-950">
+                  <View className="h-9 w-9 items-center justify-center rounded-xl bg-brand-soft dark:bg-neutral-800">
                     <Icon name={section.icon} size={16} color={colors.brand} />
                   </View>
                   <View className="flex-1">
@@ -165,7 +166,7 @@ export default function MockIntroScreen() {
                   onPress={() => setPicked(null)}
                   className={`min-h-touch justify-center rounded-2xl border-2 px-4 py-3 ${
                     mixed
-                      ? 'border-brand bg-brand-soft dark:bg-indigo-950'
+                      ? 'border-brand bg-brand-soft dark:bg-neutral-800'
                       : 'border-neutral-200 dark:border-neutral-800'
                   }`}
                 >
@@ -190,7 +191,7 @@ export default function MockIntroScreen() {
                       style={{ width: isSplit ? '18.8%' : '48.5%' }}
                       className={`min-h-touch justify-center rounded-2xl border-2 px-3 py-3 ${
                         selected
-                          ? 'border-brand bg-brand-soft dark:bg-indigo-950'
+                          ? 'border-brand bg-brand-soft dark:bg-neutral-800'
                           : 'border-neutral-200 dark:border-neutral-800'
                       }`}
                     >
@@ -238,7 +239,7 @@ export default function MockIntroScreen() {
               ] as const)
           ).map((rule) => (
             <View key={rule} className="flex-row gap-2">
-              <Text className="text-base text-brand">•</Text>
+              <Text className="text-base text-brand dark:text-neutral-100">•</Text>
               <Text className="flex-1 text-sm leading-5 text-neutral-700 dark:text-neutral-200">
                 {t(`mock.rules.${rule}`)}
               </Text>

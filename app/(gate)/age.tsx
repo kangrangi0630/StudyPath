@@ -1,7 +1,7 @@
 import { getCalendars, getLocales } from 'expo-localization';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
@@ -11,6 +11,7 @@ import { COUNTRY_OPTIONS, type CountryOption, defaultCountry } from '@/features/
 import { localToday, parseBirthDate } from '@/features/auth/validation';
 import { useSetAgeInfo } from '@/features/profile/api';
 import { useSettingsStore } from '@/features/settings/store';
+import { Text } from '@/components/Text';
 
 export default function AgeScreen() {
   const { t } = useTranslation();
@@ -43,7 +44,7 @@ export default function AgeScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-canvas dark:bg-black">
+    <SafeAreaView className="flex-1 bg-canvas dark:bg-neutral-950">
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         className="flex-1"
@@ -119,7 +120,7 @@ export default function AgeScreen() {
                       selected
                         ? 'border-brand bg-brand'
                         : 'border-neutral-300 dark:border-neutral-700'
-                    }`}
+                    } dark:bg-neutral-600`}
                   >
                     <Text
                       className={

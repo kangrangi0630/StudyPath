@@ -2,15 +2,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  ActivityIndicator,
-  Alert,
-  Platform,
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Alert, Platform, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
@@ -28,6 +20,7 @@ import {
 import { track } from '@/lib/analytics';
 import { LegalLink } from '@/features/legal/LegalSheet';
 import { AI_ENABLED } from '@/lib/features';
+import { Text } from '@/components/Text';
 
 /** 웹훅이 서버에 반영될 때까지 잠깐 기다린다 (최대 약 10초) */
 async function waitForPremium() {
@@ -106,7 +99,7 @@ export default function PaywallScreen() {
         { label: t('basic.benefitVariants'), icon: 'repeat' },
       ];
   return (
-    <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-canvas dark:bg-black">
+    <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-canvas dark:bg-neutral-950">
       <View className="flex-row justify-end px-3">
         <Pressable
           accessibilityRole="button"
@@ -132,7 +125,7 @@ export default function PaywallScreen() {
               >
                 {t('paywall.title')}
               </Text>
-              <Text className="text-center text-base leading-6 text-indigo-100">
+              <Text className="text-center text-base leading-6 text-white/75">
                 {t(AI_ENABLED ? 'paywall.tagline' : 'basic.paywallTagline')}
               </Text>
             </View>
@@ -181,7 +174,7 @@ export default function PaywallScreen() {
                   onPress={() => setSelected(p.id)}
                   className={`min-h-[64px] flex-row items-center gap-3 rounded-2xl border-2 px-4 py-3 ${
                     active
-                      ? 'border-brand bg-brand-soft dark:border-indigo-400 dark:bg-indigo-950'
+                      ? 'border-brand bg-brand-soft dark:border-neutral-500 dark:bg-neutral-800'
                       : 'border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900'
                   }`}
                 >
@@ -190,7 +183,7 @@ export default function PaywallScreen() {
                       active
                         ? 'border-brand bg-brand'
                         : 'border-neutral-300 dark:border-neutral-600'
-                    }`}
+                    } dark:bg-neutral-600`}
                   >
                     {active ? <View className="h-2.5 w-2.5 rounded-full bg-white" /> : null}
                   </View>

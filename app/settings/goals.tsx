@@ -2,7 +2,7 @@ import { examById } from '@exam-content/index';
 import { Stack, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, Text, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { ChoiceChips } from '@/components/ChoiceChips';
@@ -21,6 +21,7 @@ import {
   useProfile,
   useUpdateGoals,
 } from '@/features/profile/api';
+import { Text } from '@/components/Text';
 
 export default function GoalsScreen() {
   const { t } = useTranslation();
@@ -67,7 +68,7 @@ function GoalsForm({ profile }: { profile: Profile }) {
 
   return (
     <ScrollView
-      className="flex-1 bg-canvas dark:bg-black"
+      className="flex-1 bg-canvas dark:bg-neutral-950"
       contentContainerClassName="mx-auto w-full max-w-xl gap-5 p-5"
       keyboardShouldPersistTaps="handled"
     >

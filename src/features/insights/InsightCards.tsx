@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Card, Pill } from '@/components/Card';
 import { Icon } from '@/components/Icon';
@@ -9,6 +9,7 @@ import type { SectionPacing } from '@/domain/pacing';
 import { useMistakeReasons, usePacing } from '@/features/insights/api';
 import { examName } from '@/lib/examNames';
 import { AI_ENABLED } from '@/lib/features';
+import { Text } from '@/components/Text';
 
 const sectionName = (id: string) => examName(id);
 

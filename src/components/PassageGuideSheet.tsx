@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, View } from 'react-native';
 
 import { AiError, usePassageGuide } from '@/features/ai/api';
 import { saveVocab } from '@/features/vocab/api';
@@ -11,6 +11,7 @@ import { Pill } from './Card';
 import { Icon } from './Icon';
 import { Sheet } from './Sheet';
 import { colors } from './theme';
+import { Text } from '@/components/Text';
 
 /** AI 지문 해석·구조 분석 시트 (답을 확인한 뒤에 연다) */
 export function PassageGuideSheet({
@@ -119,9 +120,9 @@ export function PassageGuideSheet({
                     accessibilityState={{ disabled: saved.has(v.word) }}
                     disabled={saved.has(v.word)}
                     onPress={() => void save(v.word)}
-                    className="min-h-touch min-w-touch items-center justify-center rounded-2xl bg-brand-soft px-3 dark:bg-indigo-950"
+                    className="min-h-touch min-w-touch items-center justify-center rounded-2xl bg-brand-soft px-3 dark:bg-neutral-800"
                   >
-                    <Text className="text-sm font-bold text-brand dark:text-indigo-200">
+                    <Text className="text-sm font-bold text-brand dark:text-neutral-100">
                       {saved.has(v.word) ? t('vocab.saved') : '+'}
                     </Text>
                   </Pressable>

@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
@@ -23,6 +23,7 @@ import { isValidEmail } from '@/features/auth/validation';
 import { LegalLink } from '@/features/legal/LegalSheet';
 import { OPERATOR } from '@/features/legal/operator';
 import { isSupabaseConfigured } from '@/lib/supabase';
+import { Text } from '@/components/Text';
 
 type Pending = 'email' | 'google' | 'apple' | null;
 
@@ -37,7 +38,7 @@ export default function SignInScreen() {
 function AgeBlocked() {
   const { t } = useTranslation();
   return (
-    <SafeAreaView className="flex-1 bg-canvas dark:bg-black">
+    <SafeAreaView className="flex-1 bg-canvas dark:bg-neutral-950">
       <View className="mx-auto w-full max-w-md grow justify-center gap-4 p-6">
         <Text
           accessibilityRole="header"
@@ -97,7 +98,7 @@ function SignIn() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-canvas dark:bg-black">
+    <SafeAreaView className="flex-1 bg-canvas dark:bg-neutral-950">
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         className="flex-1"

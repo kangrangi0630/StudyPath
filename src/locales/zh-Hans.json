@@ -315,7 +315,17 @@
     "changeWaitNote": "和最初 4 周相比似乎有变化，但才几天。如果能持续一周，我们会告诉你。",
     "changeUnclearNote": "与最初 4 周相比，差距在误差（±{{margin}} 分）以内。练习越多，结果越准确。",
     "timedScore": "计时模考 {{low}}–{{high}}",
-    "timedScoreNote": "{{date}} · 这是按真实考试时间得到的分数，可能与预估分数不同。"
+    "timedScoreNote": "{{date}} · 这是按真实考试时间得到的分数，可能与预估分数不同。",
+    "diagMinutes": "约 25 分钟",
+    "diagGetTitle": "诊断能告诉你什么",
+    "diagGetScore": "预计分数区间",
+    "diagGetScoreBody": "估算每个部分现在的分数",
+    "diagGetWeak": "丢分的地方",
+    "diagGetWeakBody": "找出先要练习的部分",
+    "diagGetPlan": "今天的计划",
+    "diagGetPlanBody": "按结果安排每天的题目",
+    "diagCount_one": "{{count}} 题",
+    "diagCount_other": "{{count}} 题"
   },
   "limits": {
     "questionsTitle": "今天的免费题目已用完",
@@ -1200,5 +1210,20 @@
     "goodBody": "目前做过的题没有显示弱点。试试更难的题来确认吧。",
     "overall": "最近 4 周做错的原因",
     "overallNote": "在 {{total}} 道错题中，只统计能判断原因的题。"
+  },
+  "menu": {
+    "sections": "部分",
+    "shortcuts": "快捷入口",
+    "cards": "单词卡",
+    "thisWeek": "本周",
+    "solved_one": "{{count}} 题",
+    "solved_other": "{{count}} 题",
+    "estimate": "预计 {{low}}–{{high}}",
+    "notYet": "尚未测定",
+    "reportBody": "丢分的地方和依据",
+    "mockBody": "计时，像正式考试一样",
+    "planBody": "到考试前每天要做的事",
+    "cardsBody": "从做过的题里收集的单词",
+    "tutorBody": "问一个知识点"
   }
 }

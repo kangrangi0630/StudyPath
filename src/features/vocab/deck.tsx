@@ -2,7 +2,7 @@ import { SAT_WORDS } from '@exam-content/words/sat';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
@@ -10,6 +10,7 @@ import { DECK_DAILY_WORDS, nextDeckWords } from '@/domain/vocab';
 import { useExam, useStudyLanguage } from '@/features/study/api';
 import { addDeckWords, useVocabCards } from '@/features/vocab/api';
 import { useToday } from '@/hooks/useToday';
+import { Text } from '@/components/Text';
 
 /** 뜻이 준비된 언어 */
 const DECK_LANGUAGES = ['ko', 'ja', 'en'];
@@ -68,7 +69,7 @@ export function WordDeckCard() {
       <View className="gap-1.5">
         <View className="h-2 overflow-hidden rounded-full bg-neutral-100 dark:bg-neutral-800">
           <View
-            className="h-full rounded-full bg-brand"
+            className="h-full rounded-full bg-brand dark:bg-neutral-600"
             style={{ width: `${(deck.learned / deck.total) * 100}%` }}
           />
         </View>

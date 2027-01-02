@@ -1,11 +1,12 @@
 import { getLesson } from '@exam-content/lessons';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, Text, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
 import { examName } from '@/lib/examNames';
+import { Text } from '@/components/Text';
 
 /**
  * 약한 스킬의 문제 앞에 나오는 예제. 문제를 먼저 읽고, 누르면 풀이가 열린다.
@@ -32,7 +33,7 @@ export function ExampleFirst({
     <View className="flex-1">
       <ScrollView contentContainerClassName="mx-auto w-full max-w-2xl gap-5 px-5 pb-8 pt-4">
         <View className="gap-1">
-          <Text className="text-sm font-bold text-brand dark:text-indigo-300">
+          <Text className="text-sm font-bold text-brand dark:text-neutral-100">
             {examName(skillId)}
           </Text>
           <Text

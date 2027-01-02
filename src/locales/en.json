@@ -315,7 +315,17 @@
     "changeWaitNote": "It looks different from your first 4 weeks, but only for a few days. We will tell you if it holds for a week.",
     "changeUnclearNote": "The difference from your first 4 weeks is within the margin of error (±{{margin}}). It gets more precise as you practice.",
     "timedScore": "Timed practice test: {{low}}–{{high}}",
-    "timedScoreNote": "{{date}} · Taken with the real time limits, so it can differ from your estimate."
+    "timedScoreNote": "{{date}} · Taken with the real time limits, so it can differ from your estimate.",
+    "diagMinutes": "About 25 min",
+    "diagGetTitle": "What the diagnostic tells you",
+    "diagGetScore": "Your score range",
+    "diagGetScoreBody": "An estimate for each section",
+    "diagGetWeak": "Where you lose points",
+    "diagGetWeakBody": "Skills to work on first",
+    "diagGetPlan": "Today's plan",
+    "diagGetPlanBody": "A daily set built from your results",
+    "diagCount_one": "{{count}} question",
+    "diagCount_other": "{{count}} questions"
   },
   "limits": {
     "questionsTitle": "You've used today's free questions",
@@ -1200,5 +1210,20 @@
     "goodBody": "The questions so far show no sign of a weakness. Try harder questions to check.",
     "overall": "Why you missed questions in the last 4 weeks",
     "overallNote": "Of {{total}} missed questions, only those with a known reason are counted."
+  },
+  "menu": {
+    "sections": "Sections",
+    "shortcuts": "Shortcuts",
+    "cards": "Word cards",
+    "thisWeek": "This week",
+    "solved_one": "{{count}} question",
+    "solved_other": "{{count}} questions",
+    "estimate": "Est. {{low}}–{{high}}",
+    "notYet": "Not measured yet",
+    "reportBody": "What costs you points, with proof",
+    "mockBody": "Timed, full-length",
+    "planBody": "Your days until the test",
+    "cardsBody": "Words from your questions",
+    "tutorBody": "Ask about a skill"
   }
 }

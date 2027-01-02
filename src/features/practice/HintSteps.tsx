@@ -1,12 +1,13 @@
 import { lessonHint } from '@exam-content/lessons/hint';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { MathText } from '@/components/MathText';
 import { Sheet } from '@/components/Sheet';
 import { recordHint } from '@/features/tutor/hintUse';
+import { Text } from '@/components/Text';
 
 type Props = {
   questionId: string;
@@ -75,7 +76,9 @@ export function HintPanel({ onClose, ...props }: Props) {
           onPress={onClose}
           className="min-h-touch min-w-touch items-center justify-center"
         >
-          <Text className="text-base font-semibold text-brand">{t('common.close')}</Text>
+          <Text className="text-base font-semibold text-brand dark:text-neutral-100">
+            {t('common.close')}
+          </Text>
         </Pressable>
       </View>
       <ScrollView contentContainerClassName="gap-4 p-4">

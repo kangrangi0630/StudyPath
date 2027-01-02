@@ -2,7 +2,7 @@ import { listSkills } from '@exam-content/index';
 import { useQuery } from '@tanstack/react-query';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
@@ -17,6 +17,7 @@ import { useProfile } from '@/features/profile/api';
 import { useExam } from '@/features/study/api';
 import { examName } from '@/lib/examNames';
 import { supabase } from '@/lib/supabase';
+import { Text } from '@/components/Text';
 
 const LEVEL_STYLE: Record<DomainLevel, string> = {
   strong: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-100',
@@ -53,7 +54,7 @@ export default function DiagnosticResultScreen() {
 
   if (session.isLoading || !session.data) {
     return (
-      <SafeAreaView className="flex-1 items-center justify-center gap-4 bg-canvas p-6 dark:bg-black">
+      <SafeAreaView className="flex-1 items-center justify-center gap-4 bg-canvas p-6 dark:bg-neutral-950">
         {session.isLoading ? (
           <ActivityIndicator accessibilityLabel={t('common.loading')} />
         ) : (
@@ -79,7 +80,7 @@ export default function DiagnosticResultScreen() {
   const mid = Math.round((result.total.low + result.total.high) / 2);
 
   return (
-    <SafeAreaView className="flex-1 bg-canvas dark:bg-black">
+    <SafeAreaView className="flex-1 bg-canvas dark:bg-neutral-950">
       <ScrollView contentContainerClassName="mx-auto w-full max-w-2xl gap-5 p-5 pb-12">
         <Text
           accessibilityRole="header"
@@ -125,7 +126,7 @@ export default function DiagnosticResultScreen() {
           className="gap-2 rounded-3xl bg-white p-5 dark:bg-neutral-900"
           accessible
         >
-          <Text className="text-sm font-bold text-brand dark:text-indigo-300">
+          <Text className="text-sm font-bold text-brand dark:text-neutral-100">
             {t('diagnostic.nextTitle')}
           </Text>
           {target ? (
@@ -159,7 +160,7 @@ export default function DiagnosticResultScreen() {
               <Appear key={section.sectionId} index={i + 1}>
                 <View style={shadow} className="gap-3 rounded-3xl bg-white p-5 dark:bg-neutral-900">
                   <View className="flex-row items-center gap-3">
-                    <View className="h-10 w-10 items-center justify-center rounded-2xl bg-brand-soft dark:bg-indigo-950">
+                    <View className="h-10 w-10 items-center justify-center rounded-2xl bg-brand-soft dark:bg-neutral-800">
                       <Icon name={def?.icon ?? 'text'} size={18} color={colors.brand} />
                     </View>
                     <View className="flex-1">

@@ -1,6 +1,6 @@
 import { Stack } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, ScrollView, View } from 'react-native';
 
 import { Card } from '@/components/Card';
 import { Appear } from '@/components/motion';
@@ -14,6 +14,7 @@ import {
   SectionTitle,
 } from '@/features/engagement/components';
 import { useHeaderOptions } from '@/hooks/useHeaderOptions';
+import { Text } from '@/components/Text';
 
 /** 업적: 레벨·XP와 배지 전체 */
 export default function AchievementsScreen() {
@@ -31,7 +32,7 @@ export default function AchievementsScreen() {
         }}
       />
       <ScrollView
-        className="flex-1 bg-canvas dark:bg-black"
+        className="flex-1 bg-canvas dark:bg-neutral-950"
         contentContainerClassName="mx-auto w-full max-w-2xl gap-4 p-5 pb-16"
       >
         {!data ? (

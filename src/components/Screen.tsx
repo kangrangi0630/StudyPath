@@ -1,8 +1,11 @@
 import type { ReactElement, ReactNode } from 'react';
-import { type RefreshControlProps, ScrollView, Text, View } from 'react-native';
+import { type RefreshControlProps, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { TintedBackdrop } from '@/components/Glass';
+import { TAB_TINT } from '@/components/theme';
 import { useLayout } from '@/hooks/useLayout';
+import { Text } from '@/components/Text';
 
 type ScreenProps = {
   title: string;
@@ -15,6 +18,8 @@ type ScreenProps = {
   aside?: ReactNode;
   /** aside 없이도 넓은 화면에서 본문을 넓게 쓴다 (내용이 스스로 여러 단으로 나뉘는 화면) */
   wide?: boolean;
+  /** 화면 바탕에 옅게 깔 고유 색 (탭 이름) */
+  tab?: string;
 };
 
 /**
@@ -29,11 +34,13 @@ export function Screen({
   refreshControl,
   aside,
   wide,
+  tab,
 }: ScreenProps) {
   const { isWide } = useLayout();
   const twoColumn = isWide && aside !== undefined;
   return (
-    <SafeAreaView edges={['top', 'left', 'right']} className="flex-1 bg-canvas dark:bg-black">
+    <SafeAreaView edges={['top', 'left', 'right']} className="flex-1">
+      <TintedBackdrop color={TAB_TINT(tab)} />
       <ScrollView
         contentContainerClassName={`mx-auto w-full gap-5 pb-32 pt-4 ${
           twoColumn || (isWide && wide)

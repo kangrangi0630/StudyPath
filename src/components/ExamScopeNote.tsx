@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Text } from 'react-native';
+import { Text } from '@/components/Text';
 
 /** 앱이 시험의 일부만 다룰 때 무엇이 빠져 있는지 알린다 (전부 다루는 시험은 표시 없음) */
 const PARTIAL = {

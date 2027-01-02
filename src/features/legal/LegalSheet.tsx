@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { Sheet } from '@/components/Sheet';
 
 import { type LegalKind, legalDocument, legalLanguage } from './content';
 import { OPERATOR } from './operator';
+import { Text } from '@/components/Text';
 
 /** 약관·개인정보 처리방침 전문. 인터넷이 없어도, 로그인 전에도 볼 수 있다 */
 export function LegalSheet({ kind, onClose }: { kind: LegalKind | null; onClose: () => void }) {
@@ -73,7 +74,7 @@ export function LegalLink({ kind, label }: { kind: LegalKind; label?: string }) 
         onPress={() => setOpen(true)}
         className="min-h-touch min-w-touch justify-center"
       >
-        <Text className="text-sm font-semibold text-brand underline">
+        <Text className="text-sm font-semibold text-brand underline dark:text-neutral-100">
           {label ?? t(kind === 'terms' ? 'profile.terms' : 'profile.privacy')}
         </Text>
       </Pressable>

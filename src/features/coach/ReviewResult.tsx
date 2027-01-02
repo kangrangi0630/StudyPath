@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Pill } from '@/components/Card';
 import { Icon, type IconName } from '@/components/Icon';
@@ -10,6 +10,7 @@ import { colors } from '@/components/theme';
 import type { ReasoningReview } from '@/features/ai/api';
 import { misconceptionName } from '@/lib/misconceptionNames';
 import { speakableText } from '@/lib/speech';
+import { Text } from '@/components/Text';
 
 const VERDICT: Record<
   ReasoningReview['verdict'],

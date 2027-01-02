@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 
 import { AiError, useCheckReasoning } from '@/features/ai/api';
 import { AiConsentBody, useAiConsent } from '@/features/ai/consent';
@@ -13,6 +13,7 @@ import { Pill } from './Card';
 import { haptic } from './motion';
 import { Sheet } from './Sheet';
 import { colors } from './theme';
+import { Text, TextInput } from '@/components/Text';
 
 const MIN = 5;
 const MAX = 1500;

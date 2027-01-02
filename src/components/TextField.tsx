@@ -1,4 +1,5 @@
-import { Platform, Text, TextInput, type TextInputProps, View } from 'react-native';
+import { Platform, type TextInputProps, View } from 'react-native';
+import { Text, TextInput } from '@/components/Text';
 
 type TextFieldProps = TextInputProps & {
   label: string;

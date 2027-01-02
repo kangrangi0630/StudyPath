@@ -1,9 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { ChoiceChips } from '@/components/ChoiceChips';
 import { isMistakeReason, MISTAKE_REASONS, type MistakeReason } from '@/domain/mistakes';
 import { useMistakeReasons, useSetMistakeReason } from '@/features/insights/api';
+import { Text } from '@/components/Text';
 
 /** 틀린 문제 아래: "왜 틀렸나요?" 원인 하나 고르기 (오답 원인 노트) */
 export function MistakeReasonPicker({ attemptId }: { attemptId: number }) {

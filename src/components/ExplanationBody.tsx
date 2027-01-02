@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, View } from 'react-native';
 
 import { MathText } from '@/components/MathText';
 import type { LocalizedExplanation } from '@/features/study/explanation';
+import { Text } from '@/components/Text';
 
 /** 해설 본문: 학생의 언어를 먼저, 영어 원문은 펼쳐서. 번역이 없으면 영어를 그대로 보여 준다 */
 export function ExplanationBody({
@@ -35,7 +36,7 @@ export function ExplanationBody({
             onPress={() => setShowEnglish((v) => !v)}
             className="min-h-touch justify-center self-start"
           >
-            <Text className="text-sm font-semibold text-brand dark:text-indigo-300">
+            <Text className="text-sm font-semibold text-brand dark:text-neutral-100">
               {showEnglish ? t('practice.hideEnglish') : t('practice.showEnglish')}
             </Text>
           </Pressable>

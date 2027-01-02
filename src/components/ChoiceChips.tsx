@@ -1,6 +1,7 @@
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { haptic } from './motion';
+import { Text } from '@/components/Text';
 
 type Option<T extends string | number> = {
   value: T;

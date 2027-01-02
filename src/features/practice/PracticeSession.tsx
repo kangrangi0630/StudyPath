@@ -5,7 +5,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Alert, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
@@ -13,7 +13,7 @@ import { Icon } from '@/components/Icon';
 import { KeyboardSafe } from '@/components/KeyboardSafe';
 import { SessionHeader } from '@/components/SessionHeader';
 import { Appear, Confetti, CountUp, GrowBar, haptic, PopIn } from '@/components/motion';
-import { colors, shadow } from '@/components/theme';
+import { colors, shadow, TAB_COLORS } from '@/components/theme';
 import {
   type CustomScope,
   inScope,
@@ -57,6 +57,8 @@ import {
 import { track } from '@/lib/analytics';
 import { examName } from '@/lib/examNames';
 import { AI_ENABLED } from '@/lib/features';
+import { TintedBackdrop } from '@/components/Glass';
+import { Text } from '@/components/Text';
 
 export type SessionKind = 'today' | 'section' | 'skill' | 'review' | 'ids' | 'custom';
 
@@ -516,7 +518,7 @@ function SessionRunner({
             : t('practice.summaryKeep');
     const barColor = ratio >= 0.7 ? '#10B981' : ratio >= 0.45 ? '#FBBF24' : '#F43F5E';
     return (
-      <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-canvas dark:bg-black">
+      <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-canvas dark:bg-neutral-950">
         {ratio >= 0.6 ? <Confetti /> : null}
         <ScrollView contentContainerClassName="mx-auto w-full max-w-xl gap-5 px-5 pb-6 pt-10">
           <View className="items-center gap-4">
@@ -580,7 +582,7 @@ function SessionRunner({
                   <CountUp
                     value={Math.round(ratio * 100)}
                     format={(n) => `${n}%`}
-                    className="text-3xl font-extrabold text-brand dark:text-indigo-300"
+                    className="text-3xl font-extrabold text-brand dark:text-neutral-100"
                   />
                 </SummaryStat>
                 <SummaryStat label={t('practice.timeSpent')}>
@@ -768,7 +770,8 @@ function SessionRunner({
   ).some((q) => !seen.has(q.id) && !queue.some((i) => i.question.id === q.id));
 
   return (
-    <SafeAreaView edges={['top']} className="flex-1 bg-white dark:bg-neutral-950">
+    <SafeAreaView edges={['top']} className="flex-1 bg-canvas dark:bg-neutral-950">
+      <TintedBackdrop color={TAB_COLORS.practice} />
       <KeyboardSafe>
         <SessionHeader
           onClose={exit}
@@ -848,7 +851,7 @@ function Centered({ children }: { children: ReactNode }) {
   const router = useRouter();
   // 불러오는 중이거나 오류가 나도 나갈 길이 있어야 한다
   return (
-    <SafeAreaView className="flex-1 bg-canvas dark:bg-black">
+    <SafeAreaView className="flex-1 bg-canvas dark:bg-neutral-950">
       <View className="flex-row px-3">
         <Button
           variant="link"

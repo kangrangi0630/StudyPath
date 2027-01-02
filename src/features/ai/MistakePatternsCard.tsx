@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Alert, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Card, Pill } from '@/components/Card';
@@ -13,6 +13,7 @@ import { useProgress, useStudyLanguage } from '@/features/study/api';
 import { track } from '@/lib/analytics';
 import { examName } from '@/lib/examNames';
 import { misconceptionName } from '@/lib/misconceptionNames';
+import { Text } from '@/components/Text';
 
 /** 반복되는 오답 패턴 + 패턴 맞춤 연습 (그 오개념과 연결된 문제 + AI 새 문제 1개) */
 export function MistakePatternsCard() {

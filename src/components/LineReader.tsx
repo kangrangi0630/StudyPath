@@ -25,7 +25,7 @@ export function LineReader({ lineHeight }: { lineHeight: number }) {
       <View pointerEvents="none" className={`${shade} top-0`} style={{ height: place }} />
       <View
         pointerEvents="none"
-        className="absolute left-0 right-0 border-y-2 border-brand dark:border-indigo-400"
+        className="absolute left-0 right-0 border-y-2 border-brand dark:border-neutral-500"
         style={{ top: place, height: band }}
       />
       <View
@@ -44,7 +44,7 @@ export function LineReader({ lineHeight }: { lineHeight: number }) {
         onAccessibilityAction={(e) =>
           move(e.nativeEvent.actionName === 'increment' ? lineHeight : -lineHeight)
         }
-        className="absolute right-0 items-center justify-center rounded-bl-2xl bg-brand"
+        className="absolute right-0 items-center justify-center rounded-bl-2xl bg-brand dark:bg-neutral-600"
         style={{ top: place + band, height: HANDLE, width: 64, zIndex: 1 }}
       >
         <View className="h-1.5 w-7 rounded-full bg-white/80" />

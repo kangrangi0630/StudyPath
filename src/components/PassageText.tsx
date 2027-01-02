@@ -1,11 +1,12 @@
 import { memo } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { MathText } from '@/components/MathText';
 import { usePen } from '@/components/PenBar';
 
 import { type Marks, type MarkStyle, sentenceIndices, toggleMarks } from '@/lib/marks';
 import { splitEmphasis, stripEmphasis } from '@/lib/emphasis';
+import { Text } from '@/components/Text';
 
 type Token = { index: number; text: string; word: boolean; bold: boolean; italic: boolean };
 

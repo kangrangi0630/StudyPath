@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, Text, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
@@ -12,6 +12,7 @@ import { DIAGNOSTIC_ITEMS_PER_SECTION } from '@/domain/adaptive';
 import { useOpenDiagnostic } from '@/features/diagnostic/api';
 import { TRY_FIRST } from '@/features/plan/start';
 import { useExam } from '@/features/study/api';
+import { Text } from '@/components/Text';
 
 /** 진단 안내: 시작(또는 이어 풀기) / 나중에 하기 */
 export default function DiagnosticIntroScreen() {
@@ -35,7 +36,7 @@ export default function DiagnosticIntroScreen() {
   ];
 
   return (
-    <SafeAreaView className="flex-1 bg-canvas dark:bg-black">
+    <SafeAreaView className="flex-1 bg-canvas dark:bg-neutral-950">
       <ScrollView contentContainerClassName="mx-auto w-full max-w-md grow justify-center gap-6 p-6">
         <Float>
           <View
@@ -61,7 +62,7 @@ export default function DiagnosticIntroScreen() {
           {points.map((point, i) => (
             <Appear key={point.text} index={i}>
               <View className="flex-row items-center gap-3">
-                <View className="h-10 w-10 items-center justify-center rounded-2xl bg-brand-soft dark:bg-indigo-950">
+                <View className="h-10 w-10 items-center justify-center rounded-2xl bg-brand-soft dark:bg-neutral-800">
                   <Icon name={point.icon} size={18} color={colors.brand} />
                 </View>
                 <Text className="flex-1 text-[15px] leading-5 text-neutral-800 dark:text-neutral-200">

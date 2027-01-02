@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { Text } from 'react-native';
 
 import { MathText } from './MathText';
 import { Sheet } from './Sheet';
+import { Text } from '@/components/Text';
 
 /** 수학 공식 참고표 (실전 시험처럼 문제 풀이 중 열어 볼 수 있다). 일반적인 수학 공식만 담는다 */
 export const FORMULAS = [

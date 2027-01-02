@@ -5,7 +5,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Text, View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
@@ -15,7 +15,7 @@ import { CalculatorDock, CalculatorSheet } from '@/features/calculator/Calculato
 import { useLayout } from '@/hooks/useLayout';
 import { QuestionView } from '@/components/QuestionView';
 import { SessionHeader } from '@/components/SessionHeader';
-import { colors } from '@/components/theme';
+import { colors, SECTION_COLORS } from '@/components/theme';
 import {
   DIAGNOSTIC_ITEMS_PER_SECTION,
   type DiagnosticResponse,
@@ -37,6 +37,8 @@ import {
 import { questionPoolQuery, useAttempts, useExam, useInvalidateStudy } from '@/features/study/api';
 import { track } from '@/lib/analytics';
 import { examName } from '@/lib/examNames';
+import { TintedBackdrop } from '@/components/Glass';
+import { Text } from '@/components/Text';
 
 /** 다음에 낼 문항 (영역 순서대로). 모두 끝났으면 null */
 function nextQuestion(
@@ -193,7 +195,8 @@ export default function DiagnosticRunScreen() {
   );
 
   return (
-    <SafeAreaView edges={['top']} className="flex-1 bg-white dark:bg-neutral-950">
+    <SafeAreaView edges={['top']} className="flex-1 bg-canvas dark:bg-neutral-950">
+      <TintedBackdrop color={SECTION_COLORS[0]} />
       <KeyboardSafe>
         <SessionHeader
           onClose={() => {
@@ -206,7 +209,7 @@ export default function DiagnosticRunScreen() {
           total={totalItems}
         />
         <View className="flex-row items-center gap-2 border-b border-neutral-100 px-4 pb-2 dark:border-neutral-900">
-          <View className="h-7 w-7 items-center justify-center rounded-full bg-brand-soft dark:bg-indigo-950">
+          <View className="h-7 w-7 items-center justify-center rounded-full bg-brand-soft dark:bg-neutral-800">
             <Icon name={section.icon} size={13} color={colors.brand} />
           </View>
           <Text
@@ -330,7 +333,7 @@ function QuestionStep({
 
 function Centered({ children }: { children: ReactNode }) {
   return (
-    <SafeAreaView className="flex-1 items-center justify-center gap-4 bg-canvas p-6 dark:bg-black">
+    <SafeAreaView className="flex-1 items-center justify-center gap-4 bg-canvas p-6 dark:bg-neutral-950">
       {children}
     </SafeAreaView>
   );

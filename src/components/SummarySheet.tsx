@@ -1,11 +1,12 @@
 import { UNREVIEWED_LESSON_LANGUAGES } from '@exam-content/lessons';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Sheet } from '@/components/Sheet';
 import { SkillSummary } from '@/components/SkillSummary';
 import { useExam } from '@/features/study/api';
 import { examName } from '@/lib/examNames';
+import { Text } from '@/components/Text';
 
 /** 영역 총정리: 외워 둘 규칙과 공식을 분야별로 한 장에 모은다. 네트워크 없이 열린다 */
 export function SummarySheet({

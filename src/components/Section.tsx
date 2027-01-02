@@ -1,10 +1,11 @@
 import { Children, isValidElement, type ReactNode } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { useLayout } from '@/hooks/useLayout';
 
 import { Icon, type IconName } from './Icon';
 import { colors } from './theme';
+import { Text } from '@/components/Text';
 
 /**
  * 화면 구성의 기본 단위: 제목 한 줄 + 내용.
@@ -46,7 +47,7 @@ export function Section({
             hitSlop={8}
             className="min-h-touch flex-row items-center gap-1 active:opacity-60"
           >
-            <Text className="text-sm font-semibold text-brand dark:text-indigo-300">
+            <Text className="text-sm font-semibold text-brand dark:text-neutral-100">
               {action.label}
             </Text>
             <Icon name="chevron" size={12} color={colors.brand} />

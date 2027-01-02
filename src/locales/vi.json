@@ -315,7 +315,17 @@
     "changeWaitNote": "Có vẻ khác với 4 tuần đầu, nhưng mới chỉ vài ngày. Nếu kéo dài một tuần, chúng tôi sẽ cho bạn biết.",
     "changeUnclearNote": "Chênh lệch so với 4 tuần đầu nằm trong sai số (±{{margin}} điểm). Càng luyện tập, kết quả càng chính xác.",
     "timedScore": "Thi thử có tính giờ: {{low}}–{{high}}",
-    "timedScoreNote": "{{date}} · Làm theo thời gian thi thật nên có thể khác điểm dự kiến."
+    "timedScoreNote": "{{date}} · Làm theo thời gian thi thật nên có thể khác điểm dự kiến.",
+    "diagMinutes": "Khoảng 25 phút",
+    "diagGetTitle": "Bài chẩn đoán cho bạn biết",
+    "diagGetScore": "Khoảng điểm dự kiến",
+    "diagGetScoreBody": "Ước tính điểm hiện tại cho từng phần",
+    "diagGetWeak": "Nơi bạn mất điểm",
+    "diagGetWeakBody": "Tìm phần cần luyện trước",
+    "diagGetPlan": "Kế hoạch hôm nay",
+    "diagGetPlanBody": "Bài mỗi ngày theo kết quả của bạn",
+    "diagCount_one": "{{count}} câu",
+    "diagCount_other": "{{count}} câu"
   },
   "limits": {
     "questionsTitle": "Bạn đã dùng hết câu miễn phí hôm nay",
@@ -1200,5 +1210,20 @@
     "goodBody": "Các câu đã làm chưa cho thấy điểm yếu. Hãy thử câu khó hơn để kiểm tra.",
     "overall": "Lý do làm sai trong 4 tuần qua",
     "overallNote": "Trong {{total}} câu sai, chỉ tính những câu biết rõ lý do."
+  },
+  "menu": {
+    "sections": "Phần thi",
+    "shortcuts": "Lối tắt",
+    "cards": "Thẻ từ vựng",
+    "thisWeek": "Tuần này",
+    "solved_one": "{{count}} câu",
+    "solved_other": "{{count}} câu",
+    "estimate": "Dự kiến {{low}}–{{high}}",
+    "notYet": "Chưa đo",
+    "reportBody": "Chỗ mất điểm và bằng chứng",
+    "mockBody": "Tính giờ như thi thật",
+    "planBody": "Việc mỗi ngày đến ngày thi",
+    "cardsBody": "Từ trong các câu đã làm",
+    "tutorBody": "Hỏi về một kỹ năng"
   }
 }

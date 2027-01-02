@@ -1,7 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
@@ -27,6 +27,7 @@ import { useMockPool } from '@/features/mock/pool';
 import { useExam, useStudyLanguage } from '@/features/study/api';
 import { examName } from '@/lib/examNames';
 import { useLocalizedExplanation } from '@/features/study/explanation';
+import { Text } from '@/components/Text';
 
 /** 모의고사 결과: 예상 점수, 모듈 경로, 시간 관리, 문항별 다시 보기 */
 export default function MockResultScreen() {
@@ -41,7 +42,7 @@ export default function MockResultScreen() {
 
   if (!test || !review.data || !pool.data) {
     return (
-      <SafeAreaView className="flex-1 items-center justify-center bg-canvas dark:bg-black">
+      <SafeAreaView className="flex-1 items-center justify-center bg-canvas dark:bg-neutral-950">
         {history.isError || review.isError ? (
           <Text className="text-base text-neutral-600">{t('mock.loadFailed')}</Text>
         ) : (
@@ -68,7 +69,7 @@ export default function MockResultScreen() {
   const missedIds = review.data.filter((r) => !r.is_correct).map((r) => r.question_id);
 
   return (
-    <SafeAreaView edges={['top']} className="flex-1 bg-canvas dark:bg-black">
+    <SafeAreaView edges={['top']} className="flex-1 bg-canvas dark:bg-neutral-950">
       <View className="flex-row items-center px-3">
         <WindowControlsSpace />
         <Button
@@ -94,12 +95,12 @@ export default function MockResultScreen() {
               <Text className="text-5xl font-extrabold text-white">–</Text>
               <CountUp value={result.total.high} className="text-5xl font-extrabold text-white" />
             </View>
-            <Text className="text-base text-indigo-100">{t('home.approx')}</Text>
+            <Text className="text-base text-white/75">{t('home.approx')}</Text>
           </View>
           <View className="flex-row gap-2">
             {result.sections.map((s) => (
               <View key={s.sectionId} className="flex-1 gap-1 rounded-2xl bg-white/15 p-3">
-                <Text numberOfLines={1} className="text-xs font-bold text-indigo-100">
+                <Text numberOfLines={1} className="text-xs font-bold text-white/75">
                   {examName(s.sectionId)}
                 </Text>
                 <Text
@@ -109,7 +110,7 @@ export default function MockResultScreen() {
                 >
                   {s.score.low}–{s.score.high}
                 </Text>
-                <Text className="text-xs text-indigo-100">
+                <Text className="text-xs text-white/75">
                   {t('mock.correctOf', { correct: s.correct, total: s.attempts })}
                 </Text>
                 {s.route === 'linear' ? null : (
@@ -123,9 +124,9 @@ export default function MockResultScreen() {
             ))}
           </View>
           {result.sections.some((s) => s.capped) ? (
-            <Text className="text-xs leading-5 text-indigo-100">{t('mock.cappedNote')}</Text>
+            <Text className="text-xs leading-5 text-white/75">{t('mock.cappedNote')}</Text>
           ) : null}
-          <Text className="text-xs text-indigo-100">{t('mock.approximate')}</Text>
+          <Text className="text-xs text-white/75">{t('mock.approximate')}</Text>
         </Card>
 
         {weakest.length > 0 ? (

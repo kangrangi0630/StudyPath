@@ -1,12 +1,13 @@
 import { router, useIsFocused } from 'expo-router';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Text, View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { resolveEntryRoute } from '@/features/auth/entry';
 import { useAuthStore } from '@/features/auth/store';
 import { acceptedLegal, useProfile } from '@/features/profile/api';
+import { Text } from '@/components/Text';
 
 /** 진입점: 로그인·연령 확인 상태에 맞는 화면으로 보낸다 */
 export default function Index() {

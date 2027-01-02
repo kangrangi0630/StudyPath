@@ -1,18 +1,10 @@
-import { LinearGradient } from 'expo-linear-gradient';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { colors } from './theme';
 
-/** 앱 아이콘과 같은 보라 그라데이션 배경. 부모에 overflow-hidden과 둥근 모서리를 준다. */
-export function BrandFill() {
+/** 강조 면 배경: 먹색 한 가지 (그라데이션 없음). 부모에 overflow-hidden과 둥근 모서리를 준다. */
+export function BrandFill({ color = colors.brand }: { color?: string }) {
   return (
-    <LinearGradient
-      pointerEvents="none"
-      colors={[colors.brandBright, colors.brand, colors.brandDeep]}
-      locations={[0, 0.55, 1]}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
-      style={StyleSheet.absoluteFill}
-    />
+    <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: color }]} />
   );
 }

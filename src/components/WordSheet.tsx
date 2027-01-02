@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Text } from 'react-native';
+import { ActivityIndicator } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { type ReportTarget, ReportSheet } from '@/components/ReportSheet';
@@ -11,6 +11,7 @@ import { findWord } from '@/domain/vocab';
 import { useReadingGuide } from '@/features/guide/api';
 import { defineWord, saveVocab } from '@/features/vocab/api';
 import { track } from '@/lib/analytics';
+import { Text } from '@/components/Text';
 
 export type WordLookup = { word: string; sentence: string; questionId?: string | null };
 

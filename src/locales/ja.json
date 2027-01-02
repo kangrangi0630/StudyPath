@@ -315,7 +315,17 @@
     "changeWaitNote": "最初の4週間とは違って見えますが、まだ数日だけです。1週間続くか確かめてからお知らせします。",
     "changeUnclearNote": "最初の4週間との差は誤差（±{{margin}}点）の範囲内です。練習するほど正確になります。",
     "timedScore": "時間を計った模試 {{low}}–{{high}}",
-    "timedScoreNote": "{{date}} · 本番と同じ制限時間で受けた点数なので、予想スコアと違うことがあります。"
+    "timedScoreNote": "{{date}} · 本番と同じ制限時間で受けた点数なので、予想スコアと違うことがあります。",
+    "diagMinutes": "約25分",
+    "diagGetTitle": "診断でわかること",
+    "diagGetScore": "予想スコアの範囲",
+    "diagGetScoreBody": "セクションごとに今のスコアを見積もります",
+    "diagGetWeak": "点を落としている所",
+    "diagGetWeakBody": "先に練習する部分を見つけます",
+    "diagGetPlan": "今日の計画",
+    "diagGetPlanBody": "結果に合わせて毎日の問題を組みます",
+    "diagCount_one": "{{count}}問",
+    "diagCount_other": "{{count}}問"
   },
   "limits": {
     "questionsTitle": "今日の無料問題を使い切りました",
@@ -1200,5 +1210,20 @@
     "goodBody": "これまでの問題には弱点のサインがありません。もっと難しい問題で確かめましょう。",
     "overall": "直近4週間に間違えた理由",
     "overallNote": "間違えた{{total}}問のうち、理由が分かるものだけを数えました。"
+  },
+  "menu": {
+    "sections": "セクション",
+    "shortcuts": "ショートカット",
+    "cards": "単語カード",
+    "thisWeek": "今週",
+    "solved_one": "{{count}}問",
+    "solved_other": "{{count}}問",
+    "estimate": "予想 {{low}}–{{high}}",
+    "notYet": "まだ測っていません",
+    "reportBody": "点を落とす所とその根拠",
+    "mockBody": "時間を測って本番のように",
+    "planBody": "試験までの毎日の予定",
+    "cardsBody": "解いた問題から集めた単語",
+    "tutorBody": "概念について質問する"
   }
 }

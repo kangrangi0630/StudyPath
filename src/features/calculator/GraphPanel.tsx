@@ -1,14 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  type TextInputInstance,
-  useColorScheme,
-  View,
-} from 'react-native';
+import { Pressable, ScrollView, type TextInputInstance, useColorScheme, View } from 'react-native';
 
 import {
   type Camera,
@@ -38,6 +30,7 @@ import {
   readLines,
   tableRows,
 } from '@/domain/graph/plot';
+import { Text, TextInput } from '@/components/Text';
 
 /** 식마다 다른 색. 색만으로 구별하지 않도록 그래프에도 번호를 붙인다 */
 const LIGHT = ['#4F46E5', '#DB2777', '#0D9488', '#D97706', '#0284C7', '#7C3AED'];
@@ -318,7 +311,7 @@ export function GraphPanel() {
             }}
             className="min-h-touch items-center justify-center rounded-xl border border-dashed border-neutral-300 dark:border-neutral-700"
           >
-            <Text className="text-[15px] font-semibold text-brand dark:text-indigo-300">
+            <Text className="text-[15px] font-semibold text-brand dark:text-neutral-100">
               {t('graph.addLine')}
             </Text>
           </Pressable>
@@ -338,9 +331,9 @@ export function GraphPanel() {
             <Pressable
               accessibilityRole="button"
               onPress={() => press('↵')}
-              className="min-h-touch flex-1 items-center justify-center rounded-xl bg-brand-soft active:opacity-60 dark:bg-indigo-950"
+              className="min-h-touch flex-1 items-center justify-center rounded-xl bg-brand-soft active:opacity-60 dark:bg-neutral-800"
             >
-              <Text className="text-[15px] font-bold text-brand dark:text-indigo-300">
+              <Text className="text-[15px] font-bold text-brand dark:text-neutral-100">
                 {t('graph.addLine')}
               </Text>
             </Pressable>
@@ -350,7 +343,7 @@ export function GraphPanel() {
                 setEditing(false);
                 inputs.current[active]?.blur();
               }}
-              className="min-h-touch flex-1 items-center justify-center rounded-xl bg-brand active:opacity-80"
+              className="min-h-touch flex-1 items-center justify-center rounded-xl bg-brand active:opacity-80 dark:bg-neutral-600"
             >
               <Text className="text-[15px] font-bold text-white">{t('graph.done')}</Text>
             </Pressable>
@@ -370,7 +363,7 @@ export function GraphPanel() {
                 }}
                 className={`min-h-touch flex-1 items-center justify-center rounded-xl px-1 ${
                   mode === m
-                    ? 'bg-brand-soft dark:bg-indigo-950'
+                    ? 'bg-brand-soft dark:bg-neutral-800'
                     : 'bg-neutral-100 dark:bg-neutral-900'
                 }`}
               >
@@ -379,7 +372,7 @@ export function GraphPanel() {
                   adjustsFontSizeToFit
                   className={`text-sm font-bold ${
                     mode === m
-                      ? 'text-brand dark:text-indigo-300'
+                      ? 'text-brand dark:text-neutral-100'
                       : 'text-neutral-600 dark:text-neutral-300'
                   }`}
                 >
@@ -481,7 +474,7 @@ function LineRow({
     <View
       className={`flex-row items-center rounded-xl border-2 bg-white pl-2 dark:bg-neutral-900 ${
         active
-          ? 'border-brand dark:border-indigo-400'
+          ? 'border-brand dark:border-neutral-500'
           : 'border-neutral-200 dark:border-neutral-800'
       }`}
     >

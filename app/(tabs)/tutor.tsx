@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Pressable, Text, TextInput, View } from 'react-native';
+import { Alert, Pressable, View } from 'react-native';
 
 import { Card, Pill } from '@/components/Card';
 import { Icon } from '@/components/Icon';
@@ -14,6 +14,7 @@ import { CHAT_STARTERS } from '@/features/tutor/TutorChat';
 import { useLayout } from '@/hooks/useLayout';
 import { examName } from '@/lib/examNames';
 import { AI_ENABLED } from '@/lib/features';
+import { Text, TextInput } from '@/components/Text';
 
 /** AI가 켜져 있으면 튜터 대화 + 개념 레슨, 꺼져 있으면 개념 레슨만 */
 export default function TutorTab() {

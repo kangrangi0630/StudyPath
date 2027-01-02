@@ -1,10 +1,11 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { create } from 'zustand';
 
 import { haptic } from './motion';
 
 import type { Pen } from '@/lib/marks';
+import { Text } from '@/components/Text';
 
 /** 고른 펜은 문제를 넘겨도 그대로다 */
 export const usePen = create<Pen>(() => ({ unit: 'word', style: 'highlight' }));
@@ -15,10 +16,10 @@ export function PenBar({ hasMarks, onClear }: { hasMarks: boolean; onClear: () =
   const pen = usePen();
   const chip = (selected: boolean) =>
     `min-h-touch items-center justify-center rounded-full px-3.5 active:opacity-70 ${
-      selected ? 'bg-brand-soft dark:bg-indigo-950' : ''
+      selected ? 'bg-brand-soft dark:bg-neutral-800' : ''
     }`;
   const label = (selected: boolean) =>
-    `text-sm font-bold ${selected ? 'text-brand dark:text-indigo-300' : 'text-neutral-500 dark:text-neutral-400'}`;
+    `text-sm font-bold ${selected ? 'text-brand dark:text-neutral-100' : 'text-neutral-500 dark:text-neutral-400'}`;
   return (
     <View className="flex-row flex-wrap items-center gap-x-1">
       {/* 무엇을 하는 단추인지 처음 보는 학생도 알게 한 줄 안내 */}

@@ -1,6 +1,7 @@
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { haptic } from './motion';
+import { Text } from '@/components/Text';
 
 /** iOS 스타일 분할 선택 (탭 전환). 각 칸 44pt 이상 */
 export function SegmentedControl<T extends string>({

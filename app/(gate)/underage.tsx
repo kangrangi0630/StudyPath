@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Text, View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
 import { MIN_APP_AGE } from '@/domain/consent';
 import { deleteAccount } from '@/features/account/api';
 import { useAgeBlock } from '@/features/auth/ageBlock';
+import { Text } from '@/components/Text';
 
 /**
  * 계정을 지우기까지 이 화면을 보여 주는 시간. 화면이 넘어오는 도중에 로그아웃되면
@@ -35,7 +36,7 @@ export default function UnderageScreen() {
   }, [attempt]);
 
   return (
-    <SafeAreaView className="flex-1 bg-canvas dark:bg-black">
+    <SafeAreaView className="flex-1 bg-canvas dark:bg-neutral-950">
       <View className="mx-auto w-full max-w-md grow justify-center gap-5 p-6">
         <Text
           accessibilityRole="header"

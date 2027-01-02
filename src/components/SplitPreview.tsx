@@ -1,12 +1,13 @@
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useLayout } from '@/hooks/useLayout';
+import { Text } from '@/components/Text';
 
 function Pane({ label }: { label: string }) {
   return (
-    <View className="min-h-40 flex-1 items-center justify-center rounded-2xl bg-brand-soft p-4">
-      <Text className="text-base font-semibold text-brand">{label}</Text>
+    <View className="min-h-40 flex-1 items-center justify-center rounded-2xl bg-brand-soft p-4 dark:bg-neutral-800">
+      <Text className="text-base font-semibold text-brand dark:text-neutral-100">{label}</Text>
     </View>
   );
 }

@@ -1,13 +1,6 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  Pressable,
-  ScrollView,
-  type ScrollViewInstance,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { Pressable, ScrollView, type ScrollViewInstance, View } from 'react-native';
 
 import { Icon } from './Icon';
 import { LineReader } from './LineReader';
@@ -22,6 +15,7 @@ import { useLayout } from '@/hooks/useLayout';
 import { canSpeak, listeningLines } from '@/lib/listening';
 import { type Marks, NO_MARKS } from '@/lib/marks';
 import { speakableText } from '@/lib/speech';
+import { Text, TextInput } from '@/components/Text';
 
 export type QuestionChoice = { id: string; text: string };
 
@@ -186,11 +180,14 @@ export function QuestionView({
 
   const body = (
     <View className="gap-4">
-      <MathText
-        text={question.stem}
-        fontSize={size.stem}
-        className="font-semibold text-neutral-900 dark:text-white"
-      />
+      {/* 문제 카드: 흰색, 둥글기 26 */}
+      <View className="rounded-[26px] bg-white px-6 py-5 dark:bg-neutral-900">
+        <MathText
+          text={question.stem}
+          fontSize={size.stem}
+          className="font-semibold text-neutral-900 dark:text-white"
+        />
+      </View>
       {question.answerFormat === 'choice' && question.choices ? (
         <View accessibilityRole="radiogroup" className="gap-3">
           {question.choices.map((choice) => {
@@ -200,19 +197,19 @@ export function QuestionView({
             const note = reveal?.notes?.[choice.id];
             const isWrongPick = reveal && !reveal.correct && reveal.selected === choice.id;
             const surface = isAnswer
-              ? 'border-green-500 bg-green-50 dark:border-green-500 dark:bg-green-950'
+              ? 'border-[#0B7440] bg-[#E3F6EA] dark:border-[#6FD89C] dark:bg-[#14301F]'
               : isWrongPick
-                ? 'border-red-400 bg-red-50 dark:border-red-500 dark:bg-red-950'
+                ? 'border-[#C9202F] bg-[#FFECEE] dark:border-[#FF8F99] dark:bg-[#3B1E23]'
                 : selected
-                  ? 'border-brand bg-brand-soft dark:border-indigo-400 dark:bg-indigo-950'
-                  : 'border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900';
+                  ? 'border-ink bg-brand-soft dark:border-neutral-100 dark:bg-neutral-800'
+                  : 'border-transparent bg-white dark:bg-neutral-900';
             const badge = isAnswer
-              ? 'border-green-600 bg-green-600'
+              ? 'border-[#0B7440] bg-[#0B7440]'
               : isWrongPick
-                ? 'border-red-500 bg-red-500'
+                ? 'border-[#C9202F] bg-[#C9202F]'
                 : selected
-                  ? 'border-brand bg-brand'
-                  : 'border-neutral-300 bg-white dark:border-neutral-600 dark:bg-neutral-900';
+                  ? 'border-ink bg-ink dark:border-neutral-100 dark:bg-neutral-100'
+                  : 'border-neutral-100 bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-800';
             const onPress = () => {
               if (tools?.strikeMode) {
                 haptic.select();
@@ -241,12 +238,12 @@ export function QuestionView({
                     disabled={disabled}
                     onPress={onPress}
                     onLongPress={tools ? () => tools.onToggleEliminate(choice.id) : undefined}
-                    className={`min-h-[56px] flex-1 flex-row items-center gap-3 rounded-2xl border-2 px-3.5 py-3 active:opacity-80 ${surface} ${
+                    className={`min-h-[62px] flex-1 flex-row items-center gap-3 rounded-[20px] border-2 px-3.5 py-3 active:opacity-80 ${surface} ${
                       eliminated ? 'opacity-40' : ''
                     }`}
                   >
                     <View
-                      className={`h-9 w-9 items-center justify-center rounded-full border-2 ${badge}`}
+                      className={`h-9 w-9 items-center justify-center rounded-[12px] border-2 ${badge}`}
                     >
                       {isAnswer && reveal ? (
                         <Icon name="check" size={20} color={colors.white} />
@@ -257,7 +254,7 @@ export function QuestionView({
                           maxFontSizeMultiplier={1.4}
                           className={
                             selected
-                              ? 'text-base font-extrabold text-white'
+                              ? 'text-base font-extrabold text-white dark:text-ink'
                               : 'text-base font-bold text-neutral-600 dark:text-neutral-300'
                           }
                         >
@@ -351,8 +348,8 @@ export function QuestionView({
   if (isSplit && !single && passage && longPassage) {
     return (
       <View className="flex-1 flex-row">
-        <View className="flex-1 border-r border-neutral-200 dark:border-neutral-800">
-          <ScrollView contentContainerClassName="mx-auto w-full max-w-[680px] px-10 py-8">
+        <View className="my-2 ml-5 mr-2 flex-1 overflow-hidden rounded-[26px] bg-white dark:bg-neutral-900">
+          <ScrollView contentContainerClassName="mx-auto w-full max-w-[680px] px-8 py-7">
             {passage}
           </ScrollView>
           {tools?.lineReader ? <LineReader lineHeight={size.passage * 1.6} /> : null}
@@ -384,7 +381,7 @@ export function QuestionView({
         keyboardShouldPersistTaps="handled"
       >
         {passage ? (
-          <View className="rounded-3xl bg-neutral-50 p-5 dark:bg-neutral-900">{passage}</View>
+          <View className="rounded-[26px] bg-white p-6 dark:bg-neutral-900">{passage}</View>
         ) : null}
         <View onLayout={(e) => (bodyY.current = e.nativeEvent.layout.y)}>{body}</View>
       </ScrollView>
