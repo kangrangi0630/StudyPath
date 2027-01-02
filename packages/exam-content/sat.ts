@@ -9,11 +9,102 @@ import type { DomainDef, ExamDef, SkillDef } from './types';
  * 태그 ID는 DB에 저장되므로 한번 배포한 ID는 바꾸지 않는다 (라벨만 수정).
  */
 
-function skill(id: string, name: string, tags: [slug: string, label: string][]): SkillDef {
+type Tag = [slug: string, label: string];
+
+/**
+ * 2027-01-02에 더한 태그: 스킬마다 3개뿐이던 태그로는 오답 선택지의 40%에 원인을 달 수 없었다.
+ * 처음 태그와 나눠 두는 까닭은 이미 배포한 참조 데이터 마이그레이션을 고치지 않기 위해서다 (scripts/build-sql.mjs).
+ */
+const NOT_IN_TEXT: Tag = ['not-in-text', 'Chooses an idea the text gives no support for'];
+const CONTRADICTS: Tag = ['contradicts-text', 'Chooses an idea the text contradicts'];
+const CALCULATION: Tag = ['calculation-slip', 'Makes a calculation or sign slip'];
+const SETUP: Tag = [
+  'wrong-setup',
+  'Sets up the problem wrong or leaves out some of the information',
+];
+const STOPS: Tag = [
+  'stops-early',
+  'Stops before the last step or answers with a number already in the question',
+];
+const READS_NUMBER: Tag = ['misreads-number', 'Misreads what a number or expression stands for'];
+const SOLUTIONS: Tag = ['solution-count', 'Misjudges how many solutions an equation has'];
+const NOT_SUPPORTED: Tag = ['not-supported', 'Chooses a conclusion the data do not support'];
+const UNDER_CLAIMS: Tag = ['under-claims', 'Concludes less than the study supports'];
+const MATH = [CALCULATION, SETUP, STOPS];
+
+const ADDED_TAGS: Readonly<Record<string, readonly Tag[]>> = {
+  'sat.rw.info.central-ideas': [NOT_IN_TEXT, CONTRADICTS],
+  'sat.rw.info.inferences': [NOT_IN_TEXT, CONTRADICTS],
+  'sat.rw.craft.words-in-context': [
+    ['opposite-of-clues', 'Picks a word that means the opposite of the clues'],
+    ['no-clue', 'Picks a word the text gives no clue for'],
+  ],
+  'sat.rw.craft.structure-purpose': [NOT_IN_TEXT, CONTRADICTS],
+  'sat.rw.craft.cross-text': [NOT_IN_TEXT, CONTRADICTS],
+  'sat.rw.expression.synthesis': [['not-in-notes', 'Adds something the notes do not say']],
+  'sat.rw.expression.transitions': [['false-comparison', 'Signals a comparison that is not there']],
+  'sat.rw.conventions.boundaries': [
+    ['run-on', 'Leaves out the punctuation that should separate two parts'],
+    ['unclosed-insert', 'Does not mark off an added phrase with matching punctuation'],
+    ['fragment', 'Leaves a sentence incomplete or adds an extra joining word'],
+    ['wrong-mark', 'Uses a comma or other mark where a different one belongs'],
+  ],
+  'sat.rw.conventions.form-structure-sense': [
+    ['missing-verb', 'Leaves the sentence without a main verb'],
+    ['verb-number', 'Mixes up singular and plural verb forms'],
+    ['mismatched-form', 'Uses a form that does not match the rest of the sentence'],
+  ],
+  'sat.math.algebra.linear-one-var': [...MATH, SOLUTIONS],
+  'sat.math.algebra.linear-functions': [...MATH, READS_NUMBER],
+  'sat.math.algebra.linear-two-var': MATH,
+  'sat.math.algebra.systems': [...MATH, READS_NUMBER],
+  'sat.math.algebra.inequalities': [...MATH, READS_NUMBER],
+  'sat.math.advanced.nonlinear-functions': [
+    ...MATH,
+    READS_NUMBER,
+    [
+      'linear-for-exponential',
+      'Treats a repeated percent change or multiplication as adding the same amount',
+    ],
+  ],
+  'sat.math.advanced.nonlinear-equations': [...MATH, SOLUTIONS],
+  'sat.math.advanced.equivalent-expressions': [
+    ...MATH,
+    ['unlike-terms', 'Combines unlike terms or multiplies only part of the parentheses'],
+    ['fraction-cancel', 'Adds, splits, or cancels fractions the wrong way'],
+  ],
+  'sat.math.psda.ratios-rates': MATH,
+  'sat.math.psda.percentages': MATH,
+  'sat.math.psda.one-var-data': [
+    ...MATH,
+    ['mean-vs-median', 'Mixes up the mean, the median, and the mode'],
+  ],
+  'sat.math.psda.two-var-data': [...MATH, READS_NUMBER, NOT_SUPPORTED],
+  'sat.math.psda.probability': MATH,
+  'sat.math.psda.inference': [...MATH, NOT_SUPPORTED, UNDER_CLAIMS],
+  'sat.math.psda.statistical-claims': [NOT_SUPPORTED, UNDER_CLAIMS],
+  'sat.math.geometry.area-volume': MATH,
+  'sat.math.geometry.lines-angles-triangles': MATH,
+  'sat.math.geometry.right-triangles-trig': [
+    ...MATH,
+    ['special-triangle', 'Mixes up the side ratios of special right triangles'],
+  ],
+  'sat.math.geometry.circles': MATH,
+};
+
+/** 처음 배포한 참조 데이터에는 없는 태그의 slug (ACT가 물려받은 것에도 쓴다) */
+export const ADDED_SLUGS: ReadonlySet<string> = new Set(
+  Object.values(ADDED_TAGS).flatMap((tags) => tags.map(([slug]) => slug)),
+);
+
+function skill(id: string, name: string, tags: Tag[]): SkillDef {
   return {
     id,
     name,
-    misconceptions: tags.map(([slug, label]) => ({ id: `${id}.${slug}`, label })),
+    misconceptions: [...tags, ...(ADDED_TAGS[id] ?? [])].map(([slug, label]) => ({
+      id: `${id}.${slug}`,
+      label,
+    })),
   };
 }
 

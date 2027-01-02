@@ -240,15 +240,15 @@ export async function saveGenerated(
     await admin.from('questions').delete().eq('id', questionId);
     return null;
   }
-  const mapped = new Map<string, string>();
+  const tags = new Map<string, string>();
   for (const d of q.distractors) {
     if (d.misconception_id !== 'none' && d.choice_id !== q.correct_answer) {
-      if (!mapped.has(d.misconception_id)) mapped.set(d.misconception_id, d.choice_id);
+      tags.set(d.choice_id, d.misconception_id);
     }
   }
-  if (mapped.size) {
+  if (tags.size) {
     await admin.from('question_misconceptions').insert(
-      [...mapped].map(([misconception_id, choice_id]) => ({
+      [...tags].map(([choice_id, misconception_id]) => ({
         question_id: questionId,
         misconception_id,
         choice_id,

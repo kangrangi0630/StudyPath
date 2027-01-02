@@ -1,4 +1,5 @@
 import { listMisconceptions, listSkills, SAT } from '../index';
+import { SAT_CAUSES } from '../seed/sat-causes';
 import { SAT_SEED_QUESTIONS } from '../seed/sat-questions';
 
 const skillPaths = new Map(listSkills(SAT).map((p) => [p.skill.id, p]));
@@ -79,12 +80,29 @@ describe('SAT 시드 문제', () => {
           expect(c.id).not.toBe(q.answer); // 정답에 오개념 태그를 달지 않는다
         }
       }
-      const tags = q.choices!.flatMap((c) => (c.misconceptionId ? [c.misconceptionId] : []));
-      expect(new Set(tags).size).toBe(tags.length); // 한 문제 안에서 태그 중복 금지 (DB 기본키)
     } else {
       expect(q.choices).toBeUndefined();
       expect(Number.isFinite(Number(q.answer))).toBe(true);
     }
+  });
+
+  it('채워 넣은 원인은 있는 문제의 비어 있던 오답만 가리킨다', () => {
+    const byKey = new Map(SAT_SEED_QUESTIONS.map((q) => [q.key, q]));
+    for (const [key, causes] of Object.entries(SAT_CAUSES)) {
+      const q = byKey.get(key)!;
+      for (const [id, slug] of Object.entries(causes)) {
+        const choice = q.choices?.find((c) => c.id === id);
+        expect([key, id, choice?.misconceptionId]).toEqual([key, id, `${q.skillId}.${slug}`]);
+      }
+    }
+  });
+
+  it('오답 선택지의 99% 이상에 원인이 있다', () => {
+    const wrong = SAT_SEED_QUESTIONS.flatMap((q) =>
+      (q.choices ?? []).filter((c) => c.id !== q.answer),
+    );
+    const tagged = wrong.filter((c) => c.misconceptionId);
+    expect(tagged.length / wrong.length).toBeGreaterThan(0.99);
   });
 
   it('수식 구분자 $가 짝을 이룬다 (금액은 \\$로 이스케이프)', () => {

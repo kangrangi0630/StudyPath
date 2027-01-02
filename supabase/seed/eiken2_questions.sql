@@ -572,4 +572,4 @@ insert into public.question_misconceptions (question_id, misconception_id, choic
   ('a3f8e263-d37b-549b-af30-2ae4fd40e40b', 'eiken2.reading.comprehension.main-idea.too-strong', 'B'),
   ('a3f8e263-d37b-549b-af30-2ae4fd40e40b', 'eiken2.reading.comprehension.main-idea.detail-as-main-idea', 'C'),
   ('a3f8e263-d37b-549b-af30-2ae4fd40e40b', 'eiken2.reading.comprehension.main-idea.outside-knowledge', 'D')
-on conflict (question_id, misconception_id) do update set choice_id = excluded.choice_id;
+on conflict (question_id, choice_id, misconception_id) do nothing;

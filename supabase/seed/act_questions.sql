@@ -1004,4 +1004,4 @@ insert into public.question_misconceptions (question_id, misconception_id, choic
   ('286b64c7-bc3c-59ed-b3e2-32f7309eb093', 'act.math.essential.percentages.successive-percents-add', 'A'),
   ('edff98ad-bb64-5429-932f-c951a9755562', 'act.math.essential.percentages.successive-percents-add', 'A'),
   ('edff98ad-bb64-5429-932f-c951a9755562', 'act.math.essential.percentages.percent-of-wrong-base', 'B')
-on conflict (question_id, misconception_id) do update set choice_id = excluded.choice_id;
+on conflict (question_id, choice_id, misconception_id) do nothing;

@@ -1090,4 +1090,4 @@ insert into public.question_misconceptions (question_id, misconception_id, choic
   ('df0a5e49-24dc-5cb5-aa4e-e87fcc7057a3', 'toeic.reading.passages.inference.overreach', 'A'),
   ('df0a5e49-24dc-5cb5-aa4e-e87fcc7057a3', 'toeic.reading.passages.inference.common-meaning', 'B'),
   ('df0a5e49-24dc-5cb5-aa4e-e87fcc7057a3', 'toeic.reading.passages.inference.one-text-only', 'C')
-on conflict (question_id, misconception_id) do update set choice_id = excluded.choice_id;
+on conflict (question_id, choice_id, misconception_id) do nothing;

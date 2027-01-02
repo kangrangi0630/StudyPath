@@ -17,14 +17,14 @@ import { totalScale } from '@/domain/scoring';
 describe.each(EXAMS.map((e) => [e.id, e] as const))('%s 정의', (_id, exam) => {
   const skills = listSkills(exam);
 
-  it('하위 ID는 상위 ID로 시작하고 스킬마다 오개념 태그가 3~6개', () => {
+  it('하위 ID는 상위 ID로 시작하고 스킬마다 오개념 태그가 3~9개', () => {
     for (const { sectionId, domainId, skill } of skills) {
       expect(sectionId.startsWith(`${exam.id}.`)).toBe(true);
       expect(domainId.startsWith(`${sectionId}.`)).toBe(true);
       expect(skill.id.startsWith(`${domainId}.`)).toBe(true);
       for (const m of skill.misconceptions) expect(m.id.startsWith(`${skill.id}.`)).toBe(true);
       expect(skill.misconceptions.length).toBeGreaterThanOrEqual(3);
-      expect(skill.misconceptions.length).toBeLessThanOrEqual(6);
+      expect(skill.misconceptions.length).toBeLessThanOrEqual(9);
     }
   });
 

@@ -29,10 +29,10 @@ describe('SAT 스킬 트리', () => {
     }
   });
 
-  it('스킬마다 오개념 태그 3~6개', () => {
+  it('스킬마다 오개념 태그 3~9개', () => {
     for (const { skill } of skills) {
       expect(skill.misconceptions.length).toBeGreaterThanOrEqual(3);
-      expect(skill.misconceptions.length).toBeLessThanOrEqual(6);
+      expect(skill.misconceptions.length).toBeLessThanOrEqual(9);
     }
   });
 });
