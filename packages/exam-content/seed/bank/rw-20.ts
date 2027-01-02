@@ -158,8 +158,8 @@ K 밭을 지키자 감자가 귀해 보였고, 그래서 궁금해진 농부들�
 
 @sat-rw-1770 expression.transitions 3
 w bilingual=두 언어를 쓰는; sign=표지판; railway=철도; passenger=승객; language=언어; station=역
-> The Kestrel Valley railway prints every station sign in two languages. / The practice helps visitors, of course. / ______ it has changed how young people in the valley see their grandparents' language, which many had thought of as something spoken only at home.
-= 케스트럴 골짜기 철도는 모든 역 표지판을 두 언어로 적는다. / 물론 이 방식은 방문객에게 도움이 된다. / ______ 그것은 골짜기의 젊은이들이 조부모의 언어를 보는 눈을 바꾸었는데 많은 젊은이는 그것을 집에서만 쓰는 말로 여겼다
+> The Kestrel Valley railway prints every station sign in two languages. / The practice helps visitors, of course, who no longer get off at the wrong stop. / ______ it has changed how young people in the valley see their grandparents' language, which many had thought of as something spoken only at home.
+= 케스트럴 골짜기 철도는 모든 역 표지판을 두 언어로 적는다. / 물론 이 방식은 이제 엉뚱한 역에서 내리지 않게 된 방문객에게 도움이 된다. / ______ 그것은 골짜기의 젊은이들이 조부모의 언어를 보는 눈을 바꾸었는데 많은 젊은이는 그것을 집에서만 쓰는 말로 여겼다
 ? !transition
 A Nevertheless, #contrast-vs-addition ~ 방문객에게 도움이 되는 것과 젊은이의 생각을 바꾼 것은 서로 맞서지 않아요.
 B Consequently, #cause-vs-sequence ~ 방문객에게 도움이 되어서 젊은이의 생각이 바뀐 것은 아니에요.

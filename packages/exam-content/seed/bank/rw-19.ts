@@ -138,7 +138,7 @@ w treaty=조약; negotiate=협상하다; archive=기록 보관소; interpreter=�
 A otherwise, #comma-splice ~ 쉼표만으로 완전한 문장 두 개를 이었어요.
 *B otherwise:
 C otherwise #run-on ~ 두 문장 사이에 아무 표시가 없어요.
-D otherwise, that #fragment ~ that으로 시작하는 절은 앞 문장에 이어질 자리가 없어요.
+D otherwise: and #colon-misuse ~ 콜론 뒤에 and를 또 쓰면 두 문장을 이중으로 이으려는 것이라 맞지 않아요.
 g 편지를 보면 조약의 조항 대부분은 통역사가 제안했어요.
 E "Letters found in a Lisbon archive suggest otherwise" is a complete sentence that raises a question: what do they suggest? The next complete sentence answers it, so a colon fits.
 K "Letters found in a Lisbon archive suggest otherwise"는 완전한 문장이고, 그러면 무엇을 내비치는지 궁금하게 해요. 뒤의 완전한 문장이 그 답이므로 콜론이 맞아요.
